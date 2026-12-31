@@ -6,7 +6,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 31 December 2026:** the product owner's requested
-[specification v1.1](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.2](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -55,7 +55,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.1 are implementation gaps to
+The common capabilities required by specification v1.2 are implementation gaps to
 resolve inside M3/M4, even when listed above. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
@@ -116,7 +116,7 @@ with date, users, devices and outcome.
 | # | Scenario | Pass condition |
 |---|---|---|
 | P1 | Two users edit the same customer at once | A conflict is raised and resolved, with no silent overwrite |
-| P2 | Two users invoice the last units of one item at the same moment | One is posted and the other refused for stock. Numbers stay gap-free |
+| P2 | Two users invoice the last units of one item at the same moment | Under a no-negative-stock profile, one posts and the other is refused; numbers stay gap-free. Separately qualify any enabled negative-stock profile and its atomic limits/valuation policy. |
 | P3 | A till works offline for at least an hour, then reconnects | Every sale is confirmed under its receipt number and every device's stock matches |
 | P4 | A device is lost or replaced | Revoke it, register the new one, and the full pull matches |
 | P5 | A user leaves | Removal takes effect on the next request, and that user's device can no longer sync |

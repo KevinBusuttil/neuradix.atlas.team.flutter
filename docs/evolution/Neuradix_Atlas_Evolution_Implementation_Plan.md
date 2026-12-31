@@ -117,7 +117,7 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.1](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.2](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and

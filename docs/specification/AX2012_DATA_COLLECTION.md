@@ -1,6 +1,6 @@
 # AX posting settings and actual usage
 
-31 December 2026 · Extract version 1.1 · SQL Server 2012 / AX 2012 R3.
+31 December 2026 · Extract version 1.2 · SQL Server 2012 / AX 2012 R3.
 
 Run [AX2012_Posting_Profile_Extract.sql](../../tool/ax/AX2012_Posting_Profile_Extract.sql)
 to supply the evidence needed to select common posting modes and prioritise M3.
@@ -52,6 +52,24 @@ matching and exported record counts separately. `TRUNCATED_RECORDS` means that
 table is incomplete: narrow the company scope or raise the limit deliberately
 and repeat that extraction. GL usage is aggregated, with no silent row cap.
 An empty result within a limited interval is not proof that a feature is unused.
+
+## Focused follow-up after the first extract
+
+Use [AX2012_Posting_Qualification_Followup.sql](../../tool/ax/AX2012_Posting_Qualification_Followup.sql)
+for grouped rebate modes/validity, inventory-origin and dated cost-settlement
+usage, plus journal IDs selected from the first usage file. Populate company,
+partition and requested journal IDs only in a private copy. It avoids repeating
+the full GL usage aggregation and reports missing/oversize voucher requests.
+A capped first-record agreement sample can contain old records still valid now;
+aggregate the population rather than exporting millions of raw agreements.
+
+Extractor 1.2 renders date/time setting values in ISO format, recognises the
+possible cash-discount Percent physical-column alias only when present, and
+limits account-map references to bigint ledger-dimension columns. Zero source
+and posting classifications are labelled explicitly and require source context. A boolean
+whose name contains LedgerDimension is not an account reference. These are
+extraction corrections, not changes to AX configuration or application posting.
+The original extracts remain usable for the review; no full rerun is required.
 
 ## Results and decisions
 

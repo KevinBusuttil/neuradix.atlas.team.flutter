@@ -1,5 +1,5 @@
 /*
-Atlas: AX 2012 R3 posting settings and actual usage extraction, version 1.1.
+Atlas: AX 2012 R3 posting settings and actual usage extraction, version 1.2.
 SQL Server 2012 compatible. Run in the AX application database, one session.
 Source application tables are SELECT-only; temporary tables live in tempdb.
 No NOLOCK/dirty reads. A restored copy or stable reporting replica is preferred.
@@ -164,7 +164,7 @@ BEGIN
     RETURN;
 END;
 
-SELECT N'01_RUN_INFO' AS ResultSet,N'Atlas AX posting extract 1.1' AS ExtractVersion,
+SELECT N'01_RUN_INFO' AS ResultSet,N'Atlas AX posting extract 1.2' AS ExtractVersion,
  DB_NAME() AS DatabaseName,GETUTCDATE() AS ExtractedAtUtc,
  @FromDate AS FromDateInclusive,@ToDateExclusive AS ToDateExclusive,
  @Company AS RequestedCompany,@Companies AS RequestedCompanies,
@@ -179,6 +179,8 @@ CREATE TABLE #Enum(EnumName nvarchar(60) COLLATE DATABASE_DEFAULT,
  ScopeDecision nvarchar(250) COLLATE DATABASE_DEFAULT,
  PRIMARY KEY(EnumName,EnumValue));
 INSERT #Enum VALUES
+    (N'LedgerTransType',0,N'None',N'Context qualification required; preserve actual source classification; not a no-GL default'),
+    (N'LedgerPostingType',0,N'None',N'Context qualification required; preserve posted history; not a no-GL default'),
     (N'LedgerPostingType',1,N'ExchRateGain',N'Included - common posting role; exact policy decides actual use'),
     (N'LedgerPostingType',2,N'ExchRateLoss',N'Included - common posting role; exact policy decides actual use'),
     (N'LedgerPostingType',3,N'InterCompany',N'Optional - common business feature; not automatically enabled'),
@@ -265,9 +267,9 @@ INSERT #Enum VALUES
     (N'LedgerPostingType',101,N'Budget',N'Optional - common business feature; not automatically enabled'),
     (N'LedgerPostingType',105,N'ProdReportFinished',N'Optional - manufacturing and qualified costing model'),
     (N'LedgerPostingType',106,N'ProdReportFinishedOffsetAccount',N'Optional - manufacturing and qualified costing model'),
-    (N'LedgerPostingType',107,N'ProdIssue',N'Optional - manufacturing and qualified costing model'),
+    (N'LedgerPostingType',107,N'ProdIssue',N'Priority business - bounded stock conversion/repacking; wider manufacturing optional'),
     (N'LedgerPostingType',108,N'ProdIssueOffsetAccount',N'Optional - manufacturing and qualified costing model'),
-    (N'LedgerPostingType',109,N'ProdReceipt',N'Optional - manufacturing and qualified costing model'),
+    (N'LedgerPostingType',109,N'ProdReceipt',N'Priority business - bounded stock conversion/repacking; wider manufacturing optional'),
     (N'LedgerPostingType',110,N'ProdReceiptOffsetAccount',N'Optional - manufacturing and qualified costing model'),
     (N'LedgerPostingType',111,N'ProdPicklistOffsetAccount',N'Optional - manufacturing and qualified costing model'),
     (N'LedgerPostingType',112,N'ProdPicklist',N'Optional - manufacturing and qualified costing model'),
@@ -291,14 +293,14 @@ INSERT #Enum VALUES
     (N'LedgerPostingType',204,N'PurchPckSlpTax',N'Included - common posting role; exact policy decides actual use'),
     (N'LedgerPostingType',205,N'PurchPckSlpPurchase',N'Included - common posting role; exact policy decides actual use'),
     (N'LedgerPostingType',206,N'SalesPackingslipTax',N'Included - common posting role; exact policy decides actual use'),
-    (N'LedgerPostingType',210,N'InventStdCostChangeVariance',N'Optional - asset or standard-cost model'),
+    (N'LedgerPostingType',210,N'InventStdCostChangeVariance',N'Priority business - bounded standard-cost item/returnable profile'),
     (N'LedgerPostingType',211,N'InventSystemRounding',N'Included - common posting role; exact policy decides actual use'),
     (N'LedgerPostingType',212,N'PurchAdvance',N'Included - common posting role; exact policy decides actual use'),
     (N'LedgerPostingType',213,N'PurchStdCostPurchasePriceVariance',N'Optional - asset or standard-cost model'),
     (N'LedgerPostingType',214,N'PurchAdvanceApplication',N'Included - common posting role; exact policy decides actual use'),
     (N'LedgerPostingType',216,N'ProdStdCostProductionVariance',N'Optional - manufacturing and qualified costing model'),
-    (N'LedgerPostingType',219,N'InventInterUnitPayable',N'Optional - common business feature; not automatically enabled'),
-    (N'LedgerPostingType',220,N'InventInterUnitReceivable',N'Optional - common business feature; not automatically enabled'),
+    (N'LedgerPostingType',219,N'InventInterUnitPayable',N'Included - selected stock/interunit profile; central payment settlement deferred'),
+    (N'LedgerPostingType',220,N'InventInterUnitReceivable',N'Included - selected stock/interunit profile; central payment settlement deferred'),
     (N'LedgerPostingType',221,N'IndirectEstimatedAbsorption',N'Optional - manufacturing and qualified costing model'),
     (N'LedgerPostingType',222,N'ProdStdCostLotSizeVariance',N'Optional - manufacturing and qualified costing model'),
     (N'LedgerPostingType',223,N'ProdStdCostQuantityVariance',N'Optional - manufacturing and qualified costing model'),
@@ -314,8 +316,8 @@ INSERT #Enum VALUES
     (N'LedgerPostingType',249,N'BankStatement',N'Optional - common business feature; not automatically enabled'),
     (N'LedgerPostingType',88,N'InterunitDebit',N'Optional - common business feature; not automatically enabled'),
     (N'LedgerPostingType',89,N'InterunitCredit',N'Optional - common business feature; not automatically enabled'),
-    (N'LedgerPostingType',159,N'MCRReturns',N'Optional - retail/POS feature'),
-    (N'LedgerPostingType',160,N'MCRReturnsConsump',N'Optional - retail/POS feature'),
+    (N'LedgerPostingType',159,N'MCRReturns',N'Included - selected ordinary return profile; no retail-module prerequisite'),
+    (N'LedgerPostingType',160,N'MCRReturnsConsump',N'Included - selected ordinary return profile; no retail-module prerequisite'),
     (N'LedgerPostingType',164,N'MCRUnderpayWriteOff',N'Optional - retail/POS feature'),
     (N'LedgerTransType',1,N'Transfer',N'Included - common trading/stock/finance profile'),
     (N'LedgerTransType',2,N'Sales',N'Included - common trading/stock/finance profile'),
@@ -342,7 +344,7 @@ INSERT #Enum VALUES
     (N'LedgerTransType',29,N'PennyDifference',N'Included - common trading/stock/finance profile'),
     (N'LedgerTransType',33,N'PurchAdvanceApplication',N'Included - common trading/stock/finance profile'),
     (N'LedgerTransType',100,N'PdsRebateCreditNote',N'Priority business candidate - rebate/credit/AP route; confirm enabled configuration'),
-    (N'LedgerTransType',101,N'PdsRebatePassToAP',N'Priority business candidate - rebate/credit/AP route; confirm enabled configuration'),
+    (N'LedgerTransType',101,N'PdsRebatePassToAP',N'Priority business - selected rebate-to-payables route'),
     (N'LedgerTransType',35,N'WriteOff',N'Included - common trading/stock/finance profile'),
     (N'LedgerTransType',36,N'GeneralJournal',N'Included - common trading/stock/finance profile'),
     (N'InventTransType',0,N'Sales',N'Included - common stock/warehouse origin; qualify actual event effects'),
@@ -428,6 +430,14 @@ BEGIN
     BEGIN
         SET @Xml=CONVERT(xml,N'<r><c>'+REPLACE(@Csv,N',',N'</c><c>')+N'</c></r>');
         INSERT #Wanted SELECT n.value(N'.',N'nvarchar(128)') FROM @Xml.nodes(N'/r/c') x(n);
+        -- Some installations use a physical SQL alias for the AOT Percent field.
+        IF @Table=N'CASHDISC'
+           AND NOT EXISTS(SELECT 1 FROM sys.columns WHERE object_id=@ObjectId AND name=N'PERCENT')
+           AND EXISTS(SELECT 1 FROM sys.columns WHERE object_id=@ObjectId AND name=N'PERCENT_')
+        BEGIN
+            DELETE #Wanted WHERE ColumnName=N'PERCENT';
+            INSERT #Wanted VALUES(N'PERCENT_');
+        END;
         -- Discover additional posting-related parameter fields without hardcoding
         -- private extension prefixes. No arbitrary table contents are exported.
         IF @Table LIKE N'%PARAMETERS'
@@ -444,7 +454,8 @@ BEGIN
           WHERE NOT EXISTS(SELECT 1 FROM sys.columns c WHERE c.object_id=@ObjectId AND c.name=w.ColumnName)
           ORDER BY w.ColumnName FOR XML PATH(''),TYPE).value('.','nvarchar(max)'),1,1,N'');
         SELECT @Values=STUFF((SELECT N',('+QUOTENAME(c.name,'''')+
-          N',CONVERT(nvarchar(4000),t.'+QUOTENAME(c.name)+N'))'
+          N',CONVERT(nvarchar(4000),t.'+QUOTENAME(c.name)+
+          CASE WHEN c.system_type_id IN(40,41,42,43,58,61) THEN N',126' ELSE N'' END+N'))'
           FROM sys.columns c JOIN #Wanted w ON w.ColumnName=c.name
           WHERE c.object_id=@ObjectId AND c.system_type_id NOT IN(34,35,99,165,173,189,240,241)
           ORDER BY c.column_id FOR XML PATH(''),TYPE).value('.','nvarchar(max)'),1,1,N'');
@@ -490,6 +501,8 @@ SELECT DISTINCT s.PartitionId,CONVERT(bigint,CASE
  WHEN s.FieldValue NOT LIKE N'%[^0-9]%' AND LEN(s.FieldValue) BETWEEN 1 AND 18
  THEN s.FieldValue ELSE NULL END)
 FROM #Settings s
+JOIN sys.columns sc ON sc.object_id=OBJECT_ID(N'dbo.'+QUOTENAME(s.TableName))
+ AND sc.name=s.FieldName AND sc.system_type_id=127
 WHERE s.FieldName LIKE N'%LEDGERDIMENSION%' AND s.FieldValue NOT LIKE N'%[^0-9]%'
  AND LEN(s.FieldValue) BETWEEN 1 AND 18 AND s.FieldValue<>N'0';
 EXEC sys.sp_executesql N'SELECT N''05_SETTING_ACCOUNT_MAP'' AS ResultSet,

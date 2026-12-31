@@ -1,6 +1,6 @@
 # Neuradix Atlas — Functional and Technical Specification
 
-**Version 1.1 · 31 December 2026 · Product specification baseline**  
+**Version 1.2 · 31 December 2026 · Product specification baseline**
 **Owner:** Busuttil Technologies Limited / Kevin Busuttil  
 **Delivery priority:** Atlas Team, then dedicated Atlas Solo work  
 **Business reference:** Trading/distribution requirements informed by an inspected AX implementation, generalised into reusable Atlas capabilities; country-specific implementations deferred  
@@ -32,6 +32,8 @@ Three requirements govern the design:
 **Evidence boundaries:** XPOs contain definitions and application logic, not the live company's posting-profile records or a complete posted-voucher dataset. No AX environment or ERPNext site was executed for this specification. Exact account numbers, enabled branches, tax configurations and numerical AX parity remain subject to the qualification procedure in section 13. Static references and illustrative journals are explicitly different from executed evidence.
 
 Companion files:
+
+- [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md) and [role selection](Initial_Common_Posting_Profile.csv): configuration/usage-informed qualification order; source/voucher and implementation acceptance remain pending.
 
 - [Source inspection and decisions](SOURCE_BASELINE_AND_DECISIONS.md).
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv): every inventoried top-level DocType and report, with proposed treatment and qualification status.

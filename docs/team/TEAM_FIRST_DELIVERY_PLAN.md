@@ -37,7 +37,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.1](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.2](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -78,6 +78,14 @@ Use the [read-only AX settings/usage extract](../specification/AX2012_DATA_COLLE
 to obtain actual posting profiles and dated usage, then request focused voucher
 fixtures for the selected modes. Keep real results private; source-derived
 counts and settings are qualification inputs, not application completion.
+
+Follow the [initial common posting profile](../specification/INITIAL_COMMON_POSTING_PROFILE.md)
+for the first qualification pass: ordinary returns include the selected return
+posting roles without requiring POS; rebate-to-payables, bounded stock conversion,
+standard-cost returnables and interunit stock accounting receive early fixtures.
+Qualify physical posting and negative-stock policies separately. Preserve
+source/type-zero history and resolve its actual context. These refine the work
+groups above; they add no milestone or automatic CI gate.
 
 ### One candidate scope and evidence record
 

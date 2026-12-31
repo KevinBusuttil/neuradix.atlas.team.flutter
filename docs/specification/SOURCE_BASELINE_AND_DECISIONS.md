@@ -1,6 +1,6 @@
 # Neuradix Atlas — Source Evidence and Scope Decisions
 
-31 December 2026 · Companion to functional/technical specification version 1.1
+31 December 2026 · Companion to functional/technical specification version 1.2
 
 ## 1. Scope decisions incorporated
 
@@ -118,6 +118,8 @@ The private inventory contains all 376 inspected members. The public common post
 The official v16.64.2 release specifically identifies a reservation correction when work-order source and WIP warehouses coincide. The specification includes this as an independent regression expectation. Country implementations in the ERPNext source inventory are marked deferred; generic tax configuration is retained. The official v16 product overview and subcontracting documentation were also consulted for orientation; implementation assertions above are tied to the pinned source.
 
 ## 5. Decisions that need configuration or execution evidence
+
+A subsequent private configuration and usage review informs the [initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md). The public documents retain generic requirements only. This adds configuration/usage evidence; it does not mark source-to-voucher fixtures, Atlas execution or pilot acceptance complete. Capped configuration samples and disabled optional extracts remain explicit gaps. The original source observations below are retained as a dated baseline.
 
 | Item | Established now | Evidence still needed |
 | --- | --- | --- |

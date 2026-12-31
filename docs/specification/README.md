@@ -1,10 +1,12 @@
 # Atlas product specification
 
-**Version 1.1 · 31 December 2026.** Requirements and source evidence, not a declaration of implemented or accepted features.
+**Version 1.2 · 31 December 2026.** Requirements and source evidence, not a declaration of implemented or accepted features.
 
 | Document | Purpose |
 | --- | --- |
 | [Functional and technical specification](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) | User journeys, edition interfaces, common business scope, AX-compatible GL, stock/cost history, technical contracts and acceptance |
+| [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md) | Configuration/usage-informed qualification order; returns, payable rebates, conversion, interunit stock and costing profiles |
+| [First-profile role selection](Initial_Common_Posting_Profile.csv) | Generic role/context selection with pending voucher and implementation evidence |
 | [Business workflow priorities](BUSINESS_WORKFLOW_PRIORITIES.csv) | Eleven generic priority groups, with requirement and qualification references |
 | [ERPNext 16 retention register](ERPNext16_Feature_Retention_Register.csv) | 281 non-child DocTypes and 194 reports from pinned v16.64.2; retained, optional and deferred scope |
 | [Common AX posting register](AX2012_Common_Posting_Coverage_Register.csv) | 207 selected common/optional/priority roles; reference candidates, not a demand to implement every AX enum |
