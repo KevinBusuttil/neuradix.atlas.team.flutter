@@ -37,7 +37,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.2](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.3](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -52,10 +52,10 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 | --- | --- | --- |
 | 1 — Baseline and authority | Map the existing UI to actual server commands; classify current capability and gaps; capture posting profiles and independent expected vouchers; confirm fresh-company setup, roles, periods and exact client/backend pairing | F01–F03, F10/F11; A01–A03, A32–A35, A38/A43; existing authority/protocol gates |
 | 2 — Trading and money | Correct orders, pricing/discounts, credit control, purchases/receipts, delivery/invoicing, stock/service bills, free-text credits, generic tax, AR/AP, cash/bank, advances, settlement and FX | BP01/BP02/BP04; F04–F11; G01–G08/G14; J01–J05/J09; A04–A10/A27–A30 |
-| 3 — Stock and financial evidence | Stable line/movement identities; independent goods, billing and money progress; original and dated adjusted costs; zero-quantity closing entries with before/after and exact GL links; reconciled operational/accountant reports | BP03; F13–F15/F23; G09/G10; J06/J07/J09; A11–A20/A31; ACC-01–ACC-09, N1–N5, C01–C10 |
+| 3 — Stock and financial evidence | Stable line/movement identities; independent goods, billing and money progress; counts/movements, warehouse/transit and bounded BOM conversion/reversal; original and dated adjusted costs; zero-quantity closing entries with before/after and exact GL links; reconciled operational/accountant reports | BP03; F13–F16/F23; G09–G11/G16; J06–J09; A11–A21/A31; ACC-01–ACC-09, N1–N5, C01–C10 |
 | 4 — Distribution workflows | Return reasons, approvals and disposition; undelivered goods; returnable containers and charges; delivery/load reconciliation; driver collections, clearing, credit application and unresolved differences | BP05/BP06/BP08; F09/F14/F28; G02/G05/G06/G09/G22; J04/J12; A08–A10/A26/A28/A41 |
-| 5 — Commercial agreements | Rebate eligibility/exclusions, calculation, accrual/adjustment, approval, customer credit and the explicitly selected payable route; source sales and contribution reporting | BP07; F23/F28; G18; J13; A26/A31/A42 |
-| 6 — Selected ordinary modules | Select production/repacking, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service from actual product/deployment needs; qualify enabled modes without importing specialist or country scope | BP09/BP10; F12/F16–F22/F24; G11–G13/G15–G17; J08; A21–A25/A28/A30; unselected modules remain explicitly deferred for the candidate |
+| 5 — Commercial agreements | Rebate eligibility/exclusions, calculation, accrual/adjustment, approval, the selected customer credit/deduction and payable routes; source sales and contribution reporting | BP07; F23/F28; G18; J13; A26/A31/A42 |
+| 6 — Selected ordinary modules | Select wider production/route/WIP beyond the bounded stock conversion, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service from actual product/deployment needs; qualify enabled modes without importing specialist or country scope | BP09/BP10; F12/F16–F22/F24; G11–G13/G15–G17; J08; A21–A25/A28/A30; unselected modules remain explicitly deferred for the candidate |
 | Throughout — Adoption and operations | Reusable opening/history take-on, pending transaction continuity, upgrade/restore, performance, diagnostics, attachments and support; use independent synthetic profiles | F25/F26; J11; A36–A40/A43; existing migration/recovery/release gates |
 
 **M3 exit:** the included common core and selected distribution/commercial
@@ -86,6 +86,8 @@ standard-cost returnables and interunit stock accounting receive early fixtures.
 Qualify physical posting and negative-stock policies separately. Preserve
 source/type-zero history and resolve its actual context. These refine the work
 groups above; they add no milestone or automatic CI gate.
+
+The [follow-up implementation handoff](../specification/POSTING_QUALIFICATION_FINDINGS.md) advances the reviewed profile to bounded implementation work. No repeat broad extraction is a prerequisite. Capture missing source facts per case; complete voucher review does not qualify a full lifecycle. Keep correction signs, warehouse work, close/cancellation lineage and distinct variance roles explicit.
 
 ### One candidate scope and evidence record
 

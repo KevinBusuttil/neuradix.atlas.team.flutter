@@ -1,6 +1,6 @@
 # AX posting settings and actual usage
 
-31 December 2026 · Extract version 1.2 · SQL Server 2012 / AX 2012 R3.
+31 December 2026 · Extract version 1.3 · SQL Server 2012 / AX 2012 R3.
 
 Run [AX2012_Posting_Profile_Extract.sql](../../tool/ax/AX2012_Posting_Profile_Extract.sql)
 to supply the evidence needed to select common posting modes and prioritise M3.
@@ -11,8 +11,9 @@ objects or change balances. There is no dirty-read hint.
 The requested settings columns were checked against the supplied AOT exports.
 The script checks live table/column availability before using the core schema,
 reports missing optional settings and resolves the ledger's legal entity through
-the available AX inheritance layout. It has been statically checked, **not run
-against an AX SQL Server instance**. Missing schema is a result to review, not a
+the available AX inheritance layout. The current revisions have been statically checked, **not run
+against an AX SQL Server instance by this review**. Earlier user-run results have
+been reviewed separately. Missing schema is a result to review, not a
 reason to substitute a guessed field or company join.
 
 ## First extraction
@@ -70,6 +71,18 @@ and posting classifications are labelled explicitly and require source context. 
 whose name contains LedgerDimension is not an account reference. These are
 extraction corrections, not changes to AX configuration or application posting.
 The original extracts remain usable for the review; no full rerun is required.
+
+Follow-up 1.1 preserves the recorded source-journal owner and reports exact-number
+candidates when that owner is blank. It emits candidate company, record ID, match
+count and status, including all ambiguous candidates. A unique ownerless match
+is still unverified. No fallback silently substitutes the accounting company,
+and a missing optional journal link does not invalidate complete voucher lines.
+Extractor 1.3 aligns the standard-cost role guidance with the qualification findings;
+a settlement role is not automatically an emitted GL role.
+
+The [current qualification handoff](POSTING_QUALIFICATION_FINDINGS.md) uses the
+reviewed follow-up outputs to start bounded implementation work. Do not repeat
+the broad extracts simply because individual source fixtures remain unfinished.
 
 ## Results and decisions
 

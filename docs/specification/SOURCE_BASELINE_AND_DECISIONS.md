@@ -1,6 +1,6 @@
 # Neuradix Atlas — Source Evidence and Scope Decisions
 
-31 December 2026 · Companion to functional/technical specification version 1.2
+31 December 2026 · Companion to functional/technical specification version 1.3
 
 ## 1. Scope decisions incorporated
 
@@ -15,7 +15,7 @@
 
 ERPNext v16.64.2 was verified against the official release (30 December 2026) and checked out at `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The metadata inventory covers 281 non-child DocTypes and 194 reports; child tables are represented through their parent workflows, not counted as separate features. Inventory is not a comprehensive execution audit. Framework features such as metadata/workflow/permissions are Atlas requirements informed by the existing architecture, not proof that all Frappe framework internals were audited.
 
-The dedicated AX class/dictionary exports are the main static reference. Forms, queries, menus, macros and SSRS were indexed to identify related surfaces; selected posting structures/methods were inspected. No AX application was compiled or run and no live configuration/ledger was supplied. Standard AX contains many branches a business may never use. Custom names/comments establish source implementation, not current activation or frequency. Private extension symbols are deliberately omitted from the public product evidence.
+The dedicated AX class/dictionary exports are the main static reference. Forms, queries, menus, macros and SSRS were indexed to identify related surfaces; selected posting structures/methods were inspected. At the initial static baseline, no AX application was compiled or run and no live configuration/ledger had been supplied. Subsequent private extracts and selected vouchers are covered by the follow-up findings; no AX runtime or Atlas parity test was executed for this publication. Standard AX contains many branches a business may never use. Custom names/comments establish source implementation, not current activation or frequency. Private extension symbols are deliberately omitted from the public product evidence.
 
 The supplemental private project archive contains an XPO ending partway through `RetailFiscalDocument_BRT` (at a partial field). It has no normal end marker. The dedicated Classes, Dictionary, Forms, Macros, Menus and Queries exports have end markers. Checked `InventTrans`, `InventSettlement`, `GeneralJournalAccountEntry` and `InventPosting` table bodies match between the archive and dedicated dictionary; the archive adds label records. The archive is supplemental, not a complete replacement for the separate exports.
 
@@ -119,7 +119,7 @@ The official v16.64.2 release specifically identifies a reservation correction w
 
 ## 5. Decisions that need configuration or execution evidence
 
-A subsequent private configuration and usage review informs the [initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md). The public documents retain generic requirements only. This adds configuration/usage evidence; it does not mark source-to-voucher fixtures, Atlas execution or pilot acceptance complete. Capped configuration samples and disabled optional extracts remain explicit gaps. The original source observations below are retained as a dated baseline.
+A subsequent private configuration and usage review informs the [initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md). The public documents retain generic requirements only. This adds configuration/usage evidence; it does not mark source-to-voucher fixtures, Atlas execution or pilot acceptance complete. The subsequent [posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md) incorporate grouped rebate population, stock/settlement and complete selected-voucher outputs. The earlier rebate-cap and disabled-extract gaps are resolved for scope discovery; source inputs, missing role fixtures, journal ownership and variance/close-run links remain bounded qualification gaps. The original source observations below are retained as a dated baseline.
 
 | Item | Established now | Evidence still needed |
 | --- | --- | --- |

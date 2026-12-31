@@ -26,7 +26,7 @@ Read applicable `AGENTS.md`/`CLAUDE.md` instructions, then Team's shared product
 3. `docs/evolution/README.md` and the companion repository guides.
 4. `docs/evolution/ACCOUNTING_BASELINE_CASES.md` — retained ACC-01–ACC-09 requirements and current ownership.
 5. Existing commercialisation plan, Team posting-authority policy and release evidence relevant to the baseline.
-6. `docs/specification/README.md` and specification v1.2: common business priorities, F/G/BP/A mappings and deferred country/specialist scope. Map current capability and missing evidence; do not mark a source inventory as implemented.
+6. `docs/specification/README.md` and specification v1.3: common business priorities, F/G/BP/A mappings and deferred country/specialist scope. Map current capability and missing evidence; do not mark a source inventory as implemented.
 
 Refresh current default-branch revisions and actual pinned dependencies. Record both; do not substitute historical hashes from the architecture or assume a pending status in an old document is still accurate. Preserve concurrent/uncommitted work. Use an isolated worktree or branch `docs/atlas-evolution-p0` from each relevant current default branch; reuse an existing task branch only after inspecting its ownership and contents.
 

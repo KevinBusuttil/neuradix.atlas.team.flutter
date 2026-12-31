@@ -1,6 +1,6 @@
 # Initial common posting profile
 
-31 December 2026 · Qualification addendum to specification v1.2.
+31 December 2026 · Qualification addendum to specification v1.3.
 
 This profile refines implementation order using a private configuration and
 posting-usage review. It contains generic product requirements and standard AX
@@ -13,6 +13,8 @@ Use [the role selection](Initial_Common_Posting_Profile.csv) with the broader
 profile selects early qualification work; it neither implements every AX enum
 nor removes the wider ERPNext business target or existing Atlas functionality.
 
+The [follow-up findings](POSTING_QUALIFICATION_FINDINGS.md) refine this profile with complete selected voucher output and stock/settlement/configuration evidence. They are the current implementation handoff; the initial limitations below remain relevant when selecting further fixtures.
+
 ## First Team profile
 
 | Work inside M3 | Required qualification | Existing requirement/case mapping |
@@ -22,7 +24,7 @@ nor removes the wider ERPNext business target or existing Atlas functionality.
 | FIFO and physical/financial recognition | Qualify FIFO with original costs plus dated adjustments. Include physical-GL posting on/off profiles, separate purchase-expenditure/accrual behaviour, and configured physical-revenue/tax options. A company posting parameter alone does not determine the item-model outcome. | F13–F15; G02/G03/G09/G10; A04–A06/A11–A20 |
 | Negative inventory policy | Qualify allowed/disallowed physical negative stock separately from financial negative inventory. Enforce the selected policy atomically under concurrency; expected returns still do not create available stock. Avoid one global policy for every item/book. | F14/F15; A09/A20/A34/A38 |
 | Standard-cost returnables | Include a bounded standard-cost profile for returnable/container items and relevant variance roles. Determine valuation from the configured model and source facts; never assume every deposit item has zero cost. Keep stock, refundable commercial charge and monetary advance separate. | F14/F15/F28; G09/G10/G22; A09/A12/A20/A26/A41 |
-| Rebate transfer to payables | Qualify the selected payable settlement route, including agreement/source-sales identity, accrual/credit/transfer/payment ownership, tax and correction rules. A payment-mode name is not proof of the eventual bank instrument. Do not select all rebate variants from a capped configuration sample. | F23/F28; G18; A26/A31/A42 |
+| Rebate deduction and transfer to payables | Qualify the selected customer credit/deduction and payable settlement routes, including agreement/source-sales identity, accrual/credit/transfer/payment ownership, tax and correction rules. A payment-mode name is not proof of the eventual bank instrument. Do not select all rebate variants from a capped configuration sample. | F23/F28; G18; A26/A31/A42 |
 | Stock conversion and repacking | Qualify a bounded BOM/stock-conversion input/output flow and associated production issue/receipt roles. Their use in an inventory journal does not prove a full production-order, route-cost, WIP or advanced manufacturing requirement. | F14–F16; G09/G11; A21 at the selected conversion scope |
 | Interunit stock balances | Qualify the relevant transfer/interunit receivable/payable effects and period cutoffs. This does not enable central cross-company payment/settlement functionality. | F14/F15; G09/G16; A19/A31 |
 | Source/type zero and opening history | Preserve zero-valued source/posting classifications where they exist and resolve their actual source context. Zero is not synonymous with no GL. Native commands remain typed; any configured zero output requires explicit mapping/fixtures. Unknown input cannot silently become a generic no-effect posting. | F11/F25; G01/G14/G21; A02/A03/A30/A36 |
@@ -47,7 +49,7 @@ Installed country-named fields and configuration keys are not evidence of live
 use or a reason to implement a country pack. Neither the selected role list nor
 the source inventory is a list of independent application modules.
 
-## Evidence needed next
+## Evidence collection and current state
 
 The [focused follow-up extractor](../../tool/ax/AX2012_Posting_Qualification_Followup.sql)
 aggregates rebate modes and validity across the scoped population, reads inventory
@@ -61,8 +63,8 @@ agreements still valid today. Do not infer the active modes or export millions o
 full agreements to solve that sampling issue. A missing setting or empty source
 table is not proof that the corresponding business operation cannot occur.
 
-Resolve the exact return, rebate, conversion, standard-cost variance and
-source/type-zero examples before claiming numerical parity. Capture linked source
+Selected complete voucher outputs have now been reviewed; the role-selection CSV records which roles remain aggregate-only. Resolve linked return, rebate, conversion, standard-cost variance and
+source/type-zero source inputs before claiming numerical parity. Capture linked source
 lines, stock/tax/party facts and expected vouchers as required by specification
 section 13. Keep states distinct: configuration/usage reviewed, source rule traced,
 fixture approved, implemented, executed and accepted. This addendum establishes

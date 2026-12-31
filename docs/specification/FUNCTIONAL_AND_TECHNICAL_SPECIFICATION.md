@@ -1,6 +1,6 @@
 # Neuradix Atlas — Functional and Technical Specification
 
-**Version 1.2 · 31 December 2026 · Product specification baseline**
+**Version 1.3 · 31 December 2026 · Product specification baseline**
 **Owner:** Busuttil Technologies Limited / Kevin Busuttil  
 **Delivery priority:** Atlas Team, then dedicated Atlas Solo work  
 **Business reference:** Trading/distribution requirements informed by an inspected AX implementation, generalised into reusable Atlas capabilities; country-specific implementations deferred  
@@ -27,13 +27,15 @@ Three requirements govern the design:
 | Supplemental project archive | Privately held AX export | Its XPO ends mid-table. Four checked overlapping table bodies match the dedicated dictionary export; additional archive content includes labels. It is not treated as a complete authoritative export. |
 | Agreed stock behaviour | Attached `Neuradix_Atlas_Stock_Transaction_Functionality(1).md`, 31 December 2026 | Governs stock, mixed orders, returns, cost allocation, closing and before/after reporting. Its numeric fixture is retained in section 7. |
 | Atlas target architecture | Architecture revision **0.10**, evolution plan **1.8**, accounting baseline ACC-01–ACC-09 | Preserves the existing Flutter investment, Team authority, Solo offline operation, typed financial evolution and migration continuity. |
-| Atlas delivery baseline | Team `350d9142c62fef4c0a4e22e3aa0fab8d5b6dcea8`; Solo `44a15b1653c20d827a86e0b630e5bba28c7f6ab6`; backend `28984211c15c742eaec21d19d9b2bf1f3c5f4934` | Last verified repository revisions from this work. Refresh before implementation; this specification does not reassess every existing implementation. |
+| Atlas delivery baseline | Team `350d9142c62fef4c0a4e22e3aa0fab8d5b6dcea8`; Solo `44a15b1653c20d827a86e0b630e5bba28c7f6ab6`; backend `28984211c15c742eaec21d19d9b2bf1f3c5f4934` | Dated repository baseline used for the initial specification. Refresh before implementation; later documentation revisions do not establish new runtime evidence. |
 
 **Evidence boundaries:** XPOs contain definitions and application logic, not the live company's posting-profile records or a complete posted-voucher dataset. No AX environment or ERPNext site was executed for this specification. Exact account numbers, enabled branches, tax configurations and numerical AX parity remain subject to the qualification procedure in section 13. Static references and illustrative journals are explicitly different from executed evidence.
 
+Subsequent private extracts and selected complete vouchers refine the profile through the [posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md). They establish reviewed configuration/usage and output evidence, not source-to-voucher fixture approval or Atlas execution.
+
 Companion files:
 
-- [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md) and [role selection](Initial_Common_Posting_Profile.csv): configuration/usage-informed qualification order; source/voucher and implementation acceptance remain pending.
+- [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md) and [role selection](Initial_Common_Posting_Profile.csv): configuration/usage-informed qualification order and per-role output-review state; source fixtures and implementation acceptance remain pending.
 
 - [Source inspection and decisions](SOURCE_BASELINE_AND_DECISIONS.md).
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv): every inventoried top-level DocType and report, with proposed treatment and qualification status.

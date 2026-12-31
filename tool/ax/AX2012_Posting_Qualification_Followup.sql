@@ -1,5 +1,5 @@
 /*
-Atlas AX posting qualification follow-up 1.0. SQL Server 2012 / AX 2012 R3.
+Atlas AX posting qualification follow-up 1.1. SQL Server 2012 / AX 2012 R3.
 Run in the AX application database in one session. Application tables are
 SELECT-only; all created/changed tables are local temporary tables in tempdb.
 This focuses on grouped rebate modes, stock/cost-settlement usage and explicitly
@@ -345,21 +345,45 @@ BEGIN
          (N'LEDGERENTRYJOURNAL',N'PARTITION'),(N'LEDGERENTRYJOURNAL',N'RECID'),
          (N'LEDGERENTRYJOURNAL',N'JOURNALNUMBER'),(N'LEDGERENTRYJOURNAL',N'LEDGERJOURNALTABLEDATAAREAID'),
          (N'LEDGERJOURNALTABLE',N'PARTITION'),(N'LEDGERJOURNALTABLE',N'DATAAREAID'),
+         (N'LEDGERJOURNALTABLE',N'RECID'),
          (N'LEDGERJOURNALTABLE',N'JOURNALNUM'),(N'LEDGERJOURNALTABLE',N'JOURNALNAME'),
          (N'LEDGERJOURNALTABLE',N'JOURNALTYPE'),(N'LEDGERJOURNALTABLE',N'POSTED');
         IF EXISTS(SELECT 1 FROM #Required r WHERE COL_LENGTH(N'dbo.'+r.TableName,r.ColumnName) IS NULL)
             SELECT N'18_JOURNAL_LINK_MISSING_SCHEMA' AS ResultSet,* FROM #Required r
             WHERE COL_LENGTH(N'dbo.'+r.TableName,r.ColumnName) IS NULL;
         ELSE
+            -- Preserve recorded ownership. A blank owner permits candidate
+            -- discovery by partition/exact number, never silent company inference.
+            -- Emit every candidate and its count; even one ownerless match remains
+            -- unverified until the source context establishes the journal owner.
             EXEC sys.sp_executesql N'SELECT N''18_JOURNAL_SOURCE_LINKS'' AS ResultSet,
              h.Company,h.PartitionId,h.EntryRecId,h.JournalCategory,h.AccountingDate,h.Voucher,h.LedgerEntryJournal,
+             h.SourceCompany AS VoucherSourceCompany,
              j.JOURNALNUMBER AS SourceJournalNumber,j.LEDGERJOURNALTABLEDATAAREAID AS SourceJournalCompany,
-             t.JOURNALNAME,t.JOURNALTYPE,t.POSTED
+             t.RECID AS CandidateJournalRecId,t.DATAAREAID AS CandidateSourceCompany,
+             candidates.CandidateCount,t.JOURNALNAME,t.JOURNALTYPE,t.POSTED,
+             CASE WHEN h.LedgerEntryJournal=0 THEN N''NO_ENTRY_JOURNAL_REFERENCE''
+                  WHEN j.RECID IS NULL THEN N''ENTRY_JOURNAL_NOT_FOUND''
+                  WHEN NULLIF(LTRIM(RTRIM(j.JOURNALNUMBER)),N'''') IS NULL THEN N''NO_SOURCE_JOURNAL_NUMBER''
+                  WHEN candidates.CandidateCount=0 AND NULLIF(LTRIM(RTRIM(j.LEDGERJOURNALTABLEDATAAREAID)),N'''') IS NOT NULL THEN N''EXPLICIT_OWNER_NOT_FOUND''
+                  WHEN candidates.CandidateCount=0 THEN N''NO_EXACT_NUMBER_CANDIDATE''
+                  WHEN candidates.CandidateCount>1 THEN N''MULTIPLE_EXACT_NUMBER_CANDIDATES''
+                  WHEN NULLIF(LTRIM(RTRIM(j.LEDGERJOURNALTABLEDATAAREAID)),N'''') IS NOT NULL THEN N''EXPLICIT_OWNER_MATCH''
+                  ELSE N''UNIQUE_NUMBER_CANDIDATE_OWNER_UNVERIFIED'' END AS JournalLinkStatus
             FROM #EvidenceHeaders h LEFT JOIN dbo.LEDGERENTRYJOURNAL j
              ON j.PARTITION=h.PartitionId AND j.RECID=h.LedgerEntryJournal
+            OUTER APPLY (SELECT COUNT_BIG(*) AS CandidateCount
+             FROM dbo.LEDGERJOURNALTABLE candidate
+             WHERE candidate.PARTITION=j.PARTITION AND candidate.JOURNALNUM=j.JOURNALNUMBER
+              AND NULLIF(LTRIM(RTRIM(j.JOURNALNUMBER)),N'''') IS NOT NULL
+              AND (NULLIF(LTRIM(RTRIM(j.LEDGERJOURNALTABLEDATAAREAID)),N'''') IS NULL
+                   OR candidate.DATAAREAID=j.LEDGERJOURNALTABLEDATAAREAID)) candidates
             LEFT JOIN dbo.LEDGERJOURNALTABLE t ON t.PARTITION=j.PARTITION
-             AND t.DATAAREAID=j.LEDGERJOURNALTABLEDATAAREAID AND t.JOURNALNUM=j.JOURNALNUMBER
-            ORDER BY h.Company,h.PartitionId,h.EntryRecId;';
+             AND t.JOURNALNUM=j.JOURNALNUMBER
+             AND NULLIF(LTRIM(RTRIM(j.JOURNALNUMBER)),N'''') IS NOT NULL
+             AND (NULLIF(LTRIM(RTRIM(j.LEDGERJOURNALTABLEDATAAREAID)),N'''') IS NULL
+                  OR t.DATAAREAID=j.LEDGERJOURNALTABLEDATAAREAID)
+            ORDER BY h.Company,h.PartitionId,h.EntryRecId,t.DATAAREAID,t.RECID;';
     END;
 END;
 SELECT N'19_FOLLOWUP_COMPLETION' AS ResultSet,GETUTCDATE() AS CompletedAtUtc,

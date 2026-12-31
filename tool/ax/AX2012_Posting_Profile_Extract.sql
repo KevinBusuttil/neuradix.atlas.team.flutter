@@ -1,5 +1,5 @@
 /*
-Atlas: AX 2012 R3 posting settings and actual usage extraction, version 1.2.
+Atlas: AX 2012 R3 posting settings and actual usage extraction, version 1.3.
 SQL Server 2012 compatible. Run in the AX application database, one session.
 Source application tables are SELECT-only; temporary tables live in tempdb.
 No NOLOCK/dirty reads. A restored copy or stable reporting replica is preferred.
@@ -164,7 +164,7 @@ BEGIN
     RETURN;
 END;
 
-SELECT N'01_RUN_INFO' AS ResultSet,N'Atlas AX posting extract 1.2' AS ExtractVersion,
+SELECT N'01_RUN_INFO' AS ResultSet,N'Atlas AX posting extract 1.3' AS ExtractVersion,
  DB_NAME() AS DatabaseName,GETUTCDATE() AS ExtractedAtUtc,
  @FromDate AS FromDateInclusive,@ToDateExclusive AS ToDateExclusive,
  @Company AS RequestedCompany,@Companies AS RequestedCompanies,
@@ -305,7 +305,7 @@ INSERT #Enum VALUES
     (N'LedgerPostingType',222,N'ProdStdCostLotSizeVariance',N'Optional - manufacturing and qualified costing model'),
     (N'LedgerPostingType',223,N'ProdStdCostQuantityVariance',N'Optional - manufacturing and qualified costing model'),
     (N'LedgerPostingType',224,N'ProdStdCostSubstitutionVariance',N'Optional - manufacturing and qualified costing model'),
-    (N'LedgerPostingType',225,N'InventStdCostRoundingVariance',N'Optional - asset or standard-cost model'),
+    (N'LedgerPostingType',225,N'InventStdCostRoundingVariance',N'Priority business - investigate bounded standard-cost settlement role; GL emission unconfirmed'),
     (N'LedgerPostingType',226,N'PurchReceiptFixedAsset',N'Optional - asset or standard-cost model'),
     (N'LedgerPostingType',235,N'InventStdCostRevaluation',N'Optional - asset or standard-cost model'),
     (N'LedgerPostingType',236,N'PurchExpense',N'Included - common posting role; exact policy decides actual use'),
