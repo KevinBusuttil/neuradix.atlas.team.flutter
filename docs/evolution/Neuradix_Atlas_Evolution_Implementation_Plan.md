@@ -1,5 +1,7 @@
 # Neuradix Atlas — phased evolution plan
 
+**Current execution status — 31 December 2026:** use the [M3/M4 task register and evidence ledger](phase-0/TEAM_ACCEPTANCE_BASELINE.md). It contains 36 M3 tasks (3 completed, 28 partial, 5 outstanding) and 11 M4 tasks (0 completed, 7 partial, 4 outstanding), with GitHub issues, remaining work and test-revision boundaries. Neither milestone is complete. Historical checkmarks and the first dashboard increment do not establish acceptance of the revised ERP scope. Tasks are work inside the same two milestones and add no per-task CI.
+
 31 December 2026 · Plan revision 1.8 · Status: phased programme; consolidation evidence tracked separately
 
 Companion to **BTL_Rust_ERP_Architecture_v0_1.md**, internal architecture revision 0.10. The filename is retained for continuity. Core/Hub source is consolidated into the Solo and Team Flutter applications while the existing Team backend continues. The canonical plan is maintained in `KevinBusuttil/neuradix.atlas.team.flutter`, with an identical versioned Solo copy.

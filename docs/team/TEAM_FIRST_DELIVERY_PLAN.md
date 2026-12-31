@@ -1,5 +1,7 @@
 # Atlas Team — current delivery priority
 
+**Current execution status — 31 December 2026:** use the [M3/M4 task register and evidence ledger](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md). It contains 36 M3 tasks (3 completed, 28 partial, 5 outstanding) and 11 M4 tasks (0 completed, 7 partial, 4 outstanding), with GitHub issues, remaining work and test-revision boundaries. Neither milestone is complete. Historical checkmarks and the first dashboard increment do not establish acceptance of the revised ERP scope. Tasks are work inside the same two milestones and add no per-task CI.
+
 Decision: Kevin, 31 December 2026. **Prioritise Team over Solo for the time being.**
 This changes the work queue and release order. It does not mark a feature,
 security review, device test or commercial gate complete.
@@ -123,7 +125,7 @@ This is work inside M3; it does not complete SCR-C02, M3 or the live pilot.
 ### One candidate scope and evidence record
 
 Use `docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md` as the existing baseline
-and candidate scope/evidence record once implementation creates it. Link it from
+and candidate scope/evidence record. It now contains the complete M3/M4 task register. Link it from
 release evidence; do not create a competing completion tracker for each module.
 For each requirement or register row selected for M3, record:
 
@@ -135,10 +137,7 @@ For each requirement or register row selected for M3, record:
   expected values, actual result and relevant A/ACC/N/C acceptance IDs;
 - blocker classification, next bounded implementation step and release claim.
 
-This specification publication establishes targets only. New rows start
-**unassessed**, not implemented. Existing dated claims remain historical until
-reverified. Baseline capture must not become an analysis-only stopping point for
-an authorised M3 implementation task.
+The specification establishes targets; the baseline records actual task status and evidence. New capability starts unassessed until reviewed. Existing dated claims remain historical until reverified. Update the baseline and its task issues together. Baseline capture must not become an analysis-only stopping point for an authorised M3 implementation task.
 
 ### Commercial product and first live installation
 

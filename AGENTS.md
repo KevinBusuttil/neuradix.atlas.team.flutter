@@ -77,3 +77,12 @@ Follow `docs/specification/VISUAL_DESIGN_SYSTEM.md` and the design tokens for
 coherent typography, rounded surfaces, clear figures/actions and accessible light
 and dark themes. Preserve Team role detail and Solo's plain-language workflows.
 The visual assets are proposed design targets, not implemented Flutter evidence.
+
+The M3/M4 execution tasks and actual evidence are in
+`docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md`, linked to the two Team
+coordination issues and 47 execution issues. Use these task IDs; do not create a
+competing completion tracker. After each increment update the owning issue and
+baseline with completed/partial/outstanding status, exact revisions, commands,
+results and remaining acceptance. Test-file presence and historical runs do not
+establish current acceptance. Close a task only when its bounded exit conditions
+pass; keep the milestone open until the whole declared release gate is accepted.
