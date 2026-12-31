@@ -1,5 +1,9 @@
 # Neuradix Atlas Roadmap V2 — Solo / Team, Rust Backend, Setup Library, Rule-First AI
 
+> **Current delivery order — 31 December 2026:** Team RC (M3), then Team 1.0 (M4).
+> Solo M1/M2 are deferred. Use the [Team delivery plan](team/TEAM_FIRST_DELIVERY_PLAN.md);
+> the historical phases below are not the current work queue.
+
 > **31 December 2026 consolidation:** the [current architecture](evolution/BTL_Rust_ERP_Architecture_v0_1.md) and [implementation plan](evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) govern the two complete Solo/Team Flutter repositories and supersede the former separate Core/Hub ownership. Solo targets owners without finance knowledge; independent use is an acceptance requirement. Existing commercial release gates below remain in force. See [implemented scope and validation](evolution/CONSOLIDATION_STATUS.md).
 
 **Status:** Accepted strategic direction; implementation sequencing superseded on 2026-09-13  
@@ -8,7 +12,7 @@
 **Current execution roadmap:** [`docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md`](COMMERCIALISATION_IMPLEMENTATION_PLAN.md)  
 **Companion documents:** `docs/ATLAS_SOLO_TEAM_BACKEND_DECISION.md` · `docs/STOCK_COGS_IMPLEMENTATION_PLAN.md` · `docs/ATLAS_SETUP_LIBRARY_AND_RULE_FIRST_AI.md`
 
-> **For implementation agents:** this document remains authoritative for the Solo/Team product architecture and edition boundaries. Do **not** use the eight phases below as the current work queue. Several former gaps have landed since July 2026. Read `COMMERCIALISATION_IMPLEMENTATION_PLAN.md`, re-verify current `main`, and implement the earliest incomplete commercialisation work package.
+> **For implementation agents:** this document remains authoritative for the Solo/Team product architecture and edition boundaries. Do **not** use the eight phases below as the current work queue. Several former gaps have landed since July 2026. Read `COMMERCIALISATION_IMPLEMENTATION_PLAN.md`, re-verify current `main`, and implement the earliest incomplete Team commercialisation work package under the current Team-first priority.
 
 ---
 

@@ -6,8 +6,9 @@ Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
-| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Revision 0.8: integrated applications, edition responsibilities, Solo's non-finance audience and the wider financial/Rust target |
-| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.6: M0 consolidation, P0–P7 sequence and owner/accountant acceptance |
+| [Team delivery priority](../team/TEAM_FIRST_DELIVERY_PLAN.md) | Active Team RC/GA order, deferred Solo work and next bounded increment |
+| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Revision 0.9: integrated applications, edition responsibilities, Solo's non-finance audience and the wider financial/Rust target |
+| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.7: M0 consolidation, P0–P7 sequence and owner/accountant acceptance |
 | [Consolidation status](CONSOLIDATION_STATUS.md) | Imported revisions, implemented code, executed checks and remaining work |
 | [Accounting baseline](ACCOUNTING_BASELINE_CASES.md) | Preserved ACC-01–ACC-09, original costs, counts, write-downs and reconciliation |
 | [Phase 0 execution prompt](CLAUDE_CODE_PHASE_0.md) | Next bounded baseline task; includes owner usability and accountant handover |
@@ -47,11 +48,11 @@ is retained.
 
 ## Next bounded work
 
-Read the consolidation evidence, then execute P0 using the linked prompt across
-the two apps and the backend. Capture missing evidence and current usability
-gaps before P1. M0 does not complete the entire preservation baseline or the
+Read the consolidation evidence, then refresh the Team-scoped P0 baseline with
+Team as the coordinating app and the pinned backend. Follow the Team delivery
+plan: close Team RC/GA blockers first; retain Solo-only work as deferred. M0 does not complete the entire preservation baseline or the
 owner usability requirements. The existing [commercialisation plan](../COMMERCIALISATION_IMPLEMENTATION_PLAN.md)
-and [release evidence](../release/SOLO_RELEASE_READINESS.md) retain their gates;
+and [Team release evidence](../team/TEAM_1_0_SCOPE_AND_PILOT.md) retain their gates;
 historical results and platform identities in legacy documents must be refreshed
 for the new apps. Follow [CI policy](../CI_POLICY.md) for proportionate validation.
 

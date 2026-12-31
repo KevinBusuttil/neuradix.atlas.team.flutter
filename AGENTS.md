@@ -1,5 +1,13 @@
 # Neuradix Atlas development
 
+**Current priority: Team first (31 December 2026).** Follow
+`docs/team/TEAM_FIRST_DELIVERY_PLAN.md`: Team app/backend baseline and M3/M4
+readiness precede dedicated Solo M1/M2 work. Solo-only UX, observations, pilots
+and release work are deferred, not cancelled. Do not let milestone numbering,
+canonical-document location or a pending Solo-only gate redirect the work queue.
+Keep shared-code fixes and necessary Solo regressions; preserve all Team release
+gates and Solo's independent/offline, non-finance-user requirements.
+
 This repository is one complete Flutter ERP application. Its fixed edition is
 in `lib/edition/edition_defaults.dart`; the companion edition lives in the
 other `neuradix.atlas.*.flutter` repository. Core and Hub have been integrated
