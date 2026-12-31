@@ -51,7 +51,7 @@ if (requireReleaseSigning && debugSignRelease) {
 android {
     // The permanent Android application id (product-owner decision,
     // October 2026). It must never change once a build is published.
-    namespace = "com.neuradix.atlas.solo"
+    namespace = "com.neuradix.atlas.team"
     // Pinned to 36: file_picker pulls in flutter_plugin_android_lifecycle,
     // which requires consumers to compile against API 36+.
     compileSdk = 36
@@ -63,7 +63,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.neuradix.atlas.solo"
+        applicationId = "com.neuradix.atlas.team"
         // Flutter 3.44's floor, API 24 (Android 7.0). The supported minimum
         // is recorded in docs/release/PLATFORM_MATRIX.md.
         minSdk = flutter.minSdkVersion

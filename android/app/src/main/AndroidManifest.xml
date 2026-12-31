@@ -13,7 +13,7 @@
          phone (duplicate document numbers). flutter_secure_storage keys also
          do not survive an OS restore. -->
     <application
-        android:label="Neuradix Atlas Solo"
+        android:label="Neuradix Atlas Team"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"

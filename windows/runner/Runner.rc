@@ -65,12 +65,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "Mercantis" "\0"
-            VALUE "FileDescription", "Neuradix Atlas Solo" "\0"
+            VALUE "FileDescription", "Neuradix Atlas Team" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "Neuradix Atlas Solo" "\0"
+            VALUE "InternalName", "Neuradix Atlas Team" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 Mercantis. All rights reserved." "\0"
-            VALUE "OriginalFilename", "neuradix_atlas_solo.exe" "\0"
-            VALUE "ProductName", "Neuradix Atlas Solo" "\0"
+            VALUE "OriginalFilename", "neuradix_atlas_team.exe" "\0"
+            VALUE "ProductName", "Neuradix Atlas Team" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

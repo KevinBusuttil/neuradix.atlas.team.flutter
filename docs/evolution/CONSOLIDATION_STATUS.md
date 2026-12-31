@@ -39,7 +39,30 @@ source so paired fixes can be reviewed and ported without a new framework repo.
 
 ## Validation
 
-<!-- VALIDATION_RESULTS: Final executed evidence is added before publication. -->
+Environment: Linux x86_64, Flutter 3.44.0, Dart 3.12.0. No production data was used.
+
+| Check | Evidence at source import |
+| --- | --- |
+| Locked dependencies | `flutter pub get --offline --enforce-lockfile` passed in both edition checkouts |
+| Static analysis | `flutter analyze --no-pub`: no issues |
+| Edition and setup behaviour | 18 tests passed in the Team checkout, exercising both interfaces, local Solo posting, Team session/authority rules, offline POS and the year-end setup boundary |
+| Shared runtime/contracts | 733 files match between editions with `tool/check_shared_sources.py`; only the declared edition default differs inside shared source |
+| Native identity configuration | `tool/check_edition.py` passed for both editions, checking 11 files each; this is static configuration evidence, not a native build |
+| Backend compatibility fixtures | All 16 accounting fixtures and the protocol JSON match backend pin `3cf978c79817a7bef9656e2a89565bcf322dc8fa` |
+| Imported recovery/conflict tests | The 53 tests across the conflict, crash and backup/restore suites passed across focused runs after adapting child-process paths and the initial-write readiness signal. The affected 52-case run and the final one-case forced-crash run together cover the complete set |
+| Combined suite | Full local run and the new repository CI results are recorded below after completion; pending at this source-import checkpoint |
+
+The initial runs identified test-harness adjustments: relocated subprocess paths,
+a mutable recording buffer and a crash-test readiness signal that must follow
+its first committed document. No integrity assertions were removed. The final
+forced-crash case completed all six kill/reopen cycles successfully.
+
+A Linux asset-bundle attempt could not finish because Flutter's native build
+hooks require a configured Linux CMake cache. This application retains Android,
+iOS, macOS and Windows runners; no native runner build or store/signing result
+is claimed by that attempt.
+
+<!-- FINAL_VALIDATION_RESULTS -->
 
 Linux tests do not establish native installation, physical-device usability or
 live Team server acceptance. Existing `team-e2e` tests require the pinned backend

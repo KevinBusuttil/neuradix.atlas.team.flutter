@@ -1,11 +1,11 @@
 // Application-level settings for the Runner target.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = Neuradix Atlas Solo
+PRODUCT_NAME = Neuradix Atlas Team
 
-// New Solo installation identity (31 December 2026 consolidation).
+// New Team installation identity (31 December 2026 consolidation).
 // It must never change once a build is distributed.
-PRODUCT_BUNDLE_IDENTIFIER = com.neuradix.atlas.solo
+PRODUCT_BUNDLE_IDENTIFIER = com.neuradix.atlas.team
 
 // The copyright displayed in application information. The holder matches the
 // Windows resource file; confirm the legal entity before GA

@@ -15,7 +15,6 @@ Future<void> main(List<String> args) async {
   final engine = await buildTestEngine(db);
   final run = args.length > 1 ? args[1] : 'r';
   var n = 0;
-  stdout.writeln('ready');
   while (true) {
     final id = 'INV-$run-${n++}';
     final saved = await engine.save(invoice(id, lineCount: 25), testRoles);
@@ -25,5 +24,11 @@ Future<void> main(List<String> args) async {
     again.createdAt = saved.createdAt;
     final resaved = await engine.save(again, testRoles);
     if (n.isEven) await engine.submit(resaved, testRoles);
+    // Signal only after one complete document exists. Slower disks may need
+    // more than the parent's random kill delay for the first write.
+    if (n == 1) {
+      stdout.writeln('ready');
+      await stdout.flush();
+    }
   }
 }

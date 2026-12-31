@@ -195,7 +195,7 @@ jobs:
           Compress-Archive -Path "$out/*" -DestinationPath $zip
           (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() + "  " + $zip | Out-File SHA256SUMS.txt -Encoding ascii
           Get-Content SHA256SUMS.txt
-          (Get-Item "$out/neuradix_atlas_solo.exe").VersionInfo | Format-List ProductName, ProductVersion, FileVersion, CompanyName
+          (Get-Item "$out/neuradix_atlas_team.exe").VersionInfo | Format-List ProductName, ProductVersion, FileVersion, CompanyName
       - uses: actions/upload-artifact@v4
         with:
           name: windows-unsigned-${{ needs.version.outputs.label }}

@@ -19,5 +19,8 @@
   },
   "financial_calculations_changed_by_consolidation": false,
   "edition_authority_guard_added": true,
-  "team_backend_pin": "3cf978c79817a7bef9656e2a89565bcf322dc8fa"
+  "team_backend_pin": "3cf978c79817a7bef9656e2a89565bcf322dc8fa",
+  "common_consolidation_commit": "893ad8c5401c1deb2935159571782076202c6010",
+  "imported_runtime_files": 192,
+  "imported_test_files": 94
 }
