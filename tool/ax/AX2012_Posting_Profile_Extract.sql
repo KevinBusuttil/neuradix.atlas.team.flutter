@@ -1,5 +1,5 @@
 /*
-Atlas: AX 2012 R3 posting settings and actual usage extraction, version 1.0.
+Atlas: AX 2012 R3 posting settings and actual usage extraction, version 1.1.
 SQL Server 2012 compatible. Run in the AX application database, one session.
 Source application tables are SELECT-only; temporary tables live in tempdb.
 No NOLOCK/dirty reads. A restored copy or stable reporting replica is preferred.
@@ -15,8 +15,9 @@ Output is private business evidence. Do not commit extracted data to GitHub.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 
--- Edit only these inputs. NULL company means every legal entity in scope.
+-- Edit only these inputs. Use ONE company selector; both NULL means all.
 DECLARE @Company nvarchar(4) = NULL;       -- e.g. your AX company code
+DECLARE @Companies nvarchar(4000) = NULL; -- optional comma-separated company codes
 DECLARE @Partition bigint = NULL;         -- NULL = all partitions
 DECLARE @LedgerRecId bigint = NULL;       -- optional narrower ledger filter
 DECLARE @FromDate date = '20250101';
@@ -33,6 +34,13 @@ BEGIN
     RETURN;
 END;
 SET @Company = NULLIF(LTRIM(RTRIM(@Company)),N'');
+SET @Companies = NULLIF(LTRIM(RTRIM(@Companies)),N'');
+IF (@Company IS NOT NULL AND @Companies IS NOT NULL)
+   OR CHARINDEX(N',',COALESCE(@Company,N''))>0
+BEGIN
+    RAISERROR('Use either @Company for one code or @Companies for a comma-separated list.',16,1);
+    RETURN;
+END;
 
 -- Remove only temporary results left by an earlier execution in this session.
 IF OBJECT_ID('tempdb..#Required') IS NOT NULL DROP TABLE #Required;
@@ -46,6 +54,27 @@ IF OBJECT_ID('tempdb..#Entries') IS NOT NULL DROP TABLE #Entries;
 IF OBJECT_ID('tempdb..#Usage') IS NOT NULL DROP TABLE #Usage;
 IF OBJECT_ID('tempdb..#Examples') IS NOT NULL DROP TABLE #Examples;
 IF OBJECT_ID('tempdb..#SettingDimensions') IS NOT NULL DROP TABLE #SettingDimensions;
+IF OBJECT_ID('tempdb..#RequestedCompanies') IS NOT NULL DROP TABLE #RequestedCompanies;
+
+CREATE TABLE #RequestedCompanies(Company nvarchar(4) COLLATE DATABASE_DEFAULT PRIMARY KEY);
+IF @Company IS NOT NULL
+    INSERT #RequestedCompanies VALUES(UPPER(@Company));
+IF @Companies IS NOT NULL
+BEGIN
+    -- Escape XML characters before splitting; tokens are data, never SQL text.
+    DECLARE @CompanyXml xml,@EscapedCompanies nvarchar(max);
+    SELECT @EscapedCompanies=(SELECT @Companies AS [text()] FOR XML PATH(''));
+    SET @CompanyXml=CONVERT(xml,N'<r><c>'+REPLACE(@EscapedCompanies,N',',N'</c><c>')+N'</c></r>');
+    IF EXISTS(SELECT 1 FROM @CompanyXml.nodes(N'/r/c') x(n)
+       WHERE LEN(LTRIM(RTRIM(n.value(N'.',N'nvarchar(4000)')))) NOT BETWEEN 1 AND 4)
+    BEGIN
+        RAISERROR('Each requested company code must contain 1 to 4 characters; empty list entries are not allowed.',16,1);
+        RETURN;
+    END;
+    INSERT #RequestedCompanies
+    SELECT DISTINCT UPPER(LTRIM(RTRIM(n.value(N'.',N'nvarchar(4000)'))))
+    FROM @CompanyXml.nodes(N'/r/c') x(n);
+END;
 
 CREATE TABLE #Required(TableName sysname COLLATE DATABASE_DEFAULT,
                        ColumnName sysname COLLATE DATABASE_DEFAULT);
@@ -110,11 +139,22 @@ SELECT l.PARTITION,l.RECID,ci.DATAAREA,l.NAME,l.CHARTOFACCOUNTS,l.ACCOUNTINGCURR
 FROM dbo.LEDGER l LEFT JOIN dbo.'+QUOTENAME(@CompanyTable)+N' ci
  ON ci.RECID=l.PRIMARYFORLEGALENTITY AND ci.PARTITION=l.PARTITION
 WHERE (@p IS NULL OR l.PARTITION=@p) AND (@l IS NULL OR l.RECID=@l)
- AND (@c IS NULL OR ci.DATAAREA=@c);';
-EXEC sys.sp_executesql @Sql,N'@p bigint,@l bigint,@c nvarchar(4)',@Partition,@LedgerRecId,@Company;
+ AND (NOT EXISTS(SELECT 1 FROM #RequestedCompanies)
+      OR EXISTS(SELECT 1 FROM #RequestedCompanies r WHERE r.Company=UPPER(ci.DATAAREA)));';
+EXEC sys.sp_executesql @Sql,N'@p bigint,@l bigint',@Partition,@LedgerRecId;
 IF NOT EXISTS(SELECT 1 FROM #Scope)
 BEGIN
     RAISERROR('No ledger matches the company/partition/ledger filters.',16,1);
+    RETURN;
+END;
+IF EXISTS(SELECT 1 FROM #RequestedCompanies r
+          WHERE NOT EXISTS(SELECT 1 FROM #Scope s WHERE UPPER(s.Company)=r.Company))
+BEGIN
+    SELECT N'00_REQUESTED_COMPANY_WITHOUT_LEDGER' AS ResultSet,r.Company AS RequestedCompany,
+           @Partition AS RequestedPartition,@LedgerRecId AS RequestedLedger
+    FROM #RequestedCompanies r
+    WHERE NOT EXISTS(SELECT 1 FROM #Scope s WHERE UPPER(s.Company)=r.Company);
+    RAISERROR('A requested company has no ledger under the selected partition/ledger filters. Review the missing-company result.',16,1);
     RETURN;
 END;
 IF EXISTS(SELECT 1 FROM #Scope WHERE Company IS NULL OR Company=N'')
@@ -124,10 +164,11 @@ BEGIN
     RETURN;
 END;
 
-SELECT N'01_RUN_INFO' AS ResultSet,N'Atlas AX posting extract 1.0' AS ExtractVersion,
+SELECT N'01_RUN_INFO' AS ResultSet,N'Atlas AX posting extract 1.1' AS ExtractVersion,
  DB_NAME() AS DatabaseName,GETUTCDATE() AS ExtractedAtUtc,
  @FromDate AS FromDateInclusive,@ToDateExclusive AS ToDateExclusive,
- @Company AS RequestedCompany,@Partition AS RequestedPartition,@LedgerRecId AS RequestedLedger,
+ @Company AS RequestedCompany,@Companies AS RequestedCompanies,
+ @Partition AS RequestedPartition,@LedgerRecId AS RequestedLedger,
  @IncludeStockUsage AS IncludeStockUsage,@IncludeVoucherExamples AS IncludeVoucherExamples,
  @MaxSettingsRecordsPerTable AS MaxSettingsRecordsPerTable,
  N'Current settings; date-filtered posting activity; no dirty reads; not a historical configuration snapshot' AS EvidenceBasis;

@@ -1,6 +1,6 @@
 # AX posting settings and actual usage
 
-31 December 2026 · Extract version 1.0 · SQL Server 2012 / AX 2012 R3.
+31 December 2026 · Extract version 1.1 · SQL Server 2012 / AX 2012 R3.
 
 Run [AX2012_Posting_Profile_Extract.sql](../../tool/ax/AX2012_Posting_Profile_Extract.sql)
 to supply the evidence needed to select common posting modes and prioritise M3.
@@ -21,10 +21,14 @@ reason to substitute a guessed field or company join.
    **application database**. A recent restored copy or stable reporting replica
    gives the most consistent results; normal reads on a busy live database can
    wait for locks and different result sets can observe different commits.
-2. Set `@Company` to an AX company code, or retain `NULL` for all legal entities.
-   Optional `@Partition` and `@LedgerRecId` narrow the selection further. The
-   accounting company comes from the ledger's legal entity, not the source
-   voucher's company. No company or source-database name is embedded in the code.
+2. Set `@Companies` to a comma-separated list of AX company codes, or use
+   `@Company` for a single company. Set only one selector; both `NULL` means all
+   legal entities. Matching ignores letter case and trims surrounding spaces.
+   Optional `@Partition` and `@LedgerRecId` narrow the selection further. Every
+   requested company must resolve to a ledger within those filters; a missing
+   company stops the extraction instead of silently omitting it. The accounting
+   company comes from the ledger's legal entity, not the source voucher's company.
+   Public defaults remain generic; installation values belong in a private copy.
 3. Set the date interval. The default is **1 January 2025 through 31 December
    2026**, expressed as `>= '20250101' AND < '20270101'`. Include a complete year
    with inventory and financial closes if possible. It is not a request to change
