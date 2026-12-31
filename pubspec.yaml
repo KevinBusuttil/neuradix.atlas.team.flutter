@@ -1,0 +1,43 @@
+name: neuradix_atlas_app
+description: Neuradix Atlas ERP application with integrated document engine and Flutter
+  UI.
+version: 1.0.0+1
+publish_to: none
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.35.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.2.7
+  sqflite: ^2.3.3+1
+  sqflite_common: ^2.5.4
+  sqflite_common_ffi: ^2.3.4
+  path_provider: ^2.1.3
+  intl: ^0.19.0
+  crypto: ^3.0.0
+  file_picker: ^8.0.0
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.2.0
+  image_picker: ^1.1.2
+  google_mlkit_text_recognition: ^0.13.0
+  http: ^1.2.0
+  path: ^1.9.0
+  share_plus: ^12.0.2
+  uuid: ^4.4.0
+  collection: ^1.18.0
+  pdf: ^3.11.0
+  cryptography: ^2.9.0
+  printing: ^5.12.0
+  barcode_widget: ^2.0.4
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  lints: ^4.0.0
+  test: ^1.25.0
+flutter:
+  uses-material-design: true

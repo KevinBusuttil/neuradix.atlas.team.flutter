@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-31",
+  "sources": {
+    "hub": {
+      "repository": "KevinBusuttil/mercantis.hub.flutter",
+      "commit": "4b69b2160503dc106c8fa375c39184277f6481dd"
+    },
+    "core": {
+      "repository": "KevinBusuttil/mercantis.core.flutter",
+      "commit": "8c5645f7fd3ddaf0e194c57b3b2087b85945db43"
+    }
+  },
+  "hub_core_pin": "539c634635ca5c1772a1360878abdbeef7684498",
+  "core_packages_match_hub_pin": true,
+  "package": "neuradix_atlas_app",
+  "paths": {
+    "core_engine": "lib/platform/core",
+    "core_ui": "lib/platform/core_ui"
+  },
+  "financial_calculations_changed_by_consolidation": false,
+  "edition_authority_guard_added": true,
+  "team_backend_pin": "3cf978c79817a7bef9656e2a89565bcf322dc8fa",
+  "common_consolidation_commit": "893ad8c5401c1deb2935159571782076202c6010",
+  "imported_runtime_files": 192,
+  "imported_test_files": 94
+}

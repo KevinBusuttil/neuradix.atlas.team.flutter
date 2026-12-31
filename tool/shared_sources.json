@@ -1,0 +1,19 @@
+{
+  "paths": [
+    "lib",
+    "test",
+    "integration_test",
+    "pubspec.yaml",
+    "pubspec.lock",
+    "tool/source_baseline.json",
+    "tool/shared_sources.json",
+    "tool/check_shared_sources.py",
+    "docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md",
+    "docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md",
+    "docs/evolution/ACCOUNTING_BASELINE_CASES.md",
+    "tool/check_edition.py"
+  ],
+  "exclude": [
+    "lib/edition/edition_defaults.dart"
+  ]
+}
