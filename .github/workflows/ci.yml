@@ -2,9 +2,9 @@ name: Validate Atlas
 on:
   push:
     branches: [main]
-    paths-ignore: ['**/*.md', '.github/atlas-import/**', '.github/workflows/import-merged-source.yml']
+    paths-ignore: ['**/*.md']
   pull_request:
-    paths-ignore: ['**/*.md', '.github/atlas-import/**', '.github/workflows/import-merged-source.yml']
+    paths-ignore: ['**/*.md']
   workflow_dispatch:
 concurrency:
   group: validate-${{ github.ref }}
