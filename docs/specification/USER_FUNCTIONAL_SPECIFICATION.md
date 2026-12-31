@@ -1,10 +1,10 @@
 # Neuradix Atlas — User Functional Specification and Screens
 
-**Edition 1.0 · 31 December 2026 · Team first · Design baseline**
+**Edition 1.1 · 31 December 2026 · Team first · Revolut Business-inspired visual direction**
 
 This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.3, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
-It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual wireframe and a functional contract. The wireframes are original designs using synthetic examples, not screenshots of the current application. They define information hierarchy and behaviour, not final pixel styling.
+It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.1 makes a Revolut Business-inspired, modern and visually engaging interface the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The functional scope and accounting rules are unchanged.
 
 ## 1. Product scope and decisions
 
@@ -58,6 +58,16 @@ Forms preserve safe drafts. Required fields show a marker and an explanation; er
 Attachments retain document, visibility and revision references. Print, download and send are separate explicit actions. Sending shows recipients and files; importing history does not send documents or collections automatically. Print output identifies document status and version, and any copy marking follows policy. A failed print or email leaves the saved transaction intact and permits output retry without reposting it.
 
 The screen field notation is: `*` required for the applicable operation; `[conditional]` required when its condition applies; `[read-only]` derived or historical; `[lookup]` an authorised existing record. Unmarked settings inherit valid defaults and become mandatory only when the chosen workflow requires them. Full contractual field lists are in the screen descriptions; wireframes deliberately show the most important subset.
+
+### 3.1 Required visual and interaction direction
+
+Atlas must use a **Revolut Business-inspired UI: modern, polished and visually engaging**. Apply a coherent design system across Team and Solo: neutral canvases, rounded cards, bold page headings and financial figures, restrained Atlas blue, clear status badges, compact navigation and prominent everyday actions. The detailed [visual and interaction design](VISUAL_DESIGN_SYSTEM.md) and [design tokens](screens/DESIGN_TOKENS.json) define the target. Light and dark previews cover all 82 screen families.
+
+Team combines an approachable operational workspace with readable finance tables and source drill-downs. Its illustrated manager home shows cash, outstanding work and recent activity; operational roles still prioritise their tasks and cannot see restricted finance totals. Solo uses the same visual quality with fewer choices and business language. Its normal sale, cost, payment, correction and accountant-pack flows do not ask the owner to choose finance codes.
+
+Use bundled DM Sans typography, a consistent spacing scale, labelled outline icons, 20–26 px cards, rounded primary actions and at least 44 px interactive hit targets. Values remain exact and distinguish cash, sales, customer debt, supplier bills and profit. Before/change/after cost review and separate return/credit/refund cards remain explicit. Colour and animation never replace status text, source evidence or posting confirmation.
+
+Responsive Flutter implementation must reflow content for tablets and handheld tasks, preserve keyboard access and text scaling, and respect reduced motion. Ordinary text contrast targets 4.5:1 in both themes. The SVGs are fixed-size design references; a scaled preview is not device acceptance. These UI checks belong inside the existing M3/M4 evidence record and add no milestone or automatic CI.
 
 ## 4. Common records, dates and calculations
 
@@ -258,7 +268,7 @@ CI stays manual-only. Run focused local checks while working, and plan one coord
 
 ## 13. Evidence, limitations and document map
 
-This edition uses the published product specification v1.3, posting qualification findings, initial common posting profile, ERPNext retention register and the agreed stock-functionality document. Original AX source attachments were unavailable for fresh verification during this edition. Earlier published findings remain the baseline; the new screens are proposed functional designs, not claims of a fresh AX source audit, runtime parity, live customer configuration or completed implementation. Missing source facts are collected per bounded qualification case rather than demanding another broad extraction before useful work can proceed.
+This edition uses the published product specification v1.3, posting qualification findings, initial common posting profile, ERPNext retention register and the agreed stock-functionality document. Edition 1.0 recorded that original AX attachments were unavailable at publication. The attachments are now accessible; this visual revision does not perform a fresh AX source audit. Earlier published findings remain the baseline; the new screens are proposed functional designs, not claims of a fresh AX source audit, runtime parity, live customer configuration or completed implementation. Missing source facts are collected per bounded qualification case rather than demanding another broad extraction before useful work can proceed.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The new screen traceability file preserves every source row and scope decision and maps it at requirement-family level. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -269,7 +279,8 @@ The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be146
 | screens/SCREEN_CATALOG.json | Structured screen fields, actions, rules, states, effects and acceptance |
 | screens/SCREEN_REGISTER.csv | Screen inventory, scope, requirement and related-screen references |
 | screens/ERPNext16_Screen_Traceability.csv | All 475 reference objects with preserved decisions and screen-family mapping |
-| screens/wireframes/*.svg | Proposed original screen layouts using synthetic examples |
+| VISUAL_DESIGN_SYSTEM.md / screens/DESIGN_TOKENS.json | Required modern visual direction, both themes, components and UI acceptance |
+| screens/wireframes/*.svg | Original Atlas visual designs using synthetic examples |
 | PDF export | Paginated complete functional specification with all wireframes |
 | HTML screen atlas | Self-contained searchable screen catalogue and functional overview; works locally without network |
 
@@ -365,7 +376,7 @@ Screen IDs carry the SCR- prefix in references; requirement IDs carry REQ-. Core
 | [SCR-L09](#scr-l09) | Solo customers, suppliers and products | Solo / Solo later | REQ-F01, REQ-F05, REQ-F07, REQ-F13 |
 | [SCR-L10](#scr-l10) | Solo backup, device and help | Solo / Solo later | REQ-F26, REQ-F03 |
 
-## 15. Detailed screens and proposed wireframes
+## 15. Detailed screens and proposed visual designs
 
 <a id="scr-c01"></a>
 
@@ -2587,6 +2598,8 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 
 ## 18. Reference links
 
+- [Visual and interaction design](VISUAL_DESIGN_SYSTEM.md)
+- [Design tokens](screens/DESIGN_TOKENS.json)
 - [Published specification v1.3](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)

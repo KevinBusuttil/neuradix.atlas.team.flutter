@@ -1,9 +1,11 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.0",
+  "edition": "1.1",
   "date": "2026-12-31",
   "baseline": "Published product specification v1.3; designs proposed, not implementation acceptance",
   "screen_count": 82,
+  "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
+  "design_system": "../VISUAL_DESIGN_SYSTEM.md",
   "screens": [
     {
       "id": "C01",

@@ -106,6 +106,14 @@ IDs and usability evidence to the existing candidate record rather than creating
 new milestones or per-screen CI workflows. Documentation-only publication requires
 no hosted validation run.
 
+Apply the [required visual and interaction design](../specification/VISUAL_DESIGN_SYSTEM.md)
+and its tokens: a modern Revolut Business-inspired Atlas interface with bold
+figures, rounded surfaces, clear quick actions and accessible light/dark themes.
+Use shared visual components within Team's M3 work and retain Solo's simpler
+business language. Record local visual, theme, keyboard and compact-task checks
+alongside existing screen acceptance. This is the visual implementation direction,
+not an additional milestone, new financial rule or hosted CI programme.
+
 ### One candidate scope and evidence record
 
 Use `docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md` as the existing baseline

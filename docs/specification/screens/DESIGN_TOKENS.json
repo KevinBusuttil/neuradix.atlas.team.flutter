@@ -1,0 +1,89 @@
+{
+  "version": "1.1",
+  "direction": "Revolut Business-inspired original Atlas design",
+  "font_family": [
+    "DM Sans",
+    "system-ui",
+    "sans-serif"
+  ],
+  "fonts_bundled_offline": true,
+  "light": {
+    "canvas": "#F6F7F9",
+    "surface": "#FFFFFF",
+    "raised": "#F0F2F5",
+    "ink": "#141519",
+    "muted": "#626B78",
+    "line": "#E0E4EB",
+    "accent": "#2453D4",
+    "soft": "#E9EEFF",
+    "hero": "#E7EDFF",
+    "hero2": "#F1F4FF",
+    "success": "#126E50",
+    "successbg": "#E0F5EA",
+    "warning": "#8A5C08",
+    "warningbg": "#FFF1D1",
+    "error": "#AD3545",
+    "errorbg": "#FFE9EE",
+    "primary": "#17191E",
+    "onprimary": "#FFFFFF",
+    "shadow": "#CBD2E0"
+  },
+  "dark": {
+    "canvas": "#101114",
+    "surface": "#191B20",
+    "raised": "#252830",
+    "ink": "#F3F4F7",
+    "muted": "#ABB2BF",
+    "line": "#343944",
+    "accent": "#91AEFF",
+    "soft": "#242F50",
+    "hero": "#222B47",
+    "hero2": "#1B2239",
+    "success": "#8DDFB9",
+    "successbg": "#193B2E",
+    "warning": "#F1CB85",
+    "warningbg": "#3B2E19",
+    "error": "#FFB0BD",
+    "errorbg": "#45242D",
+    "primary": "#EFF1F6",
+    "onprimary": "#15171C",
+    "shadow": "#090A0C"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48
+  ],
+  "radii": {
+    "field": 12,
+    "card": 20,
+    "feature_card": 26,
+    "pill": "half-height"
+  },
+  "control_min_height": 44,
+  "focus_ring": {
+    "width": 3,
+    "offset": 3
+  },
+  "typography": {
+    "body": 16,
+    "label": 13,
+    "section": 21,
+    "page_title": 31,
+    "hero_value": 49
+  },
+  "motion": {
+    "ordinary_transition_ms": 160,
+    "respect_reduced_motion": true
+  },
+  "financial_numbers": {
+    "tabular": true,
+    "right_aligned_in_tables": true,
+    "explicit_currency_and_date_basis": true
+  },
+  "status": "Proposed design tokens; Flutter implementation acceptance pending"
+}

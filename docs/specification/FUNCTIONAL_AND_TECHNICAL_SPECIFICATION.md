@@ -6,7 +6,7 @@
 **Business reference:** Trading/distribution requirements informed by an inspected AX implementation, generalised into reusable Atlas capabilities; country-specific implementations deferred  
 **Status:** Requirements and design, supported by source inspection. This is not a declaration that these capabilities are implemented, tested or commercially accepted.
 
-The companion [user functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) defines 82 proposed screen families, role navigation, field/action/state contracts, reports and screen acceptance. It is aligned with this v1.3 baseline and does not change the financial or stock rules below. Proposed layouts are not implementation or release evidence.
+The companion [user functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) defines 82 proposed screen families, role navigation, field/action/state contracts, reports and screen acceptance. Its [visual direction](VISUAL_DESIGN_SYSTEM.md) requires a modern Revolut Business-inspired interface with original Atlas components and accessible light/dark themes. It is aligned with this v1.3 baseline and does not change the financial or stock rules below. Proposed layouts are not implementation or release evidence.
 
 ## 1. Product contract and reference baseline
 

@@ -71,3 +71,9 @@ catalogue for role navigation, fields/actions/states, reporting and acceptance.
 Wireframes are proposed designs, not proof of implementation. Map enabled screens
 to the existing requirement/fixture/candidate evidence; keep financial and stock
 contracts authoritative. Screen work stays inside M3/M4 and adds no automatic CI.
+
+The required UI direction is a modern Revolut Business-inspired Atlas experience.
+Follow `docs/specification/VISUAL_DESIGN_SYSTEM.md` and the design tokens for
+coherent typography, rounded surfaces, clear figures/actions and accessible light
+and dark themes. Preserve Team role detail and Solo's plain-language workflows.
+The visual assets are proposed design targets, not implemented Flutter evidence.
