@@ -84,9 +84,11 @@ link the companion commits and run the shared-source comparison. Separate
 repositories intentionally require paired maintenance; do not reintroduce a
 separate Flutter framework simply to avoid making the second change.
 
-Normal CI runs one Linux validation job. Native release builds, backend
-acceptance and marketing renders are explicit workflows; use them when their
-scope requires it. See [CI policy](docs/CI_POLICY.md). The existing
+CI is temporarily manual-only: frequent local checks and one planned hosted
+validation round for each of the two active Team milestones (RC and 1.0).
+Milestone acceptance runs the combined unit suite once with pinned backend E2E
+and security checks; native builds select a platform. Solo's extra release gate
+and marketing renders remain explicit. See [CI policy](docs/CI_POLICY.md). The existing
 [commercialisation plan](docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md) and
 [Solo user guides](docs/solo/README.md) remain reference material; refresh legacy
 branding, screenshots and acceptance evidence as each new edition is qualified.

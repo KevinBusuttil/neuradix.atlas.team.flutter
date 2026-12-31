@@ -6,12 +6,24 @@ security review, device test or commercial gate complete.
 
 ## Delivery order
 
-| Priority | Work | Completion evidence |
+| Active milestone | Implementation scope | Exit evidence |
 | --- | --- | --- |
-| 1 — now | Refresh the consolidated Team client/backend baseline and identify current M3 blockers | Exact app/backend revisions, pinned protocol/fixtures, supported command routes, reproducible integration results and a classified gap list |
-| 2 | Finish Team RC work (M3), including usable company/member setup and operational/accountant workflows | Server authority, roles, numbering, concurrent stock/posting, sync, retry, restore and compatibility checks; real two-user/two-device acceptance |
-| 3 | Finish Team commercial readiness (M4) | Qualified native packages, production backup/restore and monitoring, accepted service/recovery terms, supported migration route and real multi-user pilot with accountant reconciliation |
-| Later — deferred | Resume Solo hardening/release (M1/M2) when reprioritised | Solo's own owner-usability, offline, recovery, accountant-handover and release evidence |
+| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: company/member setup, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance |
+| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user/month-end pilot evidence |
+| **Deferred — Solo M1/M2** | Dedicated Solo features, owner UX, observations, pilot and release | Resume when reprioritised; preserve its independent/offline and non-finance-user requirements |
+
+There are **two active delivery milestones**. Baseline capture, P0–P7 work
+packages, individual fixes, reviews and local test runs are internal tasks, not
+additional milestone approvals. Work through bounded implementation changes
+within M3 rather than stopping after each inventory or tiny task. Do not invent
+a standalone analysis milestone or a new roadmap before useful implementation.
+
+Keep the agreed architecture requirements, including cost/closing history,
+before/after stock-ledger values and GL traceability, mapped to Team work.
+Grouping the work does not delete requirements. Record actual unsupported paths
+and explicit candidate scope; do not silently narrow the product to obtain a
+passing milestone. Existing shared-code fixes still reach Solo without starting
+its dedicated delivery programme.
 
 Milestone identifiers stay unchanged so existing links and evidence remain valid.
 The active order is **M3 Team RC → M4 Team 1.0**, with **M1/M2 Solo deferred**.
@@ -59,12 +71,15 @@ standalone/offline contract and acceptance gates remain in force when that work
 resumes. Team readiness cannot be inferred from Solo CI, and Solo readiness
 cannot be inferred from Team acceptance.
 
-## Next bounded increment
+## Start M3 — baseline, then implementation
 
-**Refresh the Team acceptance baseline on the consolidated app and its pinned
-backend.** Use the [Phase 0 execution prompt](../evolution/CLAUDE_CODE_PHASE_0.md)
-with Team as the coordinating repository. This is baseline/evidence work; it does
-not authorise an unrelated runtime rewrite or production deployment.
+**Start M3 in the Team app and backend.** First refresh the existing acceptance
+baseline, then continue directly with the highest-priority unblocked Team
+implementation gaps. Use the existing P0 evidence requirements to guide that
+initial check; the [Phase 0-only prompt](../evolution/CLAUDE_CODE_PHASE_0.md) remains
+available when only a baseline audit is requested. It is not the default stopping
+point for a full M3 implementation session. Preserve financial contracts and
+reviewable commits; no production deployment is implied by starting M3.
 
 1. Record current app/backend heads, the actual backend pin, protocol version and
    shared accounting fixtures. Inspect existing Team scope/authority and recovery
@@ -89,10 +104,25 @@ not authorise an unrelated runtime rewrite or production deployment.
    Link existing trackers instead of creating competing completion claims. Select
    the highest-priority unblocked Team gap as the next implementation increment.
 
-Finish this increment with **Team baseline ready/incomplete**, full-program P0
-status and the explicit deferred Solo list. Missing Team execution evidence
+Record the initial **Team baseline ready/incomplete** result, full-program P0
+status and the explicit deferred Solo list, then continue eligible M3 work. Missing Team execution evidence
 remains a Team blocker; missing Solo-only user observations do not block a
 Team-scoped baseline. Do not mark the entire P0 programme complete on that basis.
+
+## Working rhythm and GitHub checks
+
+Use small local commits and bounded review units; group the accepted work into
+an M3 candidate, then an M4 candidate. Keep one current Team backlog/status record
+with implementation evidence rather than producing a new milestone document for
+every fix. A dependency can stop its affected work, not unrelated implementation.
+
+Run relevant local tests continuously. Use **one planned coordinated GitHub
+validation round per milestone** on the exact candidate revisions; additional
+runs only for changed candidates, failures or missing checks that cannot run
+locally. A round can include client, backend and selected native workflows.
+Do not dispatch the same unit suite again via both quick CI and full acceptance.
+Follow [the current manual CI policy](../CI_POLICY.md). No paid run or deployment
+is automatically required just to record a local development checkpoint.
 
 ## Release and validation rules
 

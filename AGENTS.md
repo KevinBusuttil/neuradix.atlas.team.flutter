@@ -31,11 +31,18 @@ engine and protocol changes to the companion edition and run
 `python3 tool/check_shared_sources.py /path/to/companion` before calling them
 aligned. Record explicit exceptions and cross-repository follow-up work.
 
-Use the existing test suites and add focused tests for changed behaviour. Normal
-CI runs the Linux validation path once. Native releases, signed builds, marketing
-renders and full backend acceptance are explicit workflows; use them when the
-change or release requires them. Avoid repeated costly unchanged runs. See
-`docs/CI_POLICY.md`. Never claim unexecuted tests or device/pilot acceptance.
+Use two active milestones only: M3 Team RC and M4 Team 1.0. The baseline and
+small implementation tasks are work inside them, not additional milestones.
+Continue eligible implementation after the initial baseline when asked for M3.
+Use focused local tests for each changed behaviour and complete relevant local
+financial/recovery/integration checks before preparing a candidate.
+
+CI is temporarily manual-only in the Team app, Solo app and backend. Plan one
+coordinated hosted validation round per milestone, with additional runs only for
+changed candidates, failures or evidence unavailable locally. Do not add automatic
+push/PR triggers or duplicate unit runs. Native builds select a platform; Solo's
+extra gate is explicit. Follow `docs/CI_POLICY.md`, preserve required release
+checks and never claim unexecuted tests or device/pilot acceptance.
 
 The consolidation checkpoint does not complete the Rust evolution, full P0
 baseline or all Solo usability requirements. Follow the next eligible bounded

@@ -1,7 +1,12 @@
-name: Full acceptance
+name: Milestone acceptance
 
 on:
   workflow_dispatch:
+    inputs:
+      include_solo_gate:
+        description: "Also repeat the named Solo release checks"
+        type: boolean
+        default: false
 
 # Cancel superseded runs on the same ref.
 concurrency:
@@ -15,42 +20,17 @@ env:
   FLUTTER_VERSION: "3.44.0"
 
 jobs:
-  analyze:
-    name: flutter analyze
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - run: flutter --version
-      # The committed lockfile is the release's dependency set: fail rather
-      # than silently resolve different versions.
-      - run: flutter pub get --enforce-lockfile
-      - run: flutter analyze
-
-  test:
-    name: flutter test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      # The DB-backed tests use sqflite_common_ffi, which needs libsqlite3.
-      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-0
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - run: flutter pub get --enforce-lockfile
-      - run: flutter test
+  # Analysis and the combined unit/widget suite run once in the reusable job.
+  validate:
+    uses: ./.github/workflows/ci.yml
 
   # The named Solo release gate (docs/release/SOLO_RELEASE_READINESS.md):
   # the canonical journey, recovery, migration, faults, upgrade, diagnostics,
   # accessibility and responsive layout. These also run in `flutter test`;
   # a separate job makes a failing release gate visible by name.
   solo-acceptance:
+    if: inputs.include_solo_gate
+    timeout-minutes: 30
     name: Solo commercial acceptance gate
     runs-on: ubuntu-latest
     steps:
@@ -117,16 +97,6 @@ jobs:
         run: flutter test test/accessibility test/ux
       - name: Golden (marketing dashboard render)
         run: flutter test test/marketing
-      - name: Host performance baselines (not device results)
-        env:
-          ATLAS_PERF: "1"
-        run: flutter test test/perf --reporter expanded
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: host-perf-baseline
-          path: build/perf/host_results.json
-          if-no-files-found: ignore
 
   # C6: the Team release gate. The backend this app is built against is
   # pinned to one commit (tool/team_backend.pin). This job checks that exact
@@ -136,6 +106,7 @@ jobs:
   # (multi-device sync, server posting authority, Solo to Team, C5 authority,
   # protocol handshake, then the server-restore scenarios on their own).
   team-e2e:
+    timeout-minutes: 45
     name: Team E2E and contract drift (pinned backend)
     runs-on: ubuntu-latest
     services:
@@ -199,7 +170,20 @@ jobs:
           export PATH="$PATH_TO_PG:$PATH"
           bash tool/team_e2e.sh
 
+      - name: Host performance baselines (not device results)
+        env:
+          ATLAS_PERF: "1"
+        run: flutter test test/perf --reporter expanded
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: host-perf-baseline
+          retention-days: 7
+          path: build/perf/host_results.json
+          if-no-files-found: ignore
+
   security:
+    timeout-minutes: 20
     name: Secret and dependency scan
     runs-on: ubuntu-latest
     steps:

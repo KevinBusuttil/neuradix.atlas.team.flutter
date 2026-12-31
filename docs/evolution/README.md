@@ -48,9 +48,11 @@ is retained.
 
 ## Next bounded work
 
-Read the consolidation evidence, then refresh the Team-scoped P0 baseline with
-Team as the coordinating app and the pinned backend. Follow the Team delivery
-plan: close Team RC/GA blockers first; retain Solo-only work as deferred. M0 does not complete the entire preservation baseline or the
+Start M3 Team RC with the consolidation evidence and a short Team/backend
+baseline refresh, then continue eligible implementation. M3 and M4 Team 1.0 are
+the two active milestones; P0–P7 work packages are internal engineering tasks.
+Use the Team delivery plan and manual milestone CI policy. Retain Solo-only work
+as deferred; a standalone P0 audit is available only when that is the task. M0 does not complete the entire preservation baseline or the
 owner usability requirements. The existing [commercialisation plan](../COMMERCIALISATION_IMPLEMENTATION_PLAN.md)
 and [Team release evidence](../team/TEAM_1_0_SCOPE_AND_PILOT.md) retain their gates;
 historical results and platform identities in legacy documents must be refreshed

@@ -12,6 +12,17 @@ name: Release builds
 on:
   workflow_dispatch:
     inputs:
+      platform:
+        description: "Build target; all deliberately runs the full native matrix"
+        type: choice
+        required: true
+        default: android
+        options:
+          - android
+          - windows
+          - macos
+          - ios
+          - all
       signed:
         description: "Sign with the release environment's keys (needs approval)"
         type: boolean
@@ -29,6 +40,7 @@ env:
 
 jobs:
   version:
+    timeout-minutes: 5
     name: Version stamp
     runs-on: ubuntu-latest
     outputs:
@@ -37,6 +49,15 @@ jobs:
       defines: ${{ steps.v.outputs.defines }}
       label: ${{ steps.v.outputs.label }}
     steps:
+      - name: Validate signing target
+        env:
+          SELECTED_PLATFORM: ${{ inputs.platform }}
+          SIGNED_ANDROID: ${{ inputs.signed }}
+        run: |
+          if [[ "$SIGNED_ANDROID" == "true" && "$SELECTED_PLATFORM" != "android" && "$SELECTED_PLATFORM" != "all" ]]; then
+            echo "::error::Signed output is Android-only; choose android or all, or untick signed."
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - id: v
         run: |
@@ -57,6 +78,8 @@ jobs:
           echo "Atlas ${build_name} (${build_number}) from ${sha} on ${ref}" >> "$GITHUB_STEP_SUMMARY"
 
   android:
+    if: inputs.platform == 'android' || inputs.platform == 'all'
+    timeout-minutes: 35
     name: Android (release, unsigned)
     needs: version
     runs-on: ubuntu-latest
@@ -101,9 +124,11 @@ jobs:
         with:
           name: android-unsigned-${{ needs.version.outputs.label }}
           path: build/app/outputs/bundle/release/
-          retention-days: 14
+          retention-days: 7
 
   ios:
+    if: inputs.platform == 'ios' || inputs.platform == 'all'
+    timeout-minutes: 45
     name: iOS (release, no codesign)
     needs: version
     runs-on: macos-latest
@@ -134,6 +159,8 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
   macos:
+    if: inputs.platform == 'macos' || inputs.platform == 'all'
+    timeout-minutes: 45
     name: macOS (release, ad-hoc signed)
     needs: version
     runs-on: macos-latest
@@ -167,9 +194,11 @@ jobs:
           path: |
             build/macos/Build/Products/Release/*.zip
             build/macos/Build/Products/Release/SHA256SUMS.txt
-          retention-days: 14
+          retention-days: 7
 
   windows:
+    if: inputs.platform == 'windows' || inputs.platform == 'all'
+    timeout-minutes: 45
     name: Windows (release, unsigned)
     needs: version
     runs-on: windows-latest
@@ -202,7 +231,7 @@ jobs:
           path: |
             *-windows-unsigned.zip
             SHA256SUMS.txt
-          retention-days: 14
+          retention-days: 7
 
   # Signed Android build. Runs only when a maintainer starts the workflow
   # with "signed" ticked; the `release` environment holds the upload key and
@@ -211,7 +240,8 @@ jobs:
   android-signed:
     name: Android (signed upload build)
     needs: version
-    if: github.event_name == 'workflow_dispatch' && inputs.signed
+    if: github.event_name == 'workflow_dispatch' && inputs.signed && (inputs.platform == 'android' || inputs.platform == 'all')
+    timeout-minutes: 40
     runs-on: ubuntu-latest
     environment: release
     steps:
@@ -260,4 +290,4 @@ jobs:
         with:
           name: android-signed-${{ needs.version.outputs.label }}
           path: dist/
-          retention-days: 30
+          retention-days: 14

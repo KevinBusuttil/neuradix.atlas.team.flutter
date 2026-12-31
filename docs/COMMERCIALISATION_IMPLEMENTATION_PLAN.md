@@ -1260,7 +1260,7 @@ The agent MUST:
 
 The current product-owner direction is **Team first**:
 
-1. Refresh Team acceptance/compatibility evidence using the consolidated app and pinned backend (the Team-scoped P0 baseline).
+1. Start M3 with a short Team acceptance/compatibility refresh using the consolidated app and pinned backend; this is work inside M3, not a separate milestone.
 2. Close M3 Team RC blockers, including the applicable shared client requirements and real multi-user/device acceptance.
 3. Close M4 operational, release and pilot blockers and qualify Team 1.0.
 4. Reassess Solo M1/M2 when the product owner restores its delivery priority.
@@ -1285,7 +1285,7 @@ An implementation increment is not complete until:
 - no accounting result is delegated to AI;
 - no Team security decision is enforced only in the Flutter UI;
 - CI/relevant local checks are run;
-- a PR is opened with scope, tests and next recommended increment.
+- reviewable changes are recorded with scope and local evidence; use bounded PRs within the active milestone and the manual CI policy, rather than a hosted run for each small increment.
 
 ### 18.4 Required handoff format
 
@@ -1314,16 +1314,20 @@ An implementation agent MUST NOT mark a gate complete solely because:
 
 ## 19. The next increment
 
-The default next increment is **refresh the Team acceptance baseline on the
-consolidated app and its pinned backend**, as specified in the
-[Team delivery plan](team/TEAM_FIRST_DELIVERY_PLAN.md#next-bounded-increment).
-Use the [Team-scoped P0 prompt](evolution/CLAUDE_CODE_PHASE_0.md).
+The default next implementation session starts **M3 Team RC**, following the
+[Team delivery plan](team/TEAM_FIRST_DELIVERY_PLAN.md#start-m3--baseline-then-implementation).
+Refresh the consolidated app/backend evidence first, then continue with the
+highest-priority unblocked Team implementation gaps. The baseline is the first
+task inside M3, not another delivery milestone or the end of the session.
+Use the [P0-only prompt](evolution/CLAUDE_CODE_PHASE_0.md) only for a separately
+requested audit. Do not repeat M0 or reimplement already verified foundations.
 
-Record exact revisions and pins, verify supported onboarding/roles/commands and
-reports against the real backend in a disposable environment, classify current
-Team RC/GA gaps, and select the next unblocked Team implementation package.
-Do not repeat M0 or assume historical status statements prove current readiness.
-Keep Solo-only observations, polishing, pilots and embedded-host work deferred.
+There are two active milestones, M3 then M4; the many existing work-package IDs
+remain traceable internal tasks. Use bounded commits/reviews, local analysis and
+relevant tests as work proceeds. Follow [manual milestone CI](CI_POLICY.md): one
+planned coordinated hosted round at each candidate, rerunning only when changed
+code, failures or unavailable local evidence justify it. Keep Solo-only delivery
+work deferred and retain its necessary shared regressions and product guarantees.
 
 #### Retained Solo blocker history — not the active work queue (October 2026)
 

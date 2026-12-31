@@ -1,11 +1,9 @@
+# Temporary milestone-only CI policy: no automatic push/PR runs.
+# Full acceptance calls this same validation job; do not dispatch both for one SHA.
 name: Validate Atlas
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['**/*.md']
-  pull_request:
-    paths-ignore: ['**/*.md']
   workflow_dispatch:
+  workflow_call:
 concurrency:
   group: validate-${{ github.ref }}
   cancel-in-progress: true
