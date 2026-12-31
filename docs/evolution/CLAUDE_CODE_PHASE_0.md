@@ -1,6 +1,8 @@
 # Claude Code prompt — Atlas evolution Phase 0
 
-Updated 31 December 2026 for architecture revision 0.9 and plan revision 1.7.
+Updated 31 December 2026 for architecture revision 0.10 and plan revision 1.8.
+
+**Use this prompt only for a baseline-only task.** For an authorised M3 implementation task, follow the Team delivery plan and continue with eligible implementation after the baseline; this audit prompt is not a mandatory stopping point.
 
 Use the following prompt in a Claude Code session with `neuradix.atlas.team.flutter` as the coordinating repository, access to the Team backend and the Solo companion checkout. Read the M0 consolidation evidence first; do not repeat the merge.
 
@@ -12,18 +14,19 @@ Execute **the Team-scoped Phase 0 baseline first**, following the current [Team 
 
 Work across:
 
-- `KevinBusuttil/neuradix.atlas.solo.flutter` — complete local/offline owner application and canonical evolution documents.
-- `KevinBusuttil/neuradix.atlas.team.flutter` — complete Team application, business/finance interfaces and an identical versioned shared plan.
+- `KevinBusuttil/neuradix.atlas.solo.flutter` — complete local/offline owner application with identical shared product documents.
+- `KevinBusuttil/neuradix.atlas.team.flutter` — complete Team application, business/finance interfaces and canonical shared product documents.
 - Legacy `mercantis.core.flutter` / `mercantis.hub.flutter` — historical source references only; integrated runtime code is now inside each app.
 - `KevinBusuttil/neuradix-atlas-team-backend` — Rust Team authority, posting and PostgreSQL.
 
-Read applicable `AGENTS.md`/`CLAUDE.md` instructions, then Team's identical shared documents:
+Read applicable `AGENTS.md`/`CLAUDE.md` instructions, then Team's shared product documents:
 
-1. `docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md` — architecture revision 0.9, especially sections 1.1, 2.1–2.5, 6.1–6.3, 7.1–7.2 and 10.1–10.6.
-2. `docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md` — plan revision 1.7, P0.1–P0.7 requirements, R01–R15, M01–M06, N1–N5, C01–C10 and later-phase boundaries.
+1. `docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md` — architecture revision 0.10, especially sections 1.1, 2.1–2.6, 6.1–6.3, 7.1–7.2 and 10.1–10.6.
+2. `docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md` — plan revision 1.8, P0.1–P0.7 requirements, R01–R15, M01–M06, N1–N5, C01–C10 and later-phase boundaries.
 3. `docs/evolution/README.md` and the companion repository guides.
 4. `docs/evolution/ACCOUNTING_BASELINE_CASES.md` — retained ACC-01–ACC-09 requirements and current ownership.
 5. Existing commercialisation plan, Team posting-authority policy and release evidence relevant to the baseline.
+6. `docs/specification/README.md` and specification v1.1: common business priorities, F/G/BP/A mappings and deferred country/specialist scope. Map current capability and missing evidence; do not mark a source inventory as implemented.
 
 Refresh current default-branch revisions and actual pinned dependencies. Record both; do not substitute historical hashes from the architecture or assume a pending status in an old document is still accurate. Preserve concurrent/uncommitted work. Use an isolated worktree or branch `docs/atlas-evolution-p0` from each relevant current default branch; reuse an existing task branch only after inspecting its ownership and contents.
 
@@ -42,6 +45,11 @@ to block the Team-scoped report. Missing Team integration evidence stays open.
 Report Team baseline readiness separately from the full P0 programme, which
 remains incomplete while its required Solo evidence is deferred. Do not remove
 financial, recovery or compatibility obligations to shorten the baseline.
+
+Use generic business names in code, labels and fixtures. Keep reference-customer
+identity, source mappings and actual data in private deployment records. The
+first live installation uses the same commercial Team build as later customers.
+Capture the two independent synthetic profile/fresh-book requirement (A43).
 
 ## Firm product boundaries
 

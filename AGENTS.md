@@ -47,3 +47,21 @@ checks and never claim unexecuted tests or device/pilot acceptance.
 The consolidation checkpoint does not complete the Rust evolution, full P0
 baseline or all Solo usability requirements. Follow the next eligible bounded
 work package and keep implementation status and target requirements distinct.
+
+Read `docs/specification/README.md` and the functional/technical specification
+before selecting implementation scope. Prioritise common trading, stock and
+finance, then delivery reconciliation/driver collections, returns/returnables
+and rebates under the Team delivery plan. Optional modules are selected and
+qualified; country implementations and specialist AX branches are deferred.
+Do not turn the complete ERPNext or AX inventory into a mandatory release list.
+Track requirements, current capabilities, fixtures, exact revisions and remaining
+blockers in the existing Team baseline/evidence record; source inspection alone
+does not establish configured AX parity or completed Atlas implementation.
+
+Use generic domain names in code, schemas, routes, flags, tests, UI and GitHub
+labels. Do not include a reference customer's name or abbreviation in product
+identifiers. The first live customer uses the commercial Team build; identity,
+accounts, source mappings, dates, credentials and acceptance belong in private
+deployment configuration. Qualify two synthetic company profiles and a fresh
+book. Keep specification, architecture and plan copies identical in both apps;
+Team is canonical. No production cutover is implied by a development milestone.

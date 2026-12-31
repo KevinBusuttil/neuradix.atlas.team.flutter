@@ -1,10 +1,10 @@
 # Neuradix Atlas — architecture and product boundaries
 
-Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.9
+Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.10
 
 Status: target architecture and implementation requirements. This document replaces the initial independent-platform brief with an evolution of existing Atlas. No application changes or new acceptance results are claimed. The original filename is retained; the revision in this header identifies the design version.
 
-Companion: `Neuradix_Atlas_Evolution_Implementation_Plan.md`, plan revision 1.7. The earlier architecture review remains a dated assessment of the inspected code. The canonical product documents are maintained in `KevinBusuttil/neuradix.atlas.solo.flutter`; Team carries an identical versioned copy.
+Companion: `Neuradix_Atlas_Evolution_Implementation_Plan.md`, plan revision 1.8. The earlier architecture review remains a dated assessment of the inspected code. The canonical product documents are maintained in `KevinBusuttil/neuradix.atlas.team.flutter`; Solo carries an identical versioned copy.
 
 Revision 0.4 defines the commercial product boundary: a shared Atlas core, configurable capabilities, reusable migration adapters and customer deployment profiles. Customer migration dates, mappings, pilots and handover plans are maintained in separate customer documents. This architecture retains the reusable import and continuity requirements. All new capabilities remain proposed until implemented and verified.
 
@@ -17,6 +17,8 @@ Revision 0.7 makes independent use by a business owner without finance knowledge
 Revision 0.8 adopts the owner's two edition repositories, each containing one complete Flutter app with Core and Hub integrated as internal source. Section 2.4 defines the distinct interfaces and shared maintenance contract. `CONSOLIDATION_STATUS.md` records actual implementation and validation. The wider Rust, accounting and owner-usability targets retain their own acceptance gates.
 
 Revision 0.9 records Team as the current delivery priority. Section 2.5 separates Team delivery gates from deferred Solo work while retaining both editions' product guarantees.
+
+Revision 0.10 adopts specification v1.1 and the common-business priorities, excludes country/specialist implementations from initial scope and requires customer-neutral product identifiers. Team owns the canonical publication; Solo retains identical shared documents. M3/M4 and manual candidate CI remain unchanged.
 
 ## 1. Product commitments
 
@@ -165,6 +167,32 @@ release must satisfy its own financial, operational, security, recovery, native
 and pilot gates without waiting for Solo-specific acceptance. Shared domain and
 contract changes retain the applicable parity/compatibility checks; a future
 capability is not advertised in Solo until qualified on its local host.
+
+### 2.6 Common-business scope and commercial deployment
+
+The [functional and technical specification v1.1](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+defines the retained ERPNext 16 business outcomes, selected AX-compatible source
+families, stock/cost history, technical contracts and acceptance. Its
+[business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put
+trading, stock and finance first, followed by reusable returns, delivery
+reconciliation, driver collections, returnables/deposits and rebates. Ordinary
+production/repacking, assets, POS, projects and budgets are selected modules.
+Country implementations and unrelated specialist AX paths remain deferred.
+Do not treat every ERPNext object or AX enum as an M3 release obligation.
+
+Core posting scope is configured and qualified. Capture actual posting profiles
+and source/voucher fixtures before claiming AX output equivalence; source code
+alone does not prove active setup or financial results. Preserve every enabled
+source's exact financial effects, dimensions, currencies and reversal lineage.
+
+Use domain names in code, schemas, API routes, flags, tests, UI and GitHub labels.
+Customer names/abbreviations, fixed accounts and opening dates are configuration
+or private source-mapping data, never product branches. The first live customer
+uses the same commercial Team build as subsequent customers. Its migration,
+posting setup, live data and cutover acceptance stay in a separate deployment
+plan. Test two distinct synthetic profiles and a fresh book; no legacy customer
+or AX installation may be required to use Atlas. M3 candidate acceptance is not
+production authorisation; M4 retains pilot and commercial release gates.
 
 ## 3. Verified starting point
 

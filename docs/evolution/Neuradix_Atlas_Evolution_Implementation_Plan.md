@@ -1,8 +1,8 @@
 # Neuradix Atlas — phased evolution plan
 
-31 December 2026 · Plan revision 1.7 · Status: phased programme; consolidation evidence tracked separately
+31 December 2026 · Plan revision 1.8 · Status: phased programme; consolidation evidence tracked separately
 
-Companion to **BTL_Rust_ERP_Architecture_v0_1.md**, internal architecture revision 0.9. The filename is retained for continuity. Core/Hub source is consolidated into the Solo and Team Flutter applications while the existing Team backend continues. The canonical plan is maintained in `KevinBusuttil/neuradix.atlas.solo.flutter`, with an identical versioned Team copy.
+Companion to **BTL_Rust_ERP_Architecture_v0_1.md**, internal architecture revision 0.10. The filename is retained for continuity. Core/Hub source is consolidated into the Solo and Team Flutter applications while the existing Team backend continues. The canonical plan is maintained in `KevinBusuttil/neuradix.atlas.team.flutter`, with an identical versioned Solo copy.
 
 Revision 1.2 positions this as the commercial product roadmap for multiple independent customers. It keeps reusable historical-import and adapter capabilities in the product, while customer dates, mappings, pilots and cutover workstreams move to separate deployment plans. Existing Solo/Team, offline, preservation and CI requirements remain applicable. No implementation or migration acceptance is claimed by this document update.
 
@@ -15,6 +15,8 @@ Revision 1.5 makes Solo's independent use by an owner without finance knowledge 
 Revision 1.6 adds M0: source consolidation into `neuradix.atlas.solo.flutter` and `neuradix.atlas.team.flutter`, each a complete single-package Flutter application with a distinct interface. `CONSOLIDATION_STATUS.md` records implementation and test evidence. M0 does not imply completion of P0's full preservation baseline, the Rust migration, financial enhancements or layperson usability acceptance.
 
 Revision 1.7 applies the product owner's Team-first priority. Team delivery proceeds through its applicable dependencies and release gates; Solo-only implementation and user acceptance are deferred without removing their requirements.
+
+Revision 1.8 incorporates specification v1.1 and the common-business workflow priorities into M3/M4. Product names remain customer-neutral, the first live installation is a separate deployment, and country/specialist implementations remain deferred. This documentation update does not implement or accept the target features.
 
 ## 1. Outcome and product guarantees
 
@@ -112,6 +114,41 @@ remains mandatory when its delivery work resumes.
 **M0 evidence:** `tool/source_baseline.json`, common merge history, `CONSOLIDATION_STATUS.md`, current test results and declared gaps. This is a structural and initial-interface checkpoint. Full owner usability with non-finance users, complete accountant-handover period coverage, platform distribution and P1–P7 remain separately tracked.
 
 After M0, references below to Core mean the integrated `lib/platform/core` / `lib/platform/core_ui` source in both apps. Hub means their preserved ERP modules, workflows and reports. The Team backend remains the existing Rust service. Historical review hashes are source evidence, not current release pins. Apply later work packages to both affected editions rather than maintaining new functionality exclusively in a legacy repository.
+
+### 2.2 Functional scope inside M3 and M4
+
+Use [specification v1.1](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
+for work order. Its business priorities are internal work groups, not new
+milestones. The only active product milestones remain **M3 Team RC** and
+**M4 Team 1.0**; dedicated Solo work is deferred.
+
+Map the included trading/finance/stock core first, then distribution returns,
+returnables/deposits, delivery reconciliation/driver collections and rebates.
+Select ordinary manufacturing/repacking, POS, assets, projects/budgets and other
+common modules explicitly. Country implementations and specialist AX paths are
+deferred. Broad ERPNext retention is a product target; the full source inventory
+does not become an automatic implementation or CI checklist.
+
+| Existing engineering work | Specification work it supports |
+| --- | --- |
+| P0 inventory and fixtures | F01–F28 disposition by current capability and candidate scope; BP01–BP11 priorities; active posting profiles and source/voucher evidence; two synthetic profiles/fresh book |
+| P1/P2 contracts and persistence | Typed decimal commands, stable line/event IDs, versioned profiles, stock/value/GL/settlement links, orchestration identity and safe migration |
+| P3 accounting/stock | Common G01–G10/G14 and selected G11–G18/G22 modes; independent goods/credit/cash, closing deltas, exact account/dimension/currency output and replay-safe allocation |
+| P4 workflows/reports | Operational and accountant views; J01–J09/J11–J13, delivery and rebate review/confirmation, familiar stock-ledger before/after output and source drill-down |
+| P6/P7 qualification | Applicable A01–A43 with existing ACC/R/M/N/C cases, current backend pairing, history/restore, device and commercial/pilot evidence |
+| Deferred Solo-only work | J10/A39 owner observation and expansion, P5 embedding and dedicated release; preserve current offline support and shared correctness |
+
+Keep one candidate scope/evidence record at the existing Team baseline location
+specified by the delivery plan. Record requirements, enabled modes, exact code
+and fixture revisions, expected/actual results, remaining blockers and deferred
+scope. A configuration/voucher review is required for AX equivalence; inventing
+account numbers or copying enum names is not implementation evidence.
+
+The first live installation uses the commercial Team product. Its identity,
+source mappings, posting setup, datasets and cutover plan remain private
+deployment configuration. Code, labels, schemas, API routes and synthetic tests
+use generic business names; no customer fork or customer-named feature is added.
 
 ## 3. P0 — preserve the working product
 
@@ -414,7 +451,7 @@ Each work package records:
 
 Reuse shared accounting fixtures and add cases where changed semantics require them. Keep independent calculations for new rules; parity with two implementations of the same mistake is insufficient. Maintain exact cross-repository pins and versioned wire/metadata contracts.
 
-Use targeted CI for affected components and cache dependencies. Documentation-only changes need document/link checks. Changes touching amounts, costing, posting, persistence, migrations, permissions or sync require the applicable invariant and PostgreSQL/SQLite integration suites. Run the full cross-repository suite for release candidates and materially shared-contract changes. Native targets need build coverage when shared bridge/packaging changes; release acceptance needs actual devices. Avoid duplicate expensive suites on unchanged commits without a reason.
+Use focused local checks for affected components and cache dependencies. Documentation-only changes need document/link checks and no hosted CI. Changes touching amounts, costing, posting, persistence, migrations, permissions or sync require the applicable invariant and PostgreSQL/SQLite integration suites. Follow [manual CI policy](../CI_POLICY.md): one planned coordinated hosted round at each milestone candidate, with additional runs only for failures, changed candidates or required evidence unavailable locally. Keep full relevant cross-repository acceptance and actual-device evidence; do not duplicate unit suites or unchanged native matrices. No automatic push/PR/scheduled workflows are added.
 
 Implement one bounded work package at a time. Its completion report states the behaviour changed, preserved features, exact evidence, remaining limitations and next eligible package. Do not add a new module, general plugin runtime or new frontend merely to progress this plan.
 

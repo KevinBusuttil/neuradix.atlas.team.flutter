@@ -35,12 +35,87 @@ financial terminology, reconciled reports and detailed tools for accountants
 and CFOs. Prioritising Team does not mean making every operator use an
 accountant's workspace.
 
+## Specification and implementation order
+
+The [functional and technical specification v1.1](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+is the feature contract. It retains the broad ERPNext 16 business target while
+qualifying AX-compatible GL only for selected common source families. The
+[workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
+representative trading/distribution business into reusable product requirements.
+Country implementations and unrelated specialist AX branches are deferred.
+The full AX catalogue is not an implementation checklist.
+
+Work in this order **inside M3**, reusing verified capabilities and completing
+unblocked work after the baseline. These are work groups, not extra milestones:
+
+| Order | Required outcome | Requirement / acceptance mapping |
+| --- | --- | --- |
+| 1 — Baseline and authority | Map the existing UI to actual server commands; classify current capability and gaps; capture posting profiles and independent expected vouchers; confirm fresh-company setup, roles, periods and exact client/backend pairing | F01–F03, F10/F11; A01–A03, A32–A35, A38/A43; existing authority/protocol gates |
+| 2 — Trading and money | Correct orders, pricing/discounts, credit control, purchases/receipts, delivery/invoicing, stock/service bills, free-text credits, generic tax, AR/AP, cash/bank, advances, settlement and FX | BP01/BP02/BP04; F04–F11; G01–G08/G14; J01–J05/J09; A04–A10/A27–A30 |
+| 3 — Stock and financial evidence | Stable line/movement identities; independent goods, billing and money progress; original and dated adjusted costs; zero-quantity closing entries with before/after and exact GL links; reconciled operational/accountant reports | BP03; F13–F15/F23; G09/G10; J06/J07/J09; A11–A20/A31; ACC-01–ACC-09, N1–N5, C01–C10 |
+| 4 — Distribution workflows | Return reasons, approvals and disposition; undelivered goods; returnable containers and charges; delivery/load reconciliation; driver collections, clearing, credit application and unresolved differences | BP05/BP06/BP08; F09/F14/F28; G02/G05/G06/G09/G22; J04/J12; A08–A10/A26/A28/A41 |
+| 5 — Commercial agreements | Rebate eligibility/exclusions, calculation, accrual/adjustment, approval, customer credit and the explicitly selected payable route; source sales and contribution reporting | BP07; F23/F28; G18; J13; A26/A31/A42 |
+| 6 — Selected ordinary modules | Select production/repacking, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service from actual product/deployment needs; qualify enabled modes without importing specialist or country scope | BP09/BP10; F12/F16–F22/F24; G11–G13/G15–G17; J08; A21–A25/A28/A30; unselected modules remain explicitly deferred for the candidate |
+| Throughout — Adoption and operations | Reusable opening/history take-on, pending transaction continuity, upgrade/restore, performance, diagnostics, attachments and support; use independent synthetic profiles | F25/F26; J11; A36–A40/A43; existing migration/recovery/release gates |
+
+**M3 exit:** the included common core and selected distribution/commercial
+workflows have implementation and execution evidence for the declared profile.
+Optional modes are explicitly selected or deferred, not silently counted as
+complete. No unresolved blocking posting, stock, settlement, data-loss or
+authority difference remains. Real two-user/two-device acceptance, selected
+native packages and current backend integration remain required. Do not mark an
+entire requirement family complete from one happy-path fixture.
+
+**M4 exit:** qualify the same commercial build through the live/parallel pilot,
+period-end accountant reconciliation, migration, restore, monitoring, signing,
+release pairing, upgrade and support evidence. Reconcile delivery collections,
+returns/deposits, rebate results and contribution/stock reports for the enabled
+profile as well as ordinary sales, purchases and GL. Product acceptance and
+customer data/cutover acceptance are separate records. M3 does not authorise a
+production cutover. No additional customer milestone is added to this product plan.
+
+Use the [read-only AX settings/usage extract](../specification/AX2012_DATA_COLLECTION.md)
+to obtain actual posting profiles and dated usage, then request focused voucher
+fixtures for the selected modes. Keep real results private; source-derived
+counts and settings are qualification inputs, not application completion.
+
+### One candidate scope and evidence record
+
+Use `docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md` as the existing baseline
+and candidate scope/evidence record once implementation creates it. Link it from
+release evidence; do not create a competing completion tracker for each module.
+For each requirement or register row selected for M3, record:
+
+- requirement and business-priority IDs, edition and enabled profile/mode;
+- current state: unassessed, existing/verified, limited, missing, selected for
+  implementation, or explicitly deferred with reason;
+- owning client/backend command, schema/report, exact revision and matching pin;
+- approved AX source/configuration fixture where parity is claimed, independent
+  expected values, actual result and relevant A/ACC/N/C acceptance IDs;
+- blocker classification, next bounded implementation step and release claim.
+
+This specification publication establishes targets only. New rows start
+**unassessed**, not implemented. Existing dated claims remain historical until
+reverified. Baseline capture must not become an analysis-only stopping point for
+an authorised M3 implementation task.
+
+### Commercial product and first live installation
+
+Use generic domain names in code, schema/API identifiers, flags, tests, labels,
+menus and reports. The first customer uses the same Atlas Team build as later
+customers. Keep its identity, account/dimension mappings, posting setup, source
+data, cutover dates, integration credentials and acceptance in a separately
+controlled deployment profile/plan. Do not create a customer fork or customer
+named feature. Prove the generic path with two independent synthetic company
+profiles and a fresh book. Preserve legacy source identifiers only in private
+adapter mappings and imported provenance.
+
 ## What runs now and what waits
 
 The active repositories are `neuradix.atlas.team.flutter` and
 `neuradix-atlas-team-backend`. Solo remains a maintained companion repository.
-The shared architecture and plan remain identical in both apps; their existing
-canonical-document location in Solo does not determine delivery priority.
+The shared architecture and plan remain identical in both apps; Team is now the canonical product-document location, with identical shared
+copies in Solo. Document ownership does not change either edition's guarantees.
 
 - Refresh the Team-relevant P0 inventory, compatibility, accounting/stock and
   recovery evidence first. Reuse the M0 results and existing fixtures; do not

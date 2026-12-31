@@ -1,0 +1,617 @@
+# Neuradix Atlas — Functional and Technical Specification
+
+**Version 1.1 · 31 December 2026 · Product specification baseline**  
+**Owner:** Busuttil Technologies Limited / Kevin Busuttil  
+**Delivery priority:** Atlas Team, then dedicated Atlas Solo work  
+**Business reference:** Trading/distribution requirements informed by an inspected AX implementation, generalised into reusable Atlas capabilities; country-specific implementations deferred  
+**Status:** Requirements and design, supported by source inspection. This is not a declaration that these capabilities are implemented, tested or commercially accepted.
+
+## 1. Product contract and reference baseline
+
+Atlas shall combine the breadth of modern ERPNext business functionality with an AX-compatible accounting output contract and the agreed Atlas stock transaction model. The intended result is a complete business application that remains understandable to its operators and produces detailed, reconcilable books for accountants.
+
+> Atlas will retain a detailed stock transaction model internally, while users work with familiar receipts, deliveries, invoices, credit notes, payments and cost adjustments.
+
+Three requirements govern the design:
+
+1. **ERPNext functional retention.** Retain the business outcomes, controls, useful configuration, reports and integration capabilities in the pinned ERPNext 16 reference. Replacing its implementation or screens must not silently remove a workflow. “Most” is managed through a complete retention register, not an arbitrary percentage or a small selection of modules.
+2. **AX GL output for common business sources.** Provide AX-compatible posting for the selected common source families, including their adjustments, reversals and settlements. Do not implement the complete AX source-category or posting-type catalogue. Compatibility includes accounts, dimensions, dates, posting types, currencies, tax, recognition and reversal behaviour. A matching trial-balance total alone is insufficient.
+3. **Atlas stock history.** Persist source-line identity, separate goods/billing/payment progress, provisional and original financial costs, subsequent dated value adjustments, allocation lineage and exact GL links. Closing adjustments appear in the ordinary stock ledger by default.
+
+### 1.1 Sources and what was checked
+
+| Reference | Pinned basis | Use and limitation |
+| --- | --- | --- |
+| ERPNext | **v16.64.2**, published 30 December 2026; commit `0ff50b0e620615441e7af81eafc6be14661f6bbf` | Release checked against the official repository; source downloaded and inspected. Inventory includes **281 non-child DocTypes and 194 reports**. This is not a runtime audit of all 475 objects. |
+| AX 2012 | Project AOT Classes, Data Dictionary, Forms, Queries, Menus, Macros and SSRS exports | Main posting paths, accounting/inventory structures, source enums and selected customisations inspected. The public evidence appendix identifies standard surfaces and generic business observations; private source identities stay outside product repositories. |
+| Supplemental project archive | Privately held AX export | Its XPO ends mid-table. Four checked overlapping table bodies match the dedicated dictionary export; additional archive content includes labels. It is not treated as a complete authoritative export. |
+| Agreed stock behaviour | Attached `Neuradix_Atlas_Stock_Transaction_Functionality(1).md`, 31 December 2026 | Governs stock, mixed orders, returns, cost allocation, closing and before/after reporting. Its numeric fixture is retained in section 7. |
+| Atlas target architecture | Architecture revision **0.10**, evolution plan **1.8**, accounting baseline ACC-01–ACC-09 | Preserves the existing Flutter investment, Team authority, Solo offline operation, typed financial evolution and migration continuity. |
+| Atlas delivery baseline | Team `350d9142c62fef4c0a4e22e3aa0fab8d5b6dcea8`; Solo `44a15b1653c20d827a86e0b630e5bba28c7f6ab6`; backend `28984211c15c742eaec21d19d9b2bf1f3c5f4934` | Last verified repository revisions from this work. Refresh before implementation; this specification does not reassess every existing implementation. |
+
+**Evidence boundaries:** XPOs contain definitions and application logic, not the live company's posting-profile records or a complete posted-voucher dataset. No AX environment or ERPNext site was executed for this specification. Exact account numbers, enabled branches, tax configurations and numerical AX parity remain subject to the qualification procedure in section 13. Static references and illustrative journals are explicitly different from executed evidence.
+
+Companion files:
+
+- [Source inspection and decisions](SOURCE_BASELINE_AND_DECISIONS.md).
+- [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv): every inventoried top-level DocType and report, with proposed treatment and qualification status.
+- [AX posting coverage register](AX2012_Common_Posting_Coverage_Register.csv): **207 common, optional and priority role candidates**, selected from the private 376-member inventory (including 47 `LedgerTransType` categories and 224 `LedgerPostingType` values). Country/specialist and history-only rows are excluded from this public implementation register; they remain reference evidence, not delivery obligations.
+- [Reusable extension capabilities](EXTENSION_CAPABILITY_REGISTER.csv): generic business capabilities derived from selected extension paths; source-specific class names are not product interfaces.
+- [Business workflow priorities](BUSINESS_WORKFLOW_PRIORITIES.csv): business priorities for selecting common workflows and relevant extensions.
+
+### 1.2 Precedence and scope
+
+The user's agreed Atlas behaviour governs the product. ERPNext supplies functional expectations; the configured AX compatibility policy governs official GL output for AX-compatible books. The attachment governs stock-ledger presentation and history. Where these differ, retain the useful workflow and translate its economic events into the selected Atlas posting policy. Do not execute two accounting engines and post both results into the same book.
+
+Existing supported Atlas books retain their current validated policies during migration. A switch to AX compatibility is explicit and reconciled; it never silently rewrites history. For new Team deployments requiring AX output, the AX compatibility profile is the qualification target. AX itself is not a runtime dependency.
+
+The business feature target includes finance, sales, procurement, inventory, manufacturing, subcontracting, assets, projects, quality, service and administration. Optional common-business modules are enabled when relevant. **Country-specific implementations and specialist AX posting paths are deferred by the owner's explicit instruction.** Retaining their source identities for historical data does not require implementing them. The full AX inventory remains private reference evidence for traceability and future assessment only.
+
+### 1.3 Initial common-business scope
+
+This specification incorporates Kevin's clarification: implement the common functions a business needs, not every AX category/type; avoid country-specific implementations for now.
+
+| Scope | Included or deferred behaviour |
+| --- | --- |
+| **Included — common business core** | Company/users/masters; CRM and quotations; sales/purchase orders; receipts/deliveries; direct and staged invoices; stock and service lines; mixed sales/returns; credits; cash/bank receipts/payments; advances and settlement; ordinary journals/allocations; generic configurable VAT/tax; multicurrency/FX; stock counts/transfers/valuation/cost adjustments; financial/operational reports; period/year end; migration, backup and recovery. |
+| **Optional — common business modules** | Standard POS; basic assets/depreciation/disposal; BOM/work-order manufacturing with WIP and material/labour/overhead costs; standard subcontracting; operational projects/timesheets/billing; quality/service; budgets; standard rebate/commission handling; group reports and ordinary intercompany trading. Enable and qualify only those selected for the business/release. |
+| **Deferred — specialist processing** | Public-sector encumbrances/reservations; bills of exchange/promissory-note lifecycles; country payroll engines; advanced project accrued-profit/WIP recognition, retention and investment elimination; lean/Kanban and specialist process costing; centralised cross-company payment/settlement; historical currency conversion; inflation adjustment. Bespoke loan/facility and insurance-document programmes remain candidates to assess against the reference business needs, not automatic core requirements. |
+| **Deferred — country implementations** | National tax returns, e-invoicing/fiscal certification, country-specific VAT/withholding rules, regional asset/depreciation variants and other country-suffixed AX handlers. A configurable generic tax engine remains included; it is not a claim of national compliance. |
+| **Reference/history only** | Deprecated/sentinel/system categories and unused specialist enum members. Preserve imported identity and existing data, but do not create a new posting handler solely because the enum exists. |
+
+Optional does not mean implemented; it means a common reusable capability with an explicit activation boundary. Existing working Atlas capabilities and historical records remain preserved. A deferred origin may be imported as historical evidence through a reconciled path, but new live posting is rejected unless a supported handler is deliberately added. This scope decision does not weaken accounting accuracy for the common sources that are implemented.
+
+### 1.4 Reusable business priorities
+
+**Prioritise the ordinary trading, distribution, stock and finance workflows found in a representative established business.** Atlas Team is a commercial product for multiple independent organisations. The first live installation uses the same product build, supported configuration and qualified adapters; it does not define a customer-specific application or fork.
+
+The exports contain both standard AX and implementation-specific modifications. Merely finding a standard class, regional enum or menu does not establish that the reference business uses it. Custom methods, fields and relationships provide stronger evidence of intentional requirements, but do not reveal today's enabled setup or transaction frequency. Prioritisation therefore combines inspected code with a short configuration/voucher review during M3.
+
+| Priority / reference | Functional focus | Evidence and scope decision |
+| --- | --- | --- |
+| **Core — BP01** | Orders, customer pricing/discounts, credit control, picking, collection/delivery and invoicing | Standard sales paths plus reference invoice-to-load links and actual-line-amount logic. Prioritise line-level fulfilment and discount/return accuracy. |
+| **Core — BP02** | Purchase orders/receipts, supplier invoices, charges, accruals and settlement | Purchase posting and charge paths. Generic freight, duty and insurance cost allocation belong in the common model; a marine-cargo declaration application does not automatically follow. |
+| **Core — BP03** | Stock dimensions, warehouse/status, quantity/UOM, valuation, close/recalculation and contribution | Inventory transaction, settlement, posting and cost classes. Preserve source GL and costs for the selected method with the agreed Atlas ledger presentation. |
+| **Core — BP04** | AR/AP, cash/bank, customer receipts, supplier payments, credit allocation and period reports | Party/settlement/voucher paths and reference collection journal integration. Distinguish money collected, clearing and invoice settlement. |
+| **Priority distribution module — BP05** | Partial/full returns, reasons, approval, disposition and undelivered quantities | Reference return workflow checks and load-return services. Generalise these into typed Atlas return operations; keep goods, credits and refunds independent. |
+| **Priority distribution module — BP06** | Delivery/load reconciliation, driver collections, payment modes, unmatched cash/credits and completion exceptions | Reference load posting creates credit/payment work and settlements. Build a reusable workflow using standard financial commands; confirm the actual clearing/driver-account policy. |
+| **Priority commercial module — BP07** | Rebate agreements, eligibility/accrual, adjustments, customer credit and any selected AP route | Custom rebate processing and party agreement references. Qualify relevant agreement/payment modes; do not activate every AX rebate variant. |
+| **Priority distribution module — BP08** | Returnable/deposit items and their charges/credits | Deposit-return generation and deposit-item flags are concrete source evidence. Keep container quantity, commercial charge/credit and monetary advance distinct; derive accounting from actual item/profile setup. |
+| **Selected module — BP09** | POS sales/payment import, discounts, loyalty and reconciliation | Custom retail sales and payment-matching adapters. Reuse canonical sale/payment operations; local fiscal certification remains deferred. |
+| **Selected common modules — BP10** | Production/repacking, standard assets, basic projects and budgets | Retain ERPNext-equivalent capabilities; activate according to business need. Standard AX code presence alone does not require every advanced variant. |
+| **Assess separately — BP11** | Loan-funded concessions/facility bonuses and bespoke insurance documents | Custom loan/insurance code exists. Determine whether the reusable business need justifies inclusion; otherwise preserve historical data and defer the specialised programme. |
+
+These are priorities inside M3/M4, not new milestones. First qualify the core trading/stock/finance profile, then selected distribution/commercial workflows using the same tested posting commands. A generic receipt/payment/return is not deferred merely because a reference customer operates in a particular country; statutory country packs are.
+
+### 1.5 Product naming and the first live deployment
+
+Use domain names such as delivery reconciliation, driver collection, returnable container and rebate agreement in code, schemas, API routes, feature flags, tests, labels, menus and reports. Do not embed a reference customer's name or abbreviation in any product identifier, string or fixture. A legacy source symbol is private adapter mapping data, not a new Atlas product type. The public repositories contain synthetic identities and generic requirements; actual company names appear only as ordinary configured business data at an installation.
+
+The first live customer is a deployment of commercial Atlas Team. Keep its account/dimension mappings, enabled posting profiles, source extracts, balances, cutover dates, integration credentials, user acceptance and operational handover in a separately controlled deployment plan. Qualify the product with at least two synthetic companies having different identities and mappings, plus a fresh book, to demonstrate that neither onboarding nor accounting depends on a particular legacy customer. Customer migration acceptance is separate from product acceptance. Passing M3 is not production authorisation; M4 includes the bounded pilot and release decision. A deferred statutory capability remains deferred and must not be claimed by the first deployment.
+
+## 2. Editions, users and interface expectations
+
+There are two complete Flutter applications: `neuradix.atlas.team.flutter` and `neuradix.atlas.solo.flutter`. Core and Hub are internal application source, not a separately marketed framework. Shared financial and protocol changes are maintained consistently across both repositories.
+
+| User | Default experience | Expected capability |
+| --- | --- | --- |
+| Solo owner | Business dashboard, guided setup, few actions, plain language | Sell, record purchases/expenses, collect/pay money, correct mistakes, count stock, understand unpaid amounts and prepare accountant reports without finance assistance. |
+| Team operator | Role-specific workspace and action lists | Perform sales, purchasing, warehouse or production work with relevant defaults; no need to understand ledger mechanics. |
+| Team manager | Exceptions, approvals, cash/stock/customer position | Review commitments, credit limits, margins, purchasing and delivery readiness; approve only where configured. |
+| Accountant/controller | Finance workspace | Vouchers, subledgers, dimensions, tax, reconciliation, periods, cost history, adjustments and exports. |
+| CFO | Financial and operational analysis | Statements, budget/actual, cash forecasts, working capital, contribution, inventory valuation, period-end exceptions and group reporting. |
+| Administrator/developer | Setup, permissions, integration and diagnostics | Configure metadata and rules, manage access/devices, operate integrations and recovery, inspect audit evidence. |
+
+**UX-01:** Show independent goods, billing and money progress: “100 received · 60 billed · 40 awaiting invoice”; “2 returned · credit pending”; “credit available · refund not paid”. A receipt can already affect the accounts; do not describe all pre-invoice activity as non-financial.
+
+**UX-02:** Direct invoices, cash sales and direct purchases remain available without mandatory quotations, orders, picks or approvals. A single action may perform several controlled domain operations atomically. Advanced staged workflows use the same domain rules.
+
+**UX-03:** Team is approachable without hiding necessary finance terminology from specialists. Operational users see their work; accountants can open journals, posting profiles and cost allocations. Hiding a screen does not grant or revoke permissions.
+
+**UX-04:** Solo uses labels such as “Customers owe you”, “Bills to pay”, “Money received”, “Send to accountant” and “Count stock”. Account mappings, ordinary tax defaults and cost mechanics are supplied by validated setup packages. An owner must not choose debit/credit accounts to complete ordinary supported work.
+
+**UX-05:** Solo core operations, local printing/export, backup and recovery remain offline. Team uses the authoritative service; losing a session must not turn it into a local financial authority. Retain the separately defined offline POS contract and visibly distinguish queued activity from server-confirmed posting.
+
+**UX-06:** Search, filters, saved views, keyboard entry, barcode entry, accessible labels, responsive layouts, attachments, document links, audit history and printable outputs are consistent across modules. Busy/failed operations show a recoverable status; retries cannot create duplicates.
+
+## 3. Functional requirements — features users can expect
+
+“Retain” below means implement an equivalent business outcome in Atlas and qualify it. It does not assert that the current Atlas build already contains it. These requirement families also classify the retention register.
+
+### 3.1 Foundation, administration and commercial work
+
+| ID | Capability and expected behaviour | Principal acceptance condition |
+| --- | --- | --- |
+| F01 | **Business setup:** legal entities, fiscal years, charts, base/reporting currencies, branches, warehouses, numbering, addresses, contacts, bank accounts, opening balances and generic tax defaults. Support a fresh business and a business with history. | Setup produces usable defaults; legal-entity data cannot mix; imported balances reconcile before normal use. |
+| F02 | **Metadata and customisation:** fields, custom entities, lists, forms, workflows, print formats, reports, imports, notifications and role workspaces. Preserve existing customer extensions and custom values. | Metadata changes are versioned and migratable; form customisation cannot bypass posting rules or mutate posted facts. |
+| F03 | **Users and governance:** role/company/record/field permissions, approval limits, segregation of duties, device membership, session revocation and audit. | Server or local authority validates permissions at commit; reports and exports enforce the same scope as screens. |
+| F04 | **CRM:** leads, prospects, opportunities, quotations, campaigns, activities, appointments, contacts, pipeline, lost reasons and conversion history. | Conversion preserves party, quotation and source links; forecasting or a lead does not create financial entries. |
+| F05 | **Sales:** quotations, orders, blanket arrangements, repeated items, alternatives, variants, price lists, promotions, discounts, charges, payment terms, credit limits and delivery schedules; optional drop shipment/intercompany trading. | Partial delivery/billing works by stable line identity; commitments and actual movements remain distinct; mixed positive/negative order lines are supported. |
+| F06 | **Customer billing:** invoices, cash sales, free-text/service invoices, subscriptions, recurring invoices, credit notes, advances, instalments, dunning and statements. | Stock and non-stock lines post once; credit, refund and goods return remain independent; original taxes/discounts and correction reasons are traceable. |
+| F07 | **Procurement:** material requests, RFQs, supplier quotations/comparison, purchase orders, supplier scorecards, approvals, receipts, rejected goods, price/quantity tolerances and matching. | Order → multiple receipts → partial/multiple supplier invoices reconciles without receiving stock twice. |
+| F08 | **Supplier bills:** stock/service/asset purchases, direct bills, purchase credits/debit notes, supplier advances, charges, withholding and landed-cost invoices. | Payables, received-not-billed, recoverable tax, capitalised costs and expenses reconcile independently. |
+| F09 | **Money and banking:** receipts, payments, payment requests/orders, split tenders, bank imports/rules, matching, deposits, cash/bank transfers, fees, cheques, overpayments and refunds. | Money movement and settlement are separate facts; bank import/matching does not book the same cash twice; allocations can be reversed with history. |
+
+Sales/purchase documents shall retain original and current terms where corrections occur: item description, entered and stock UOM, conversion, quantity, unit price, line/header discounts, charges, tax basis, currency, rate, due dates, warehouse, dimensions, project and source references. Zero price is a valid explicit value; a missing required value is not silently converted to zero.
+
+Commercial documents shall support save-draft, review, approve where configured, post, print/export/send, view related work and controlled correction. Email or payment-provider delivery failure does not roll back an already committed invoice and does not justify posting it again.
+
+### 3.2 Finance and controls
+
+| ID | Capability and expected behaviour | Principal acceptance condition |
+| --- | --- | --- |
+| F10 | **Generic tax:** configurable codes/templates, inclusive/exclusive pricing, exemptions, recoverable/nonrecoverable tax, adjustments, generic tax reports and optional configurable withholding. Country rules/returns and fiscal adapters are deferred. | Calculation, recognition date, correction basis, rounding and settlement match the selected generic policy; document identity survives reversals and imports. No national compliance claim is implied. |
+| F11 | **General ledger:** journals, templates, recurring/accrual/deferral entries, source vouchers, dimensions, allocations, exchange revaluation, write-offs, period locks and year-end; optional books/layers and group reporting. | Balanced entries with exact source links; versioned account resolution and financial reporting; no unexplained plug entries. |
+| F12 | **Budgets and commitments:** cost-centre/project/dimension budgets, revisions, multi-period distribution, purchase commitments, warning/stop policies and variance reporting. | Request, order and actual expenditure are not double-counted. Commitment accounting is kept separate from ordinary actual GL unless the configured AX policy explicitly posts it. |
+| F23 | **Reporting and analysis:** GL, statements, AR/AP, bank, tax, stock, operational, manufacturing, asset, project and management reports; configurable financial report templates and group views. | Every financial total has a declared date/currency/book basis and drill-down; exports agree with the visible report. |
+
+Accountants shall be able to inspect a voucher before posting, including main account, full dimensions, debit/credit, transaction/accounting/reporting currencies, tax, posting type, source line and the rule that selected the account. Preview is explanatory and has no financial effect. Posting revalidates the preview's inputs and configuration versions.
+
+Retain configurable purchase-expense visibility and separate service-expense treatment found in ERPNext 16, but map them through the AX-compatible profile. Additional presentation entries must not duplicate an expense already booked by AX-equivalent events. Financial report templates must support reusable rows, account/category filters, formulas and drill-down with deterministic validation; a template cannot write financial entries.
+
+Retain periodic inventory-accounting workflows as an explicit alternative profile where required. ERPNext's **Periodic Accounting Entry** is a stock-to-GL comparison utility for non-perpetual books. It is not the Atlas cost-closing operation and must not run as an unexplained balancing shortcut in an AX-compatible perpetual book. The two profiles have separate reconciliation expectations and cannot both own the same economic effect.
+
+### 3.3 Inventory, manufacturing and specialist operations
+
+| ID | Capability and expected behaviour | Principal acceptance condition |
+| --- | --- | --- |
+| F13 | **Items and storage:** stock/service/asset flags, variants, groups, brands, barcodes, UOMs, suppliers, prices, lead times, warehouse hierarchy, enabled inventory dimensions and item/warehouse account mappings. | Tracking dimensions and financial cost-pool dimensions are distinct and immutable for posted facts. |
+| F14 | **Warehouse operations:** availability, reservations, picking, putaway, receipts, deliveries, transfers/in-transit, shipment/trip work, returns, counts, quarantine, serials, batches, expiry and traceability. | Quantities move only on actual applicable events; reservations and expected returns do not create stock; batch/serial selection remains auditable. |
+| F15 | **Inventory costing:** provisional receipts, invoice price adjustments, freight/duty/landed costs, original-source return costs, supported valuation methods, production costs, write-downs, recalculation/closing and stock-to-GL reconciliation. | Immutable original values plus dated adjustments; fully consumed items and zero-quantity adjustments are supported; no repeated allocation. |
+| F16 | **Manufacturing — optional common module:** BOMs, versions, routings, operations, workstations, planning/MRP/MPS, work orders, material reservation/transfer/consumption, job cards, time, semi-finished/finished outputs, scrap, rework and cost analysis. Specialist process/lean variants are deferred. | Input/output quantities and costs retain lineage; staged production and WIP reconcile; completion does not duplicate earlier material consumption. |
+| F17 | **Subcontracting:** outbound processing, supplier-held materials, service costs, partial orders/receipts, unused material returns and inward subcontracting using customer-owned materials. | Ownership differs from custody: customer-owned materials are tracked without becoming the company's inventory asset; consumption, service billing and returns reconcile. |
+| F18 | **Quality:** incoming/in-process/outgoing inspections, templates, acceptance/rejection, nonconformance, actions, reviews and quality costs. | Inspection status controls eligible use; rejection does not silently erase goods or book an unsupported loss. |
+| F19 | **Assets:** acquisition, capitalisation/CWIP, books and schedules, depreciation, location/custody movement, repair/maintenance, value adjustment, sale/scrap and disposal gains/losses. | Asset subledger agrees with GL by book; acquisition via purchasing or inventory cannot be capitalised twice. |
+| F20 | **Projects and services — optional common module:** projects/tasks, templates, timesheets, expenses/materials, billing, milestones, actual costing, budgets and profitability. Advanced AX WIP/accrued-profit/retention/investment accounting is deferred. | Operational time does not automatically imply a GL posting; supported cost/billing recognition remains separate and reconciles. |
+| F21 | **POS and retail:** opening/closing shifts, cashiers, sales/returns, tenders, cash differences, loyalty/coupons, payments, printing, stock and safe offline operation. | Shift consolidation does not repost already recognised sales or payments; failed sync retries preserve original operation identity. |
+| F22 | **Support and maintenance:** issues, priorities, service levels, warranty claims, maintenance schedules/visits and installation/service history. | Work is traceable to customer/item/serial and can generate a linked quote, service invoice or replacement without duplicate billing. |
+
+Cost-method coverage shall preserve existing validated Atlas FIFO/moving-average behaviour. The pinned ERPNext item metadata also includes **LIFO and Standard Cost**; the AX source includes standard-cost and moving-average variance paths and other model-specific calculations. These are explicit retained method requirements where enabled, with separate accounting-framework/configuration and test qualification. A label shared between products is not proof of an identical algorithm. No book is silently converted to a different method.
+
+The latest reference's production reservation fix is part of the regression target: material transferred for a work order must remain correctly reserved even when source and WIP warehouses coincide. Semi-finished goods and secondary outputs require their own quantities, stock destinations and cost links rather than a single final-production balance.
+
+### 3.4 Integration, continuity and extensions
+
+| ID | Capability and expected behaviour | Principal acceptance condition |
+| --- | --- | --- |
+| F24 | **Integration:** documented APIs, durable import/export, webhooks, email, payments, banking, shipping, barcode/printing and optional external services. | Each adapter declares document ownership, idempotency, external status and reconciliation; secrets are excluded from business exports. |
+| F25 | **Migration and continuity:** opening-only and full-history imports, reusable AX/ERPNext adapters, masters, documents, stock/cost layers, GL, tax, open balances and settlements. | IDs and dates are preserved through mappings; imported outstanding work can continue; historical ledger and opening entries are never counted twice. |
+| F26 | **Operations:** backups, restore, upgrades, health/queue visibility, diagnostics, support exports, retention and measured performance. | A tested restore reproduces documents, stock/cost history, vouchers, pending work and report results, with integrations paused until explicitly resumed. |
+| F27 | **HR/payroll and adjacent apps:** preserve employee references and controlled journal import from external payroll/expense systems. Native payroll, lending, education, healthcare and country-specific engines are deferred; other integrations require explicit selection. | Imported financial batches reconcile through supported journal commands. An import does not claim that Atlas implements the source application or its specialist posting lifecycle. |
+| F28 | **Distribution and commercial modules:** prioritise reusable delivery reconciliation, driver collections, returns/deposits and commercial rebates. Select actual posting modes from reference configuration and voucher evidence. Assess specialised loan/facility and marine-insurance programmes separately. | Reuse qualified invoice/return/payment/settlement commands; preserve source-line, load/agreement and voucher links. Each enabled variation needs a fixture; a helper/report or historical import is not a live posting capability. |
+
+Country packs and specialist source implementations are explicitly deferred. The retention register records this decision separately from the retained common ERP features. Existing imported history is preserved and reconciled; unsupported new country/specialist events are rejected before posting, never silently discarded. No national certification or complete AX replacement is claimed.
+
+For **delivery reconciliation**, users record actual delivered/undelivered quantities, return reasons/disposition, returnable/deposit items, collected amounts by payment mode and existing credits to apply. Review shows resulting returns/credits, money/clearing movements, settlements and unresolved differences before confirmation. Each operation has its own identity and retry status; load completion cannot conceal an unposted child operation or silently mark a driver discrepancy as paid. Optional post-dated-cheque handling needs a clearing/maturity policy; recording a cheque is not necessarily settled bank cash.
+
+For **rebates**, users define the agreement/period, eligible customers/items and exclusions, calculation basis, approved adjustment and settlement route. Show calculated/accrued, approved, credited, transferred-to-payable where selected, and paid/allocated states separately. Link results to the agreement and contributing sales lines. Reversal/amendment cannot double-accrue or double-pay. Exact tax/accrual/accumulation settings require fixtures; the presence of a taxable option is not a tax-policy decision.
+
+For **deposit/returnable items**, distinguish a physical container item, a refundable commercial charge and an ordinary monetary advance. Do not infer GL accounts or stock value solely from the word “deposit”. The inspected reference routine assigns a zero cost field on generated deposit return lines; investigate this against item settings rather than zeroing all Atlas return costs. The agreed original-source-cost rule continues to govern ordinary goods.
+
+## 4. Required end-to-end business journeys
+
+| Journey | User steps and expected result | Controls and exceptions |
+| --- | --- | --- |
+| J01 Direct sale | Select customer/items → invoice or cash sale → optional receive payment → print/send. | Stock issue, revenue/tax, receivable and payment are separate linked effects inside the permitted combined action. Non-stock items create no fictitious stock. |
+| J02 Order to cash | Quote/order → reserve/pick → one or more deliveries → partial/consolidated invoices → collect/match. | Repeated items retain line IDs; invoices allocate to deliveries; delivered-not-billed and remaining commitments reconcile at each date. |
+| J03 Buy to pay | Request/RFQ/order → receive accepted/rejected quantities → match supplier invoice → pay. | Partial receipts/invoices, price differences, goods before/after bill, non-stock accruals and returns are explicit. Receipt accrual clears only for billed portions. |
+| J04 Customer exchange | One order includes new positive lines and negative return lines → deliver/receive in any permitted sequence → invoice/credit → settle/refund. | Never net quantities to decide warehouse work or cost; a zero-net order still has gross operations. Expected returns are not available goods. |
+| J05 Supplier return | Select eligible goods/source → dispatch return → receive supplier credit → allocate/refund. | Goods, credit and cash have independent limits. Restocking fees and carrying-value/credit differences post to declared accounts. |
+| J06 Stock count | Select scope and count cutoff → enter observed quantities → review explained differences → post. | Freeze or reconcile intervening movements; value differences under the active method; do not replace the cost of all unaffected stock. |
+| J07 Cost review | Record late supplier cost → select eligible receipts → preview allocation → post immediately or in a cost-closing run. | Costs already allocated are excluded across run IDs; zero-on-hand costs can reach COGS; original transactions remain visible. |
+| J08 Manufacture | Plan → reserve/transfer materials → consume and record work → inspect/record partial outputs → finish/settle costs. | WIP, labour/overheads, scrap and co/by-products follow the configured policy; corrections preserve input/output lineage. |
+| J09 Accountant period review | Review bank/AR/AP/tax/stock exceptions → reconcile → post authorised adjustments → issue reports → lock period. | Stock cost close, fiscal-period lock and year-end transfer are distinct actions. Reports state effective and recorded cutoffs. |
+| J10 Solo accountant handover | Choose period → review missing documents → generate sales, purchases/expenses, payments, outstanding and applicable stock/tax reports with attachments. | Plain-language guidance; complete dated coverage including credits/returns; export works offline and excludes unrelated private data. |
+| J11 Take on existing business | Choose opening or history scope → map → preview exceptions → import resumably → reconcile → approve handover. | Preserve source lineage and pending receipts/credits/refunds; no historical external emails, collections or dispatches are sent during import. |
+| J12 Delivery reconciliation | Review load/trip → record delivered, undelivered and returned goods → record returnables and tenders → review generated credits/payments/allocations → resolve exceptions. | Each child operation posts once; clearing is separate from bank settlement; a load cannot be completed with hidden failed or unmatched operations. |
+| J13 Rebate settlement | Select agreement/period → calculate eligible sales and exclusions → review/approve → post accrual/credit or selected payable route → allocate/pay. | Preserve source sales and agreement version; no duplicate entitlement, accrual or payment; a rebate does not imply a goods return. |
+
+## 5. AX-compatible GL output contract
+
+### 5.1 Meaning of compatibility
+
+For the same economic facts and a declared AX configuration, Atlas shall reproduce the applicable accounting outcome at the same event/cutoff. Compare:
+
+- Legal entity, book/posting layer, accounting date and source event.
+- Main account and the full financial-dimension combination, including control/offset accounts.
+- Debit and credit amounts separately; transaction, accounting and reporting currencies, rate/date and rounding basis.
+- Posting type, tax code/basis/amount, party/subledger effects, asset/project/inventory references and settlement effects.
+- Interim recognition, relief/reversal, final recognition, subsequent adjustment and period-end treatment.
+- Source-to-voucher grouping and distribution according to a captured summarisation policy, with lossless allocations to source lines.
+
+Historical imports preserve actual source voucher IDs/numbers, line facts and dates. New Atlas postings use Atlas identities but must preserve a deterministic comparison mapping. A new GUID is not an accounting difference; netting away a required interim account or reversal is. Different permitted GL summarisation needs a documented lossless bridge; unrestricted net-total comparison is not sufficient.
+
+The AX definitions separate `LedgerTransType` (journal/source category), `LedgerPostingType` (purpose of a ledger line), `InventTransType` (stock origin), asset transaction types and project transaction types. These are not interchangeable. One source can produce several posting types, and several business origins can use the same journal category. The private 376-member inventory is reference evidence, not a requirement to implement every enum member and not proof that enum names exhaust all custom paths. Only selected common-business profiles enter the active posting catalogue.
+
+### 5.2 Versioned posting profile
+
+**GL-POL-01:** Resolve a source event using a versioned profile containing company/book, effective dates, source/event type, item/customer/vendor/asset/project groups or specific records, tax, financial dimensions, inventory model, physical/financial posting options, rounding, recognition and summarisation. Preserve the resolved configuration snapshot with the posting.
+
+**GL-POL-02:** Match AX precedence where applicable: specific relation, group/category and fallback rules as supported by the source configuration. Reject missing or ambiguous required accounts before committing. An error/suspense account is never an automatic compatibility substitute.
+
+**GL-POL-03:** Every registered source/event declares whether it produces quantity, value, subledger, tax, GL, commitment or non-posting effects. “No GL” must be an explicit supported outcome, not the default for an unrecognised event.
+
+**GL-POL-04:** Separate receipt/delivery accounting from invoice recognition and later cost settlement. Clear original interim amounts for allocated quantities, including final rounding residuals. Same-day combined actions may be convenient, but must not erase required posting stages or source evidence.
+
+**GL-POL-05:** Document cancellations, returns, credit notes, settlement undo and cost-run reversal have different meanings. Each has a dedicated rule and dependent-effect checks. Do not blanket-delete GL rows or assume every reversal uses today's account mapping or tax rate.
+
+**GL-POL-06:** Different costing methods and model settings have explicit price-difference and settlement rules. The example of allocating a late cost between inventory and sold goods is not imposed on AX moving average, standard cost or every regional model.
+
+### 5.3 Source-family posting catalogue
+
+The following distinguishes active common families from optional and deferred reference families. Behaviour described for a deferred family is a future boundary, not a current implementation task. Account names are **semantic roles**, not verified company account numbers or universal AX voucher templates. The register and AX fixtures determine exact account/type/dimension combinations.
+
+| ID / scope | Sources/events | Required accounting behaviour and controls |
+| --- | --- | --- |
+| G01 — Included | General, transfer, recurring, allocation and correction journals | Balanced account/offset distributions with dimensions, currency, layer, source, approval and reversal. Allocation rules retain basis and source/target provenance. |
+| G02 — Included | Sales delivery, invoice, free-text invoice, credit and return | Delivery's configured interim inventory/COGS and optional accrued revenue/tax; invoice relieves applicable interim entries and recognises revenue, tax and AR. Return stock value is independent of credit price. |
+| G03 — Included | Purchase receipt, invoice, service/asset bill, credit and return | Configured receipt inventory/accrual and purchase-expenditure/offset treatment; invoice clears matched accrual, records AP/tax and price/charge effects. Handle service accrual and fixed-asset paths separately. |
+| G04 — Common charges; optional interest/fees | Customer/vendor charges, interest, collection fees and reimbursements | Appropriate party balances, income/expense, tax and control accounts; due dates and settlements retained. Free-text sources do not acquire stock effects. |
+| G05 — Included; specialist instruments deferred | Payments, receipts, bank, cash, deposits, fees, cheques, bills of exchange and promissory notes | Cash/bank/clearing against party or approved GL accounts; instrument lifecycle and fees/discounts remain linked. Matching an imported statement does not itself duplicate money movement. |
+| G06 — Included | Settlement, un-settlement, cash discounts, write-offs, over/underpayment and penny differences | Dated allocations and any applicable discount/FX/tax/write-off entries; separate allocation from payment posting. Undo checks dependent transactions and period restrictions. |
+| G07 — Common FX; conversion programmes deferred | Unrealised/realised FX, currency conversion and reporting conversion | Currency/rate/date provenance, gain/loss and reversal basis; handle ledger and party revaluation distinctly. Reporting-currency effects are not stock quantity. |
+| G08 — Generic tax only | Tax recognition, withholding, settlement, adjustments and rounding | Preserve code, basis, recoverability, tax point, tax/offset accounts, withholding liability and payment/settlement. Country-specific rules remain explicit. |
+| G09 — Included | Stock movement/adjustment, count, transfer/transit/scrap, quarantine and ownership changes | Quantity/value effects by scope and policy; gains/losses versus transfers are distinct. Same-account transfer need not invent P&L. Preserve applicable interunit or transit accounting. |
+| G10 — Included; qualified methods only | Cost invoice variance, landed charges, cost close/recalculation, revaluation, write-down and reversal | Dated value-only entries, cost lineage and GL links. Support standard-cost variances, moving-average price differences and other qualified models; no duplicate cost allocation. |
+| G11 — Optional common manufacturing | Production picking/consumption, route/job work, report-as-finished, production settlement, scrap, co/by-products and subcontract WIP | Configured material/WIP/labour/overhead/finished goods and variance accounts. Production material picking can be a costed issue; ordinary warehouse picking is not the same event. |
+| G12 — Optional basic projects; advanced recognition deferred | Project hours, cost, items, fees/revenue, on-account, WIP, accrued revenue, retention and elimination | Recognition driven by project type/status and funding/billing policy; distinguish project-only/non-GL records from posted values; preserve investment and invoice links. |
+| G13 — Optional standard assets | Asset acquisition/adjustment, depreciation/adjustment, revaluation, transfer, sale/scrap and prior-year components | Asset/book-specific accounts, accumulated depreciation, proceeds and gains/losses; avoid duplicate inventory/asset acquisition; derived books/layers remain distinct. |
+| G14 — Common period/year end; advanced consolidation deferred | Period/year close, opening transfer, retained result and consolidation differences | Preserve fiscal period/layer, opening/closing classification and retained earnings. Consolidation/elimination records cannot overwrite subsidiary books. |
+| G15 — Optional budgets; public sector deferred | Budget, requisition/order commitments and public-sector reservations/year-end relief | Separate commitment/budget ledger unless the selected policy posts encumbrances to a designated book; release commitments proportionally as actuals replace them. |
+| G16 — Optional ordinary trading; central settlement deferred | Intercompany trading, cross-company settlement and interunit balancing | Balanced books per entity, due-to/from or configured control accounts, currency/dimension mapping, shared operation reference and elimination support. No cross-company foreign-key shortcuts. |
+| G17 — Optional POS | Retail/POS sales, returns, statements, loyalty, commission and underpayment | Recognise sales/stock/tenders once; preserve statement/shift aggregation mapping and cash differences; broker/commission and loyalty effects follow declared policies. |
+| G18 — Priority rebate modes; qualify selected routes | Rebate accrual/correction, customer credit, transfer to AP and payment | Agreement/source-invoice basis, eligible amounts, tax, party and expense/offset rules; accumulated journals and corrections remain traceable. A rebate is not automatically a stock return. |
+| G19 — Deferred; controlled journal import only | Payroll, employee expenses/advances, benefits and reimbursement imports | Qualified module/adapter delivers validated accounting events with employee/cost allocation and liability/payment separation; retain source batch/control totals. |
+| G20 — Deferred | Regional/localisation-specific transactions | Explicit country/configuration handlers and fixtures for the relevant enum variants. Do not reinterpret them as generic journals without preserved semantics and evidence. |
+| G21 — Reference/history | Summarised/system/legacy categories and non-posting origins | Preserve imported categorisation; expand or bridge underlying origins where available. Unknown origin/type blocks new posting until mapped; absence of a literal code reference does not prove a type is unused. |
+| G22 — Priority reusable flows; specialist programmes assessed separately | Customer extensions, deposit/loan concessions, load reconciliation and custom reversals | Register the real business origin above the journal helper; reuse qualified financial commands and retain extension inputs, references and reporting dimensions. |
+
+For **included or activated optional** families, fixtures cover positive/negative, partial, return, reversal, generic tax, FX, rounding, cutoffs and applicable account/dimension differences. Deferred categories require no implementation or release fixtures now. Cost close and any enabled production/asset modules require their own evidence; a generic sales/purchase fixture cannot qualify them.
+
+### 5.4 Illustrative journal patterns
+
+These are deliberately simple **design fixtures**, excluding tax and foreign currency; AX-exact recognition/line structure requires the captured profile.
+
+| Event | Debit | Credit | Explanation |
+| --- | --- | --- | --- |
+| Receive purchased stock at provisional value 200 | Receipt inventory 200 | Receipt accrual 200 | Applies when receipt accounting is enabled. |
+| Invoice the same goods at 200 | Receipt accrual 200 | Supplier payable 200 | May also require source-specific purchase-expenditure and reclassification entries; not a universal four-line AX template. No second stock receipt. |
+| Deliver stock costing 100 | Interim issue/COGS 100 | Inventory 100 | Accounts and timing follow the selected delivery profile. |
+| Invoice a delivered sale for 200 | Customer receivable 200 | Sales 200 | Relieve/reclassify any provisional revenue/COGS entries as the profile requires. No second stock issue. |
+| Receive customer payment 200 | Bank/clearing 200 | Customer receivable 200 | Settlement links the payment to the invoice; it is not another receipt of money. |
+| Receive returned goods costing 16 | Inventory 16 | Applicable issue/COGS reversal 16 | Credit may be 40 and occur on another date. |
+| Issue customer credit 40 | Sales return/allowance 40 | Customer receivable/credit balance 40 | A later refund is a separate Dr customer / Cr bank event. |
+| Price-only customer credit 10 | Sales allowance 10 | Customer balance 10 | No goods movement; no inventory cost change solely because a sales price changed. |
+| Stock shortage: 2 at cost 10 | Stock shortage expense 20 | Inventory 20 | Quantity −2; unaffected cost layers retained. |
+
+## 6. Internal stock transaction specification
+
+### 6.1 Identities and relationships
+
+Persist logical responsibilities for **origin, stage/quantity event, value entry, fulfilment allocation, invoice allocation, cost allocation, reservation and related operation**. Reuse existing tables where suitable; this is not a demand to duplicate every AX table.
+
+One source line can generate multiple dated portions by warehouse, batch/serial or invoice. An invoice can cover portions of several receipts/deliveries. Repeated lines for the same SKU must never be merged to determine fulfilment, return rights or cost. Maintain entered UOM/quantity and stock UOM/quantity with the exact posted conversion.
+
+Every quantity/value fact records tenant/company, item, source document/line, origin identity, tracking dimensions, valuation scope, effective date/time, recorded time, actor, policy version, operation/posting batch and correction links. Preserve source dates separately: order expectation, goods date, value/accounting date, document date and available source-recorded timestamp. Unknown historical timestamps remain unknown; import time is not substituted for them.
+
+### 6.2 Stage effects and progress
+
+| Stage | Quantity/availability | Cost/GL rule |
+| --- | --- | --- |
+| Quote/order | Demand or expected supply; no on-hand movement | Normally no actual GL; explicit commitment policies are separate. |
+| Reservation | Allocates eligible availability; no change in on-hand | No inventory value merely from reservation. |
+| Ordinary warehouse pick/register | Changes operational state or location/availability according to the workflow | No artificial value row solely to show progress. If ownership/valuation really changes, model that distinct event. |
+| Receipt/delivery/return | Signed actual quantity once | Applicable provisional/value and accounting effects; disposition determines usable availability. |
+| Invoice or credit | Allocates billed/credited quantities and values | No repeated movement for already received/delivered goods. Purchase price/charge differences may create value adjustments. |
+| Payment/credit allocation | No stock quantity | Party settlement; no allocation of inventory cost. |
+| Cost adjustment/close | Quantity zero | Dated value and accounting effects with original-movement and cost-source links. |
+
+Display gross requested, reserved, picked, delivered, returned, invoiced, credited, paid and outstanding measures as appropriate. Do not force them into one mutually exclusive header status. Invoiced is not synonymous with paid or finally costed.
+
+### 6.3 Returns and mixed orders
+
+- A `+10` sales-order line can produce a `−10` stock issue; a `−2` return line can produce a `+2` receipt. Preserve both even if the SKU matches. Zero-net orders still require separate operations.
+- Return eligibility is based on actual original movements net of prior effective returns/reversals. Credit eligibility is based on original invoice quantity/value, discounts, taxes and prior credits. Price-only allowances do not consume physical-return rights.
+- Goods-first, credit-first and combined flows are supported. Pre-invoice returns adjust remaining billing obligations or use an explicitly linked gross-bill-and-credit policy. No credit against a nonexistent invoice is invented.
+- Customer-return cost follows the original issue and applicable subsequent cost lineage under the qualified source-linked policy. It is not the customer's selling price. Unreferenced returns require an explicit permitted valuation/tax basis and visible provenance.
+- Supplier returns remove eligible goods from their current location; supplier credit and carrying value can differ. Restocking fees, nonrecoverable freight and variances are explained through accounts.
+- Returned inspection/damaged stock does not become available for normal sales. Disposal or write-down is separately recorded. A credit for goods retained by the customer cannot create warehouse stock.
+- For a paid invoice, a credit creates an available balance; allocating it or refunding money is another recorded action. The same applies to pre-invoice advances.
+- A mixed order may produce a legally supported mixed signed invoice or linked invoice/credit-note documents. There is one owner of each receivable/credit effect. Do not both net a negative line into a new invoice and separately credit it again.
+- Concurrent return/credit/refund requests revalidate cumulative limits under locks. Idempotency alone is insufficient because different requests can have different keys.
+- Corrections consider later credits, refunds, replacement deliveries and cost changes. Preserve original events and add permitted reversals/compensations.
+
+### 6.4 Cost bases and allocation
+
+Retain **cost at receipt/delivery**, **original financial stock cost**, and **individual later adjustments**. Zero cost is valid; absence of a financial stage is a different state. Financial recognition replaces the provisional basis for its allocated quantity rather than adding both values.
+
+For example, receive 100 at provisional 10 and invoice 40 at 12, with no issues or other costs: current value is `40 × 12 + 60 × 10 = 1,080`, not `1,000 + 480`. If all 100 are invoiced at 12, value is 1,200; a later capitalisable 100 produces 1,300. The original 1,000 remains history.
+
+Persist receipt layers and issue allocations with original receipt age, method, financial dimensions and policy version. Tracking batch/serial need not equal the financial cost pool. Record allocation ordering, rounding residual ownership, backdating, unpriced receipts, negative-stock treatment, production dependencies and return cost propagation per method.
+
+Late costs can affect remaining inventory, sold goods, returned goods, production outputs or supplier returns. Quantities and allocated amounts must reconcile across the complete chain. Do not leave an adjustment stranded just because on-hand is zero. Do not assume the same allocation algorithm for every method.
+
+### 6.5 Ordinary stock ledger
+
+The default ledger includes movements **and zero-quantity value entries**, including cost-close adjustments and reversals. Orders, ordinary picks, payments and invoice-only events appear in related transaction history when they have no stock quantity/value effect; they do not receive artificial stock rows.
+
+| Column group | Required data |
+| --- | --- |
+| Scope | Company, item, stock UOM, warehouse, enabled dimensions, valuation scope/method, currency/book. |
+| Identity | Ledger/value-entry ID, entry type, origin, source document/line, original movement and signed order-line identity. |
+| Timing | Posting/effective date, recorded timestamp, source dates, deterministic sequence and atomic batch. |
+| Effect | Signed quantity change, signed inventory-value change, scoped running quantity/value, provisional indicator where applicable. |
+| Cost history | Original movement amount, prior adjustments, selected adjustment, before/after values and labelled attributed movement cost. |
+| Attribution | Receipt/issue/cost allocations, cost-source invoice/charge line, reason, closing run and policy version. |
+| GL | Voucher, exact GL entry IDs and amount allocations where several value entries share a GL line. |
+| Audit | Actor, state, reversal/correction links, comparison/report snapshot basis. |
+
+A zero-quantity adjustment has **no movement unit cost**; show blank/not applicable. Its amount divided by zero is not a rate. An adjusted unit cost belongs to the affected nonzero movement's cost analysis. Never sum incompatible UOMs/currencies into a single unit cost.
+
+Movement-only filtering is permitted but clearly labels excluded value adjustments and limited totals. Permission-based cost hiding does not disable internal capture or change calculations.
+
+## 7. Cost closing and before/after reporting
+
+Closing allocates only remaining eligible cost differences. Supplier invoices, landed-cost processing and earlier closes may already have allocated part or all of a charge. Record consumed allocation identity across runs; a new run ID cannot make the same charge eligible again. A no-change close produces no artificial value or GL entries. Manual monthly closing is not compulsory for ordinary users.
+
+### 7.1 Agreed numeric fixture
+
+Assume EUR, no VAT, an open period and the attachment's pending-allocation policy. Receive 20 units at 10. A mixed order sells ten of these units and receives two returned units from an **older** sale costing 8 each. Sale and credit price are 20 per unit; net revenue is 160. The older invoice and new net balance have been paid/matched. A later freight bill of 40 relates only to the 20-unit receipt and has already posted **Dr Freight awaiting allocation 40 / Cr Supplier payable 40**.
+
+| Entry | Event | Quantity | Stock-value change | Link |
+| --- | --- | ---: | ---: | --- |
+| SL-001 | Purchase receipt | +20 | +200 | New receipt at 10 |
+| SL-002 | Delivery | −10 | −100 | Positive order line, consumes SL-001 |
+| SL-003 | Customer return | +2 | +16 | Negative line, older original issue at 8 |
+| SL-004 | Closing receipt-cost adjustment | 0 | +40 | SL-001 and freight bill |
+| SL-005 | Closing issue-cost adjustment | 0 | −20 | SL-002 and same freight allocation |
+
+SL-004 posts **Dr Inventory 40 / Cr Freight awaiting allocation 40**. SL-005 posts **Dr COGS 20 / Cr Inventory 20**. Both effects, their source allocations and GL links commit together. The supplier bill is not posted again. An intermediate arithmetic value of 156 between the two rows is not a separately committed balance.
+
+| Measure | Before | This close | After |
+| --- | ---: | ---: | ---: |
+| On-hand quantity | 12 | 0 | 12 |
+| Inventory value | 116 | +20 | 136 |
+| Net COGS | 84 | +20 | 104 |
+| Net sales | 160 | 0 | 160 |
+| Gross profit | 76 | −20 | 56 |
+| Customer outstanding | 0 | 0 | 0 |
+
+Original movement values remain `+200 / −100 / +16`. Attributed values become `+240 / −120 / +16`. Remaining stock is `10 × 12 + 2 × 8 = 136`. The unrelated older return receives none of the new receipt's freight.
+
+A later **new** charge of 20, with no intervening movements, adds 10 to remaining inventory and 10 to COGS: 146 and 114 respectively. Replaying either already allocated charge—even under another run ID—adds zero.
+
+### 7.2 Comparison and history
+
+For a selected closing run and consistent scope:
+
+`Original value + Previous effective adjustments = Before`
+
+`Before + This run's adjustment = After`
+
+These are views of canonical entries, not additional postings. The second close starts from the first close's adjusted state. Store a manifest/checkpoint containing input revisions, source costs, allocations, policy, selected scope and posting batches. Revalidate changed inputs before commit. Large runs may have bounded atomic batches but cannot claim reconciled completion while required work remains.
+
+An accounting report cutoff before the close's posting date retains value 116. A latest-attributed-cost analysis may show later costs but must be labelled accordingly. Reproducing a previously issued report also requires recorded-time or report-version information. Authorised backdating can change a current effective-date view; it must not erase what an earlier issued report contained.
+
+Closed-period changes use the permitted current-period adjustment or explicit authorised reopening process. Reverse a close through dated linked entries, checking later consumption, returns and allocations. Restore, import and upgrades preserve all links and checkpoints.
+
+## 8. Reporting specification
+
+Every financial report accepts legal entity, date/period, book/layer, currency and applicable dimensions. It displays the basis, generation time and completeness state. Group conversion, eliminations and intercompany transactions are identified separately. Filtered access cannot leak hidden source documents through drill-down or exports.
+
+| Report family | Required measures and drill-down |
+| --- | --- |
+| GL/day book/trial balance | Opening, debits, credits and closing; source type/posting type, voucher, dimensions, currencies and direct source/allocation links. |
+| Financial statements | P&L, balance sheet, cash flow, formulas/categories, comparative/budget periods, dimensions, finance books and consolidation; reusable templates. |
+| AR/AP and statements | Original amount, dated credits/payments/settlements, due dates, ageing, available credits/advances and outstanding **as of** cutoff, including settlements made later. |
+| Bank and cash | Book/statement balances, matched/unmatched lines, in-transit receipts/payments, fees, tender/shift differences and settlement explanations. |
+| Tax | Tax base, code/rate, recoverability, tax point, original/correction documents, tax/GL reconciliation, settlement and regional exports. |
+| Stock ledger and valuation | Movement and zero-quantity value entries; on-hand, provisional/financial values, allowances, original/as-of/latest cost and batch/serial traceability. |
+| Stock/GL bridge | Opening value + receipts − issues ± transfers/production ± counts ± cost adjustments − write-downs = closing carrying value, mapped to inventory/interim/transit/allowance accounts. |
+| Unfinished stages | Received-not-billed, delivered-not-billed, billed-before-goods, returns-awaiting-credit, credits-awaiting-goods and advances awaiting allocation, by line/date. |
+| Contribution and profitability | Gross sales, discounts/rebates, returns, net revenue, original COGS, dated adjustments and contribution; identify legacy AX cost fields versus Atlas booked cost and latest analysis. |
+| Operational and specialist | Sales/purchase analysis, availability/reservations, ageing/expiry, MRP/work-order/WIP/quality/variance, asset registers, project costing, service/SLA and budget/commitment reports. |
+| Accountant handover | Period-complete invoices/credits, expenses/bills, payments, outstanding, applicable tax/stock, reconciliation exceptions and document attachments, in human-readable and structured formats. |
+
+No report derives historical outstanding from today's open flag or historic cost from only the latest running balance. Reversed rows remain in history and affect reports according to the reversal's date. Preserve original AX profitability as labelled imported evidence where supplied; it cannot substitute for or alter Atlas GL/stock balances.
+
+## 9. Technical architecture and ownership
+
+Target architecture preserves Flutter and evolves domain logic into a shared Rust library. The current Dart/local and Rust/server implementations remain in compatibility paths until replacements are qualified. No new framework product, microservice fleet or mandatory standalone kernel repository is required.
+
+```mermaid
+flowchart TB
+    F["Flutter edition interface"] --> H["Authoritative host"]
+    M["Versioned metadata and profiles"] --> H
+    H --> K["Typed domain rules"]
+    K --> P["Posting plan and allocations"]
+    P --> D["Atomic persistence"]
+    D --> R["Reports and sync"]
+    D --> O["Durable external outbox"]
+```
+
+Team host: existing Rust service and PostgreSQL. Solo host: local engine, with staged embedded Rust replacement and local SQLite; no required local web server. The library receives explicit business date, clock context, actor, configuration and source state, and does not depend on network availability or a particular database driver.
+
+The authoritative host owns validation, permissions, concurrency, numbering and commit. Widgets and generic metadata CRUD do not own postings. External adapters receive committed events through an outbox; they cannot partially commit business books.
+
+## 10. Logical data model
+
+The following defines responsibilities and mandatory fields, not final SQL names. Existing compatible tables should be extended rather than duplicated.
+
+| Entity | Minimum technical contract |
+| --- | --- |
+| Tenant / legal entity / book | Immutable identity, ownership, base/reporting currency, fiscal calendar, posting policy and applicable book/layer. Legal entities within a tenant remain separate. |
+| Master/version | Party, item, warehouse, dimensions, tax and account identities; valid configuration version; posted snapshots retain facts used at the time. |
+| Document / line / posted snapshot | Stable IDs, business number, type, status, source links, exact amounts/UOM, revision, effective/document dates, immutable posted payload and extension schema version. |
+| Operation / posting batch | Command identity, idempotency scope/key, source revision, actor, policy version, timestamp, status, request fingerprint and returned result. |
+| Transaction origin | Company, source type/document/line, direction, original quantity/UOM, related operation and legacy mapping. |
+| Stage event / reservation | Origin, stage, scope, signed committed/available quantities, allocation owner, date, revision and expiry/release links where relevant. |
+| Stock movement | Origin and source line, actual signed stock quantity, dimensions, date, posted UOM conversion, physical-cost basis and batch. |
+| Inventory value entry | Movement/origin, amount/currency, basis/type, provisional/final/adjustment classification, effective and recorded dates, cost source, rule and reversal link. |
+| Fulfilment / invoice allocation | Ordered/receipt/delivery/invoice line endpoints, quantity/UOM and relieved provisional amounts; separate links for returns/credits. |
+| Cost layer / allocation | Receipt origin/age, valuation scope/method, quantity/value remaining, issue/output attribution, cost-source identity and adjustments consumed. |
+| Party entry / settlement | Party, control account, source, currency amounts, due dates; dated allocations and reversal links independent of current open state. |
+| Tax fact / allocation | Source line, code/rate/basis, recoverability, recognition date, tax currency, correction provenance and GL links. |
+| Voucher / GL entry | Entity/book/layer, accounting and document dates, source category, line posting type, dimensions/account, signed or debit/credit amounts in all relevant currencies, correction and voucher-group links. |
+| Source-to-GL allocation | Source/value/tax/settlement ID, GL entry ID, attributed amount/currency and basis; many-to-many with conserved totals and company constraints. |
+| Asset / project / production subledger | Domain event, source/book, quantity/cost/time or asset value, appropriate allocations and GL ownership; no second independent ledger authority. |
+| Delivery reconciliation / collection | Load/trip, assigned invoices/lines, delivered/undelivered/returned quantities, reason/disposition, driver, tenders/cheques, clearing and settlement references, child operation IDs and unresolved exceptions. |
+| Rebate agreement / calculation | Agreement and version, eligible source lines, period, calculation inputs/result, approval, accrual/credit/AP/payment allocations, consumed entitlement and correction links. |
+| Returnable/deposit relationship | Container/item identity and movement, separate commercial charge/credit, source references and declared valuation/accounting policy; never conflate with a monetary advance. |
+| Close run / batch checkpoint | Input revisions, scope/cutoff, policy, cost sources, allocation progress, posting batches, completion/reversal state and comparison snapshot. |
+| Import batch / source mapping | Source system/company/table/record/line, original business number, source dates, content/version marker, target IDs and reconciliation status. |
+| Audit / outbox / report snapshot | Actor/reason and command; durable external delivery state; exact report scope, effective/recorded cutoffs and version. |
+
+**Constraints:** company-scoped foreign keys; immutable posted amount/quantity facts; unique idempotency key within its declared scope; exact allocation conservation; no duplicate serial ownership; validated dimension combinations; no over-return/over-credit/over-settlement; balanced vouchers in the required book/currencies; exact stock-value/GL bridge according to policy.
+
+Flexible document JSON and typed rows are not separate writable truths. Define ownership by command/entity. Reporting projections may be rebuilt from canonical records; financial posting cannot depend on an asynchronously stale projection.
+
+## 11. Commands, arithmetic and transaction processing
+
+### 11.1 Command and response contract
+
+Use typed commands for post invoice, receive/deliver/return goods, allocate invoice, receive/pay/refund, settle/unsettle, transfer/count stock, adjust/close/reverse cost, produce/consume, post asset/project/journal, close/reopen period and import approved batches. Preview is separate from commit.
+
+Distribution and commercial module commands include review/confirm delivery reconciliation and calculate/approve/post rebate results. They orchestrate the same qualified goods, credit, payment and settlement commands. A large load may use separately atomic invoice-level operations with explicit progress and retry; it is not shown as fully reconciled until every required child and difference is resolved. A rebate calculation cannot bypass source eligibility or post a second generic journal for an already recognised accrual/credit.
+
+Every posting request includes company/book, source document and revision, command schema version, idempotency key, effective date, selected configuration version and decimal inputs. Identity and permissions come from the authoritative session/local host. The server rejects stale or invalid versions with structured errors identifying the affected source line and corrective action.
+
+Amounts, quantities, prices and rates cross JSON/native boundaries as explicit decimal representations. Use separate types with declared scale, bounds and rounding. PostgreSQL uses appropriate `NUMERIC`; SQLite uses a proven exact codec such as scaled integers or canonical decimal text with exact calculations. A `DECIMAL` column declaration alone does not prevent floating coercion. No binary floating-point aggregation is acceptable for official monetary totals.
+
+Responses return operation state, committed document revision, official number, posting-batch/voucher/value-entry IDs, warnings and sync checkpoint. Retrying an identical completed request returns its recorded result. Reusing the key with a different payload is rejected. Following a timeout, query operation status before resubmitting a logically new operation.
+
+### 11.2 Atomic posting sequence
+
+1. Validate command shape, installed capability, actor and company/book scope.
+2. Load and lock authoritative document, allocations, applicable stock/party balances, period and configuration revisions in a deterministic order.
+3. Revalidate cumulative limits, stock policy, period state and current source versions.
+4. Compute deterministic quantity/value/tax/settlement effects and a balanced posting plan using exact arithmetic.
+5. Validate complete source coverage and account/dimension resolution; compare conservation and reconciliation invariants.
+6. Commit official numbering, posted state, quantities/values, allocations, subledgers, GL links, audit, idempotency result and outbox atomically.
+7. Publish the committed sync result; deliver external effects asynchronously with independent retry state.
+
+Preserve current Team posting serialisation initially. Optimise lock scope only with measured concurrency and invariant tests. Two different requests cannot both consume the same return entitlement, reservation, cost source or available credit. An interrupted close/import resumes from durable checkpoints without repeating committed effects.
+
+Cross-company actions require balanced, separately scoped postings and a coordinated operation state. Never advertise whole-operation completion if one required company leg failed. Define retry/compensation and period handling explicitly; do not hide cross-database partial completion.
+
+### 11.3 Metadata, extensions and security
+
+Use versioned, validated metadata for forms, fields, actions and workflow profiles. Team distributes authoritative versions; Solo installs local versions that work offline. Custom fields may be metadata-defined; new posting behaviour is a registered, tested domain extension. Configurable formulas use a bounded evaluator, not arbitrary server/client code execution.
+
+Enforce tenant/company/role/field/export boundaries in commands, reports and attachments. Restrict changes to control accounts, posting policies, fiscal locks and imported financial data. Record reasons for overrides and corrections. Session/device revocation invalidates further official posting; queued offline work follows the documented reconfirmation/rejection policy. Backup access, secrets and operational logs must respect the same isolation boundary.
+
+## 12. Migration, operations and performance
+
+Provide reusable source adapters with mapping profiles, preview, bulk staging, bounded validation, resumable import and exception reports. Keep customer-specific mappings outside the generic product specification. Preserve source identities, accounting dates, voucher lines, physical/original financial costs, individual adjustments, allocation links, open items, settlements, pending goods/credit/refund work and remaining cost layers/age.
+
+Opening-only import loads approved balances and operational continuity detail. Full-history import loads historical facts and continuation links. Do not generate opening stock/GL again for history already counted. Do not silently run new posting logic over imported old documents; store the original outcome and qualify subsequent operations against it. Explicitly label missing legacy cost/lineage detail and provide an approved continuation basis rather than fabricating history.
+
+Validate at bulk boundaries and on changed dependencies; avoid full-history replay or remote validation per row. Reconcile source counts and totals by entity/period/account/currency/item/scope, plus tax, AR/AP, settlements, stock and cost layers. Disable external communications and collection/dispatch side effects during historical loading.
+
+Backups include database state, metadata/profile versions, attachments and required identity mappings. Restore into an isolated environment, verify financial/control totals and pending-operation identity, and prevent accidental re-delivery of old external effects. Upgrades use versioned schema/data migrations and a proven recovery path. Solo recovery remains a normal local operation.
+
+Measure interactive save/post/report latency, concurrent posting, bulk import throughput, close duration, memory and restore time on declared hardware and representative books. Establish numeric budgets from measurements before performance acceptance; do not invent throughput from an in-memory unit suite. Index by company, date, source/line, allocation and valuation scope; use validated report snapshots for large books without losing transaction drill-down.
+
+## 13. Acceptance and proof of compatibility
+
+### 13.1 Source qualification process
+
+Start with the [AX posting settings and usage extraction](AX2012_DATA_COLLECTION.md). It supplies current configuration and dated activity to choose the common modes; retain private results separately and follow with the focused fixtures below.
+
+For each active source family/configuration, obtain an **AX fixture pack** containing:
+
+- Application/export identity and relevant customisation/configuration state.
+- Company/ledger/currency/period settings; item model and financial dimensions; customer/vendor/inventory/asset/project/bank/tax posting profiles; account-selection and summarisation settings.
+- Source documents/lines and event sequence, including partials, dates, returns and charges.
+- Actual vouchers and GL lines, tax, party entries/settlements, inventory transactions/postings/settlements, and applicable production/asset/project records.
+- Independent expected comparisons, explained exceptions and an accepted mapping to Atlas facts.
+
+Compare at event and period cutoffs, by source category/posting type/account/full dimension/currency/book. Compare debit and credit distributions, not just net balances. Reconcile quantity/cost, tax and subledgers in addition to GL. Keep actual source output, independent expectation and Atlas execution result separate. Fixtures may use synthetic business identities; do not publish customer ledgers in public repositories.
+
+The coverage register moves through **inventoried → rule traced/configuration captured → fixture approved → implemented → executed → accepted**. It currently records static inventory/reference evidence only. Country-specific and specialist paths are explicitly deferred by sections 1.3 and 5.3, omitted from the common posting register and are not release gates now. Unused optional paths remain inactive. No missing reference or enum value becomes an automatic “no GL” result for an enabled posting.
+
+### 13.2 Acceptance catalogue
+
+| Case | Required result |
+| --- | --- |
+| A01 | The register records retained, optional and deferred/reference dispositions. Each feature selected for the candidate has an Atlas implementation/adapter and qualification evidence; unselected inventory rows do not become release gates. |
+| A02 | The common posting register identifies selected common/optional paths; sections 1.3 and 5.3 identify deferred/history-only boundaries. Every **enabled common** source/event has a qualified handler; the full 47/224 inventory is not an implementation gate. |
+| A03 | For each enabled source/configuration, Atlas matches approved AX account/dimension/date/currency/posting-type and subledger fixtures. |
+| A04 | Same-day direct versus staged sale/purchase yields the correct policy outcome without duplicate stock, tax, party or payment effects. |
+| A05 | Repeated items, partial fulfilment, many-receipt invoices and cross-period billing clear only allocated original interim amounts. |
+| A06 | Goods before invoice and permitted invoice before goods retain correct progress, quantity and accrual/exception reporting. |
+| A07 | Positive/negative mixed order and zero-net exchange retain gross operations, independent costs and a single commercial effect. |
+| A08 | Goods-first/credit-first/combined returns, price-only credit, paid-invoice refund and pre-invoice advance refund behave independently. |
+| A09 | Concurrent return, credit and settlement requests cannot exceed separate limits, including different idempotency keys. |
+| A10 | Damaged/quarantined returns, different warehouses, UOM, batches/serials and unreferenced-return permissions preserve truthful stock and provenance. |
+| A11 | Physical/original financial/adjustment costs remain distinct; 100-at-10/40-at-12 partial recognition gives 1,080 without double counting. |
+| A12 | Late cost after partial sale or all stock sold reaches the right inventory/expense destinations under each qualified method. |
+| A13 | The section 7 fixture yields stock 12/value 136/COGS 104/profit 56; second new charge yields 146/114; replays add zero. |
+| A14 | Close entries have zero quantity, blank movement unit cost, exact source/value/GL allocations and atomic batch visibility. |
+| A15 | Before/after, prior-close, as-of, latest-attributed and previously issued report views remain distinguishable and reproducible. |
+| A16 | Close reversal/restart with subsequent issues, returns, invoices and period locks preserves history and adds no duplicate effects. |
+| A17 | Count 100→98 at cost 10 posts −2/−20 and a 20 shortage; concurrent movements and unaffected layers are preserved. |
+| A18 | Write-down/limited reversal, subsequent sale/disposal and allowance release do not expense the same loss twice. |
+| A19 | Transfers/transit, interunit balances, ownership and intercompany effects reconcile without fictitious purchases or losses. |
+| A20 | FIFO/moving-average and additional enabled model fixtures pass independently, including negative stock/backdating, variance and rounding policies. |
+| A21 | If the common manufacturing module is enabled, material, labour, overhead, partial/SFG/FG outputs, ordinary scrap, WIP and final variances reconcile. Specialist process/lean variants remain deferred. |
+| A22 | Same-source/WIP warehouse reservations remain owned by the correct work order; another work order cannot consume them improperly. |
+| A23 | Outward/inward subcontracting preserves custody/ownership, raw-material consumption/returns, service charges and output costs. |
+| A24 | Asset acquisition, depreciation, adjustment and disposal reconcile by book; purchasing cannot duplicate asset capitalisation. |
+| A25 | Enabled basic project time, actual cost, billing and non-GL operational records follow the configured policy. Advanced WIP/accrued-profit/retention paths are outside the current gate. |
+| A26 | Free-text credits and any explicitly enabled standard rebate/commission path preserve their source and GL. Qualify Priority rebate/AP, return/deposit and route-collection modes when selected; specialised loan/facility programmes remain separate candidates. |
+| A27 | Settlement/undo, cash discounts, overpayment, write-off, tax and FX agree with historical AR/AP at every cutoff. |
+| A28 | Bank matching, payment fees, ordinary cheques and enabled POS shifts never duplicate cash or existing sales. Specialist negotiable-instrument lifecycles are deferred. |
+| A29 | Generic tax and enabled configurable withholding fixtures pass for codes, recoverability, recognition, adjustments and settlement. Country-specific fixtures/certification are not required in this scope. |
+| A30 | Deferrals, period close, opening transfer and activated ordinary budget/group-reporting features have distinct ledger ownership. Public-sector and advanced consolidation/elimination paths are deferred. |
+| A31 | GL/stock/party/tax/asset/project reports reconcile; consolidated GL lines retain exact source allocation drill-down. |
+| A32 | Posting-profile changes affect new applicable postings; old snapshots/reversals retain the intended original policy. |
+| A33 | Stale preview/revision, missing account, invalid decimal or unknown event fails before financial effects are committed. |
+| A34 | Retry, timeout, process failure and different-key concurrency preserve numbering and atomic stock/GL/subledger effects. |
+| A35 | Tenant/company/role/field/export restrictions and session revocation apply to commands, reports and attachments. |
+| A36 | Migration preserves history and pending work; import retry and history/opening combination produce no duplicates. |
+| A37 | Backup/restore and upgrades preserve all IDs, cost/GL links, settlements, queued operations and report checkpoints. |
+| A38 | Team candidate passes integrated backend, multi-user/device and selected native-platform checks; no local authority fallback. |
+| A39 | Supported Solo operations and accountant export run offline; representative non-finance owners complete ordinary journeys without finance assistance. |
+| A40 | Performance and bulk processing meet measured, agreed workload budgets; failed large jobs resume with accurate progress. |
+| A41 | Delivery reconciliation retains gross goods/return/credit/tender/clearing effects, source-line links and retry-safe child progress; unresolved differences block completion without fabricated settlement. |
+| A42 | Selected rebate modes preserve eligible sales, exclusions, agreement version, accrual/credit/payable/payment links and correction history; retries and changes cannot double-consume entitlement. |
+| A43 | Two independent synthetic company profiles with different identities/accounts and a fresh book use the same build and domain commands; no customer-specific branch, label, seeded account or fixed migration date is required. |
+
+Retain and link existing ACC-01–ACC-09, N1–N5 and C01–C10 fixtures rather than creating contradictory completion claims. This catalogue extends them across the wider ERP and AX coverage. No cases above are marked executed by this document.
+
+## 14. Delivery within the existing two milestones
+
+| Milestone | Work inside the milestone | Exit evidence |
+| --- | --- | --- |
+| **M3 — Team Release Candidate** | Refresh current app/backend baseline; map this specification to existing capabilities; capture AX profiles/fixtures; implement missing approved Team workflows and accounting/stock contracts; qualify enabled modules and source paths; integrate UI/reports/migration. | Candidate-specific traceability from requirement to code/fixture/result, no unresolved blocking financial differences, backend integration and selected native/device evidence. |
+| **M4 — Team 1.0** | Pilot-driven corrections, multi-user real business/accountant reconciliation, upgrade/restore/deployment/support readiness and final release pairing. | Accepted pilot/period-end evidence, operational readiness and signed release checklist for the declared product scope. |
+
+The broad common-business functional target is retained, with country/specialist exclusions now explicit. Grouping work into two milestones does not imply it is small, already present or deliverable by an invented date. Baseline, modules, posting families and P0–P7 are internal work packages, not new milestones. Declare the optional modules selected for each candidate and qualify their common posting paths. Do not expand the backlog automatically from unused AX enum members or describe a common-business release as complete AX parity.
+
+Use the ordered work groups and candidate scope record in [the Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md). M3 implementation must address the included common core and selected distribution/commercial workflows; optional modules are declared and qualified, and unsupported paths remain visible. A feature list is never completion evidence.
+
+Run relevant local tests with each behavioural change. Use one planned coordinated manual GitHub validation round per candidate milestone; additional runs only for failures, changed candidates or checks unavailable locally. Avoid duplicate unit suites and unchanged native matrices. No new automatic CI is needed for writing this specification. Dedicated Solo UX/release work stays deferred while preserving existing offline functionality and shared correctness fixes.
+
+## 15. Decisions and missing evidence to resolve during implementation
+
+The specification is actionable without pretending that company configuration is known. Resolve these against a concrete posting/profile proposal and fixture pack, not by guessing account numbers:
+
+1. **Common AX qualification profiles:** Which company/model configurations and optional common modules represent the first Team deployment, including physical inventory/revenue/generic tax options, dimensions and voucher summarisation? Use the first deployment as one privately controlled reference configuration; country-specific and unrelated specialist implementations remain deferred.
+2. **Account and configuration export:** Supply the relevant AX setup and actual event/voucher fixtures. Dedicated XPO exports are the source-code baseline; the truncated archive is supplemental.
+3. **Method-specific valuation:** Preserve existing methods and approve exact rules for provisional/negative stock, late costs, standard-cost variance and moving-average differences before activating each new path.
+4. **Document policy:** Select mixed signed invoice versus linked invoice/credit representation and generic numbering/tax defaults, without forcing a second order. Country-specific fiscal/tax adapters are deferred.
+5. **Optional common modules:** Select assets, manufacturing, subcontracting, POS, basic projects and other ordinary business modules needed for the candidate. Keep external payroll journal import distinct from implementing payroll; do not activate deferred country/specialist sources implicitly.
+6. **Migration evidence:** Choose opening/history continuity scope, source availability and reconciliation thresholds. Explain missing legacy detail without manufacturing it.
+7. **Measured release budgets:** Set performance, backup/restore and recovery objectives from representative workloads and supported target devices.
+
+These are qualification inputs, not evidence that the underlying requirements are optional. The companion decision/evidence file states which conclusions were observed in source and which are Atlas design requirements.
+
+## 16. Reference links
+
+- [ERPNext v16.64.2 release](https://github.com/frappe/erpnext/releases/tag/v16.64.2).
+- [Pinned ERPNext source](https://github.com/frappe/erpnext/tree/0ff50b0e620615441e7af81eafc6be14661f6bbf).
+- [Official ERPNext version 16 overview](https://frappe.io/erpnext/version-16).
+- [Current architecture](../evolution/BTL_Rust_ERP_Architecture_v0_1.md).
+- [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md).
+- Pinned ERPNext source paths and standard AX object references are in the companion evidence file and CSV registers. Private extension symbols and customer deployment evidence are maintained separately.

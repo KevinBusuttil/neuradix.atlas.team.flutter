@@ -5,15 +5,21 @@ Follow [the Team delivery plan](TEAM_FIRST_DELIVERY_PLAN.md). The scope/evidence
 below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
-Status: frozen 23 October 2026. Changes to this scope need a written
-decision from Kevin. A capability is **in scope** only if it has passed end
-to end against the real backend. Everything else is **not advertised**:
-it is hidden, or it is labelled as not available in Team.
+**Target revised 31 December 2026:** the product owner's requested
+[specification v1.1](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
+supersede the old feature-scope freeze. The 23 October tables below are a dated
+implementation/evidence baseline, not the current target or new execution proof.
+A feature is advertised only after end-to-end verification for the current
+client/backend candidate; until then it remains unavailable or clearly labelled.
+The target includes common trading/stock/finance, distribution reconciliation,
+returns/deposits and selected rebate modes. Optional common modules are declared;
+country implementations and unrelated specialist paths remain deferred.
 
 Solo is not affected by anything here. It stays local-first and complete on
 its own.
 
-## 1. In scope (verified)
+## 1. Historical implementation baseline (reverify current candidate)
 
 | Capability | Evidence |
 |---|---|
@@ -33,7 +39,7 @@ its own.
 | App and server compatibility: a versioned protocol contract; an app will not sync with a server that lacks what it needs, and a server can refuse outdated apps with an update message | Backend `contract/team_protocol.json`, `tests/protocol.rs`. Hub `test/team_protocol_test.dart`, hub E2E `team_protocol_e2e_test.dart`. See `TEAM_PROTOCOL_CONTRACT.md` |
 | Client/backend release pairing, with shared-fixture and protocol drift checks | `tool/team_backend.pin`; the new app retains Team E2E in the explicit `full-acceptance.yml` workflow. Run it for affected authority/protocol/storage work and release candidates under `docs/CI_POLICY.md`; normal unit CI is not backend acceptance |
 
-## 2. Not in Team 1.0 (not advertised until verified end to end)
+## 2. Historical gaps and separately gated claims
 
 | Capability | Why not | What the product does now |
 |---|---|---|
@@ -48,6 +54,11 @@ its own.
 | Customer and accountant portals | Backend-tested only. No hub end-to-end run, no security review of the public token routes beyond the tests | Not advertised. Enable per customer only with a recorded check |
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
+
+The common capabilities required by specification v1.1 are implementation gaps to
+resolve inside M3/M4, even when listed above. Deferred country/specialist scope
+stays deferred. Keep the updated candidate status in the Team baseline record,
+with exact execution evidence; do not infer availability from this dated table.
 
 ## 3. Release blockers for Team 1.0
 
@@ -70,9 +81,16 @@ its own.
 
 ## 4. Pilot plan (M4.6)
 
-**Participant.** One real business, with at least an owner or accountant,
+**Participant.** The first live deployment of the commercial Atlas Team build, with at least an owner or accountant,
 one sales or purchasing user, and one stock or till user. At least two
 devices are active at the same time, and stock is in scope.
+
+Keep the customer's identity, mappings, source data, posting configuration,
+cutover dates and acceptance privately controlled. Product code, labels and
+synthetic fixtures use domain names. Prove two independent synthetic profiles
+and a fresh book before relying on one live customer as product qualification.
+Only qualified scope is enabled at the site; a pending country-specific
+capability is neither implemented nor certified by this pilot.
 
 **Duration.** Four weeks of live use, including one month-end.
 
@@ -107,6 +125,15 @@ with date, users, devices and outcome.
 | P8 | Monitoring | A forced backend stop and a stale backup each raise an alert |
 | P9 | Journals, expenses and deposits | An accountant posts a journal, a purchasing user an expense, a sales user takes a deposit that is later applied to an invoice. Every device shows the same ledger, and a second application beyond the deposit is refused |
 | P10 | Period close | The accountant locks the month on one device. A device that was offline then tries to post into it and is refused. Reopening needs the owner or an admin, and the audit log shows who did what |
+
+**Additional profile scenarios.** For enabled distribution/commercial modes,
+record J12/A41 delivery reconciliation (undelivered/returned goods, returnables,
+driver tenders, clearing, credits and exceptions), J13/A42 rebates
+(eligibility/exclusions, accrual/credit/selected payable route and settlement),
+and A13–A16 cost close with stock/GL before/after reconciliation. Include partial,
+retry and correction paths, source-linked contribution reporting and migration
+of pending work. These extend the existing pilot within M4; they are not new
+milestones or a requirement to activate every optional module.
 
 **Evidence.** A dated pilot log, kept by the pilot owner, with:
 - screenshots or exports for P1 to P10;

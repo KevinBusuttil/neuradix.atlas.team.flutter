@@ -22,11 +22,22 @@ posting. See the [backend](https://github.com/KevinBusuttil/neuradix-atlas-team-
 and the pinned protocol in `tool/team_backend.pin`; no server deployment is
 performed by this repository consolidation.
 
+## Product requirements and delivery
+
+The [functional and technical specification](docs/specification/README.md)
+defines the retained ERPNext 16 business features, common AX-compatible posting
+scope and detailed stock/cost history. [Business priorities](docs/specification/BUSINESS_WORKFLOW_PRIORITIES.csv)
+and the [Team delivery plan](docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
+keep execution within M3 Team RC and M4 Team 1.0. Country implementations and
+specialist AX paths are deferred. These are target requirements, not completed
+feature claims. Code, labels and fixtures use generic business names; the first
+live customer uses the commercial Team build with separate deployment configuration.
+
 ## Current implementation and plan
 
 Start with the [architecture and implementation guide](docs/evolution/README.md).
-The [architecture revision 0.9](docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
-and [plan revision 1.7](docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
+The [architecture revision 0.10](docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
+and [plan revision 1.8](docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
 record the edition split and the continuing M0/P0–P7 programme.
 [Consolidation status](docs/evolution/CONSOLIDATION_STATUS.md) distinguishes actual
 merged code and validation from future work.

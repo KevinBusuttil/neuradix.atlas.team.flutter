@@ -8,19 +8,23 @@
 **Applies to:** `neuradix.atlas.team.flutter`, `neuradix.atlas.solo.flutter` and Atlas Team backend; legacy Core/Hub are source references\
 **Primary audience:** product owner, Claude Code, ChatGPT/Codex, maintainers and reviewers
 
-**Architecture-evolution companion, updated 31 December 2026:** [architecture revision 0.9](evolution/BTL_Rust_ERP_Architecture_v0_1.md) and the [P0–P7 evolution plan](evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) govern the newly requested internal evolution of Atlas. For that work, begin with [Phase 0](evolution/CLAUDE_CODE_PHASE_0.md). These documents preserve Solo's standalone/offline product boundary and existing functionality. They do not replace the M1–M4 commercial release gates or imply that pending device/pilot acceptance is complete. Earlier roadmap implementation details are a baseline; the new architecture defines the evolution target.
+**Architecture-evolution companion, updated 31 December 2026:** [architecture revision 0.10](evolution/BTL_Rust_ERP_Architecture_v0_1.md) and the [P0–P7 evolution plan](evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) govern the newly requested internal evolution of Atlas. For that work, begin with [Phase 0](evolution/CLAUDE_CODE_PHASE_0.md). These documents preserve Solo's standalone/offline product boundary and existing functionality. They do not replace the M1–M4 commercial release gates or imply that pending device/pilot acceptance is complete. Earlier roadmap implementation details are a baseline; the new architecture defines the evolution target.
 
 > This document is the execution roadmap for taking Atlas from its current state to a commercially ready **Atlas Team first**, with **Atlas Solo delivery deferred for the time being**.
 >
-> `docs/ROADMAP_V2_SOLO_TEAM.md` records the existing strategic Solo/Team baseline. Its older eight-phase sequencing is superseded by this document for commercial implementation priority and release gating. For the architecture-evolution programme, revision 0.9 defines the target architecture and the P0–P7 plan defines its implementation sequence; the M1–M4 release gates remain in force.
+> `docs/ROADMAP_V2_SOLO_TEAM.md` records the existing strategic Solo/Team baseline. Its older eight-phase sequencing is superseded by this document for commercial implementation priority and release gating. For the architecture-evolution programme, revision 0.10 defines the target architecture and the P0–P7 plan defines its implementation sequence; the M1–M4 release gates remain in force.
 
 ---
+
+> **Current functional scope — 31 December 2026:** [specification v1.1](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common AX posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
+>
+> Keep product code, schemas, flags, tests and labels customer-neutral. The first live customer uses the commercial Team build with separately controlled configuration, source mappings and deployment acceptance. M3/M4 are product milestones, not an instruction to cut over a customer. Team holds canonical shared product documents and Solo carries identical copies. CI stays manual under [the existing policy](CI_POLICY.md).
 
 ## 1. Goal
 
 Reach commercial readiness with the **fewest credible milestones** while avoiding further breadth-first feature expansion.
 
-There are four milestones; their existing IDs are retained. The active order is:
+There are **two active milestones**. Historical Solo IDs are retained as deferred; the execution order is:
 
 1. **M3 — Atlas Team Multi-user Authority / Team RC**
 2. **M4 — Atlas Team Commercial Release / Team 1.0**
@@ -1010,7 +1014,9 @@ and container-only.
 
 Run a two-user/two-device acceptance scenario with forced concurrency and intermittent connectivity. M1/M2 Solo completion is not a prerequisite. Qualify the applicable shared client usability, accessibility, installation, recovery and support checks in the Team app. Historical automated checkmarks below require current app/backend evidence; they do not establish native or human acceptance.
 
-M3 is complete only when:
+M3 is complete only when the current specification's included core and selected priority workflows have candidate-specific evidence in the Team baseline record, plus the retained gates below. Static inventories and historical checkmarks do not satisfy newly specified behaviour.
+
+Retained authority gates:
 
 - [x] Owner can create a Team company. *(hub E2E)*
 - [x] Owner can invite, role and revoke users. *(backend `tests/api.rs`, `tests/tenant_isolation.rs`)*
@@ -1027,6 +1033,10 @@ M3 is complete only when:
 - [x] Backup/restore drill succeeds. *(CI job plus a local report; the production-backup drill is still due)*
 - [x] Tenant-isolation/security tests have no unresolved critical finding. *(all 25 company routes attacked)*
 - [ ] Two-user/two-device acceptance with forced concurrency and intermittent connectivity, run by real users on real devices. *(automated equivalent passes; the human run is still to do)*
+
+- [ ] Specification v1.1 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
+- [ ] Stock before/after closing, mixed returns, delivery/collection and selected rebate cases pass with exact source/GL links.
+- [ ] Independent synthetic companies with different identities/mappings use the same build; optional/deferred scope is explicit.
 
 **Milestone output:** `Atlas Team Release Candidate`.
 
@@ -1189,6 +1199,9 @@ M4 follows Team RC, not Solo GA. Its production, native package, migration, supp
 - [ ] Transactional email/integration scope is documented and supportable.
 - [ ] Payment-provider accounting is reconciled if payment links are marketed.
 - [ ] No known critical data-loss/posting/recovery defect remains.
+
+- [ ] The declared commercial profile passes delivery/collection, returns/deposit, rebate and contribution/stock reconciliation where enabled, as well as ordinary financial close.
+- [ ] Product release acceptance and the first customer's data/cutover acceptance are separately recorded; no customer-specific product fork is required.
 
 **Milestone output:** `Atlas Team 1.0 — commercially ready`.
 

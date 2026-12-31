@@ -6,9 +6,10 @@ Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
+| [Product specification](../specification/README.md) | Version 1.1: functional/technical requirements, business priorities and source/acceptance registers |
 | [Team delivery priority](../team/TEAM_FIRST_DELIVERY_PLAN.md) | Active Team RC/GA order, deferred Solo work and next bounded increment |
-| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Revision 0.9: integrated applications, edition responsibilities, Solo's non-finance audience and the wider financial/Rust target |
-| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.7: M0 consolidation, P0–P7 sequence and owner/accountant acceptance |
+| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Revision 0.10: integrated applications, edition responsibilities, Solo's non-finance audience and the wider financial/Rust target |
+| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.8: M0 consolidation, P0–P7 sequence and owner/accountant acceptance |
 | [Consolidation status](CONSOLIDATION_STATUS.md) | Imported revisions, implemented code, executed checks and remaining work |
 | [Accounting baseline](ACCOUNTING_BASELINE_CASES.md) | Preserved ACC-01–ACC-09, original costs, counts, write-downs and reconciliation |
 | [Phase 0 execution prompt](CLAUDE_CODE_PHASE_0.md) | Next bounded baseline task; includes owner usability and accountant handover |
@@ -17,8 +18,8 @@ Team have distinct interfaces and installation identities.
 
 | Repository | Responsibility |
 | --- | --- |
-| [Solo](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter) | Complete local/offline owner app; canonical shared architecture and plan |
-| [Team](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter) | Complete collaborative app with business/finance interfaces; identical versioned shared plan |
+| [Solo](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter) | Complete local/offline owner app; identical shared specification, architecture and plan |
+| [Team](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter) | Complete collaborative app with business/finance interfaces; canonical shared specification, architecture and plan |
 | [Team backend](https://github.com/KevinBusuttil/neuradix-atlas-team-backend) | Existing Rust/PostgreSQL Team authority and sync service; future shared Rust work |
 | Legacy [Core](https://github.com/KevinBusuttil/mercantis.core.flutter) / [Hub](https://github.com/KevinBusuttil/mercantis.hub.flutter) | Historical sources and compatibility reference; new product work belongs in the edition repositories |
 
@@ -29,7 +30,7 @@ framework and no additional shared Flutter repository to maintain.
 
 Shared logic is intentionally duplicated in the two edition repositories. Make
 paired changes, link companion commits and compare the shared-source allowlist
-with `python3 tool/check_shared_sources.py /path/to/companion`. Keep this plan
+with `python3 tool/check_shared_sources.py /path/to/companion`. Keep the specification, plan
 and architecture identical in both; do not silently fork accounting rules.
 
 ## Product acceptance

@@ -1,0 +1,23 @@
+# Atlas product specification
+
+**Version 1.1 · 31 December 2026.** Requirements and source evidence, not a declaration of implemented or accepted features.
+
+| Document | Purpose |
+| --- | --- |
+| [Functional and technical specification](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) | User journeys, edition interfaces, common business scope, AX-compatible GL, stock/cost history, technical contracts and acceptance |
+| [Business workflow priorities](BUSINESS_WORKFLOW_PRIORITIES.csv) | Eleven generic priority groups, with requirement and qualification references |
+| [ERPNext 16 retention register](ERPNext16_Feature_Retention_Register.csv) | 281 non-child DocTypes and 194 reports from pinned v16.64.2; retained, optional and deferred scope |
+| [Common AX posting register](AX2012_Common_Posting_Coverage_Register.csv) | 207 selected common/optional/priority roles; reference candidates, not a demand to implement every AX enum |
+| [Extension capabilities](EXTENSION_CAPABILITY_REGISTER.csv) | Reusable distribution, commercial and adoption capabilities; private source names omitted |
+| [AX settings and usage extraction](AX2012_DATA_COLLECTION.md) | Read-only SQL and instructions to qualify actual posting profiles/types during M3 |
+| [Source baseline and decisions](SOURCE_BASELINE_AND_DECISIONS.md) | What was inspected, what was inferred and which configuration/voucher evidence is still missing |
+
+The [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md) controls implementation order: **M3 Team RC → M4 Team 1.0**. Dedicated Solo delivery waits; its non-finance-owner and local/offline contracts remain. Architecture revision 0.10 and evolution plan 1.8 retain the existing financial, history and recovery requirements.
+
+Team is the canonical publication location; Solo carries identical specification, architecture and plan copies. The backend links this specification and maintains a focused implementation mapping. Update shared documents together rather than creating edition-specific accounting rules.
+
+Use domain names in code, API routes, schemas, flags, tests, UI and GitHub labels. Real customer identity, posting setup, source mappings, data and live-deployment evidence belong in separately controlled configuration and deployment records. The first live customer uses the same commercial Atlas Team build. Country implementations and specialist AX paths remain deferred.
+
+The common core and selected priority workflows require explicit implementation and acceptance. Optional-module selection is recorded in M3; full ERPNext retention and AX source inventories are not automatic release gates. Preserve existing working capabilities and history. Static source inspection cannot establish numerical parity with a configured AX installation.
+
+Follow [minimal CI policy](../CI_POLICY.md): local checks while working, one planned coordinated manual hosted round at each milestone candidate, extra runs only when justified. Documentation publication requires no hosted CI and does not change application behaviour.
