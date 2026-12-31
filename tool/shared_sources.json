@@ -1,6 +1,7 @@
 {
   "paths": [
     "lib",
+    "assets/fonts",
     "test",
     "integration_test",
     "pubspec.yaml",

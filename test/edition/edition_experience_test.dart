@@ -9,7 +9,7 @@ import 'package:neuradix_atlas_app/screens/accountant_export_screen.dart';
 import 'package:neuradix_atlas_app/screens/onboarding_screen.dart';
 import 'package:neuradix_atlas_app/settings/hub_settings.dart';
 import 'package:neuradix_atlas_app/workspaces/hub_workspaces.dart';
-import '../support/hub_app_harness.dart';
+import '../support/team_ui_harness.dart';
 
 void main() {
   final owner = const HubSettings().applyingPreset(BusinessPreset.services);
@@ -80,17 +80,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Team renders the production overview and finance tab',
+  testWidgets('Team renders the production overview and finance navigation',
       (tester) async {
-    await pumpHub(tester, settings: accountant, edition: AtlasEdition.team);
+    await pumpTeamUi(tester);
     expect(find.text('Business overview'), findsWidgets);
-    await tester.scrollUntilVisible(find.text('General ledger'), 400,
-        scrollable: find.byType(Scrollable).first);
-    expect(find.text('General ledger'), findsWidgets);
-    expect(
-        find.descendant(
-            of: find.byType(NavigationBar), matching: find.text('Finance')),
-        findsOneWidget);
+    expect(find.text('Open ledger'), findsOneWidget);
+    expect(find.text('Money & finance'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

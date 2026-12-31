@@ -38,19 +38,22 @@ class AppNavigationRegistry {
     String brandLabel = 'Mercantis',
     String brandMark = 'M',
     String? notificationsLocation,
+    Widget Function(BuildContext, GoRouterState, Widget)? shellBuilder,
+    Widget Function(BuildContext, WorkspaceDescriptor)? workspaceBuilder,
   }) {
     final initial = initialLocation ?? _initialLocation();
     return GoRouter(
       initialLocation: initial,
       routes: [
         ShellRoute(
-          builder: (context, state, child) => AdaptiveShell(
-            location: state.matchedLocation,
-            brandLabel: brandLabel,
-            brandMark: brandMark,
-            notificationsLocation: notificationsLocation,
-            child: child,
-          ),
+          builder: shellBuilder ??
+              (context, state, child) => AdaptiveShell(
+                    location: state.matchedLocation,
+                    brandLabel: brandLabel,
+                    brandMark: brandMark,
+                    notificationsLocation: notificationsLocation,
+                    child: child,
+                  ),
           routes: [
             GoRoute(
               path: '/',
@@ -65,7 +68,8 @@ class AppNavigationRegistry {
                   if (w == null) {
                     return _NotFound(message: 'Workspace "$id" not found');
                   }
-                  return WorkspaceView(descriptor: w);
+                  return workspaceBuilder?.call(context, w) ??
+                      WorkspaceView(descriptor: w);
                 });
               },
               routes: [
@@ -141,8 +145,7 @@ class _NotFound extends StatelessWidget {
   const _NotFound({required this.message});
   final String message;
   @override
-  Widget build(BuildContext context) =>
-      Center(child: Text(message));
+  Widget build(BuildContext context) => Center(child: Text(message));
 }
 
 extension WorkspacePath on WorkspaceDescriptor {

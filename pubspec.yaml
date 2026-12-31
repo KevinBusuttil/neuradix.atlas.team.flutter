@@ -41,3 +41,10 @@ dev_dependencies:
   test: ^1.25.0
 flutter:
   uses-material-design: true
+  fonts:
+    - family: DM Sans
+      fonts:
+        - asset: assets/fonts/DMSans_400Regular.ttf
+          weight: 400
+        - asset: assets/fonts/DMSans_700Bold.ttf
+          weight: 700

@@ -114,6 +114,12 @@ business language. Record local visual, theme, keyboard and compact-task checks
 alongside existing screen acceptance. This is the visual implementation direction,
 not an additional milestone, new financial rule or hosted CI programme.
 
+**31 December 2026 implementation checkpoint:** the Team dashboard and responsive
+navigation now use the new visual system in Flutter. The
+[Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md)
+records the implemented subset, local checks and remaining screen/release gates.
+This is work inside M3; it does not complete SCR-C02, M3 or the live pilot.
+
 ### One candidate scope and evidence record
 
 Use `docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md` as the existing baseline

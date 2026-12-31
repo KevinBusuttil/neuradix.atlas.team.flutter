@@ -9,6 +9,8 @@ import 'field_service/maintenance_contract_service.dart';
 import 'modules/selling/recurring_invoice_service.dart';
 import 'printing/hub_print_formats.dart';
 import 'navigation/hub_navigation.dart';
+import 'navigation/atlas_router.dart';
+import 'experience/team/team_theme.dart';
 import 'deliveries/delivery_route_service.dart';
 import 'ledger/ledger_derivation_service.dart';
 import 'manufacturing/manufacturing_service.dart';
@@ -30,15 +32,23 @@ class AtlasApp extends ConsumerWidget {
     final bootAsync = ref.watch(_bootProvider);
     return bootAsync.when(
       loading: () => MaterialApp(
-        theme: MercantisTheme.light(),
-        darkTheme: MercantisTheme.dark(),
+        theme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+            ? TeamTheme.light()
+            : MercantisTheme.light(),
+        darkTheme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+            ? TeamTheme.dark()
+            : MercantisTheme.dark(),
         themeMode: ref.watch(themeModeProvider),
         debugShowCheckedModeBanner: false,
         home: const _HubSplashScreen(),
       ),
       error: (e, s) => MaterialApp(
-        theme: MercantisTheme.light(),
-        darkTheme: MercantisTheme.dark(),
+        theme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+            ? TeamTheme.light()
+            : MercantisTheme.light(),
+        darkTheme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+            ? TeamTheme.dark()
+            : MercantisTheme.dark(),
         themeMode: ref.watch(themeModeProvider),
         debugShowCheckedModeBanner: false,
         home: StartupErrorScreen(error: e, stack: s),
@@ -62,15 +72,23 @@ class _OnboardingGate extends ConsumerWidget {
         edition == AtlasEdition.team && ref.watch(teamSessionProvider) == null;
     return hasCompany.when(
       loading: () => MaterialApp(
-        theme: MercantisTheme.light(),
-        darkTheme: MercantisTheme.dark(),
+        theme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+            ? TeamTheme.light()
+            : MercantisTheme.light(),
+        darkTheme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+            ? TeamTheme.dark()
+            : MercantisTheme.dark(),
         themeMode: ref.watch(themeModeProvider),
         debugShowCheckedModeBanner: false,
         home: const _HubSplashScreen(),
       ),
       error: (e, s) => MaterialApp(
-        theme: MercantisTheme.light(),
-        darkTheme: MercantisTheme.dark(),
+        theme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+            ? TeamTheme.light()
+            : MercantisTheme.light(),
+        darkTheme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+            ? TeamTheme.dark()
+            : MercantisTheme.dark(),
         themeMode: ref.watch(themeModeProvider),
         debugShowCheckedModeBanner: false,
         home: StartupErrorScreen(error: e, stack: s),
@@ -80,16 +98,26 @@ class _OnboardingGate extends ConsumerWidget {
               child: needsConnection
                   ? MaterialApp(
                       title: edition.title,
-                      theme: MercantisTheme.light(),
-                      darkTheme: MercantisTheme.dark(),
+                      theme:
+                          ref.watch(atlasEditionProvider) == AtlasEdition.team
+                              ? TeamTheme.light()
+                              : MercantisTheme.light(),
+                      darkTheme:
+                          ref.watch(atlasEditionProvider) == AtlasEdition.team
+                              ? TeamTheme.dark()
+                              : MercantisTheme.dark(),
                       themeMode: ref.watch(themeModeProvider),
                       debugShowCheckedModeBanner: false,
                       home: const TeamScreen(),
                     )
                   : const _HubRouterApp())
           : MaterialApp(
-              theme: MercantisTheme.light(),
-              darkTheme: MercantisTheme.dark(),
+              theme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+                  ? TeamTheme.light()
+                  : MercantisTheme.light(),
+              darkTheme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+                  ? TeamTheme.dark()
+                  : MercantisTheme.dark(),
               themeMode: ref.watch(themeModeProvider),
               debugShowCheckedModeBanner: false,
               home: OnboardingScreen(edition: edition),
@@ -114,8 +142,12 @@ class _HubRouterApp extends ConsumerWidget {
     final router = ref.watch(_hubRouterProvider);
     return MaterialApp.router(
       title: ref.watch(atlasEditionProvider).title,
-      theme: MercantisTheme.light(),
-      darkTheme: MercantisTheme.dark(),
+      theme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+          ? TeamTheme.light()
+          : MercantisTheme.light(),
+      darkTheme: ref.watch(atlasEditionProvider) == AtlasEdition.team
+          ? TeamTheme.dark()
+          : MercantisTheme.dark(),
       themeMode: ref.watch(themeModeProvider),
       routerConfig: router,
       debugShowCheckedModeBanner: false,
@@ -128,11 +160,9 @@ final _hubRouterProvider = Provider((ref) {
   // Brand the Atlas shell (rail / sidebar) to match the rest of the app, and
   // light up the shell notifications bell (badged with the operator's unread
   // count) pointing at the home workspace's notifications route.
-  return nav.buildRouter(
-    brandLabel: ref.watch(atlasEditionProvider).title,
-    brandMark: 'N',
-    notificationsLocation: '/w/home/notifications',
-  );
+  final router = buildAtlasRouter(nav, ref.watch(atlasEditionProvider));
+  ref.onDispose(router.dispose);
+  return router;
 });
 
 /// Boot: install the DocType manifest if not already installed (or re-sync its
