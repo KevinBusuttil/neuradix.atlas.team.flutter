@@ -65,3 +65,9 @@ accounts, source mappings, dates, credentials and acceptance belong in private
 deployment configuration. Qualify two synthetic company profiles and a fresh
 book. Keep specification, architecture and plan copies identical in both apps;
 Team is canonical. No production cutover is implied by a development milestone.
+
+Use `docs/specification/USER_FUNCTIONAL_SPECIFICATION.md` and its structured screen
+catalogue for role navigation, fields/actions/states, reporting and acceptance.
+Wireframes are proposed designs, not proof of implementation. Map enabled screens
+to the existing requirement/fixture/candidate evidence; keep financial and stock
+contracts authoritative. Screen work stays inside M3/M4 and adds no automatic CI.

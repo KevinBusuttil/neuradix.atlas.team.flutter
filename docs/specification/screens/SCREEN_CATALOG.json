@@ -1,0 +1,4997 @@
+{
+  "title": "Neuradix Atlas functional screens",
+  "edition": "1.0",
+  "date": "2026-12-31",
+  "baseline": "Published product specification v1.3; designs proposed, not implementation acceptance",
+  "screen_count": 82,
+  "screens": [
+    {
+      "id": "C01",
+      "title": "Sign in and choose business",
+      "module": "Workspace",
+      "requirements": [
+        "F01",
+        "F03"
+      ],
+      "roles": [
+        "All Team users"
+      ],
+      "goal": "Enter an authorised business and role workspace without exposing another organisation’s records.",
+      "fields": [
+        "*Service address [address]",
+        "*Sign-in method [choice]",
+        "*Credentials [protected]",
+        "Verification [conditional]",
+        "*Business [authorised lookup]",
+        "Workspace [role choice]"
+      ],
+      "actions": [
+        "Sign in",
+        "Verify",
+        "Choose business",
+        "Recover access",
+        "Sign out"
+      ],
+      "rules": [
+        "Only assigned businesses appear after authentication",
+        "Failed sign-in has a recoverable generic message",
+        "Switching business clears prior selections and unsaved cross-business context",
+        "Session revocation takes effect on the next protected request"
+      ],
+      "states": [
+        "Signed out",
+        "Verifying",
+        "Business selection",
+        "Active",
+        "Expired",
+        "Access denied"
+      ],
+      "acceptance": "A user with access to one business cannot find, open, search or export another business (A35/A38).",
+      "pattern": "wizard",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C02",
+        "A01"
+      ],
+      "effects": "No business or accounting entries.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "C02",
+      "title": "Team home and work queues",
+      "module": "Workspace",
+      "requirements": [
+        "F03",
+        "F23"
+      ],
+      "roles": [
+        "Operators",
+        "Manager",
+        "Finance",
+        "CFO"
+      ],
+      "goal": "See today’s work, exceptions and business position with a role-specific starting page.",
+      "fields": [
+        "*Business [read-only]",
+        "Date range [filter]",
+        "Workspace [choice]",
+        "Tasks [read-only]",
+        "Due approvals [read-only]",
+        "Cash/stock indicators [permission filtered]",
+        "Data updated [timestamp]"
+      ],
+      "actions": [
+        "Open task",
+        "Create document",
+        "Review exception",
+        "Open report",
+        "Change workspace",
+        "Refresh"
+      ],
+      "rules": [
+        "Operators see actionable work before finance totals",
+        "CFO tiles open reports with identical filters",
+        "Restricted cost or margin is not exposed through totals or tooltips",
+        "Cached figures display their age and connection state"
+      ],
+      "states": [
+        "Loading",
+        "Ready",
+        "No tasks",
+        "Partly unavailable",
+        "Offline read-only"
+      ],
+      "acceptance": "Every tile drills to the same scoped totals and an operator completes a queued task without opening GL (A31/A35).",
+      "pattern": "dashboard",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C03",
+        "C05",
+        "F01",
+        "F08"
+      ],
+      "effects": "Navigation only; task actions use the owning document command.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "C03",
+      "title": "Search, lists and saved views",
+      "module": "Workspace",
+      "requirements": [
+        "F02",
+        "F03",
+        "F23"
+      ],
+      "roles": [
+        "All authorised users"
+      ],
+      "goal": "Find records quickly and manage consistent filtered lists across all enabled modules.",
+      "fields": [
+        "Search [text/barcode]",
+        "Business [read-only]",
+        "Status/date/owner [filters]",
+        "Module fields [filters]",
+        "Columns [choice]",
+        "Saved view [name]",
+        "Selection [record set]"
+      ],
+      "actions": [
+        "Search",
+        "Filter",
+        "Sort",
+        "Save view",
+        "Open record",
+        "Create",
+        "Export",
+        "Run allowed bulk action"
+      ],
+      "rules": [
+        "Pagination and totals use the whole permitted result set",
+        "Bulk actions preview affected records and report per-record failure",
+        "Export repeats screen permissions and filters",
+        "No global delete or post is implied by selecting rows"
+      ],
+      "states": [
+        "Loading",
+        "Results",
+        "No matching records",
+        "Empty business",
+        "Failed",
+        "Partial bulk completion"
+      ],
+      "acceptance": "A filtered export equals the visible query and bulk retry does not repeat completed operations (A35/A40).",
+      "pattern": "list",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C04",
+        "C06",
+        "A02"
+      ],
+      "effects": "Read-only except explicit authorised bulk commands.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "C04",
+      "title": "Document detail and linked history",
+      "module": "Workspace",
+      "requirements": [
+        "F02",
+        "F11",
+        "F14",
+        "F25"
+      ],
+      "roles": [
+        "Document users",
+        "Finance"
+      ],
+      "goal": "Understand a document and its related goods, billing, money and cost events.",
+      "fields": [
+        "Number/type [read-only]",
+        "Business [read-only]",
+        "Document/accounting/goods dates [distinct]",
+        "Revision [read-only]",
+        "Goods progress [read-only]",
+        "Billing progress [read-only]",
+        "Money progress [read-only]",
+        "Related documents [links]",
+        "Audit [read-only]"
+      ],
+      "actions": [
+        "Open source",
+        "View line history",
+        "View stock",
+        "View accounting",
+        "Attach",
+        "Print",
+        "Request correction"
+      ],
+      "rules": [
+        "Posted fields are immutable",
+        "Repeated item lines keep separate identities",
+        "A zero or unknown source code does not hide a real event",
+        "Cost/accounting tabs require permissions",
+        "Correction shows dependent documents before proceeding"
+      ],
+      "states": [
+        "Draft",
+        "Awaiting approval",
+        "Confirmed",
+        "Part fulfilled",
+        "Completed",
+        "Reversed",
+        "Correction pending"
+      ],
+      "acceptance": "From one invoice line, navigate to exact deliveries, returns, allocations, adjustments and permitted GL entries (A05/A31).",
+      "pattern": "record",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W11",
+        "W12",
+        "F04",
+        "M02",
+        "C06"
+      ],
+      "effects": "Viewing creates no posting; corrections add linked authorised events.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "C05",
+      "title": "Approvals, alerts and work inbox",
+      "module": "Workspace",
+      "requirements": [
+        "F02",
+        "F03"
+      ],
+      "roles": [
+        "Approver",
+        "Manager",
+        "Document owner"
+      ],
+      "goal": "Resolve work requiring a decision and see why a document cannot progress.",
+      "fields": [
+        "Type [filter]",
+        "Priority [filter]",
+        "Assigned user [lookup]",
+        "Due date [date]",
+        "Document/revision [read-only]",
+        "Exception [read-only]",
+        "*Decision reason [conditional]",
+        "Delegation [permission]"
+      ],
+      "actions": [
+        "Open request",
+        "Approve",
+        "Reject",
+        "Request changes",
+        "Reassign",
+        "Acknowledge alert"
+      ],
+      "rules": [
+        "Approval is bound to the reviewed revision",
+        "Changes affecting approval invalidate it",
+        "Maker/checker and amount limits apply at action time",
+        "An alert acknowledgement is not financial approval",
+        "Rejection retains the draft and reason"
+      ],
+      "states": [
+        "Open",
+        "In review",
+        "Approved",
+        "Rejected",
+        "Returned",
+        "Superseded"
+      ],
+      "acceptance": "Changing a supplier amount after approval requires fresh approval where policy says so (A32/A33/A35).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C04",
+        "A01",
+        "A02"
+      ],
+      "effects": "Approval changes authority to proceed; posting remains an explicit owning operation.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "C06",
+      "title": "Attachments, output and operation status",
+      "module": "Workspace",
+      "requirements": [
+        "F02",
+        "F24",
+        "F26"
+      ],
+      "roles": [
+        "All permitted users"
+      ],
+      "goal": "Manage evidence and printable documents and recover safely from uncertain operations.",
+      "fields": [
+        "Attachment [file]",
+        "Description [text]",
+        "Visibility [scope]",
+        "Print template [choice]",
+        "Recipient [conditional]",
+        "Output version [read-only]",
+        "Operation/reference [read-only]",
+        "Last confirmed state [read-only]"
+      ],
+      "actions": [
+        "Upload",
+        "Preview",
+        "Print",
+        "Export",
+        "Send approved output",
+        "Check status",
+        "Retry same operation",
+        "Download diagnostics"
+      ],
+      "rules": [
+        "Sending is an explicit action with recipients visible",
+        "Reprints identify version/copy according to document policy",
+        "Uncertain timeout checks the original operation before retry",
+        "Diagnostic export excludes credentials and unrelated records",
+        "File errors do not silently discard the saved document"
+      ],
+      "states": [
+        "Queued",
+        "Working",
+        "Confirmed",
+        "Failed",
+        "Outcome unknown",
+        "Retry available"
+      ],
+      "acceptance": "A timeout followed by status check/retry produces one document and one set of effects (A34/A37).",
+      "pattern": "record",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C04",
+        "A05",
+        "A07"
+      ],
+      "effects": "Output and recovery status do not independently repost the business document.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "S01",
+      "title": "Customers and contacts",
+      "module": "Sales",
+      "requirements": [
+        "F01",
+        "F05",
+        "F06"
+      ],
+      "roles": [
+        "Sales",
+        "Finance"
+      ],
+      "goal": "Maintain customer identity, contacts, addresses, commercial terms and credit defaults.",
+      "fields": [
+        "*Customer name [text]",
+        "Account code [generated/editable before use]",
+        "Contacts/addresses [list]",
+        "Currency [default]",
+        "Price list [lookup]",
+        "Payment terms [lookup]",
+        "Credit limit [money]",
+        "Tax treatment [profile]",
+        "Account group/dimensions [finance]",
+        "Active/block [status]"
+      ],
+      "actions": [
+        "Create",
+        "Edit",
+        "Add contact/address",
+        "Review balance",
+        "Place/release hold",
+        "Open statement"
+      ],
+      "rules": [
+        "Duplicate identity is reviewed rather than silently merged",
+        "Historical documents keep their posted names/addresses/profile snapshots",
+        "Credit overrides need authority and reason",
+        "Deactivation preserves history and open obligations"
+      ],
+      "states": [
+        "Prospect",
+        "Active",
+        "On hold",
+        "Inactive"
+      ],
+      "acceptance": "An address or price-list change affects new eligible documents without rewriting an issued invoice (A32/A35).",
+      "pattern": "form",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S03",
+        "S04",
+        "S08",
+        "F03"
+      ],
+      "effects": "Master data only; credit limits do not create ledger entries.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "S02",
+      "title": "CRM pipeline and activities",
+      "module": "Sales",
+      "requirements": [
+        "F04"
+      ],
+      "roles": [
+        "Sales",
+        "Sales manager"
+      ],
+      "goal": "Manage leads, opportunities, campaigns and follow-up through quotation and conversion.",
+      "fields": [
+        "*Name/contact [text]",
+        "Stage [choice]",
+        "Owner [user]",
+        "Expected value/currency [money]",
+        "Expected date [date]",
+        "Source/campaign [lookup]",
+        "Activities [dated list]",
+        "Lost reason [conditional]"
+      ],
+      "actions": [
+        "Add lead",
+        "Schedule activity",
+        "Move stage",
+        "Create quotation",
+        "Convert party",
+        "Mark lost",
+        "Review pipeline"
+      ],
+      "rules": [
+        "Conversions retain original references and do not duplicate customers",
+        "Forecast value has no financial effect",
+        "Activity visibility follows record permissions",
+        "Lost or reopened opportunities keep their history"
+      ],
+      "states": [
+        "New",
+        "Qualified",
+        "Proposal",
+        "Won",
+        "Lost",
+        "Reopened"
+      ],
+      "acceptance": "Convert a won opportunity to one customer and a linked quotation while preserving its activity trail (F04).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S01",
+        "S03",
+        "F08"
+      ],
+      "effects": "No stock, revenue or GL from prospects and forecasts.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "S03",
+      "title": "Quotation and pricing review",
+      "module": "Sales",
+      "requirements": [
+        "F04",
+        "F05"
+      ],
+      "roles": [
+        "Sales",
+        "Approver"
+      ],
+      "goal": "Prepare a priced offer with options, delivery terms and controlled discounting.",
+      "fields": [
+        "*Customer/prospect [lookup]",
+        "*Quote date/valid until [dates]",
+        "Currency/rate [money basis]",
+        "*Items/services [lines]",
+        "Quantity/UOM [decimal]",
+        "Unit price/discount [decimal]",
+        "Tax/charges [profile]",
+        "Alternatives [optional lines]",
+        "Delivery/payment terms [choices]"
+      ],
+      "actions": [
+        "Save draft",
+        "Compare prices",
+        "Request approval",
+        "Issue quote",
+        "Revise",
+        "Convert selected lines to order"
+      ],
+      "rules": [
+        "Expired offers require deliberate revision",
+        "Discounts and minimum margin overrides require relevant permission",
+        "Alternatives are not duplicated on conversion",
+        "Quotation expiry and conversion retain revision history"
+      ],
+      "states": [
+        "Draft",
+        "Approval required",
+        "Issued",
+        "Accepted",
+        "Expired",
+        "Superseded",
+        "Lost"
+      ],
+      "acceptance": "Accepted lines convert once with agreed price and lineage; no stock moves at quotation stage (J02/A04).",
+      "pattern": "document",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S02",
+        "S04",
+        "S05",
+        "C05"
+      ],
+      "effects": "Commercial commitment only; no actual stock or ordinary GL.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "S04",
+      "title": "Sales order and mixed exchange",
+      "module": "Sales",
+      "requirements": [
+        "F05",
+        "F14"
+      ],
+      "roles": [
+        "Sales",
+        "Warehouse",
+        "Manager"
+      ],
+      "goal": "Control partial fulfilment, repeated items and positive sale/negative return lines on one order.",
+      "fields": [
+        "*Customer [lookup]",
+        "*Order/date [identity]",
+        "Currency/payment terms [defaults]",
+        "*Signed quantity/UOM [line]",
+        "*Item/service [line]",
+        "Price/discount/tax [line]",
+        "Delivery/return warehouse [conditional]",
+        "Original return source [conditional]",
+        "Delivery schedule [dates]",
+        "Goods/billing/money progress [read-only]"
+      ],
+      "actions": [
+        "Save",
+        "Confirm",
+        "Reserve",
+        "Release to warehouse",
+        "Receive return",
+        "Create invoice/credit",
+        "Cancel remainder"
+      ],
+      "rules": [
+        "Keep +10 and -2 as separate lines and physical operations",
+        "Expected returns cannot provide available stock",
+        "Cancellation only closes unperformed portions",
+        "Blanket releases, drop shipment and intercompany flows require activated policies",
+        "Mixed billing follows one configured invoice/credit representation"
+      ],
+      "states": [
+        "Draft",
+        "Confirmed",
+        "On hold",
+        "Part fulfilled",
+        "Part billed",
+        "Completed",
+        "Remainder cancelled"
+      ],
+      "acceptance": "A same-item +10/-2 order retains a delivery of 10 and return of 2 even when net value or quantity is zero (J02/J04/A07).",
+      "pattern": "mixed",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "S07",
+        "M02"
+      ],
+      "effects": "Order/reservation commitments stay distinct from actual goods and invoice effects.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "S05",
+      "title": "Prices, discounts and sales agreements",
+      "module": "Sales",
+      "requirements": [
+        "F05"
+      ],
+      "roles": [
+        "Sales manager",
+        "Finance"
+      ],
+      "goal": "Maintain effective price lists, item/customer relations, promotions, charges and blanket terms.",
+      "fields": [
+        "*Rule/name [text]",
+        "*Valid dates [range]",
+        "Customer/group [relation]",
+        "Item/group/variant [relation]",
+        "Currency/UOM [basis]",
+        "Quantity breaks [decimal]",
+        "Price/discount [decimal]",
+        "Priority/combinability [policy]",
+        "Exclusions [relations]",
+        "Approval limit [money]"
+      ],
+      "actions": [
+        "Create version",
+        "Simulate price",
+        "Review conflicts",
+        "Approve",
+        "Activate",
+        "Expire"
+      ],
+      "rules": [
+        "Specific/group/default precedence is explicit",
+        "Stacking and rounding have a declared policy",
+        "Existing confirmed price commitments require explicit repricing",
+        "Rebate eligibility is separate from invoice discounting"
+      ],
+      "states": [
+        "Draft",
+        "Approved",
+        "Scheduled",
+        "Active",
+        "Expired",
+        "Superseded"
+      ],
+      "acceptance": "A simulation explains the selected price and rejected competing rules and reproduces the order total (F05/A32).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S03",
+        "S04",
+        "R01",
+        "F03"
+      ],
+      "effects": "Configuration only until a document uses the resolved version.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "S06",
+      "title": "Credit control and fulfilment/billing queue",
+      "module": "Sales",
+      "requirements": [
+        "F05",
+        "F06",
+        "F14"
+      ],
+      "roles": [
+        "Sales manager",
+        "Finance",
+        "Sales"
+      ],
+      "goal": "Review credit exposure and convert eligible delivery portions into invoices without duplicate work.",
+      "fields": [
+        "Customer/date/status [filters]",
+        "Credit limit/exposure [read-only]",
+        "Due/overdue/ordered/delivered [separate measures]",
+        "Ready lines [selection]",
+        "Billing quantity [decimal]",
+        "Hold reason [text]",
+        "Override [permission]",
+        "Consolidation basis [choice]"
+      ],
+      "actions": [
+        "Review hold",
+        "Approve release",
+        "Open order",
+        "Select delivery portions",
+        "Preview invoice",
+        "Create invoice",
+        "Send reminder"
+      ],
+      "rules": [
+        "Exposure components and treatment of unbilled deliveries are profile-defined",
+        "Revalidate available-to-bill quantity at commit",
+        "Consolidation preserves every original line",
+        "Credit release is not stock allocation",
+        "Reminders show selected recipients and content"
+      ],
+      "states": [
+        "Ready",
+        "Credit hold",
+        "Awaiting goods",
+        "Part billed",
+        "Exception",
+        "Cleared"
+      ],
+      "acceptance": "Two users cannot bill the same remaining delivery portion twice, even with separate requests (A05/A09/A34).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S04",
+        "W05",
+        "S07",
+        "S08"
+      ],
+      "effects": "Queue selection alone has no effect; invoice creation uses the canonical billing operation.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "S07",
+      "title": "Customer invoice, cash sale and credit",
+      "module": "Sales",
+      "requirements": [
+        "F06",
+        "F10",
+        "F14"
+      ],
+      "roles": [
+        "Sales",
+        "Finance",
+        "Cashier where enabled"
+      ],
+      "goal": "Issue direct or staged stock/service invoices and separate commercial credits from goods and refunds.",
+      "fields": [
+        "*Customer [lookup]",
+        "*Document kind [invoice/cash sale/credit]",
+        "*Accounting/document dates [dates]",
+        "*Lines [source allocations or direct]",
+        "Signed quantity/price [decimals]",
+        "Tax/discount/charges [details]",
+        "Goods action [conditional]",
+        "Original invoice/reason [credit]",
+        "Payment now [optional]",
+        "Totals/progress [read-only]"
+      ],
+      "actions": [
+        "Save draft",
+        "Preview",
+        "Post invoice",
+        "Post credit",
+        "Record payment",
+        "Print/send",
+        "Open correction"
+      ],
+      "rules": [
+        "Already delivered goods are not issued again",
+        "Price-only credit has no goods action",
+        "A paid invoice credit becomes available credit until allocated/refunded",
+        "Combined sale/payment uses one recoverable operation",
+        "Mixed invoice or linked credit follows the chosen document policy exactly once"
+      ],
+      "states": [
+        "Draft",
+        "Approval required",
+        "Posting",
+        "Issued",
+        "Part paid",
+        "Paid",
+        "Credit available",
+        "Reversed"
+      ],
+      "acceptance": "Direct cash sale and staged invoice produce the selected stock/tax/party effects once; price-only credit changes no stock (J01/A04/A08).",
+      "pattern": "document",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S04",
+        "W06",
+        "M01",
+        "M02",
+        "C04"
+      ],
+      "effects": "Authorised revenue/tax/AR and optional goods/payment operations, with distinct source links.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "S08",
+      "title": "Customer account, recurring billing and collections",
+      "module": "Sales",
+      "requirements": [
+        "F06",
+        "F09",
+        "F23"
+      ],
+      "roles": [
+        "Sales",
+        "Finance"
+      ],
+      "goal": "View dated outstanding balances, subscriptions/recurring schedules and collections history.",
+      "fields": [
+        "*Customer [lookup]",
+        "*As-of date [date]",
+        "Due-date basis [choice]",
+        "Invoices/credits/advances [read-only]",
+        "Recurring schedule [frequency/date]",
+        "Terms/instalments [schedule]",
+        "Reminder history [read-only]",
+        "Disputed amounts [reason]"
+      ],
+      "actions": [
+        "Open statement",
+        "Match receipt/credit",
+        "Create reminder",
+        "Generate due recurring draft",
+        "Pause schedule",
+        "Export statement"
+      ],
+      "rules": [
+        "Historical outstanding reverses the effect of settlements after the cutoff",
+        "Recurring jobs use period/source identity to avoid duplicates",
+        "Disputes do not silently change the ledger",
+        "Reminder and billing recipients are explicit"
+      ],
+      "states": [
+        "Current",
+        "Overdue",
+        "Disputed",
+        "Credit available",
+        "Schedule active",
+        "Paused",
+        "Generation failed"
+      ],
+      "acceptance": "An invoice paid after the selected date still appears outstanding at that date and a repeated recurring run creates no second invoice (A27/A34).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S07",
+        "M01",
+        "M02",
+        "F08"
+      ],
+      "effects": "Statements are views; generated billing/payment/settlement effects use their owning commands.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "P01",
+      "title": "Suppliers and purchasing defaults",
+      "module": "Purchasing",
+      "requirements": [
+        "F01",
+        "F07",
+        "F08"
+      ],
+      "roles": [
+        "Purchasing",
+        "Finance"
+      ],
+      "goal": "Maintain supplier identities, contacts, ordering terms and payable defaults.",
+      "fields": [
+        "*Supplier name [text]",
+        "Supplier code [identity]",
+        "Addresses/contacts [lists]",
+        "Currency/terms [defaults]",
+        "Tax treatment [profile]",
+        "Payment details [restricted]",
+        "Item/vendor references [relations]",
+        "Approval/block status [choice]",
+        "Account group [finance]"
+      ],
+      "actions": [
+        "Create",
+        "Edit",
+        "Validate payment detail change",
+        "Review performance",
+        "Open payable statement"
+      ],
+      "rules": [
+        "Bank detail changes are audited and independently approved where configured",
+        "Historical bills retain posted snapshots",
+        "Blocked suppliers retain open balances",
+        "Duplicate supplier identities are reviewed"
+      ],
+      "states": [
+        "Draft",
+        "Active",
+        "On hold",
+        "Inactive"
+      ],
+      "acceptance": "An unauthorised purchaser cannot alter payment details or view restricted finance fields (A35).",
+      "pattern": "form",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "P02",
+        "P03",
+        "P05",
+        "M04"
+      ],
+      "effects": "No financial posting from master changes.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "P02",
+      "title": "Requests, RFQs and supplier comparison",
+      "module": "Purchasing",
+      "requirements": [
+        "F07"
+      ],
+      "roles": [
+        "Requester",
+        "Purchasing",
+        "Approver"
+      ],
+      "goal": "Turn demand into approved buying decisions and compare equivalent supplier offers.",
+      "fields": [
+        "*Request purpose [choice]",
+        "*Needed date [date]",
+        "*Items/services and quantities [lines]",
+        "Warehouse/project [conditional]",
+        "Budget [read-only]",
+        "Suppliers [list]",
+        "Quote currency/UOM/lead time [comparables]",
+        "Approval reason [text]"
+      ],
+      "actions": [
+        "Submit request",
+        "Approve",
+        "Send RFQ",
+        "Record quote",
+        "Compare normalised offers",
+        "Award",
+        "Create purchase order"
+      ],
+      "rules": [
+        "Comparison exposes currency/UOM assumptions",
+        "Partial awards cannot exceed unfulfilled approved demand without authority",
+        "Sending requests does not commit stock or payables",
+        "Supplier scores retain calculation basis"
+      ],
+      "states": [
+        "Draft",
+        "Submitted",
+        "Approved",
+        "RFQ sent",
+        "Offers received",
+        "Part awarded",
+        "Closed"
+      ],
+      "acceptance": "Split an approved requirement between suppliers with traceable quantities and no duplicated commitment (F07/F12).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "P01",
+        "P03",
+        "O01"
+      ],
+      "effects": "Demand/commitment only; actual GL depends on separately activated commitment policy.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "P03",
+      "title": "Purchase order",
+      "module": "Purchasing",
+      "requirements": [
+        "F07",
+        "F08"
+      ],
+      "roles": [
+        "Purchasing",
+        "Approver"
+      ],
+      "goal": "Order stock, services or assets with staged receipts, approvals and matching tolerances.",
+      "fields": [
+        "*Supplier [lookup]",
+        "*Dates/currency [basis]",
+        "*Item/service/asset lines [type]",
+        "*Quantity/UOM [decimal]",
+        "Price/discount/charges [decimal]",
+        "Receiving warehouse [conditional]",
+        "Receipt/invoice tolerances [profile]",
+        "Requested delivery [schedule]",
+        "Goods/billing/payment [read-only]"
+      ],
+      "actions": [
+        "Save",
+        "Approve",
+        "Confirm/send",
+        "Receive",
+        "Match bill",
+        "Change remaining schedule",
+        "Cancel remainder"
+      ],
+      "rules": [
+        "Received or billed portions cannot be erased by editing the order",
+        "Service acceptance and asset destination are explicit",
+        "Charge debit/credit treatment comes from configured policy",
+        "Excess receipts and price overrides require reason/authority"
+      ],
+      "states": [
+        "Draft",
+        "Awaiting approval",
+        "Ordered",
+        "Part received",
+        "Part billed",
+        "Complete",
+        "Closed remainder"
+      ],
+      "acceptance": "One order supports two receipts and a partial supplier invoice while retaining exact remaining quantities (J03/A05).",
+      "pattern": "document",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "P04",
+        "P05",
+        "P06",
+        "W01"
+      ],
+      "effects": "Purchase commitments stay separate from actual receipt, cost, payable and payment events.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "P04",
+      "title": "Goods receipt and service acceptance",
+      "module": "Purchasing",
+      "requirements": [
+        "F07",
+        "F08",
+        "F14"
+      ],
+      "roles": [
+        "Warehouse",
+        "Purchasing",
+        "Quality"
+      ],
+      "goal": "Record actual accepted/rejected receipts and service acceptance against orders or authorised direct receipts.",
+      "fields": [
+        "*Supplier/source [lookup]",
+        "*Goods date [date]",
+        "*Received quantity/UOM [line]",
+        "Accepted/rejected quantity [line]",
+        "Warehouse/location/status [dimensions]",
+        "Batch/serial/expiry [conditional]",
+        "Provisional unit cost [policy/default]",
+        "Supplier reference [text]",
+        "Inspection [conditional]"
+      ],
+      "actions": [
+        "Scan/select",
+        "Split accepted/rejected",
+        "Record receipt",
+        "Create inspection",
+        "Print receipt",
+        "Open matching bill"
+      ],
+      "rules": [
+        "Rejected goods remain physically traceable in an ineligible location/status",
+        "Receipt can create configured accounting before an invoice",
+        "Received quantities are revalidated concurrently",
+        "Service acceptance creates no fictitious item stock"
+      ],
+      "states": [
+        "Draft",
+        "Needs inspection",
+        "Part accepted",
+        "Received",
+        "Reversal requested"
+      ],
+      "acceptance": "Receive 100 at provisional 10 and later bill 40 at 12: value becomes 1,080, not 1,480 (A06/A11).",
+      "pattern": "document",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "P03",
+        "P05",
+        "W02",
+        "W10",
+        "O08"
+      ],
+      "effects": "Actual stock/acceptance once, plus configured provisional valuation and accrual entries.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "P05",
+      "title": "Supplier bill and receipt matching",
+      "module": "Purchasing",
+      "requirements": [
+        "F08",
+        "F10",
+        "F15"
+      ],
+      "roles": [
+        "Finance",
+        "Purchasing with permission"
+      ],
+      "goal": "Match supplier invoices to one or more receipts, or record direct service/asset/stock bills.",
+      "fields": [
+        "*Supplier/reference [lookup/text]",
+        "*Document/accounting/due dates [dates]",
+        "*Currency/rate [basis]",
+        "Receipt portions [allocations]",
+        "Quantity/unit price [lines]",
+        "Tax/recoverability [profile]",
+        "Freight/other charges [lines]",
+        "Capitalise/expense basis [configured]",
+        "Differences [read-only]"
+      ],
+      "actions": [
+        "Capture bill",
+        "Select receipts",
+        "Review tolerance",
+        "Preview accounting",
+        "Post",
+        "Schedule payment",
+        "Link cost source"
+      ],
+      "rules": [
+        "Supplier/reference duplicate checks allow explicit reviewed exceptions",
+        "Matching goods does not receive them twice",
+        "Only billed portions relieve receipt accrual",
+        "Invoice-before-goods uses an explicitly enabled policy",
+        "Separate recoverable tax from inventory cost"
+      ],
+      "states": [
+        "Draft",
+        "Matching",
+        "Difference approval",
+        "Ready",
+        "Posted",
+        "Part paid",
+        "Paid",
+        "Reversed"
+      ],
+      "acceptance": "A bill spanning two receipts clears only matched accrual and explains any price and charge differences (J03/A05/A06).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "P04",
+        "P06",
+        "M01",
+        "M04",
+        "W12"
+      ],
+      "effects": "Payable/tax and configured expense, accrual relief or value adjustments with receipt allocations.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "P06",
+      "title": "Supplier return, credit and landed costs",
+      "module": "Purchasing",
+      "requirements": [
+        "F08",
+        "F14",
+        "F15"
+      ],
+      "roles": [
+        "Purchasing",
+        "Warehouse",
+        "Finance"
+      ],
+      "goal": "Handle goods sent back, supplier credits and late cost allocation as related but independent operations.",
+      "fields": [
+        "*Action [return/credit/cost]",
+        "*Supplier/source [lookup]",
+        "Eligible return quantity [read-only]",
+        "Actual quantity/location [conditional]",
+        "Credit amount/reason [conditional]",
+        "Cost-source amount [conditional]",
+        "Receipt allocation basis [quantity/value/weight/manual]",
+        "Already allocated [read-only]"
+      ],
+      "actions": [
+        "Dispatch return",
+        "Record credit",
+        "Allocate credit/refund",
+        "Allocate landed cost",
+        "Preview differences",
+        "Post authorised action"
+      ],
+      "rules": [
+        "Return carrying value can differ from supplier credit",
+        "Cost already allocated cannot be consumed again under another run",
+        "Fully sold stock can receive later cost in COGS",
+        "Supplier credit does not imply goods returned or cash refunded",
+        "Manual allocations must conserve the source total"
+      ],
+      "states": [
+        "Draft",
+        "Goods returned",
+        "Awaiting credit",
+        "Credit available",
+        "Cost partly allocated",
+        "Complete"
+      ],
+      "acceptance": "A restocking fee is explained separately and a repeated freight allocation adds no second cost (J05/J07/A12/A27).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "P05",
+        "W06",
+        "W12",
+        "M02"
+      ],
+      "effects": "Separate authorised goods, credit, settlement/refund and value-only cost events.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "M01",
+      "title": "Money received and payments",
+      "module": "Money",
+      "requirements": [
+        "F09",
+        "F10"
+      ],
+      "roles": [
+        "Finance",
+        "Cashier",
+        "Collections operator"
+      ],
+      "goal": "Record receipts, supplier payments, advances, refunds and split payment methods.",
+      "fields": [
+        "*Direction/type [choice]",
+        "*Party or authorised account [lookup]",
+        "*Date [date]",
+        "*Amount/currency [decimal]",
+        "*Cash/bank/clearing source [lookup]",
+        "Method/reference [text]",
+        "Allocations [optional]",
+        "Fees/discounts [conditional]",
+        "Available credit [read-only]"
+      ],
+      "actions": [
+        "Record receipt",
+        "Record payment",
+        "Record advance",
+        "Refund available credit",
+        "Preview",
+        "Print acknowledgement"
+      ],
+      "rules": [
+        "Money movement and allocation are separate",
+        "Overpayments remain unapplied unless allocated explicitly",
+        "Refund limits consider prior refunds and credits under concurrency",
+        "A credit note alone is not a bank payment",
+        "Split tenders sum to the confirmed amount"
+      ],
+      "states": [
+        "Draft",
+        "Approval required",
+        "Confirmed",
+        "Unapplied",
+        "Part allocated",
+        "Allocated",
+        "Reversed"
+      ],
+      "acceptance": "Two concurrent refunds cannot consume the same available credit; retries create one money event (A08/A09/A27).",
+      "pattern": "document",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "M02",
+        "M03",
+        "S08",
+        "P05",
+        "D03"
+      ],
+      "effects": "Cash/bank/clearing and party/account entries, plus only explicitly selected settlement effects.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "M02",
+      "title": "Match payments, credits and advances",
+      "module": "Money",
+      "requirements": [
+        "F09",
+        "F06",
+        "F08"
+      ],
+      "roles": [
+        "Finance",
+        "Collections operator"
+      ],
+      "goal": "Allocate balances to invoices and undo allocations with dated history.",
+      "fields": [
+        "*Party [lookup]",
+        "*Settlement date [date]",
+        "Open invoices/credits/advances [selection]",
+        "*Allocated amount [per target]",
+        "Currency/rate [basis]",
+        "Discount/write-off [permission]",
+        "Remaining/unapplied [read-only]",
+        "Reason [conditional]"
+      ],
+      "actions": [
+        "Suggest matches",
+        "Allocate",
+        "Apply advance",
+        "Preview discount/FX",
+        "Undo selected allocation",
+        "Open statement"
+      ],
+      "rules": [
+        "Remaining balance is rechecked at commit",
+        "Allocation has no stock effect",
+        "Different currencies require the configured conversion/FX policy",
+        "Undo respects dependent allocations and period restrictions",
+        "Historic balances include settlements only when effective"
+      ],
+      "states": [
+        "Unallocated",
+        "Part allocated",
+        "Settled",
+        "Undo pending",
+        "Reversed allocation"
+      ],
+      "acceptance": "Historical outstanding is correct before and after a dated allocation and its later reversal (A27/A31).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "M01",
+        "S08",
+        "P05",
+        "F06"
+      ],
+      "effects": "Dated settlement links and applicable FX/discount/tax/write-off entries; no duplicate cash posting.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "M03",
+      "title": "Bank import and reconciliation",
+      "module": "Money",
+      "requirements": [
+        "F09",
+        "F23",
+        "F24"
+      ],
+      "roles": [
+        "Finance"
+      ],
+      "goal": "Compare statement and book transactions and resolve unmatched money without duplicate booking.",
+      "fields": [
+        "*Bank account [lookup]",
+        "*Statement/date range [file/scope]",
+        "Opening/closing balance [money]",
+        "Imported reference [read-only]",
+        "Book candidates [selection]",
+        "Match amounts [decimal]",
+        "Fee/adjustment [conditional]",
+        "Reconciliation difference [read-only]"
+      ],
+      "actions": [
+        "Import",
+        "Review duplicate lines",
+        "Suggest match",
+        "Split/multi-match",
+        "Create missing receipt/payment",
+        "Reconcile",
+        "Undo match"
+      ],
+      "rules": [
+        "Import identity prevents duplicate statements/lines",
+        "Matching existing entries does not post money again",
+        "Rule suggestions need review under policy",
+        "Reconciliation preserves statement provenance and cutoff",
+        "Difference cannot be hidden with an unexplained balancing line"
+      ],
+      "states": [
+        "Imported",
+        "Unmatched",
+        "Suggested",
+        "Part matched",
+        "Reconciled",
+        "Exception"
+      ],
+      "acceptance": "Reimporting the same statement and matching a posted receipt leaves cash and GL unchanged (A28/A31).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "M01",
+        "M02",
+        "M04",
+        "F08"
+      ],
+      "effects": "Match links only unless a distinct authorised missing-transaction command is selected.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "M04",
+      "title": "Payment runs, deposits and cash transfers",
+      "module": "Money",
+      "requirements": [
+        "F09",
+        "F03"
+      ],
+      "roles": [
+        "Finance",
+        "Payment approver"
+      ],
+      "goal": "Prepare due payments, cash deposits, ordinary cheque tracking and bank/cash transfers.",
+      "fields": [
+        "*Operation [payment run/deposit/transfer]",
+        "*Date/source account [basis]",
+        "Destination account/payee [conditional]",
+        "Due documents [selection]",
+        "*Amount/currency [decimal]",
+        "Method/bank details [restricted]",
+        "Approval [status]",
+        "Instrument/reference [conditional]"
+      ],
+      "actions": [
+        "Propose payments",
+        "Review payees",
+        "Approve batch",
+        "Generate supported payment file",
+        "Confirm execution",
+        "Deposit",
+        "Transfer",
+        "Cancel unexecuted instruction"
+      ],
+      "rules": [
+        "A payment instruction/file is not confirmation of bank execution",
+        "Maker/checker and bank-detail controls apply",
+        "Deposit clears the selected cash/driver balance without recollecting it",
+        "Cross-company central settlement and specialist negotiable instruments are deferred"
+      ],
+      "states": [
+        "Proposed",
+        "Approved",
+        "Submitted",
+        "Execution uncertain",
+        "Executed",
+        "Rejected",
+        "Reversed"
+      ],
+      "acceptance": "A failed/retried batch and a later bank import reconcile to one payment per intended instruction (A28/A34).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "M01",
+        "M03",
+        "A01",
+        "D03"
+      ],
+      "effects": "Approved execution posts cash/bank/clearing once; proposals and files alone do not.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W01",
+      "title": "Items, variants and units",
+      "module": "Stock",
+      "requirements": [
+        "F13",
+        "F15"
+      ],
+      "roles": [
+        "Stock administrator",
+        "Purchasing",
+        "Finance"
+      ],
+      "goal": "Define items and services, their tracking, commercial units and valuation defaults.",
+      "fields": [
+        "*Item code/name [identity]",
+        "*Stock/service/asset kind [choice]",
+        "Group/brand/variant [relations]",
+        "*Stock UOM [lookup]",
+        "Alternative UOM conversions [decimal]",
+        "Barcodes [unique list]",
+        "Batch/serial/expiry policy [choice]",
+        "Valuation method/cost pool [finance]",
+        "Negative-stock policy [profile]",
+        "Prices/suppliers [relations]"
+      ],
+      "actions": [
+        "Create",
+        "Add variant/barcode",
+        "Set UOM",
+        "Review model",
+        "Activate",
+        "Deactivate",
+        "Open transactions"
+      ],
+      "rules": [
+        "Posted UOM conversions and valuation scope remain historical facts",
+        "Cost and tracking dimensions are distinct",
+        "Method changes require qualified transition",
+        "Physical and financial negative-stock policies are separate",
+        "Standard-cost returnables are not assumed to have zero value"
+      ],
+      "states": [
+        "Draft",
+        "Active",
+        "Blocked for trade",
+        "Inactive"
+      ],
+      "acceptance": "A service invoice creates no stock, and an item’s conversion change does not rewrite posted quantities (A11/A20/A32).",
+      "pattern": "form",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W02",
+        "W03",
+        "W11",
+        "F03"
+      ],
+      "effects": "Configuration only; revaluation is a separate authorised process.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W02",
+      "title": "Warehouses, locations and inventory dimensions",
+      "module": "Stock",
+      "requirements": [
+        "F01",
+        "F13",
+        "F14"
+      ],
+      "roles": [
+        "Warehouse manager",
+        "Finance",
+        "Admin"
+      ],
+      "goal": "Configure storage, transit, quarantine and ownership scopes with appropriate accounting mappings.",
+      "fields": [
+        "*Warehouse/name [identity]",
+        "Parent/site [lookup]",
+        "Location hierarchy [list]",
+        "Eligible stock status [choice]",
+        "Ownership/custody [choice]",
+        "Active dimensions [configuration]",
+        "Financial dimensions/cost pool [finance]",
+        "Capacity/rules [optional]"
+      ],
+      "actions": [
+        "Create location",
+        "Configure status",
+        "Review account mapping",
+        "Set warehouse defaults",
+        "Retire unused location"
+      ],
+      "rules": [
+        "Custody does not imply ownership",
+        "Quarantine status affects eligibility independently of quantity",
+        "Referenced dimensions cannot be destructively removed",
+        "Internal bin moves do not automatically change ownership or create P&L"
+      ],
+      "states": [
+        "Draft",
+        "Active",
+        "Restricted",
+        "Retired"
+      ],
+      "acceptance": "Moving goods to quarantine retains their quantity and trace while removing them from normal availability (A10/A19).",
+      "pattern": "form",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W03",
+        "W07",
+        "W10",
+        "F03"
+      ],
+      "effects": "Setup only; actual moves occur through stock commands.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W03",
+      "title": "Availability and reservations",
+      "module": "Stock",
+      "requirements": [
+        "F14",
+        "F05",
+        "F07"
+      ],
+      "roles": [
+        "Sales",
+        "Warehouse",
+        "Production"
+      ],
+      "goal": "See truthful on-hand, eligible, reserved and expected quantities and reserve the right source.",
+      "fields": [
+        "*Item/UOM [lookup]",
+        "Warehouse/dimensions [filters]",
+        "As-of/current basis [choice]",
+        "On hand/eligible/reserved [read-only]",
+        "Expected supply/returns [separate]",
+        "Source demand [lookup]",
+        "*Reserve quantity [decimal]",
+        "Reservation priority [policy]"
+      ],
+      "actions": [
+        "Check availability",
+        "Reserve",
+        "Release reservation",
+        "Reassign with authority",
+        "Open supply/demand"
+      ],
+      "rules": [
+        "Expected returns and orders do not count as available on hand",
+        "Reservations are atomic against the selected policy",
+        "Work-order ownership is preserved even in shared warehouses",
+        "Negative stock limits are profile-specific, not a global screen toggle"
+      ],
+      "states": [
+        "Available",
+        "Part available",
+        "Reserved",
+        "Shortage",
+        "Awaiting supply",
+        "Stale view"
+      ],
+      "acceptance": "Concurrent reservations cannot allocate the same last units under a no-negative profile (A09/A20/A22).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S04",
+        "W04",
+        "O05",
+        "O06"
+      ],
+      "effects": "Commitment/availability allocation only; no artificial value or GL row.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W04",
+      "title": "Picking, putaway and warehouse tasks",
+      "module": "Stock",
+      "requirements": [
+        "F14"
+      ],
+      "roles": [
+        "Warehouse operator",
+        "Warehouse manager"
+      ],
+      "goal": "Execute scan-friendly warehouse work with source and destination traceability.",
+      "fields": [
+        "*Task/source [lookup]",
+        "*Item/barcode [scan]",
+        "*Quantity/UOM [decimal]",
+        "From/to location [dimensions]",
+        "Batch/serial/status [conditional]",
+        "Tote/container [optional]",
+        "Exception/reason [conditional]",
+        "Remaining work [read-only]"
+      ],
+      "actions": [
+        "Start",
+        "Scan",
+        "Confirm pick/putaway",
+        "Split task",
+        "Report shortage",
+        "Reassign",
+        "Complete"
+      ],
+      "rules": [
+        "Ordinary picking changes task/location/availability, not automatic COGS",
+        "Internal issue/receipt legs retain one work identity",
+        "Scans validate item and destination before confirmation",
+        "Partial tasks remain visible",
+        "Retry does not repeat a move"
+      ],
+      "states": [
+        "Ready",
+        "Assigned",
+        "In progress",
+        "Part done",
+        "Exception",
+        "Completed",
+        "Reversed"
+      ],
+      "acceptance": "A pick and subsequent delivery produce one economic stock issue while internal work remains traceable (A11/A19/A34).",
+      "pattern": "mobile",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W03",
+        "W05",
+        "D01"
+      ],
+      "effects": "Operational location/status events; valuation only where a distinct qualified economic event applies.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W05",
+      "title": "Delivery and dispatch",
+      "module": "Stock",
+      "requirements": [
+        "F05",
+        "F14"
+      ],
+      "roles": [
+        "Warehouse",
+        "Dispatch",
+        "Sales"
+      ],
+      "goal": "Confirm actual outbound goods, including partial deliveries and direct sales.",
+      "fields": [
+        "*Customer/source lines [lookup]",
+        "*Goods date [date]",
+        "*Quantity/UOM [line]",
+        "Warehouse/batch/serial [dimensions]",
+        "Picked quantities [read-only]",
+        "Delivery address [snapshot]",
+        "Carrier/load [optional]",
+        "Proof/reference [attachment]"
+      ],
+      "actions": [
+        "Select eligible lines",
+        "Confirm dispatch",
+        "Print delivery note",
+        "Assign load",
+        "Invoice delivered portion",
+        "Request reversal"
+      ],
+      "rules": [
+        "Revalidate remaining quantity and stock at commit",
+        "Dispatch and invoice dates remain distinct",
+        "Direct invoice may combine goods and billing through the same rules",
+        "Cost visibility is role-based",
+        "A printed note alone is not a second dispatch"
+      ],
+      "states": [
+        "Draft",
+        "Ready",
+        "Dispatched",
+        "Part delivered",
+        "Proof pending",
+        "Complete",
+        "Correction required"
+      ],
+      "acceptance": "Partial dispatch followed by invoice changes physical stock only once (J02/A04/A05).",
+      "pattern": "document",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S04",
+        "S06",
+        "S07",
+        "D01",
+        "W11"
+      ],
+      "effects": "Actual issue and configured inventory/interim accounting; invoicing remains separately linked.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W06",
+      "title": "Returns, exchanges and disposition",
+      "module": "Stock",
+      "requirements": [
+        "F06",
+        "F08",
+        "F14",
+        "F15",
+        "F28"
+      ],
+      "roles": [
+        "Sales",
+        "Purchasing",
+        "Warehouse",
+        "Finance"
+      ],
+      "goal": "Coordinate goods, credit and cash independently for customer and supplier returns.",
+      "fields": [
+        "*Party/direction [choice]",
+        "Original movement [lookup or permitted exception]",
+        "Original invoice [independent lookup]",
+        "*Return quantity/UOM [decimal]",
+        "*Reason/disposition [choice]",
+        "Warehouse/batch/serial [conditional]",
+        "Credit requested [money]",
+        "Refund requested [separate]",
+        "Remaining rights [read-only]"
+      ],
+      "actions": [
+        "Authorise return",
+        "Receive/dispatch goods",
+        "Inspect",
+        "Issue/request credit",
+        "Allocate credit",
+        "Refund",
+        "Open dependent history"
+      ],
+      "rules": [
+        "Separate returnable quantity, creditable amount and refundable balance limits",
+        "Damaged goods do not become saleable automatically",
+        "Price-only credit creates no stock",
+        "Source-linked return cost is distinct from credit price",
+        "Unreferenced returns require permitted valuation/tax basis"
+      ],
+      "states": [
+        "Requested",
+        "Authorised",
+        "Goods pending",
+        "Goods received/sent",
+        "Credit pending",
+        "Credit available",
+        "Refund pending",
+        "Complete"
+      ],
+      "acceptance": "A 40 credit and 16 stock return value remain distinct; concurrent returns/credits/refunds cannot exceed their own limits (J04/J05/A08–A10).",
+      "pattern": "return",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "S07",
+        "P06",
+        "M01",
+        "M02",
+        "W10",
+        "W12"
+      ],
+      "effects": "Explicit linked goods, billing and money commands; no automatic inference that all three happened.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W07",
+      "title": "Stock movement and transfer",
+      "module": "Stock",
+      "requirements": [
+        "F14",
+        "F15"
+      ],
+      "roles": [
+        "Warehouse",
+        "Warehouse manager"
+      ],
+      "goal": "Move stock between locations/sites and record approved gains, losses and in-transit transfers.",
+      "fields": [
+        "*Movement type [choice]",
+        "*Item/quantity/UOM [lines]",
+        "From/to warehouse/location [dimensions]",
+        "*Effective date [date]",
+        "Transit location [conditional]",
+        "Ownership/interunit basis [profile]",
+        "Reason/approval [conditional]",
+        "Shipped/received/reversed [read-only]"
+      ],
+      "actions": [
+        "Move locally",
+        "Ship transfer",
+        "Receive transfer",
+        "Record gain/loss",
+        "Report transit difference",
+        "Reverse eligible portion"
+      ],
+      "rules": [
+        "Transfer shipment and receipt are separate where transit is enabled",
+        "Equal row counts are not quantity reconciliation",
+        "Same-account transfer does not invent an expense",
+        "Interunit and ownership accounting follow profile",
+        "Intercompany trade uses explicit linked commercial documents"
+      ],
+      "states": [
+        "Draft",
+        "Approved",
+        "Shipped",
+        "Part received",
+        "In transit",
+        "Received",
+        "Difference",
+        "Reversed"
+      ],
+      "acceptance": "A partial transit transfer reconciles source, transit and destination at each cutoff with no fictitious purchase (A19).",
+      "pattern": "document",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W02",
+        "W03",
+        "W11",
+        "F03"
+      ],
+      "effects": "Actual movements and applicable transfer/interunit or gain/loss accounting.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W08",
+      "title": "Stock count and reconciliation",
+      "module": "Stock",
+      "requirements": [
+        "F14",
+        "F15"
+      ],
+      "roles": [
+        "Warehouse counter",
+        "Warehouse manager",
+        "Finance"
+      ],
+      "goal": "Record physical counts and post explained quantity differences without resetting unaffected costs.",
+      "fields": [
+        "*Count scope/cutoff [selection]",
+        "Count mode [blind/frozen/reconciled]",
+        "Item/dimensions [lines]",
+        "*Observed quantity/UOM [decimal]",
+        "Book quantity [restricted until review]",
+        "Intervening movements [read-only]",
+        "Difference/reason [line]",
+        "Approval [status]"
+      ],
+      "actions": [
+        "Start count",
+        "Assign counters",
+        "Scan/enter",
+        "Recount",
+        "Reconcile movements",
+        "Review difference",
+        "Post adjustment"
+      ],
+      "rules": [
+        "Blind count does not leak book quantity to counters",
+        "Freeze or movement reconciliation is explicit",
+        "Posting uses current eligible revisions",
+        "Only differences affect quantity/value",
+        "Cost of unaffected layers is preserved"
+      ],
+      "states": [
+        "Planned",
+        "Counting",
+        "Recount",
+        "Review",
+        "Approved",
+        "Posted",
+        "Superseded"
+      ],
+      "acceptance": "100 book units counted as 98 at cost 10 produce -2 quantity/-20 value and a 20 shortage (J06/A17).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W03",
+        "W07",
+        "W11",
+        "F04"
+      ],
+      "effects": "Approved quantity difference and corresponding valuation/GL, not whole-stock replacement.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W09",
+      "title": "Convert stock and repack",
+      "module": "Stock",
+      "requirements": [
+        "F14",
+        "F15",
+        "F16"
+      ],
+      "roles": [
+        "Warehouse",
+        "Production",
+        "Approver"
+      ],
+      "goal": "Consume defined components to create output items, packs or returnable conversions with linked costs.",
+      "fields": [
+        "*Conversion/BOM version [lookup]",
+        "*Output item/quantity/UOM [decimal]",
+        "*Components/actual consumption [lines]",
+        "Warehouse/batch [dimensions]",
+        "Additional costs [source]",
+        "Yield/scrap [decimal]",
+        "Effective date [date]",
+        "Reversal source [conditional]"
+      ],
+      "actions": [
+        "Choose recipe",
+        "Calculate requirements",
+        "Record actuals",
+        "Preview cost",
+        "Confirm conversion",
+        "Reverse eligible conversion"
+      ],
+      "rules": [
+        "No fictitious raw-material cost item is required for monetary charges",
+        "Components/output retain source lineage",
+        "Reversal checks downstream consumption and substitutions",
+        "Bounded conversion does not activate route/WIP production automatically",
+        "Quantity and cost differences require reason"
+      ],
+      "states": [
+        "Draft",
+        "Short components",
+        "Ready",
+        "Confirmed",
+        "Part reversed",
+        "Reversal blocked"
+      ],
+      "acceptance": "Component consumption and output post once; reversal preserves links and does not restore already consumed output blindly (A19–A21).",
+      "pattern": "document",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W01",
+        "W03",
+        "O03",
+        "W12"
+      ],
+      "effects": "Linked input/output quantity/value and applicable conversion/variance accounting.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W10",
+      "title": "Batch, serial, quality hold and traceability",
+      "module": "Stock",
+      "requirements": [
+        "F13",
+        "F14",
+        "F18"
+      ],
+      "roles": [
+        "Warehouse",
+        "Quality",
+        "Service"
+      ],
+      "goal": "Trace lots/serials from origin to use and control expiry, quarantine, disposition and recalls.",
+      "fields": [
+        "*Item/batch/serial [lookup]",
+        "Expiry/manufacture dates [conditional]",
+        "Warehouse/status/ownership [read-only]",
+        "Source and downstream links [read-only]",
+        "Inspection result [reference]",
+        "*Disposition/reason [conditional]",
+        "Recall scope [selection]"
+      ],
+      "actions": [
+        "Trace backward/forward",
+        "Place hold",
+        "Release after approval",
+        "Create inspection",
+        "Move to quarantine",
+        "Initiate recall",
+        "Propose disposal"
+      ],
+      "rules": [
+        "A hold changes eligibility without deleting stock",
+        "Disposal/write-down is separately authorised",
+        "Serial quantities and uniqueness follow item policy",
+        "Missing historical trace is marked unknown rather than invented",
+        "Return disposition is independent of credit issuance"
+      ],
+      "states": [
+        "Available",
+        "Held",
+        "Quarantined",
+        "Released",
+        "Expired",
+        "Recalled",
+        "Disposed"
+      ],
+      "acceptance": "A returned quarantined batch remains visible but cannot satisfy an ordinary sales reservation (A10/A19).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W06",
+        "W07",
+        "O08",
+        "W13"
+      ],
+      "effects": "Trace/status changes plus only explicit movement/disposal/value commands.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W11",
+      "title": "Stock ledger",
+      "module": "Stock",
+      "requirements": [
+        "F14",
+        "F15",
+        "F23"
+      ],
+      "roles": [
+        "Warehouse with cost permission",
+        "Finance",
+        "CFO"
+      ],
+      "goal": "Explain every quantity or stock-value change, including zero-quantity closing entries by default.",
+      "fields": [
+        "*Item/business [scope]",
+        "Warehouse/dimensions/UOM [filters]",
+        "*As-of/effective date [basis]",
+        "Recorded/report version [optional cutoff]",
+        "Movement/value entries [table]",
+        "Running quantity/value [read-only]",
+        "Cost/GL source [links]",
+        "Movement-only filter [explicit exclusion]"
+      ],
+      "actions": [
+        "Filter",
+        "Expand atomic batch",
+        "Open source line",
+        "Open cost history",
+        "Open GL allocation",
+        "Compare close",
+        "Export"
+      ],
+      "rules": [
+        "Zero-quantity adjustments are visible by default and have blank movement unit cost",
+        "Orders/picks/payments without stock effects stay in related history",
+        "Batch subtotals are not separately committed balances",
+        "Never combine incompatible UOM/currencies into a unit cost"
+      ],
+      "states": [
+        "Loading",
+        "Complete result",
+        "Filter excludes adjustments",
+        "Restricted cost",
+        "Historical detail unavailable"
+      ],
+      "acceptance": "The agreed five-row example shows quantity 12 and value 136 after the close, including both zero-quantity rows (A13–A15/A31).",
+      "pattern": "ledger",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C04",
+        "W12",
+        "W13",
+        "F04",
+        "F08"
+      ],
+      "effects": "Read-only view of canonical stock/value entries and exact source/GL allocations.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W12",
+      "title": "Movement cost and landed-cost history",
+      "module": "Stock",
+      "requirements": [
+        "F15",
+        "F23"
+      ],
+      "roles": [
+        "Finance",
+        "Cost accountant",
+        "CFO"
+      ],
+      "goal": "Explain original, provisional, financial and later attributed cost of a movement and its allocations.",
+      "fields": [
+        "*Movement/source line [lookup]",
+        "Valuation method/scope [read-only]",
+        "Original cost [read-only]",
+        "Financial recognition [allocations]",
+        "Previous adjustments [dated list]",
+        "Cost source [links]",
+        "As-of/latest basis [choice]",
+        "Remaining/sold/returned attribution [read-only]"
+      ],
+      "actions": [
+        "Open receipt/issue allocation",
+        "Compare original and adjusted",
+        "Trace charge",
+        "View consumed entitlement",
+        "Open close run",
+        "Export explanation"
+      ],
+      "rules": [
+        "Zero cost and not-yet-financially-recognised are different states",
+        "Invoice replaces provisional basis for its allocated portion",
+        "Late costs can reach COGS after all units sell",
+        "Source-linked older returns do not inherit unrelated new-receipt freight",
+        "Imported AX cost is labelled separately"
+      ],
+      "states": [
+        "Provisional",
+        "Part financially recognised",
+        "Financial",
+        "Adjusted",
+        "Reversed adjustment",
+        "Incomplete legacy detail"
+      ],
+      "acceptance": "Original +200/-100/+16 stays visible while attributed cost becomes +240/-120/+16 in the agreed example (A11–A15).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "P05",
+        "P06",
+        "W06",
+        "W11",
+        "W13"
+      ],
+      "effects": "Analysis only; adjustments are posted through the declared cost-source or close command.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "W13",
+      "title": "Cost close, adjustments and write-downs",
+      "module": "Stock",
+      "requirements": [
+        "F15",
+        "F23"
+      ],
+      "roles": [
+        "Cost accountant",
+        "Finance approver"
+      ],
+      "goal": "Preview and post remaining cost allocations or approved valuation changes with before/after evidence.",
+      "fields": [
+        "*Run kind [close/recalculation/adjustment/write-down]",
+        "*Business/book/date [scope]",
+        "Item/cost-pool filters [selection]",
+        "Eligible sources [read-only]",
+        "Policy/input revisions [read-only]",
+        "Before/delta/after [table]",
+        "Posting batch [read-only]",
+        "*Reason/approval [conditional]"
+      ],
+      "actions": [
+        "Preview",
+        "Resolve blockers",
+        "Approve",
+        "Post batch",
+        "Check progress",
+        "Compare run",
+        "Reverse with dependencies",
+        "Issue reconciliation"
+      ],
+      "rules": [
+        "Do not reallocate already consumed cost sources",
+        "Close with no new cost adds no entries",
+        "Posted/cancelled settlement flags alone do not prove GL",
+        "Standard-cost change and rounding roles stay distinct pending exact mapping",
+        "Reversal adds dated entries",
+        "Write-down/limited reversal tracks allowance and later disposal"
+      ],
+      "states": [
+        "Draft",
+        "Analysing",
+        "Blocked",
+        "Preview ready",
+        "Approved",
+        "Posting",
+        "Complete",
+        "Partial/recoverable",
+        "Reversed"
+      ],
+      "acceptance": "Stock 116 becomes 136 and COGS 84 becomes 104; a second new charge yields 146/114, while replay adds zero (J07/A12–A18).",
+      "pattern": "closing",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "W11",
+        "W12",
+        "F04",
+        "F07"
+      ],
+      "effects": "Atomic value-only entries with exact allocations/GL links; quantity remains unchanged for cost adjustments.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "D01",
+      "title": "Delivery and load planning",
+      "module": "Distribution",
+      "requirements": [
+        "F05",
+        "F14",
+        "F28"
+      ],
+      "roles": [
+        "Dispatcher",
+        "Warehouse manager"
+      ],
+      "goal": "Prepare feasible loads and trips from ready orders/deliveries and identify missing prerequisites.",
+      "fields": [
+        "*Date/route [schedule]",
+        "Vehicle/crew [lookup]",
+        "Ready orders/deliveries [selection]",
+        "Address/time window [details]",
+        "Capacity [limits]",
+        "Credit/pick readiness [read-only]",
+        "Returnables [expected]",
+        "Planning notes [text]"
+      ],
+      "actions": [
+        "Select work",
+        "Group stops",
+        "Assign crew/vehicle",
+        "Review readiness",
+        "Release load",
+        "Print manifest",
+        "Replan unperformed work"
+      ],
+      "rules": [
+        "Credit, address, stock, pick, vehicle and crew blockers remain visible",
+        "Suggested routing is reviewable and does not post",
+        "Released work cannot be silently assigned twice",
+        "Map/optimisation integrations are optional adapters, not posting dependencies"
+      ],
+      "states": [
+        "Draft",
+        "Missing prerequisites",
+        "Ready",
+        "Released",
+        "In progress",
+        "Reconciliation pending",
+        "Complete"
+      ],
+      "acceptance": "A load with unresolved credit or unavailable stock cannot be released by an unauthorised dispatcher (A35/A41).",
+      "pattern": "workbench",
+      "scope": "Priority",
+      "edition": "Team",
+      "related": [
+        "S06",
+        "W04",
+        "W05",
+        "D02",
+        "D03"
+      ],
+      "effects": "Planning and assignment; actual goods, invoices and money use their owning commands.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "D02",
+      "title": "Driver route and stop",
+      "module": "Distribution",
+      "requirements": [
+        "F09",
+        "F14",
+        "F28"
+      ],
+      "roles": [
+        "Driver",
+        "Route supervisor"
+      ],
+      "goal": "Record delivery outcomes, returns, returnables, proof and tenders at a stop with simple mobile controls.",
+      "fields": [
+        "*Assigned stop [lookup]",
+        "Delivered/undelivered quantities [lines]",
+        "Return reason/quantity [conditional]",
+        "Containers in/out [lines]",
+        "Money collected/method [decimal]",
+        "Signature/photo [optional evidence]",
+        "Timestamp [read-only]",
+        "Connection/server status [read-only]"
+      ],
+      "actions": [
+        "Start stop",
+        "Scan",
+        "Record outcome",
+        "Add return",
+        "Record tender",
+        "Capture proof",
+        "Submit",
+        "Resume pending capture"
+      ],
+      "rules": [
+        "Only assigned stops and permitted contact data are shown",
+        "Offline capture is pending evidence, never server-confirmed stock/payment/settlement",
+        "Goods, returnables and tenders remain gross facts",
+        "Duplicate submission uses original operation identity",
+        "Driver cannot silently write off differences"
+      ],
+      "states": [
+        "Assigned",
+        "Arrived",
+        "Captured locally",
+        "Awaiting server",
+        "Confirmed",
+        "Exception",
+        "Reconciliation pending"
+      ],
+      "acceptance": "A reconnect after repeated submission produces one confirmed outcome and makes any rejected portion visible (A34/A38/A41).",
+      "pattern": "mobile",
+      "scope": "Priority",
+      "edition": "Team",
+      "related": [
+        "D01",
+        "D03",
+        "W06",
+        "M01"
+      ],
+      "effects": "Server-authorised child operations after validation; local evidence does not grant financial authority.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "D03",
+      "title": "Load reconciliation and collections",
+      "module": "Distribution",
+      "requirements": [
+        "F09",
+        "F14",
+        "F28"
+      ],
+      "roles": [
+        "Route supervisor",
+        "Finance",
+        "Approver"
+      ],
+      "goal": "Reconcile delivered/returned goods, credits, collected tenders, driver clearing and bank deposit.",
+      "fields": [
+        "*Load/route [lookup]",
+        "Expected/actual goods [gross lines]",
+        "Returns/credits [linked]",
+        "Returnables/charges [separate]",
+        "Cash/cheque/card tenders [totals]",
+        "Driver clearing [balance]",
+        "Child posting states [read-only]",
+        "*Difference reason [conditional]"
+      ],
+      "actions": [
+        "Review stop",
+        "Generate allowed credit/payment",
+        "Match allocations",
+        "Resolve discrepancy",
+        "Submit cash deposit",
+        "Retry failed child",
+        "Complete reconciliation"
+      ],
+      "rules": [
+        "Every generated child has stable identity and exact source lines",
+        "Collected cash is distinct from bank settlement",
+        "A partially failed load remains incomplete with successful children retained",
+        "Completion blocks unexplained differences",
+        "No fictitious settlement clears an exception"
+      ],
+      "states": [
+        "Open",
+        "Awaiting outcomes",
+        "Review",
+        "Posting children",
+        "Exceptions",
+        "Reconciled",
+        "Closed"
+      ],
+      "acceptance": "A failed credit with a successful collection can be resumed without duplicating money or hiding the failed credit (J12/A41).",
+      "pattern": "workbench",
+      "scope": "Priority",
+      "edition": "Team",
+      "related": [
+        "D02",
+        "D04",
+        "S07",
+        "M01",
+        "M02",
+        "M04"
+      ],
+      "effects": "Orchestrates canonical return/credit/payment/allocation operations and clearing; no second posting engine.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "D04",
+      "title": "Returnable containers and charges",
+      "module": "Distribution",
+      "requirements": [
+        "F14",
+        "F15",
+        "F28"
+      ],
+      "roles": [
+        "Sales",
+        "Warehouse",
+        "Finance"
+      ],
+      "goal": "Track containers with customers and explain related refundable charges independently of stock cost.",
+      "fields": [
+        "*Customer/item [lookup]",
+        "Container type/UOM [lookup]",
+        "Delivered/returned/lost [quantities]",
+        "Custody balance [read-only]",
+        "Charge/credit balance [money]",
+        "Valuation model [permission]",
+        "Source documents [links]",
+        "Loss/replacement reason [conditional]"
+      ],
+      "actions": [
+        "Issue container",
+        "Receive container",
+        "Review balance",
+        "Create linked charge/credit",
+        "Record approved loss",
+        "Open statement"
+      ],
+      "rules": [
+        "Container quantity, commercial charge and monetary advance are distinct",
+        "Value derives from the item model, not the word deposit",
+        "Charge price is not the container cost",
+        "Returns cannot exceed applicable custody/credit limits without authorised exception"
+      ],
+      "states": [
+        "With customer",
+        "Part returned",
+        "Charge outstanding",
+        "Credit available",
+        "Lost/damaged",
+        "Settled"
+      ],
+      "acceptance": "Returning a container can restore quantity while its charge credit and cash refund remain pending independently (A09/A26/A41).",
+      "pattern": "workbench",
+      "scope": "Priority",
+      "edition": "Team",
+      "related": [
+        "W06",
+        "W12",
+        "S07",
+        "M02",
+        "D03"
+      ],
+      "effects": "Explicit stock and commercial charge/credit operations with configured valuation.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "R01",
+      "title": "Rebate agreement and eligibility",
+      "module": "Rebates",
+      "requirements": [
+        "F23",
+        "F28"
+      ],
+      "roles": [
+        "Commercial manager",
+        "Finance",
+        "Approver"
+      ],
+      "goal": "Define a reusable commercial rebate agreement and explain which sales qualify.",
+      "fields": [
+        "*Agreement/version [identity]",
+        "*Valid dates [range]",
+        "Customer/group [relations]",
+        "Item/group inclusions [relations]",
+        "Exclusions [relations]",
+        "Rate/threshold/basis [decimal/policy]",
+        "Cumulation [invoice/selected period]",
+        "Tax treatment [profile]",
+        "Settlement route [customer deduction/payable]",
+        "Validation/approval [separate]"
+      ],
+      "actions": [
+        "Create revision",
+        "Simulate eligibility",
+        "Validate",
+        "Request approval",
+        "Activate",
+        "Expire",
+        "Review source sales"
+      ],
+      "rules": [
+        "Date-valid is not automatically validated, approved or payable",
+        "Exclusions have explicit precedence",
+        "Eligibility retains invoice/line and agreement version",
+        "Payment-mode names do not prove bank instrument",
+        "Activate only qualified commercial routes"
+      ],
+      "states": [
+        "Draft",
+        "Invalid",
+        "Validated",
+        "Approval pending",
+        "Scheduled",
+        "Active",
+        "Expired",
+        "Superseded"
+      ],
+      "acceptance": "An excluded item remains excluded even when its group qualifies, and an unvalidated agreement cannot create payable entitlement (A42).",
+      "pattern": "form",
+      "scope": "Priority",
+      "edition": "Team",
+      "related": [
+        "S05",
+        "R02",
+        "R03",
+        "C05"
+      ],
+      "effects": "Agreement configuration only; no accrual, credit or payable from activation alone.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "R02",
+      "title": "Rebate calculation and accrual review",
+      "module": "Rebates",
+      "requirements": [
+        "F23",
+        "F28"
+      ],
+      "roles": [
+        "Commercial manager",
+        "Finance"
+      ],
+      "goal": "Calculate eligible earned rebates, reconcile exclusions and approve accrual or adjustment.",
+      "fields": [
+        "*Agreement/period [scope]",
+        "Source invoices/returns [read-only]",
+        "Eligible basis [read-only]",
+        "Rate/tier [resolved]",
+        "Prior entitlement/accrual [read-only]",
+        "Proposed amount/tax [read-only]",
+        "Excluded rows/reason [detail]",
+        "Adjustment reason [conditional]"
+      ],
+      "actions": [
+        "Calculate",
+        "Explain line",
+        "Compare prior run",
+        "Review exclusions",
+        "Approve accrual",
+        "Post adjustment",
+        "Export calculation"
+      ],
+      "rules": [
+        "Returns/corrections affect only linked entitlement under policy",
+        "Source invoice lines cannot be consumed twice",
+        "Input revisions and agreement version are checked before posting",
+        "Adjustment history is retained",
+        "Invoice discount and rebate are not counted twice"
+      ],
+      "states": [
+        "Draft",
+        "Calculating",
+        "Review",
+        "Source changed",
+        "Approved",
+        "Accrued",
+        "Adjusted",
+        "Reversed"
+      ],
+      "acceptance": "Repeated calculation/posting does not duplicate earned entitlement and a later return produces a traceable adjustment (J13/A42).",
+      "pattern": "workbench",
+      "scope": "Priority",
+      "edition": "Team",
+      "related": [
+        "R01",
+        "R03",
+        "S07",
+        "F04",
+        "F08"
+      ],
+      "effects": "Approved accrual/adjustment entries only; calculation itself is non-posting.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "R03",
+      "title": "Rebate credit, payable and settlement",
+      "module": "Rebates",
+      "requirements": [
+        "F09",
+        "F28"
+      ],
+      "roles": [
+        "Finance",
+        "Approver"
+      ],
+      "goal": "Convert approved entitlement to customer deduction/credit or the selected payable route and settle it.",
+      "fields": [
+        "*Approved entitlement [selection]",
+        "*Route [qualified choice]",
+        "Recipient/party relation [lookup]",
+        "Amount/tax [resolved]",
+        "Accrual/offset profile [read-only]",
+        "Credit/payable reference [linked]",
+        "Allocation/payment [separate]",
+        "Remaining entitlement [read-only]"
+      ],
+      "actions": [
+        "Preview route",
+        "Issue customer credit",
+        "Transfer to payable",
+        "Allocate credit",
+        "Schedule payment",
+        "Reverse eligible outcome"
+      ],
+      "rules": [
+        "Consume each entitlement once across both routes",
+        "A rebate does not create returned goods",
+        "Recipient and account mapping are configurable",
+        "A payable transfer is not proof cash was paid",
+        "Reversal checks downstream credit allocation/payment and periods"
+      ],
+      "states": [
+        "Approved entitlement",
+        "Credit created",
+        "Payable created",
+        "Part settled",
+        "Settled",
+        "Reversal blocked"
+      ],
+      "acceptance": "Switching/retrying the route cannot create both a customer credit and a payable from the same entitlement (A26/A27/A42).",
+      "pattern": "workbench",
+      "scope": "Priority",
+      "edition": "Team",
+      "related": [
+        "R02",
+        "S07",
+        "M01",
+        "M02",
+        "M04"
+      ],
+      "effects": "One authorised commercial outcome plus distinct allocation/payment operations.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "F01",
+      "title": "Finance workspace and period checklist",
+      "module": "Finance",
+      "requirements": [
+        "F11",
+        "F23"
+      ],
+      "roles": [
+        "Accountant",
+        "Controller",
+        "CFO"
+      ],
+      "goal": "Monitor books, reconciliation exceptions and the actions needed to issue period reports.",
+      "fields": [
+        "*Business/book/period [scope]",
+        "Trial balance [summary]",
+        "AR/AP/bank/stock differences [indicators]",
+        "Pending close/approval [tasks]",
+        "Report version [read-only]",
+        "Owner/due date [work items]"
+      ],
+      "actions": [
+        "Open exception",
+        "Review voucher",
+        "Reconcile subledger",
+        "Run report",
+        "Review close",
+        "Lock authorised period"
+      ],
+      "rules": [
+        "Every indicator states cutoff and currency",
+        "Different books or companies are not silently mixed",
+        "A green checklist is based on current revisions",
+        "Read-only CFO access does not imply posting rights"
+      ],
+      "states": [
+        "Open period",
+        "Review",
+        "Exceptions",
+        "Ready for approval",
+        "Locked"
+      ],
+      "acceptance": "Stock and AR/AP differences drill to their contributing records and reappear if later eligible postings change the basis (A31/A32).",
+      "pattern": "dashboard",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "F04",
+        "F07",
+        "F08",
+        "W13",
+        "M03"
+      ],
+      "effects": "Navigation/checklist only; close and posting remain explicit commands.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "F02",
+      "title": "Accounts, dimensions and books",
+      "module": "Finance",
+      "requirements": [
+        "F01",
+        "F11"
+      ],
+      "roles": [
+        "Finance administrator",
+        "Controller"
+      ],
+      "goal": "Maintain the chart, dimension structures, books and accounting defaults used by documents.",
+      "fields": [
+        "*Account code/name [identity]",
+        "*Account category [choice]",
+        "Control/offset role [policy]",
+        "Allowed dimensions [structure]",
+        "Active dates [range]",
+        "Posting restrictions [rules]",
+        "Book/currencies [configuration]",
+        "Reporting mapping [relation]"
+      ],
+      "actions": [
+        "Create",
+        "Validate structure",
+        "Map report line",
+        "Restrict posting",
+        "Retire unused code",
+        "View usage"
+      ],
+      "rules": [
+        "Referenced accounts/dimensions cannot be deleted from history",
+        "Control-account direct posting is restricted",
+        "Different books retain separate policy",
+        "Chart changes do not rewrite previous vouchers",
+        "Generic tax and country compliance are distinct"
+      ],
+      "states": [
+        "Draft",
+        "Active",
+        "Restricted",
+        "Retired"
+      ],
+      "acceptance": "An invalid dimension combination fails before any source effects commit, with the missing setup identified (A32/A33).",
+      "pattern": "form",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "F03",
+        "F04",
+        "F08",
+        "A04"
+      ],
+      "effects": "Configuration only; reclassification requires a dated authorised journal.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "F03",
+      "title": "Posting profiles and accounting preview",
+      "module": "Finance",
+      "requirements": [
+        "F01",
+        "F10",
+        "F11",
+        "F15"
+      ],
+      "roles": [
+        "Finance administrator",
+        "Cost accountant",
+        "Approver"
+      ],
+      "goal": "Configure versioned account resolution for qualified common business events and explain expected output.",
+      "fields": [
+        "*Profile/version/effective date [identity]",
+        "*Business/book/event [scope]",
+        "Specific/group/default relations [precedence]",
+        "Account/dimension rules [mapping]",
+        "Physical/financial options [policy]",
+        "Valuation/rounding [policy]",
+        "Tax/recognition [policy]",
+        "Example input [synthetic fixture]"
+      ],
+      "actions": [
+        "Create version",
+        "Validate missing/conflicting rules",
+        "Preview event",
+        "Compare expected lines",
+        "Approve activation",
+        "View historic resolution"
+      ],
+      "rules": [
+        "Unknown event or missing account blocks posting rather than using suspense silently",
+        "Source category, stock origin and posting role are distinct",
+        "Previews bind to input/profile revisions",
+        "Old postings retain their resolution snapshot",
+        "Role 225 is not automatically converted to 210"
+      ],
+      "states": [
+        "Draft",
+        "Invalid",
+        "Previewed",
+        "Approved",
+        "Effective",
+        "Superseded"
+      ],
+      "acceptance": "The same economic inputs reproduce approved accounts, dimensions, signs, currencies and source allocations for the selected profile (A02/A32/A33).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "F02",
+        "F04",
+        "W13",
+        "A08"
+      ],
+      "effects": "Configuration/preview only until a source command posts under the activated version.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "F04",
+      "title": "Journals, vouchers and allocations",
+      "module": "Finance",
+      "requirements": [
+        "F11",
+        "F23"
+      ],
+      "roles": [
+        "Accountant",
+        "Finance approver",
+        "Auditor"
+      ],
+      "goal": "Create authorised journals and inspect lossless accounting output from every supported source.",
+      "fields": [
+        "*Journal/type/date/book [scope]",
+        "*Account/dimensions [lines]",
+        "*Signed amounts/currency [decimal]",
+        "Debit/credit/correction [separate]",
+        "Source/attachment [reference]",
+        "Recurring/accrual schedule [conditional]",
+        "Allocation basis [conditional]",
+        "Reversal date/reason [conditional]"
+      ],
+      "actions": [
+        "Save journal",
+        "Balance/validate",
+        "Preview",
+        "Approve/post",
+        "Generate recurring/accrual",
+        "Allocate",
+        "Reverse",
+        "Drill to source"
+      ],
+      "rules": [
+        "Balanced journals and open-period rules apply",
+        "Control accounts cannot bypass subledger policy",
+        "Negative debit corrections retain their stored signs",
+        "Source-generated vouchers are read-only",
+        "Consolidated GL lines retain exact source allocations",
+        "Recurring/reversal identity prevents duplicate runs"
+      ],
+      "states": [
+        "Draft",
+        "Unbalanced",
+        "Awaiting approval",
+        "Posted",
+        "Part reversed",
+        "Reversed",
+        "Source-linked read-only"
+      ],
+      "acceptance": "A consolidated voucher drills to every contributing source amount and reversal preserves original signs and history (A03/A30/A31/A34).",
+      "pattern": "ledger",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "F03",
+        "F07",
+        "F08",
+        "C04"
+      ],
+      "effects": "Authorised GL only with explicit links to any relevant subledger; never silent balancing plugs.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "F05",
+      "title": "Generic tax setup and review",
+      "module": "Finance",
+      "requirements": [
+        "F10",
+        "F23"
+      ],
+      "roles": [
+        "Tax accountant",
+        "Finance administrator"
+      ],
+      "goal": "Configure generic tax treatments and reconcile tax bases, recovery and corrections.",
+      "fields": [
+        "*Tax code/template [identity]",
+        "*Rate/effective date [decimal/date]",
+        "Inclusive/exclusive [choice]",
+        "Recovery percentage [decimal]",
+        "Tax point [policy]",
+        "Accounts/dimensions [mapping]",
+        "Withholding [optional qualified mode]",
+        "Source correction basis [policy]",
+        "Period/book [report scope]"
+      ],
+      "actions": [
+        "Configure version",
+        "Simulate document",
+        "Review tax register",
+        "Drill to source",
+        "Reconcile GL",
+        "Post permitted adjustment"
+      ],
+      "rules": [
+        "Rounding and inclusive price basis are explicit",
+        "Nonrecoverable tax follows selected expense/capitalisation policy",
+        "Credits retain original applicable tax basis",
+        "Country returns, fiscal certification and national e-invoicing are deferred",
+        "No compliance claim is implied by a generic report"
+      ],
+      "states": [
+        "Draft setup",
+        "Validated",
+        "Active",
+        "Period exceptions",
+        "Reconciled"
+      ],
+      "acceptance": "Invoice and credit tax bases/amounts reconcile by code and account without duplicate recognition (A29/A31).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "F03",
+        "F04",
+        "F08",
+        "S07",
+        "P05"
+      ],
+      "effects": "Setup/report only except explicit qualified tax adjustment/settlement commands.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "F06",
+      "title": "Exchange rates and revaluation",
+      "module": "Finance",
+      "requirements": [
+        "F09",
+        "F11"
+      ],
+      "roles": [
+        "Finance",
+        "Controller"
+      ],
+      "goal": "Maintain rates and qualify realised/unrealised currency differences with reproducible dates.",
+      "fields": [
+        "*Currency pair/date [identity]",
+        "*Rate/source [decimal/reference]",
+        "Rate type [choice]",
+        "Business/book/cutoff [scope]",
+        "Eligible balances [read-only]",
+        "Previous valuation [read-only]",
+        "Proposed gain/loss [read-only]",
+        "Reversal policy [choice]"
+      ],
+      "actions": [
+        "Maintain rate",
+        "Preview revaluation",
+        "Explain balance",
+        "Approve/post",
+        "Reverse where required",
+        "Open realised FX"
+      ],
+      "rules": [
+        "Transaction, accounting and reporting currency are separate",
+        "Revaluation does not settle party balances or change stock quantity",
+        "Duplicate valuation is prevented by source/cutoff identity",
+        "A foreign-currency invoice alone is not evidence that FX gain/loss is qualified"
+      ],
+      "states": [
+        "Missing rate",
+        "Ready",
+        "Previewed",
+        "Approved",
+        "Posted",
+        "Reversed"
+      ],
+      "acceptance": "A later payment and prior revaluation reconcile without recognising the same FX difference twice (A20/A27/A30).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "M02",
+        "F04",
+        "F07",
+        "F08"
+      ],
+      "effects": "Configured gain/loss and reversal entries; rates alone create no postings.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "F07",
+      "title": "Period lock and financial year end",
+      "module": "Finance",
+      "requirements": [
+        "F11",
+        "F23"
+      ],
+      "roles": [
+        "Controller",
+        "Finance approver"
+      ],
+      "goal": "Close fiscal work, issue reports and lock or reopen periods separately from inventory cost closing.",
+      "fields": [
+        "*Business/book/period [scope]",
+        "Subledger/stock/tax checks [checklist]",
+        "Unfinished transactions [read-only]",
+        "Retained earnings mapping [year-end]",
+        "Report snapshot [reference]",
+        "Lock/reopen reason [conditional]",
+        "Effective transfer date [conditional]"
+      ],
+      "actions": [
+        "Review checklist",
+        "Issue reports",
+        "Lock period",
+        "Request reopen",
+        "Preview year-end transfer",
+        "Post transfer",
+        "Review opening"
+      ],
+      "rules": [
+        "Inventory close, fiscal lock and year-end transfer are distinct",
+        "Backdating requires permitted period and recorded-time history",
+        "Opening/closing classification comes from fiscal/source facts, not source-category zero alone",
+        "Reopening requires authority and audit",
+        "Unfinished work remains visible"
+      ],
+      "states": [
+        "Open",
+        "Review",
+        "Ready",
+        "Locked",
+        "Reopen requested",
+        "Reopened",
+        "Year transfer posted"
+      ],
+      "acceptance": "A prior issued report is reproducible after an authorised backdated correction and year-end does not duplicate opening balances (J09/A15/A30/A36).",
+      "pattern": "wizard",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "F01",
+        "F04",
+        "F08",
+        "W13",
+        "A04"
+      ],
+      "effects": "Period controls and explicit year-end/opening entries; no forced monthly inventory posting.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "F08",
+      "title": "Reports, statements and contribution",
+      "module": "Finance",
+      "requirements": [
+        "F06",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23"
+      ],
+      "roles": [
+        "Finance",
+        "CFO",
+        "Permitted operators"
+      ],
+      "goal": "Run reconciled operational and financial reports with understandable basis and exact drill-down.",
+      "fields": [
+        "*Report [catalogue]",
+        "*Business/book/currency [scope]",
+        "*Effective cutoff/period [dates]",
+        "Recorded/report-version cutoff [optional]",
+        "Dimensions/party/item [filters]",
+        "Original/as-of/latest cost [choice]",
+        "Comparative/budget [optional]",
+        "Detail/subtotals [options]"
+      ],
+      "actions": [
+        "Run",
+        "Explain measure",
+        "Drill to source/allocations",
+        "Save view",
+        "Export PDF/CSV",
+        "Issue versioned report",
+        "Compare periods"
+      ],
+      "rules": [
+        "Report headers declare basis and exclusions",
+        "As-of outstanding includes later settlements correctly",
+        "Latest-attributed cost is labelled and does not rewrite issued financial reports",
+        "Legacy profitability remains labelled evidence",
+        "Every export obeys field/record permissions",
+        "Group views cannot overwrite subsidiary books"
+      ],
+      "states": [
+        "Parameters",
+        "Running",
+        "Complete",
+        "Partial/incomplete basis",
+        "Saved snapshot",
+        "Failed/resumable"
+      ],
+      "acceptance": "GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40).",
+      "pattern": "report",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C03",
+        "C04",
+        "W11",
+        "W12",
+        "F04",
+        "A03"
+      ],
+      "effects": "Read-only reports; drill-down never posts another adjustment.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O01",
+      "title": "Budgets and commitments",
+      "module": "Optional modules",
+      "requirements": [
+        "F12",
+        "F23"
+      ],
+      "roles": [
+        "Budget owner",
+        "Controller",
+        "Approver"
+      ],
+      "goal": "Plan period/dimension budgets and compare commitments and actual spending.",
+      "fields": [
+        "*Budget/version/year [identity]",
+        "*Dimension/project/account [scope]",
+        "Period amounts [decimal]",
+        "Distribution [policy]",
+        "Warning/stop thresholds [decimal]",
+        "Commitments [read-only]",
+        "Actuals/variance [read-only]",
+        "Revision reason [text]"
+      ],
+      "actions": [
+        "Create",
+        "Distribute",
+        "Submit/approve",
+        "Revise",
+        "Review commitment",
+        "Explain variance"
+      ],
+      "rules": [
+        "Request, order and actual expenditure are not summed twice",
+        "Warning versus stop policy is explicit",
+        "Budget revision retains previous version",
+        "Public-sector encumbrance engines remain deferred"
+      ],
+      "states": [
+        "Draft",
+        "Approved",
+        "Active",
+        "Revised",
+        "Closed"
+      ],
+      "acceptance": "Receiving/invoicing a committed order replaces the correct commitment measure rather than adding duplicate expenditure (A30).",
+      "pattern": "workbench",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "P02",
+        "P03",
+        "F08"
+      ],
+      "effects": "Budget/commitment records; actual GL only under explicitly activated supported policy.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O02",
+      "title": "Assets, depreciation and disposal",
+      "module": "Optional modules",
+      "requirements": [
+        "F19",
+        "F23"
+      ],
+      "roles": [
+        "Asset accountant",
+        "Custodian",
+        "Approver"
+      ],
+      "goal": "Maintain asset custody and books from acquisition/CWIP to depreciation, maintenance and disposal.",
+      "fields": [
+        "*Asset/category [identity]",
+        "Acquisition source/date [reference]",
+        "Cost/CWIP components [allocations]",
+        "*Book/method/life [policy]",
+        "Custodian/location [lookup]",
+        "Depreciation schedule [read-only]",
+        "Impairment/revaluation [permission]",
+        "Disposal proceeds/date [conditional]"
+      ],
+      "actions": [
+        "Create from purchase",
+        "Capitalise",
+        "Assign/move custody",
+        "Preview depreciation run",
+        "Post adjustment",
+        "Sell/scrap",
+        "Open book history"
+      ],
+      "rules": [
+        "Purchasing/inventory acquisition is capitalised once",
+        "Book schedules and accumulated depreciation reconcile independently",
+        "Custody movement is not a second acquisition",
+        "Disposal accounts for carrying value and gain/loss",
+        "Country-specific depreciation variants are deferred"
+      ],
+      "states": [
+        "CWIP",
+        "Ready",
+        "In service",
+        "Held",
+        "Fully depreciated",
+        "Disposed"
+      ],
+      "acceptance": "Acquisition, depreciation and disposal tie to GL by book without capitalising the same invoice twice (A24/A31).",
+      "pattern": "record",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "P05",
+        "F04",
+        "F08",
+        "O10"
+      ],
+      "effects": "Qualified asset/book acquisition, depreciation, adjustment and disposal events.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O03",
+      "title": "BOMs, routings and production resources",
+      "module": "Optional modules",
+      "requirements": [
+        "F16"
+      ],
+      "roles": [
+        "Production planner",
+        "Cost accountant"
+      ],
+      "goal": "Define versioned recipes, operations, workstations and planned material/labour/overhead costs.",
+      "fields": [
+        "*Output item/version [identity]",
+        "*Components/UOM/yield [lines]",
+        "Effective dates [range]",
+        "Operations/workstations [optional route]",
+        "Planned time/rates [decimal]",
+        "Scrap/co-output [qualified mode]",
+        "Cost estimate [read-only]",
+        "Approval [status]"
+      ],
+      "actions": [
+        "Create version",
+        "Compare versions",
+        "Estimate cost",
+        "Validate cycles/UOM",
+        "Approve",
+        "Activate"
+      ],
+      "rules": [
+        "A released work order keeps its BOM/route snapshot",
+        "Cyclic BOM and invalid UOM block activation",
+        "Bounded stock conversion can use a simple BOM without activating full routing/WIP",
+        "Specialist process/lean variants stay deferred"
+      ],
+      "states": [
+        "Draft",
+        "Invalid",
+        "Approved",
+        "Active",
+        "Superseded"
+      ],
+      "acceptance": "A BOM revision changes future eligible work without rewriting an existing released order (A21/A32).",
+      "pattern": "document",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "W09",
+        "O04",
+        "O05"
+      ],
+      "effects": "Production definitions and estimates only.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O04",
+      "title": "Demand, MRP and production planning",
+      "module": "Optional modules",
+      "requirements": [
+        "F16",
+        "F07",
+        "F14"
+      ],
+      "roles": [
+        "Production planner",
+        "Purchasing"
+      ],
+      "goal": "Turn demand and forecast into reviewable production and purchase proposals.",
+      "fields": [
+        "*Planning horizon [dates]",
+        "Demand sources [selection]",
+        "Stock/reservations [snapshot]",
+        "BOM versions [resolved]",
+        "Lead times/calendars [settings]",
+        "Capacity [constraints]",
+        "Proposed orders [read-only]",
+        "Exception messages [read-only]"
+      ],
+      "actions": [
+        "Run plan",
+        "Explain shortage",
+        "Adjust proposal",
+        "Approve selected proposals",
+        "Create purchase/work orders",
+        "Replan"
+      ],
+      "rules": [
+        "Forecast and plan suggestions do not create actual stock or GL",
+        "Existing firm supply is not ordered twice",
+        "Plan basis/revision is visible",
+        "Capacity conflicts and missing BOM/lead times are explicit"
+      ],
+      "states": [
+        "Draft inputs",
+        "Calculating",
+        "Exceptions",
+        "Proposals ready",
+        "Part released",
+        "Superseded"
+      ],
+      "acceptance": "Rerunning unchanged demand does not duplicate released work/purchase orders (A21/A34/A40).",
+      "pattern": "workbench",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "O03",
+        "O05",
+        "P02",
+        "P03",
+        "W03"
+      ],
+      "effects": "Proposals and explicitly released commitments only.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O05",
+      "title": "Work orders and WIP",
+      "module": "Optional modules",
+      "requirements": [
+        "F16",
+        "F14",
+        "F15"
+      ],
+      "roles": [
+        "Production planner",
+        "Supervisor",
+        "Cost accountant"
+      ],
+      "goal": "Control material, work, partial/SFG/FG output and final costs for selected manufacturing.",
+      "fields": [
+        "*Work order/BOM/version [identity]",
+        "*Target quantity/UOM [decimal]",
+        "Source/WIP/output warehouses [dimensions]",
+        "Reservations [links]",
+        "Materials/operations [progress]",
+        "Partial outputs/scrap [lines]",
+        "WIP/estimated/actual cost [permission]",
+        "Completion date [date]"
+      ],
+      "actions": [
+        "Release",
+        "Reserve/transfer",
+        "Start work",
+        "Record consumption",
+        "Record partial output",
+        "Review WIP",
+        "Finish/settle",
+        "Correct"
+      ],
+      "rules": [
+        "Reservations remain owned by the correct work order even when source and WIP warehouse coincide",
+        "Output does not duplicate earlier consumption",
+        "Unused material and scrap have explicit disposition",
+        "Finishing checks unresolved quantities and cost sources"
+      ],
+      "states": [
+        "Draft",
+        "Released",
+        "In progress",
+        "Part output",
+        "Ready to finish",
+        "Finished",
+        "Correction pending"
+      ],
+      "acceptance": "Material, labour, overhead, partial output and final variance reconcile without consuming another work order’s reservation (A21/A22).",
+      "pattern": "workbench",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "O03",
+        "O06",
+        "W03",
+        "W12",
+        "F08"
+      ],
+      "effects": "Qualified material/WIP/work/output/settlement operations with exact lineage.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O06",
+      "title": "Operator job and output tablet",
+      "module": "Optional modules",
+      "requirements": [
+        "F16",
+        "F18"
+      ],
+      "roles": [
+        "Operator",
+        "Production supervisor"
+      ],
+      "goal": "Capture simple shop-floor starts, consumption, time, inspection and output at the workstation.",
+      "fields": [
+        "*Assigned work/job [lookup]",
+        "Operation/workstation [read-only]",
+        "*Quantity/UOM [decimal]",
+        "Batch/serial [conditional]",
+        "Start/stop/time [capture]",
+        "Scrap/rework reason [conditional]",
+        "Inspection result [reference]",
+        "Server confirmation [read-only]"
+      ],
+      "actions": [
+        "Start/pause",
+        "Scan material",
+        "Record time",
+        "Record output",
+        "Report scrap/rework",
+        "Request help",
+        "Submit"
+      ],
+      "rules": [
+        "Large controls support gloves/tablets",
+        "Permissions and work-order state revalidate at submit",
+        "Pending local capture is not official Team posting",
+        "Partial/SFG/FG output is explicitly identified",
+        "Failed submit preserves entered facts"
+      ],
+      "states": [
+        "Assigned",
+        "Working",
+        "Paused",
+        "Captured",
+        "Awaiting confirmation",
+        "Confirmed",
+        "Exception"
+      ],
+      "acceptance": "Submitting the same partial output after a connection loss produces one accepted output event (A21/A34/A38).",
+      "pattern": "mobile",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "O05",
+        "O08",
+        "C06"
+      ],
+      "effects": "Confirmed production/time/quality events under server authority; no local financial fallback.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O07",
+      "title": "Subcontract processing and custody",
+      "module": "Optional modules",
+      "requirements": [
+        "F17",
+        "F14",
+        "F15"
+      ],
+      "roles": [
+        "Purchasing",
+        "Warehouse",
+        "Production",
+        "Finance"
+      ],
+      "goal": "Manage supplier-held materials and inward work on customer-owned materials.",
+      "fields": [
+        "*Direction/customer/supplier [choice]",
+        "*Processing order [identity]",
+        "Material owner [read-only]",
+        "Supplied/consumed/returned [quantities]",
+        "Service rate/charges [decimal]",
+        "Partial outputs [lines]",
+        "Custody locations [dimensions]",
+        "Billing source [links]"
+      ],
+      "actions": [
+        "Send/receive materials",
+        "Record consumption",
+        "Receive/issue output",
+        "Return unused materials",
+        "Match service bill",
+        "Review custody"
+      ],
+      "rules": [
+        "Ownership is distinct from custody",
+        "Customer-owned material is not company inventory value",
+        "Service charges and output valuation link once",
+        "Partial processing and unused returns preserve source identity"
+      ],
+      "states": [
+        "Ordered",
+        "Materials pending",
+        "In process",
+        "Part output",
+        "Billing pending",
+        "Complete"
+      ],
+      "acceptance": "Inward subcontract material remains customer-owned through processing while the service invoice is billed correctly (A23).",
+      "pattern": "workbench",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "P03",
+        "P04",
+        "P05",
+        "W07",
+        "O05"
+      ],
+      "effects": "Qualified custody, material/output and service-cost/billing effects without fictitious ownership.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O08",
+      "title": "Quality inspections and nonconformance",
+      "module": "Optional modules",
+      "requirements": [
+        "F18",
+        "F14"
+      ],
+      "roles": [
+        "Quality inspector",
+        "Quality manager"
+      ],
+      "goal": "Record incoming, in-process and outgoing results and control permitted disposition.",
+      "fields": [
+        "*Source/item/batch [lookup]",
+        "*Inspection template/version [lookup]",
+        "Sample size [decimal]",
+        "*Readings/pass criteria [typed]",
+        "Accepted/rejected quantity [decimal]",
+        "Nonconformance/cause [text]",
+        "Corrective action/owner [task]",
+        "Disposition approval [status]"
+      ],
+      "actions": [
+        "Inspect",
+        "Record reading",
+        "Accept/reject",
+        "Open nonconformance",
+        "Assign action",
+        "Approve release/disposal",
+        "Review trend"
+      ],
+      "rules": [
+        "Required readings cannot be skipped",
+        "Quality release requires authorised disposition",
+        "Rejection does not delete quantity or automatically expense goods",
+        "Template changes preserve past result interpretation"
+      ],
+      "states": [
+        "Required",
+        "In progress",
+        "Passed",
+        "Failed",
+        "Quarantined",
+        "Action open",
+        "Released/closed"
+      ],
+      "acceptance": "Rejected receipts remain traceable and unavailable until an approved disposition command completes (A10/A23).",
+      "pattern": "workbench",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "P04",
+        "W10",
+        "O06",
+        "O10"
+      ],
+      "effects": "Quality/eligibility records; stock/value changes only through explicit linked commands.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O09",
+      "title": "Projects, tasks, time and service billing",
+      "module": "Optional modules",
+      "requirements": [
+        "F20",
+        "F23"
+      ],
+      "roles": [
+        "Project manager",
+        "Contributor",
+        "Finance"
+      ],
+      "goal": "Track operational project work and supported actual-cost/billing outcomes.",
+      "fields": [
+        "*Project/customer [identity]",
+        "Tasks/milestones [schedule]",
+        "Budget/rates [policy]",
+        "Time entries [date/hours]",
+        "Expense/material source [links]",
+        "Billable/approved [separate]",
+        "Billing quantities [selection]",
+        "Actual cost/profit [read-only]"
+      ],
+      "actions": [
+        "Plan task",
+        "Record time/expense",
+        "Approve",
+        "Allocate materials",
+        "Create linked invoice",
+        "Review profitability"
+      ],
+      "rules": [
+        "Time recording alone is not a GL posting",
+        "Billing uses approved eligible entries once",
+        "Expenses/materials retain their original posting owners",
+        "Advanced AX WIP/accrued profit/retention recognition remains deferred"
+      ],
+      "states": [
+        "Planned",
+        "Active",
+        "Time pending approval",
+        "Ready to bill",
+        "Part billed",
+        "Completed"
+      ],
+      "acceptance": "Approved time bills once and imported cost is not reposted when attached to a project (A25/A31).",
+      "pattern": "workbench",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "S07",
+        "P05",
+        "W07",
+        "O01",
+        "F08"
+      ],
+      "effects": "Operational time/tasks and explicit supported cost/billing commands.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O10",
+      "title": "Support, warranty and maintenance",
+      "module": "Optional modules",
+      "requirements": [
+        "F22",
+        "F18",
+        "F19"
+      ],
+      "roles": [
+        "Service desk",
+        "Technician",
+        "Service manager"
+      ],
+      "goal": "Manage issues, service levels, installed items and planned maintenance through completion.",
+      "fields": [
+        "*Customer/asset/item [lookup]",
+        "*Issue/category [text]",
+        "Priority/SLA [policy]",
+        "Serial/warranty [reference]",
+        "Assigned technician [user]",
+        "Visit/work details [capture]",
+        "Parts/time [lines]",
+        "Quote/invoice/replacement [links]"
+      ],
+      "actions": [
+        "Log issue",
+        "Triage",
+        "Schedule visit",
+        "Record work",
+        "Request parts",
+        "Create quote/service invoice",
+        "Complete",
+        "Reopen"
+      ],
+      "rules": [
+        "Warranty eligibility and billability are explicit",
+        "Parts/replacement movements use stock commands",
+        "Service history survives asset/customer changes",
+        "Closing an issue does not invent an invoice or financial write-off"
+      ],
+      "states": [
+        "Open",
+        "Assigned",
+        "Waiting customer/parts",
+        "In progress",
+        "Resolved",
+        "Closed",
+        "Reopened"
+      ],
+      "acceptance": "A warranty replacement and a paid repair retain independent stock and billing outcomes without duplication (F22/A31).",
+      "pattern": "workbench",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "W10",
+        "O02",
+        "S03",
+        "S07",
+        "W06"
+      ],
+      "effects": "Service records plus explicitly linked stock/billing events.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O11",
+      "title": "POS sale, return and tenders",
+      "module": "Optional modules",
+      "requirements": [
+        "F21",
+        "F06",
+        "F09"
+      ],
+      "roles": [
+        "Cashier",
+        "POS supervisor"
+      ],
+      "goal": "Complete quick sales and source-linked returns with safe offline operation where enabled.",
+      "fields": [
+        "*Register/shift [read-only]",
+        "Customer [optional policy]",
+        "*Scanned items/quantity [lines]",
+        "Price/discount [permission]",
+        "Original receipt [return]",
+        "*Tenders [split amounts]",
+        "Loyalty/coupon [qualified]",
+        "Receipt/confirmation status [read-only]"
+      ],
+      "actions": [
+        "Scan",
+        "Hold cart",
+        "Apply permitted discount",
+        "Take payment",
+        "Return item",
+        "Print receipt",
+        "View sync status"
+      ],
+      "rules": [
+        "Offline POS follows its explicit device/stock/credit/numbering limits",
+        "Pending receipts are visibly distinct from server-confirmed outcomes",
+        "Loyalty and coupons cannot be consumed twice",
+        "Sync uses original receipt/operation identity",
+        "Fiscal certification remains deferred"
+      ],
+      "states": [
+        "Cart",
+        "Held",
+        "Tendering",
+        "Locally recorded",
+        "Pending sync",
+        "Confirmed",
+        "Conflict needing review"
+      ],
+      "acceptance": "An offline sale reconnects without duplicate sale/payment and its receipt identity remains stable (A28/A34/A38).",
+      "pattern": "pos",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "O12",
+        "W06",
+        "M01",
+        "A01",
+        "C06"
+      ],
+      "effects": "Canonical sale/payment/return under the enabled offline POS contract; no unrestricted Team fallback.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "O12",
+      "title": "POS shift and cash-up",
+      "module": "Optional modules",
+      "requirements": [
+        "F21",
+        "F09",
+        "F23"
+      ],
+      "roles": [
+        "Cashier",
+        "POS supervisor",
+        "Finance"
+      ],
+      "goal": "Open and close tills, compare declared tenders and resolve shift differences.",
+      "fields": [
+        "*Register/cashier/shift [identity]",
+        "Opening float [money]",
+        "Expected tender totals [read-only]",
+        "*Counted cash/tenders [decimal]",
+        "Drops/payouts [links]",
+        "Unconfirmed receipts [read-only]",
+        "Difference/reason [conditional]",
+        "Approval [status]"
+      ],
+      "actions": [
+        "Open shift",
+        "Record authorised cash movement",
+        "Count",
+        "Review pending sync",
+        "Submit cash-up",
+        "Approve difference",
+        "Deposit"
+      ],
+      "rules": [
+        "Consolidation does not repost already recognised sales or payments",
+        "Pending sync is visible and affects completeness",
+        "Cash differences need explicit authorised treatment",
+        "Shift and bank settlement remain different events"
+      ],
+      "states": [
+        "Opening",
+        "Open",
+        "Closing count",
+        "Sync pending",
+        "Difference review",
+        "Closed",
+        "Reopened with authority"
+      ],
+      "acceptance": "Closing a shift containing already posted receipts leaves revenue unchanged and reconciles only cash/clearing differences (A28/A31).",
+      "pattern": "workbench",
+      "scope": "Selected",
+      "edition": "Team",
+      "related": [
+        "O11",
+        "M03",
+        "M04",
+        "F08"
+      ],
+      "effects": "Shift evidence and authorised cash difference/deposit entries, not duplicate sales.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "A01",
+      "title": "Users, roles, devices and approvals",
+      "module": "Administration",
+      "requirements": [
+        "F03",
+        "F21",
+        "F26"
+      ],
+      "roles": [
+        "Security administrator",
+        "Authorised approver"
+      ],
+      "goal": "Grant scoped capabilities and revoke access without making system administration financial authority.",
+      "fields": [
+        "*User/device [identity]",
+        "*Business membership [scope]",
+        "Roles [selection]",
+        "Record/field/export policy [rules]",
+        "Approval limits/maker-checker [policy]",
+        "Session/device status [read-only]",
+        "Offline POS allowance [qualified]",
+        "Revocation reason [conditional]"
+      ],
+      "actions": [
+        "Invite/create user",
+        "Assign role",
+        "Preview effective access",
+        "Register device",
+        "Revoke session/device",
+        "Review access audit"
+      ],
+      "rules": [
+        "Default deny applies beyond granted scope",
+        "Administrative access does not automatically grant posting/approval",
+        "Revocation applies on the next protected request",
+        "Offline POS has bounded permitted behaviour",
+        "Audit captures who changed access and when"
+      ],
+      "states": [
+        "Invited",
+        "Active",
+        "Suspended",
+        "Device trusted",
+        "Revoked",
+        "Expired"
+      ],
+      "acceptance": "A revoked operator cannot post or export through an old session, even if a screen remains cached (A35/A38).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C01",
+        "C05",
+        "O11",
+        "A07"
+      ],
+      "effects": "Access and device policy only.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "A02",
+      "title": "Forms, fields and workflow designer",
+      "module": "Administration",
+      "requirements": [
+        "F02",
+        "F03"
+      ],
+      "roles": [
+        "System configurator",
+        "Module owner"
+      ],
+      "goal": "Adapt metadata, custom records and workflows without bypassing financial contracts.",
+      "fields": [
+        "*Entity/field/workflow [identity]",
+        "Field type/required/default [definition]",
+        "Layout/visibility [rules]",
+        "Validation [safe rule]",
+        "Role access [scope]",
+        "Transition/action [qualified]",
+        "Version/migration [read-only]",
+        "Preview sample [synthetic]"
+      ],
+      "actions": [
+        "Add field/entity",
+        "Arrange form",
+        "Define workflow",
+        "Preview by role",
+        "Validate",
+        "Publish version",
+        "Retire safely"
+      ],
+      "rules": [
+        "Customisation cannot edit posted facts or call arbitrary posting effects",
+        "Required custom fields appear in import and screen validation",
+        "Renames preserve stored identity",
+        "Workflow permissions revalidate at commit",
+        "Metadata rollback requires compatible migration"
+      ],
+      "states": [
+        "Draft",
+        "Invalid",
+        "Preview",
+        "Published",
+        "Superseded"
+      ],
+      "acceptance": "A required custom field behaves consistently on screen and import, and hiding a field cannot bypass authority (F02/A32/A35).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C03",
+        "C04",
+        "C05",
+        "A03",
+        "A04"
+      ],
+      "effects": "Versioned presentation/data definitions; financial commands remain protected.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "A03",
+      "title": "Print formats, reports and workspace configuration",
+      "module": "Administration",
+      "requirements": [
+        "F02",
+        "F23"
+      ],
+      "roles": [
+        "Configurator",
+        "Finance report owner"
+      ],
+      "goal": "Maintain reusable document outputs, report templates and role workspaces.",
+      "fields": [
+        "*Template/type/version [identity]",
+        "Layout/sections [definition]",
+        "Permitted fields [selection]",
+        "Group/formula basis [report]",
+        "Branding [configured]",
+        "Locale/number format [choice]",
+        "Delivery defaults [optional]",
+        "Preview [synthetic]"
+      ],
+      "actions": [
+        "Design",
+        "Preview",
+        "Validate totals/permissions",
+        "Publish",
+        "Assign to role/document",
+        "Restore prior version"
+      ],
+      "rules": [
+        "Printed/exported amounts use canonical calculations",
+        "Hidden costs remain hidden in outputs",
+        "Issued outputs retain version identity",
+        "Country fiscal layouts are not claimed certified",
+        "Workspace shortcuts do not grant new permissions"
+      ],
+      "states": [
+        "Draft",
+        "Validated",
+        "Published",
+        "Superseded"
+      ],
+      "acceptance": "A report and its PDF/CSV match totals and access restrictions for the same scope (A31/A35).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C02",
+        "C06",
+        "F08",
+        "A02"
+      ],
+      "effects": "Presentation/configuration only.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "A04",
+      "title": "Business setup, opening and history import",
+      "module": "Administration",
+      "requirements": [
+        "F01",
+        "F25",
+        "F27"
+      ],
+      "roles": [
+        "Implementation administrator",
+        "Finance approver"
+      ],
+      "goal": "Set up a fresh business or import opening/full history while preserving pending work and provenance.",
+      "fields": [
+        "*Business/profile [identity]",
+        "Fiscal years/currencies [settings]",
+        "Masters/accounts/tax [mappings]",
+        "*Opening or history scope [choice]",
+        "Source/date/key [file metadata]",
+        "Stock layers/open AR/AP [datasets]",
+        "External payroll journal [optional batch]",
+        "Exceptions/control totals [read-only]"
+      ],
+      "actions": [
+        "Configure business",
+        "Upload/map",
+        "Preview",
+        "Reconcile",
+        "Import resumably",
+        "Continue pending work",
+        "Approve handover"
+      ],
+      "rules": [
+        "Opening and history overlap cannot be counted twice",
+        "Imported IDs/dates and unknown fields retain provenance",
+        "Import does not send historical messages, collect money or dispatch goods",
+        "External payroll import is not native payroll",
+        "Cutover is separately authorised"
+      ],
+      "states": [
+        "Setup",
+        "Mapping",
+        "Preview exceptions",
+        "Ready",
+        "Importing",
+        "Partial/resumable",
+        "Reconciled",
+        "Approved"
+      ],
+      "acceptance": "Reimport adds no duplicates and an imported part-received order can continue correctly (J11/A36/A43).",
+      "pattern": "wizard",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "F02",
+        "F03",
+        "A05",
+        "A06",
+        "F08"
+      ],
+      "effects": "Reconciled master/history/opening commands under one declared authority and scope.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "A05",
+      "title": "Integrations and durable job queues",
+      "module": "Administration",
+      "requirements": [
+        "F24",
+        "F25",
+        "F26"
+      ],
+      "roles": [
+        "Integration administrator",
+        "Support"
+      ],
+      "goal": "Configure selected adapters and reconcile external requests, callbacks and jobs.",
+      "fields": [
+        "*Adapter/purpose [choice]",
+        "Source/destination ownership [contract]",
+        "Credentials [secret input]",
+        "Mapping/version [reference]",
+        "Idempotency/reference [read-only]",
+        "Queue/state [read-only]",
+        "Failure details [redacted]",
+        "Retry policy [bounded]"
+      ],
+      "actions": [
+        "Configure/test connection",
+        "Enable",
+        "Pause",
+        "Inspect payload safely",
+        "Retry same job",
+        "Reconcile duplicate",
+        "Rotate secret"
+      ],
+      "rules": [
+        "Document ownership prevents two systems posting the same event",
+        "Secrets never appear in ordinary exports",
+        "Callbacks and retries retain source identity",
+        "Restored systems start integrations paused",
+        "Unsupported country/specialist adapters remain disabled"
+      ],
+      "states": [
+        "Disabled",
+        "Configured",
+        "Healthy",
+        "Queued",
+        "Failed",
+        "Quarantined",
+        "Paused"
+      ],
+      "acceptance": "Duplicate callbacks create one result and retry after restore does not resend a completed external action (A34/A36/A37).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C06",
+        "A04",
+        "A06",
+        "A07"
+      ],
+      "effects": "Only declared adapter-owned commands; job delivery itself is not a new business event.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "A06",
+      "title": "Backup, restore and upgrade",
+      "module": "Administration",
+      "requirements": [
+        "F26",
+        "F25"
+      ],
+      "roles": [
+        "System administrator",
+        "Recovery operator"
+      ],
+      "goal": "Protect and recover business data, cost history, attachments and pending operations.",
+      "fields": [
+        "*Business/environment [scope]",
+        "Backup location/version [reference]",
+        "Last successful backup [read-only]",
+        "Restore target [isolated choice]",
+        "Compatibility checks [read-only]",
+        "Checkpoint/report controls [read-only]",
+        "Upgrade package/version [reference]",
+        "Approval/reason [conditional]"
+      ],
+      "actions": [
+        "Back up",
+        "Verify archive",
+        "Restore to isolated target",
+        "Reconcile",
+        "Upgrade preview",
+        "Resume approved service",
+        "Export recovery evidence"
+      ],
+      "rules": [
+        "Restore preserves IDs, allocations, outstanding work and report versions",
+        "Integrations remain paused until deliberately resumed",
+        "Destructive replacement needs explicit authority",
+        "Recovery and timing targets are measured, not implied by a green job",
+        "Existing supported books remain readable"
+      ],
+      "states": [
+        "Ready",
+        "Backing up",
+        "Verified",
+        "Restoring",
+        "Validation",
+        "Upgrade blocked",
+        "Recovered",
+        "Failed/resumable"
+      ],
+      "acceptance": "A restored copy reproduces document, stock, GL and pending-operation controls before it serves live users (A37/A40).",
+      "pattern": "wizard",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "A04",
+        "A05",
+        "A07",
+        "F08"
+      ],
+      "effects": "Recovery/upgrade of existing facts; no replayed business effects or duplicate integrations.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "A07",
+      "title": "Audit, diagnostics and data health",
+      "module": "Administration",
+      "requirements": [
+        "F03",
+        "F26",
+        "F23"
+      ],
+      "roles": [
+        "Auditor",
+        "Support",
+        "Administrator"
+      ],
+      "goal": "Investigate errors and trace operations without altering history or leaking private data.",
+      "fields": [
+        "*Scope/time range [filters]",
+        "Operation/document/user [lookup]",
+        "Audit events [read-only]",
+        "Queue/performance [measures]",
+        "Reconciliation checks [read-only]",
+        "Diagnostic selection [redacted]",
+        "Support access expiry [permission]"
+      ],
+      "actions": [
+        "Search audit",
+        "Trace operation",
+        "Open source",
+        "Run permitted health check",
+        "Export redacted diagnostics",
+        "Revoke support access"
+      ],
+      "rules": [
+        "Audit is append-only and permission filtered",
+        "Diagnostic exports omit secrets and unrelated businesses",
+        "Health checks do not silently repair financial data",
+        "Performance targets reference representative workloads",
+        "Unknown outcome is investigated before retry"
+      ],
+      "states": [
+        "Healthy",
+        "Warning",
+        "Blocking issue",
+        "Investigating",
+        "Resolved with evidence"
+      ],
+      "acceptance": "An auditor explains who changed a posting profile and which later documents used it without modifying any voucher (A32/A35/A40).",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "C06",
+        "A01",
+        "A05",
+        "F04"
+      ],
+      "effects": "Read-only diagnostics except explicit authorised operational actions.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "A08",
+      "title": "Module and commercial profile selection",
+      "module": "Administration",
+      "requirements": [
+        "F01",
+        "F03",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F27",
+        "F28"
+      ],
+      "roles": [
+        "Product/deployment administrator",
+        "Business owner"
+      ],
+      "goal": "Declare the supported business profile and activate only qualified optional capabilities.",
+      "fields": [
+        "*Business/profile version [identity]",
+        "Included core [read-only]",
+        "Optional modules [selection]",
+        "Qualified costing/posting modes [reference]",
+        "Dependencies [read-only]",
+        "Candidate evidence [links]",
+        "Effective activation [date]",
+        "Exclusions [read-only]"
+      ],
+      "actions": [
+        "Review capability",
+        "Select module",
+        "Check prerequisites",
+        "Approve activation",
+        "Disable future use safely",
+        "Export profile"
+      ],
+      "rules": [
+        "Selection is not implementation acceptance",
+        "Disabling a module preserves historical records",
+        "Deferred country/payroll/specialist engines cannot be enabled by relabelling an import",
+        "Same commercial build supports independent configured businesses",
+        "Team app never changes edition dynamically"
+      ],
+      "states": [
+        "Proposed profile",
+        "Prerequisites missing",
+        "Qualified",
+        "Active",
+        "Retired for new use"
+      ],
+      "acceptance": "Two synthetic companies with different accounts use the same commands and a fresh book requires no customer-specific seeds (A43).",
+      "pattern": "wizard",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "F03",
+        "A01",
+        "A04",
+        "O01",
+        "O11",
+        "R01"
+      ],
+      "effects": "Declared capability and configuration scope; no financial events from toggling a module.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L01",
+      "title": "Solo welcome and guided setup",
+      "module": "Solo",
+      "requirements": [
+        "F01",
+        "F03"
+      ],
+      "roles": [
+        "Solo owner"
+      ],
+      "goal": "Start ordinary business work without choosing debit/credit accounts or needing a finance professional.",
+      "fields": [
+        "*Business name [text]",
+        "*Business activity [plain choice]",
+        "Currency [guided default]",
+        "Address/contact [text]",
+        "Sell products/services [choice]",
+        "Add tax to prices [guided choice]",
+        "Starting stock/money owed [optional guided steps]",
+        "Local backup location [choice]"
+      ],
+      "actions": [
+        "Start business",
+        "Choose validated defaults",
+        "Add first product/customer",
+        "Review opening totals",
+        "Finish setup"
+      ],
+      "rules": [
+        "Validated packages supply internal accounts and ordinary posting defaults",
+        "Explain choices with everyday examples",
+        "Missing defaults show a named setup action rather than raw account codes",
+        "Optional advanced/accountant review does not block ordinary supported setup",
+        "National fiscal compliance is not implied"
+      ],
+      "states": [
+        "Welcome",
+        "Business details",
+        "Selling setup",
+        "Opening information",
+        "Ready"
+      ],
+      "acceptance": "A representative non-finance owner sets up a supported business and creates a first invoice without ledger-account selection (A39).",
+      "pattern": "wizard",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L02",
+        "L03",
+        "L09",
+        "L10"
+      ],
+      "effects": "Local supported setup/opening commands; Solo remains a separate standalone edition.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L02",
+      "title": "Solo home",
+      "module": "Solo",
+      "requirements": [
+        "F06",
+        "F09",
+        "F14",
+        "F23"
+      ],
+      "roles": [
+        "Solo owner"
+      ],
+      "goal": "Answer what needs attention using business language and a small set of primary actions.",
+      "fields": [
+        "Today/period [filter]",
+        "Customers owe you [read-only]",
+        "Bills to pay [read-only]",
+        "Money in/out [read-only]",
+        "Low stock [optional]",
+        "Things to finish [task cards]",
+        "Backup status [read-only]"
+      ],
+      "actions": [
+        "Make a sale",
+        "Record a cost",
+        "Money received",
+        "Pay a bill",
+        "Count stock",
+        "Send to accountant"
+      ],
+      "rules": [
+        "Explain every headline in plain language",
+        "Distinguish sales from money received and profit from cash",
+        "Offline use is normal for supported core work",
+        "Hide finance vocabulary and advanced modules from the default home",
+        "Show actionable missing information"
+      ],
+      "states": [
+        "Ready",
+        "No activity yet",
+        "Tasks due",
+        "Backup overdue",
+        "Local operation pending"
+      ],
+      "acceptance": "An owner can find an unpaid invoice and record money received without knowing AR or settlement terminology (J10/A39).",
+      "pattern": "dashboard",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L08",
+        "L10"
+      ],
+      "effects": "Local navigation and truthful views; no extra postings from dashboard totals.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L03",
+      "title": "Solo sale and invoice",
+      "module": "Solo",
+      "requirements": [
+        "F05",
+        "F06",
+        "F10",
+        "F14"
+      ],
+      "roles": [
+        "Solo owner"
+      ],
+      "goal": "Make a sale in a guided flow that handles ordinary stock, invoice and optional payment together.",
+      "fields": [
+        "*Who is buying? [customer]",
+        "*What are you selling? [products/services]",
+        "*How many? [quantity]",
+        "Price/discount [money]",
+        "Tax included? [guided default]",
+        "Goods handed over now? [choice]",
+        "Paid now or later? [choice]",
+        "Date [default]"
+      ],
+      "actions": [
+        "Save for later",
+        "Review total",
+        "Finish sale",
+        "Print/share invoice",
+        "Record later payment"
+      ],
+      "rules": [
+        "Ordinary owner never chooses posting types or accounts",
+        "Goods already delivered are not issued twice",
+        "Show sale amount and amount received separately",
+        "Delayed goods or payment remains a visible task",
+        "Sensitive send/share is an explicit action"
+      ],
+      "states": [
+        "Draft",
+        "Ready to finish",
+        "Invoice made",
+        "Goods still to deliver",
+        "Waiting for payment",
+        "Paid"
+      ],
+      "acceptance": "An owner creates a direct sale and a pay-later sale offline, then explains the difference between invoice and money received (A04/A39).",
+      "pattern": "document",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L02",
+        "L05",
+        "L07",
+        "L09"
+      ],
+      "effects": "Local qualified sale/goods/payment commands with the same accounting and history rules.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L04",
+      "title": "Solo costs, purchases and bills",
+      "module": "Solo",
+      "requirements": [
+        "F07",
+        "F08",
+        "F10"
+      ],
+      "roles": [
+        "Solo owner"
+      ],
+      "goal": "Record what the business bought and whether it has arrived and been paid.",
+      "fields": [
+        "*Who did you buy from? [supplier]",
+        "*What was it for? [guided category/items]",
+        "*Amount/date [money/date]",
+        "Receipt or bill [attachment]",
+        "Products received now? [conditional]",
+        "Already paid? [choice]",
+        "Due date [conditional]",
+        "Tax details [guided defaults]"
+      ],
+      "actions": [
+        "Add receipt/photo",
+        "Record cost",
+        "Record bill to pay",
+        "Receive products",
+        "Mark money paid",
+        "Correct mistake"
+      ],
+      "rules": [
+        "Product purchases and ordinary expenses use validated defaults",
+        "Recording a bill is not recording its payment",
+        "Receipt and invoice allocation prevent duplicate stock",
+        "Asset/complex-cost cases route to the selected guided capability rather than a guessed expense"
+      ],
+      "states": [
+        "Draft",
+        "Products expected",
+        "Received",
+        "Bill to pay",
+        "Paid",
+        "Needs information"
+      ],
+      "acceptance": "An unpaid supplier bill and its later payment appear once in costs and once in money paid (A05/A39).",
+      "pattern": "document",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L05",
+        "L06",
+        "L07",
+        "L09"
+      ],
+      "effects": "Local receipt/bill/payment as selected; no accounting terminology required for ordinary supported work.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L05",
+      "title": "Solo money and what is unpaid",
+      "module": "Solo",
+      "requirements": [
+        "F06",
+        "F08",
+        "F09",
+        "F23"
+      ],
+      "roles": [
+        "Solo owner"
+      ],
+      "goal": "See who owes money, which bills are due and record receipts/payments or use available credit.",
+      "fields": [
+        "*Customer/supplier [lookup]",
+        "*Money received or paid [choice]",
+        "*Amount/date/method [money]",
+        "Invoice/bill [optional matching]",
+        "Left over [read-only]",
+        "Available credit [plain label]",
+        "Notes/reference [text]"
+      ],
+      "actions": [
+        "Record money",
+        "Choose invoices/bills",
+        "Leave as credit",
+        "Pay back available credit",
+        "Print acknowledgement",
+        "View statement"
+      ],
+      "rules": [
+        "Use plain wording such as left to pay and money on account",
+        "Matching does not change stock",
+        "Overpayment remains visible and reusable",
+        "Refund limits and date cutoffs use the same controls as Team",
+        "Bank connectivity is optional, local recording is supported offline"
+      ],
+      "states": [
+        "Waiting for payment",
+        "Part paid",
+        "Paid",
+        "Credit available",
+        "Refund pending"
+      ],
+      "acceptance": "An owner records a part payment, sees the remainder and later returns an overpayment without finance assistance (A27/A39).",
+      "pattern": "workbench",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L03",
+        "L04",
+        "L07",
+        "L08"
+      ],
+      "effects": "Local cash/party and explicit allocation/refund commands with preserved dates.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L06",
+      "title": "Solo products and stock check",
+      "module": "Solo",
+      "requirements": [
+        "F13",
+        "F14",
+        "F15"
+      ],
+      "roles": [
+        "Solo owner"
+      ],
+      "goal": "See products available, receive stock and correct a physical count in understandable steps.",
+      "fields": [
+        "*Product [lookup/scan]",
+        "Available/expected [separate]",
+        "Location [simple default]",
+        "*Counted quantity [decimal]",
+        "Why different? [plain reason]",
+        "Date [default]",
+        "Last movements [read-only]",
+        "Cost impact [explained where permitted]"
+      ],
+      "actions": [
+        "Look up product",
+        "Receive purchase",
+        "Count stock",
+        "Review difference",
+        "Confirm correction",
+        "View product history"
+      ],
+      "rules": [
+        "Expected stock is not available stock",
+        "Count changes only the difference and preserves old costs",
+        "Returns and damage use appropriate guided actions",
+        "Owner is not required to run monthly closing to sell",
+        "Internal later cost adjustments remain recorded"
+      ],
+      "states": [
+        "Available",
+        "Low stock",
+        "Expected",
+        "Count draft",
+        "Difference to review",
+        "Corrected"
+      ],
+      "acceptance": "Counting 98 instead of 100 explains a two-unit shortage rather than asking the owner to create a journal (A17/A39).",
+      "pattern": "mobile",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L04",
+        "L07",
+        "L09",
+        "L08"
+      ],
+      "effects": "Local supported receipt/count/movement commands; original and dated cost history remains intact.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L07",
+      "title": "Solo fix a sale, return or refund",
+      "module": "Solo",
+      "requirements": [
+        "F06",
+        "F08",
+        "F09",
+        "F14"
+      ],
+      "roles": [
+        "Solo owner"
+      ],
+      "goal": "Correct a mistake through separate plain-language questions about goods, price and money.",
+      "fields": [
+        "*Original sale/purchase [lookup]",
+        "*What happened? [goods back/price wrong/money back]",
+        "Quantity returned [conditional]",
+        "Amount to reduce [conditional]",
+        "Returned condition [choice]",
+        "Refund amount/method [separate]",
+        "Explanation [text]"
+      ],
+      "actions": [
+        "Review original",
+        "Receive goods back",
+        "Reduce bill/issue credit",
+        "Pay money back",
+        "Leave credit for next time",
+        "Confirm summary"
+      ],
+      "rules": [
+        "Show goods, credit and refund as separate choices and completion states",
+        "Price reduction alone does not add stock",
+        "A paid invoice credit does not imply money returned",
+        "Defaults preserve original tax and cost basis",
+        "Dependent work and concurrent limits still apply"
+      ],
+      "states": [
+        "Needs details",
+        "Goods back",
+        "Credit ready",
+        "Money still to return",
+        "Credit left for next time",
+        "Finished"
+      ],
+      "acceptance": "A non-finance owner makes a price-only correction and a goods return without confusing either with a refund (A08/A39).",
+      "pattern": "return",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L03",
+        "L04",
+        "L05",
+        "L06"
+      ],
+      "effects": "Local linked corrections; posted history is preserved rather than edited away.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L08",
+      "title": "Solo send to accountant",
+      "module": "Solo",
+      "requirements": [
+        "F23",
+        "F25"
+      ],
+      "roles": [
+        "Solo owner",
+        "Accountant reviewer"
+      ],
+      "goal": "Prepare a complete period pack and understand missing documents without doing finance administration.",
+      "fields": [
+        "*Period [date range]",
+        "Sales and credits [summary]",
+        "Purchases/costs [summary]",
+        "Money received/paid [summary]",
+        "Customers owe/bills due [as-of]",
+        "Stock/tax where applicable [summary]",
+        "Missing receipts [task list]",
+        "Include attachments [choice]"
+      ],
+      "actions": [
+        "Review missing items",
+        "Preview pack",
+        "Export PDF/CSV/attachments",
+        "Save local copy",
+        "Share explicitly",
+        "Accountant open detailed reports"
+      ],
+      "rules": [
+        "Works offline for local export",
+        "Export includes corrections, credits, unpaid items and applicable stock/tax basis",
+        "Owner does not choose debit/credit accounts",
+        "Sharing shows exact files and recipient",
+        "Detailed accountant terminology is in the review pack, not the owner journey"
+      ],
+      "states": [
+        "Choose period",
+        "Missing information",
+        "Ready with disclosed exceptions",
+        "Exported",
+        "Shared"
+      ],
+      "acceptance": "An owner produces an offline period-complete pack and an accountant reconciles it to the same underlying records (J10/A31/A39).",
+      "pattern": "wizard",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L10"
+      ],
+      "effects": "Read-only export of local canonical facts; no postings or automatic sending.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L09",
+      "title": "Solo customers, suppliers and products",
+      "module": "Solo",
+      "requirements": [
+        "F01",
+        "F05",
+        "F07",
+        "F13"
+      ],
+      "roles": [
+        "Solo owner"
+      ],
+      "goal": "Maintain the small amount of contact/product information needed for daily work.",
+      "fields": [
+        "*Type/name [person/business/product]",
+        "Contact/address [optional]",
+        "Product/service [choice]",
+        "Selling price [money]",
+        "Buying price [optional default]",
+        "Unit/barcode [optional]",
+        "Tax default [guided]",
+        "Payment due in [plain days]"
+      ],
+      "actions": [
+        "Add",
+        "Edit",
+        "Scan product",
+        "Review past activity",
+        "Stop using record"
+      ],
+      "rules": [
+        "Ask only relevant fields with plain examples",
+        "Advanced defaults are supplied by validated setup",
+        "Editing a record does not rewrite older invoices",
+        "Deactivating preserves unpaid balances and history"
+      ],
+      "states": [
+        "New",
+        "Active",
+        "Inactive",
+        "Missing required information"
+      ],
+      "acceptance": "An owner adds a customer and product during a sale and completes it without understanding posting profiles (A39).",
+      "pattern": "form",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L01",
+        "L03",
+        "L04",
+        "L06"
+      ],
+      "effects": "Local master data only.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    },
+    {
+      "id": "L10",
+      "title": "Solo backup, device and help",
+      "module": "Solo",
+      "requirements": [
+        "F26",
+        "F03"
+      ],
+      "roles": [
+        "Solo owner",
+        "Authorised support"
+      ],
+      "goal": "Protect local records, recover a backup and find plain-language help.",
+      "fields": [
+        "Business/device [read-only]",
+        "Last successful backup [timestamp]",
+        "Backup destination [choice]",
+        "Recovery file [selection]",
+        "What will be restored [summary]",
+        "Help topic [search]",
+        "Support export contents [review]"
+      ],
+      "actions": [
+        "Back up now",
+        "Verify backup",
+        "Restore to reviewed target",
+        "Export selected diagnostics",
+        "Open help",
+        "Lock application"
+      ],
+      "rules": [
+        "Show clear backup success/failure without technical jargon",
+        "Restore preview identifies replacement and requires confirmation",
+        "Data, attachments, cost history and pending work remain together",
+        "Online services are optional",
+        "Support export excludes secrets and unrelated private data"
+      ],
+      "states": [
+        "Protected",
+        "Backup overdue",
+        "Backup failed",
+        "Restore preview",
+        "Restoring",
+        "Recovered"
+      ],
+      "acceptance": "An owner restores a local backup and sees the same invoices, unpaid balances and stock history offline (A37/A39).",
+      "pattern": "wizard",
+      "scope": "Solo later",
+      "edition": "Solo",
+      "related": [
+        "L01",
+        "L02",
+        "L08"
+      ],
+      "effects": "Local protection/recovery; no replayed invoices, payments or automatic external sends.",
+      "design_status": "Proposed functional design; implementation acceptance pending"
+    }
+  ]
+}

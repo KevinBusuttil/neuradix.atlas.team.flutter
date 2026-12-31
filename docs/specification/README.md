@@ -4,6 +4,9 @@
 
 | Document | Purpose |
 | --- | --- |
+| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | 82 proposed screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [Structured screen register](screens/SCREEN_REGISTER.csv) | 72 Team and 10 later Solo screen families, scope and requirement references |
+| [ERPNext screen traceability](screens/ERPNext16_Screen_Traceability.csv) | All 475 reference objects mapped at requirement-family level with existing scope decisions preserved; not an implementation audit |
 | [Functional and technical specification](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) | User journeys, edition interfaces, common business scope, AX-compatible GL, stock/cost history, technical contracts and acceptance |
 | [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md) | Configuration/usage-informed qualification order; returns, payable rebates, conversion, interunit stock and costing profiles |
 | [Posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md) | Follow-up conclusions, evidence states and bounded implementation handoff |

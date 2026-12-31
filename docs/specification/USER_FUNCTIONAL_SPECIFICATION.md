@@ -1,0 +1,2599 @@
+# Neuradix Atlas — User Functional Specification and Screens
+
+**Edition 1.0 · 31 December 2026 · Team first · Design baseline**
+
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.3, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+
+It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual wireframe and a functional contract. The wireframes are original designs using synthetic examples, not screenshots of the current application. They define information hierarchy and behaviour, not final pixel styling.
+
+## 1. Product scope and decisions
+
+Atlas is a business ERP with two complete Flutter applications. Each application incorporates the former Core and Hub responsibilities. Team and Solo share financial/domain contracts and compatible history, while their navigation and daily work differ. They are separate repositories and fixed editions; losing a Team connection never changes Team into Solo.
+
+| Scope | User expectation | Delivery rule |
+| --- | --- | --- |
+| Common Team core | Setup, permissions, CRM, sales, purchasing, receipts/deliveries/returns, money, stock, costing, GL, reports, imports and operations | Implement and qualify inside M3; stabilise and pilot in M4 |
+| Priority commercial workflows | Load planning and reconciliation, driver collections, returnables, rebates and bounded stock conversion | Reuse common posting commands; qualify each selected mode |
+| Selected common modules | Budgets, assets, manufacturing, subcontracting, quality, projects/services, support/maintenance and POS | Declare activation and evidence in the candidate profile; preserve existing working capability |
+| Solo | Guided business-owner workflows, local/offline use and accountant handover | Preserve requirements and shared regressions; dedicated interface delivery follows Team |
+| Deferred | Country packs, national submissions/certification, native payroll, specialist AX branches and advanced process/lean/project accounting | No enabled action may imply these are supported |
+
+The ERPNext reference inventory contains 475 objects: 281 non-child DocTypes and 194 reports, pinned to v16.64.2. Retention means preserving the business capability, with Atlas accounting and stock ownership; it does not mean copying every ERPNext screen or implementing every optional module before release. Its existing decisions remain: 333 included common ERP rows, 123 optional common-module rows, nine deferred country rows, seven optional adapter rows and three reference/optional ancillary rows. This edition adds requirement-family screen traceability for every row. It does not claim a new field-by-field implementation audit or verification of releases after that pin.
+
+Common AX output is retained for qualified source/event/profile combinations: exact accounts, dimensions, signs, currencies, dates, tax, reversals, settlement and source allocations. A source-category number, inventory origin and posting role are different concepts. A matching net total alone does not establish parity. The complete AX enum catalogue is not the release scope. Generic product terminology is used throughout; customer identity, account mappings, source extracts and live cutover evidence belong in private deployment records.
+
+**Precedence:** the agreed stock contract and published financial/technical rules govern financial meaning; this document specifies user behaviour and screen expectations. The candidate profile selects optional capabilities, and the Team delivery plan governs order and release gates. A design inconsistency must be resolved explicitly; a wireframe must never silently change ledger ownership. All new screen contracts start as proposed and awaiting implementation acceptance.
+
+## 2. People, workspaces and permissions
+
+| Person | Starting workspace | Normal actions | Separate authority |
+| --- | --- | --- | --- |
+| Sales operator | Sales tasks and customers | Quotes, orders, fulfilment status, invoices within policy | Credit overrides, exceptional discounts and financial adjustment approval |
+| Purchasing operator | Requests, orders and supplier exceptions | RFQs, purchase orders, receipt/bill matching | Supplier bank changes and payment approval |
+| Warehouse operator | Work to receive, pick, deliver or count | Scan, record actual goods, assign tracking and report differences | Cost visibility, stock write-off approval and finance posting policy |
+| Driver | Assigned route and stops | Delivery evidence, return quantities and collected tender evidence | Global customer accounts, unrelated routes and unrestricted credits |
+| Manager/approver | Approvals and operational exceptions | Authorise within limits and review team work | Cannot approve own work where segregation requires another person |
+| Finance/cost accountant | Period tasks and reconciliation | Bills, receipts, settlements, bank matching, journals, cost review and reports | Activation, close and write-off approvals according to limits |
+| CFO/reviewer | Financial reports and drill-down | Review position, profit, working capital and reconciliation | Viewing does not grant posting or configuration rights |
+| Production/service operator | Assigned jobs | Time, materials, output, inspections and service evidence | Rates, margins, unrestricted material substitution and costing policy |
+| Administrator | Users, configuration and operations | Access, metadata, integrations, backup and module configuration | Administrator access does not automatically grant finance posting |
+| Solo owner | Simple home | Sell, record costs, receive/pay money, check stock and prepare accountant pack | Ordinary tasks require no account codes, debit/credit or posting-type decisions |
+
+Permissions apply at business, record, field and action level. A hidden margin must also be absent from totals, exports, search snippets, attachments and notifications. Approval limits and membership are rechecked when work is committed. A change to a reviewed amount, source or policy invalidates approval where relevant. Revoked access must stop subsequent protected actions, including from an already open screen. Accountant/CFO access is granted deliberately, not inferred from job title.
+
+Team navigation uses **Home, Sales, Purchases, Money, Stock, Delivery, Finance, Reports and Settings**; optional modules appear only when enabled and permitted. Global search respects the active business. Documents open with Overview, Lines, Progress, Related records and History; Stock, Cost and Accounting tabs appear only when applicable and authorised. A breadcrumb and return context preserve the user's list/filter position.
+
+Solo navigation uses **Home, Sales, Costs, Money, Products and More**. The first screen offers Make a sale, Record a cost, Money received, Pay a bill and Send to accountant. Optional stock tasks appear only for a stock-using business. Finance terminology belongs in the separate accountant review pack. The owner sees explanations such as “Customers owe you” and “Bills to pay”; sales, money received and money available are never labelled as if they were the same measure.
+
+## 3. Shared screen and accessibility contract
+
+Every screen supplies a meaningful loading, empty, ready, validation-error, access-denied and recoverable-failure state. Empty businesses offer the next useful setup/task action; a filtered empty result offers Clear filters. Network loss and stale cached figures show the last confirmed state and refresh time. A spinner cannot conceal an unknown posting outcome.
+
+Desktop and landscape tablet screens support keyboard navigation, visible focus, meaningful labels, quick search and optional barcode input. Compact/mobile screens prioritise one task and move secondary detail into labelled sections. Primary touch controls target at least 44 by 44 logical pixels. Status uses text and icons as well as colour. Text scaling must not hide amounts, actions or error messages. Tables provide accessible row/column labels, horizontal scrolling or a focused row-detail view; printed output never relies on hidden columns. These are acceptance targets, not a claim of accessibility certification.
+
+All lists support permitted search, deterministic sorting, filters, pagination, a visible result scope and saved views where useful. Totals state whether they describe the full filtered result or only selected rows. Exports use the same permission and filter scope. Bulk actions first show affected records and then individual results; completed rows are not repeated on retry. Destructive or financial commands are named specifically, such as Post payment or Reverse credit, and show their effects before confirmation.
+
+Forms preserve safe drafts. Required fields show a marker and an explanation; errors appear next to the relevant field and in a focusable summary. Defaults explain their source when consequential. Entered quantities, prices and currencies retain configured precision; finance calculations use exact decimal/rounding policy, not a screen-specific approximation. Dates display unambiguously, with document, goods, accounting, due and recorded times distinguished. Timezone and date basis are explicit in reports. Changing a displayed format does not change a posted fact.
+
+Attachments retain document, visibility and revision references. Print, download and send are separate explicit actions. Sending shows recipients and files; importing history does not send documents or collections automatically. Print output identifies document status and version, and any copy marking follows policy. A failed print or email leaves the saved transaction intact and permits output retry without reposting it.
+
+The screen field notation is: `*` required for the applicable operation; `[conditional]` required when its condition applies; `[read-only]` derived or historical; `[lookup]` an authorised existing record. Unmarked settings inherit valid defaults and become mandatory only when the chosen workflow requires them. Full contractual field lists are in the screen descriptions; wireframes deliberately show the most important subset.
+
+## 4. Common records, dates and calculations
+
+| Record area | Required functional information | Behaviour |
+| --- | --- | --- |
+| Identity | Business, type, stable document/line identity, human number, revision and source reference | Repeated items retain separate line identities; numbers and IDs survive retry, history import and restore |
+| Dates | Document date, actual goods date, accounting/effective date, due date, recorded timestamp and applicable service period | Different meanings remain separate; backdating checks period and costing policy |
+| Party | Customer/supplier, address/contact snapshot, currency, terms, tax treatment and business dimensions | Posted snapshots remain reproducible after master changes |
+| Line | Item/service, signed quantity, transaction/stock UOM and conversion, warehouse/owner/tracking, unit price, discount, tax and charges | Service lines create no fictitious stock; no netting of gross mixed-order operations |
+| Value | Net, discount, tax, charges, gross, currency rate and accounting/reporting amounts | Rounding differences are explicit under the declared policy; never hidden plug values |
+| Progress | Ordered, reserved, picked, delivered/received, billed/credited, paid/refunded and allocated, plus cost stage | Separate quantities/amounts at each stage; no single completion flag erases unfinished work |
+| Policy and authority | Posting-profile version, resolved accounts/dimensions, approval/reason, permission and input revision | Historical resolution remains inspectable; stale previews must be refreshed |
+| Evidence | Source allocations, related documents, attachments, operation status and append-only audit | Detail traces through consolidated postings; missing imported provenance is disclosed |
+
+An ordinary line calculates quantity times unit price less declared discounts, plus allocated charges and tax under the effective policy. Inclusive tax is extracted according to its template. Discount stacking, tax base, exchange-rate date, rounding unit and allocation basis are configured and explained. The document total is the sum of the defined rounded components; the interface must reproduce the authoritative calculation. An owner may accept a valid default without learning the accounting mechanics.
+
+Remaining-to-deliver, remaining-to-bill and remaining-to-return are separate source allocations. A return limit is not a credit limit, and neither is a refund/settlement limit. Open customer/supplier balances at a historical date use transactions and settlement/reversal events effective at that date, not today's residual balance. Foreign amounts cannot be summed as one currency without a disclosed translation basis.
+
+## 5. Document lifecycle and recovery
+
+The business lifecycle is Draft → Reviewed/approved where required → Confirmed/posted → Linked correction or reversal. Rejected work returns to a retained draft. Cancellation may close an unperformed remainder; it must not delete completed facts. Posted quantities, amounts and accounts are immutable. Corrections add dated, authorised events linked to the original and show downstream consequences before commitment.
+
+Goods, billing, money and costing each have their own progress. An invoice can be fully billed but unpaid; goods may be partly delivered; a return may be received while its credit or refund is still pending. Payment received may remain unallocated. A cost close may change stock and COGS without changing quantities, invoices or customer balances. Status chips and work queues must show these differences.
+
+| User action | Before commitment | Confirmed result | Failure/retry behaviour |
+| --- | --- | --- | --- |
+| Save draft | Validate editable structure and revision | Draft revision saved | Retain entered data; resolve a conflicting revision explicitly |
+| Approve | Show exact revision, limits and effect | Approval tied to that revision | No approval inferred from timeout or acknowledgement |
+| Post source document | Validate authority, dates, sources, balances, profile and any preview | One authoritative result with stock, GL and subledger effects together where atomicity is required | Unknown outcome queries the original operation; retry reuses it |
+| Allocate payment/credit | Show eligible source balances and chosen amount | Dated allocation history | Concurrent distinct requests still cannot over-allocate |
+| Reverse/correct | Show original effects, dependencies and allowed dates | New linked reversal/correction | Original remains visible; blocked dependencies are explained |
+| Run close/import/load | Show scope, checkpoints and expected child operations | Progress with committed units and reconciled totals | Resume only incomplete units; never label a partial run complete |
+
+Team's server is the posting authority. Offline general Team work may retain allowed drafts and permitted cached views, but cannot claim server-confirmed financial results. Driver offline capture stores evidence pending synchronisation. POS offline activity follows its separately qualified bounded contract, including device limits, durable operation identities, stock/tender restrictions and reconciliation. It is not a general Team fallback. Solo's supported ordinary workflows and exports work locally offline under the same business invariants.
+
+Atomic cost batches become visible as a whole; their individual rows may be expanded for explanation. A large run may contain several committed atomic batches with a recoverable run status, but never a half-posted batch. A stale input/profile/period invalidates a preview. Missing accounts, unsupported events and invalid arithmetic stop the command before financial effects; the UI names the blocker and the responsible next action.
+
+## 6. End-to-end user journeys
+
+Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is a screen; REQ-F01 is business setup**. J01–J13 and A01–A43 retain the IDs in the published technical specification. Each journey inherits permissions, dates, partial progress, correction and retry rules above.
+
+| Journey and prerequisites | Screen route and normal work | Partial/error path and acceptance |
+| --- | --- | --- |
+| J01 Direct sale: active customer/items, price/tax/stock profile | S01 → S07 → M01/M02 → C06. Review sale, whether goods go now, and optional payment; issue/print explicitly | Delayed goods and unpaid amounts remain tasks; services produce no stock; retry creates one sale. A04/A34 |
+| J02 Order to cash: quotation/order permissions and eligible stock | S03/S04 → W03/W04 → W05 → S06/S07 → M01/M02. Release, reserve, deliver selected lines, bill eligible portions and collect | Repeated items and split deliveries preserve lineage; no double billing or use of expected returns. A05/A06/A07 |
+| J03 Buy to pay: approved supplier/order and receipt policy | P02/P03 → P04 → P05 → M04/M01/M02. Receive actual accepted/rejected goods, match billed portions and pay | Quantity/price exceptions require resolution; bill-first and receipt-first follow the selected profile; accrual clears only matched portions. A05/A06/A11 |
+| J04 Customer exchange: original return eligibility or authorised unreferenced policy | S04 → W05/W06 → S07 → M02/M01. Keep new sale and return lines, receive/ship actual goods, issue financial documents and settle/refund | Goods-first, credit-first and combined paths use separate limits; zero-net exchange still performs gross work. A07–A10 |
+| J05 Supplier return: eligible goods/source and authorised disposition | P06/W07 → P06 → M02/M01. Dispatch return, receive credit and allocate or recover money | Carrying-value/credit differences and fees remain explicit; missing credit stays in the queue. A08–A10 |
+| J06 Stock count: defined locations, ownership and count cutoff | W08 → W11/F04. Count, review differences and intervening movements, approve and post | Unaffected layers keep their value; a stale count requires reconciliation, not overwrite. A17 |
+| J07 Cost review: recorded eligible cost, open policy date and cost permissions | P05/P06 → W12/W13 → W11/F04/F08. Select unallocated sources, preview before/delta/after, approve and post | Fully consumed goods can send cost to COGS; source reuse is prevented across runs; reversal respects dependencies. A12–A18 |
+| J08 Manufacture: enabled module, released BOM and resources | O03/O04 → O05/O06 → O08 → W11/W13. Plan, reserve, consume, record partial work/output and settle costs | WIP, scrap and partial/SFG outputs retain lineage; reservations remain owned by the correct work order. A21/A22/A23 |
+| J09 Period review: finance permissions and declared report cutoffs | F01 → M03/S08/P05/W13/F05 → F04/F08 → F07. Reconcile, adjust, issue reports and lock | Stock close, fiscal lock and year-end are distinct; unresolved differences block the relevant approval. A15/A27/A29/A30/A31 |
+| J10 Solo accountant handover: ordinary owner data recorded | L02 → L08, with L03–L07 for missing work. Choose period, resolve missing receipts, preview and save/share pack | Offline export works; disclosed exceptions remain visible; owner needs no finance vocabulary. A31/A39 |
+| J11 Take on existing business: approved opening/history scope and mappings | A04 → F03/W10/M02 → F08/A07. Preview, import resumably, reconcile and approve handover | History plus opening cannot double count; pending goods, credits and money remain actionable; no automatic historical sends. A36/A43 |
+| J12 Delivery reconciliation: assigned approved load and dispatch facts | D01/W05 → D02 → D03/D04 → W06/S07/M01/M02. Capture delivery/returns/collections and review generated operations | Child failures, shortages and unmatched tenders stay visible and block completion; cleared driver money is not automatically bank settlement. A26/A28/A41 |
+| J13 Rebate settlement: enabled agreement version and selected posting mode | R01 → R02 → R03 → S07 or P05 → M02/M01. Calculate eligible sales, exclusions and accrual, approve and settle | Amendments/reversals preserve entitlement and tax basis; a rebate does not imply a goods return. A26/A42 |
+
+Optional subcontract, asset, project and POS workflows use the same source, permission, recovery and report contracts. Their detailed paths and acceptance conditions are in O01–O12; enabling a menu is not qualification.
+
+## 7. Stock and cost experience
+
+Users work with receipts, deliveries, invoices, credit notes, payments, counts, conversions and cost adjustments. Atlas retains detailed stock transactions, cost layers, allocations and GL linkage internally. An order or reservation is a commitment; an invoice is billing; a payment is money. None automatically creates a second goods movement when the physical event was already recorded.
+
+The stock ledger shows actual quantity events and dated value-only adjustments together. It distinguishes provisional physical value, original financial value and later adjustment value. Zero-quantity cost entries appear by default and have blank movement unit cost. Users may deliberately select a movement-only view, with a visible warning that value adjustments are excluded. Running values have a stated date, cost pool, currency and ownership basis. Sorting or filtering must not fabricate a meaningful unit cost by combining incompatible units or currencies.
+
+Customer exchanges preserve separate positive and negative order lines, even for the same item. A sale of ten and return of two is a delivery of ten plus a receipt of two, not a stock issue of eight. Each return retains original source/cost where available and applicable. Expected returns are not available stock. Credit and refund can happen before or after actual goods according to policy, with independent entitlement checks. Damaged goods can return into quarantine without being available for sale.
+
+### Agreed synthetic example
+
+EUR, no tax, one open period. Receive 20 units at 10; deliver ten units; receive two older-source returned units at their original cost of eight. A new freight cost of 40 is already recorded as a supplier liability against Freight awaiting allocation. Allocate that cost only to the eligible new receipt and its downstream issue. The older-source return does not inherit it.
+
+| Event | Quantity change | Value change | Resulting quantity | Value / batch interpretation |
+| --- | --- | --- | --- | --- |
+| Receipt: 20 at 10 | +20 | +200 | 20 | 200 |
+| Delivery: 10 at 10 | −10 | −100 | 10 | 100 |
+| Older-source return: 2 at 8 | +2 | +16 | 12 | 116 |
+| Close: receipt freight allocation | 0 | +40 | 12 | Component inside the atomic close |
+| Close: issued share to COGS | 0 | −20 | 12 | Atomic close finishes at 136 |
+
+Both zero-quantity rows belong to one visible atomic batch. A mathematical running subtotal of 156 inside that batch is not a separately committed inventory balance. The batch debits Inventory 40/credits Freight awaiting allocation 40, then debits COGS 20/credits Inventory 20. The already-recorded supplier liability is not created again.
+
+| Measure | Before | Change | After |
+| --- | --- | --- | --- |
+| Stock quantity | 12 | 0 | 12 |
+| Stock value | 116 | +20 | 136 |
+| COGS | 84 | +20 | 104 |
+| Net sales | 160 | 0 | 160 |
+| Contribution in this example | 76 | −20 | 56 |
+| Customer outstanding | 0 | 0 | 0 |
+
+Original movement values remain +200, −100 and +16. Latest attributed values are +240, −120 and +16. Reports support original, effective-as-of, previously issued and latest-attributed views without rewriting original history. Replaying the same close adds zero. A second genuinely new freight charge of 20 adds ten to inventory and ten to COGS, producing 146 and 114. A new run ID cannot reuse the first charge.
+
+Other mandatory fixtures include a count of 100 to 98 at cost ten producing −2 quantity/−20 value/20 shortage, and a receipt of 100 at provisional ten with 40 units invoiced at twelve producing total receipt valuation 1,080. The latter must not add 480 on top of the full provisional 1,000. Negative-stock, backdated, zero-on-hand, write-down and different costing methods require their own selected-profile evidence.
+
+## 8. Finance and posting experience
+
+Finance users can open an explanatory accounting preview from an eligible source and see main account, dimensions, debit/credit, transaction/accounting/reporting currencies, rate/date, tax, posting role, source line and the rule that selected the account. The preview has no financial effect. Posting revalidates the same inputs and effective policy; a changed revision is presented for fresh review rather than silently using an obsolete preview.
+
+| Source family | Expected user-visible ownership | Required drill-down |
+| --- | --- | --- |
+| Customer sale/service/credit | Revenue, discount/charges, generic tax, receivable; stock/COGS only for owned goods events and declared recognition policy | Customer and source lines → delivery/return → invoice/credit → voucher → settlement |
+| Purchase/service/credit | Receipt accrual, expense/asset/inventory, recoverable/nonrecoverable tax and payable under the selected profile | Order/receipt/bill portions, variance and charge allocation, payable settlement |
+| Money and settlement | Cash/bank/clearing movement separate from allocation; explicit fees, discounts, write-off and FX | Tender/payment → allocation/reversal → invoice/advance → bank match |
+| Inventory and cost | Actual movements, transfer/transit, counts, conversion, cost allocation, close and write-down | Quantity event → original/value adjustment → cost source/pool → exact GL allocation |
+| Journals and periods | Controlled journals, accrual/deferral schedules, revaluation, opening and year-end | Template/schedule/run → voucher → report basis and approval |
+| Selected modules | Qualified asset, production, project, POS, returnable and rebate effects | Operational source and ownership → common financial commands and reconciliation |
+
+Profiles resolve specific, group and default rules deterministically and expose conflicts or missing accounts. Silent suspense or net balancing plugs are not acceptable. Current findings do not establish that standard-cost settlement role 225 is interchangeable with GL role 210; exact source linkage remains a bounded qualification item. This is a technical qualification note, not terminology an ordinary operator must understand.
+
+Generic tax includes inclusive/exclusive pricing, exemptions, recoverability, adjustments and selected withholding. Tax reports expose basis, rates, amounts and source documents. Country-specific forms, statutory submissions and certification remain deferred. Existing historical country data may be retained and reported without enabling an unsupported live event. Periodic stock-to-GL accounting, if selected, is a separate profile; it cannot duplicate the perpetual inventory effects of the same book.
+
+## 9. Reports and outputs
+
+All reports state business/book, filters, effective period, recorded cutoff or report version, currency, grouping and data freshness. Financial totals drill to sources and exact allocations. An accountant can reproduce an issued report even if a later close changes latest-attributed cost. CSV/data exports preserve numeric precision and explicit identifiers; PDF output is readable and paginated. Permissions apply equally to screen, download and scheduled/exported output.
+
+| ID / output | Measures and date basis | Entry screen and required drill-down |
+| --- | --- | --- |
+| REP01 GL and voucher detail | Debit, credit and balances by accounting date/book/currency/dimensions | F04/F08 → source allocations and reversal history |
+| REP02 Trial balance | Opening, movement and closing by account/dimensions | F08 → REP01; totals reconcile by book |
+| REP03 Profit and loss | Revenue, costs, contribution and profit for declared periods/template | F08 → accounts → vouchers/sources |
+| REP04 Balance sheet | Assets, liabilities and equity as of cutoff | F08 → account balances; retained earnings policy disclosed |
+| REP05 Cash flow | Cash movements and defined classification/reconciliation | F08 → cash/bank transactions; method and exclusions stated |
+| REP06 Customer statement and ageing | Invoices, credits, payments, allocations and outstanding as of date | S08/F08 → original documents and dated settlement/undo |
+| REP07 Supplier statement and ageing | Bills, credits, payments and outstanding as of date | P05/M02/F08 → original documents and allocation history |
+| REP08 Bank reconciliation | Statement, book, matched, outstanding and differences at cutoff | M03 → imported line and existing/created cash event |
+| REP09 Generic tax review | Taxable base, tax, recoverability and adjustments by policy date | F05/F08 → code/rate/document; no statutory return claim |
+| REP10 Stock availability | On hand, reserved, available, in transit and expected, separately | W03 → dimension/owner/source commitments |
+| REP11 Stock ledger | Quantity/value events and zero-quantity adjustments by effective date | W11 → goods, cost and GL source allocations |
+| REP12 Stock valuation and ageing | Quantity, original/provisional/adjusted cost by item/pool/location | W11/W12/F08 → layers and dated allocations |
+| REP13 Stock-to-GL bridge | Ledger value, inventory-control GL and explained differences | W13/F08 → exact source/value/GL allocations |
+| REP14 Goods/billing exceptions | Delivered-not-billed, received-not-billed, bill-before-goods and uncredited returns | S06/P05/W06 → remaining source quantities and amounts |
+| REP15 Sales and contribution | Gross/net sales, discounts, returns and cost on original/as-of/latest basis | S08/F08 → sales line, original source cost and close adjustments |
+| REP16 Purchase/landed cost analysis | Ordered/received/billed quantities, price differences and allocated/unallocated charges | P05/P06/W12 → receipt, bill and cost source |
+| REP17 Close comparison | Before/delta/after, previous close and cancellation/restart | W13 → atomic batches and source consumption |
+| REP18 Returns and returnables | Physical returns, credits, refunds and container obligations separately | W06/D04 → original goods/charge/payment sources |
+| REP19 Delivery and collections | Planned/dispatched/delivered/returned, tenders, clearing and unresolved differences | D01/D03 → stop, evidence and child operation |
+| REP20 Rebates | Eligible sales, exclusions, calculated/accrued/credited/payable/paid amounts | R02/R03 → agreement version and contributing sales lines |
+| REP21 Production and WIP | Planned/actual materials, time, outputs, scrap and cost/variance | O04–O06/F08 → work order, reservations and cost allocations |
+| REP22 Assets | Acquisition, depreciation, net book value and disposal by book | O02/F08 → asset schedule and vouchers |
+| REP23 Project/service profitability | Time, actual cost, billed/unbilled work and declared margin basis | O09/O10 → job, time, source costs and invoice |
+| REP24 Budget and commitment | Budget/revision, request/order commitments, actual and variance | O01/F08 → obligations and actual sources without double count |
+| REP25 Quality/traceability | Inspection, hold, batch/serial path, rejection and corrective actions | W10/O08 → source/target movement and inspection evidence |
+| REP26 POS shift | Sales, returns, tender, expected/actual cash and differences | O11/O12 → receipts, sync operations and cash movements |
+| REP27 Accountant handover | Sales/credits, costs, money, outstanding, applicable stock/tax and attachments | L08 → same dated local facts with disclosed missing information |
+| REP28 Audit and recovery | User/action/revision, import exceptions, queues, restore checkpoints and access scope | A04–A07 → authorised source and operation detail |
+
+## 10. Exceptions and user recovery
+
+| Situation | What the user sees | Permitted next action |
+| --- | --- | --- |
+| Required item, party, tracking or rate missing | Field-level error explaining the missing fact | Supply it or save a draft; no partial posting |
+| Missing/conflicting posting rule | Business event and configuration blocker, with finance detail restricted | Refer to authorised profile administrator; re-preview after correction |
+| Closed date | Which date/action is blocked and allowed alternatives | Choose an allowed date or request authorised reopening |
+| Another user changed the record | Current revision and meaningful differences | Reload/reapply safe edits and review again |
+| Preview or approval became stale | Changed input/profile and review required | Refresh preview and obtain new approval if needed |
+| Timeout after Post | Outcome unknown, original operation reference and Check status | Query original status; retry the same operation if appropriate |
+| Return, credit or allocation exceeds entitlement | Separate available goods, credit and money limits | Reduce the relevant amount or resolve source history |
+| Insufficient/held/expired stock | Location, ownership and restriction with eligible alternatives | Choose eligible stock, request release or retain work pending |
+| Duplicate bank/import/source record | Existing record and matching basis | Link/skip or resolve a genuine distinct event explicitly |
+| Partial load/import failure | Successful child operations and remaining failures | Resume unresolved work; do not repost successful children |
+| Cost source already consumed | Prior allocation/run and remaining eligible amount | Use only the remainder or reverse through supported dependencies |
+| Historical source detail unavailable | Explicit unavailable provenance, not fabricated linkage | Use authorised mapping/manual review and retain limitation |
+| Offline Team device | Last confirmed state and queued draft/evidence | Continue allowed capture or reconnect; no false posting success |
+| Access revoked or field restricted | Access denied without leaking protected detail | Stop protected action and contact the business administrator |
+| Print/export/send failed | Saved document remains confirmed; output failure shown separately | Retry the output operation without reposting |
+| Posted correction has dependencies | Related goods, allocations, later closes and locked periods | Use the supported correction order; preserve original facts |
+| Invalid customisation or import mapping | Version/field rule and affected records | Correct the draft mapping; canonical posting rules remain enforced |
+| Restore or integration recovery | Restored checkpoint, paused external work and reconciliation tasks | Verify state, then explicitly resume external processing |
+
+## 11. Solo usability contract
+
+Solo is intended for owners who understand their business but need no finance training to run the application. Setup asks what the business sells, whether it keeps stock, normal payment methods and applicable tax defaults in plain language. Qualified templates supply accounting policy. Ordinary sales, costs, payments, corrections and report preparation must not depend on asking an accountant which account or posting type to choose.
+
+| Owner wording | Meaning retained internally | Explain only when needed |
+| --- | --- | --- |
+| Customers owe you | Receivables at a stated date after applicable allocations | Which invoices remain unpaid and when due |
+| Bills to pay | Payables at a stated date | Supplier, due date and amount still owed |
+| Money received / Money paid | Cash/bank movement | May relate to earlier invoices or remain unassigned |
+| Goods handed over / Goods returned | Separate physical issue/receipt | Does not by itself mean paid, credited or refunded |
+| Fix this sale | Guided linked correction | Choose goods returned, price correction or money back separately |
+| Stock value changed | Dated value adjustment | Quantity may be unchanged; show the reason and before/after |
+| Send to accountant | Period export and optional explicit sharing | Show files, coverage and missing evidence before sharing |
+
+A representative non-finance owner must, without finance assistance, create a customer/product, record a pay-now and pay-later sale, record a bill and payment, find unpaid work, handle a return/refund, count stock where applicable, and prepare the accountant pack. They must be able to explain sales versus money received and goods returned versus money refunded using the interface. Observe mistakes, abandoned steps and required prompts; developer tests alone do not prove this acceptance. Dedicated Solo testing and interface delivery remain later than Team.
+
+## 12. Delivery and acceptance
+
+| Milestone | Work and evidence | Completion boundary |
+| --- | --- | --- |
+| M3 — Team Release Candidate | Baseline current app/backend; declare enabled profile; implement missing common and selected priority journeys; connect screens to authoritative commands/reports; qualify posting, stock, recovery, permissions, imports and selected native/device use | Exact candidate revisions, requirement/screen/fixture mapping, reconciled outputs and no blocking financial differences; no production authorisation |
+| M4 — Team 1.0 | Resolve pilot findings; prove multi-user operation, period review, upgrade/restore/support and release pairing | Accepted product and pilot evidence; customer migration/cutover acceptance remains separately recorded |
+
+There are no extra screen milestones. Work proceeds in these two milestones: common trading/stock/finance, then selected delivery/returns/collections/rebates, then required optional capability qualification and release readiness. Bounded stock conversion can use simple BOM definitions without activating the full production planning and WIP module. A screen marked Selected is available only when its module/mode is qualified; this does not remove a working existing capability or imported history.
+
+For each enabled screen/journey, record the implementation revision, command/report endpoints, fields/states covered, selected source/profile fixture, local result, remaining blocker and reviewer. All 43 existing acceptance families remain applicable according to the selected scope; screen-specific checks add usability evidence and do not replace accounting/recovery tests. Screen status is Proposed → Implemented awaiting verification → Qualified for candidate; visual completion alone cannot advance financial acceptance.
+
+CI stays manual-only. Run focused local checks while working, and plan one coordinated hosted validation round for each milestone candidate. Additional runs need a changed candidate, failure or evidence unavailable locally. Do not add push/PR/scheduled workflows or duplicate hosted checks for individual screens. This documentation publication does not require hosted CI or change application behaviour.
+
+## 13. Evidence, limitations and document map
+
+This edition uses the published product specification v1.3, posting qualification findings, initial common posting profile, ERPNext retention register and the agreed stock-functionality document. Original AX source attachments were unavailable for fresh verification during this edition. Earlier published findings remain the baseline; the new screens are proposed functional designs, not claims of a fresh AX source audit, runtime parity, live customer configuration or completed implementation. Missing source facts are collected per bounded qualification case rather than demanding another broad extraction before useful work can proceed.
+
+The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The new screen traceability file preserves every source row and scope decision and maps it at requirement-family level. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
+
+| Artefact | Purpose |
+| --- | --- |
+| USER_FUNCTIONAL_SPECIFICATION.md | Complete user contract, screen catalogue, journeys and acceptance mapping |
+| FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md | Canonical financial, stock, architecture, command and acceptance contracts |
+| screens/SCREEN_CATALOG.json | Structured screen fields, actions, rules, states, effects and acceptance |
+| screens/SCREEN_REGISTER.csv | Screen inventory, scope, requirement and related-screen references |
+| screens/ERPNext16_Screen_Traceability.csv | All 475 reference objects with preserved decisions and screen-family mapping |
+| screens/wireframes/*.svg | Proposed original screen layouts using synthetic examples |
+| PDF export | Paginated complete functional specification with all wireframes |
+| HTML screen atlas | Self-contained searchable screen catalogue and functional overview; works locally without network |
+
+The public Team repository is canonical; Solo contains the same specification and design files. The backend links the screen contract and owns Team command/report/permission enforcement. Private deployment data is not part of this publication. The remaining production-specific decisions concern selected costing/posting modes, exact source fixtures, role limits, enabled optional modules, workloads/platforms and pilot acceptance; defaults shown in a wireframe are not decisions about a real installation.
+
+
+## 14. Screen register
+
+Screen IDs carry the SCR- prefix in references; requirement IDs carry REQ-. Core/priority screen design does not establish implementation status. All wireframes use synthetic data.
+
+| Screen | Purpose | Edition / scope | Requirement families |
+| --- | --- | --- | --- |
+| [SCR-C01](#scr-c01) | Sign in and choose business | Team / Core | REQ-F01, REQ-F03 |
+| [SCR-C02](#scr-c02) | Team home and work queues | Team / Core | REQ-F03, REQ-F23 |
+| [SCR-C03](#scr-c03) | Search, lists and saved views | Team / Core | REQ-F02, REQ-F03, REQ-F23 |
+| [SCR-C04](#scr-c04) | Document detail and linked history | Team / Core | REQ-F02, REQ-F11, REQ-F14, REQ-F25 |
+| [SCR-C05](#scr-c05) | Approvals, alerts and work inbox | Team / Core | REQ-F02, REQ-F03 |
+| [SCR-C06](#scr-c06) | Attachments, output and operation status | Team / Core | REQ-F02, REQ-F24, REQ-F26 |
+| [SCR-S01](#scr-s01) | Customers and contacts | Team / Core | REQ-F01, REQ-F05, REQ-F06 |
+| [SCR-S02](#scr-s02) | CRM pipeline and activities | Team / Core | REQ-F04 |
+| [SCR-S03](#scr-s03) | Quotation and pricing review | Team / Core | REQ-F04, REQ-F05 |
+| [SCR-S04](#scr-s04) | Sales order and mixed exchange | Team / Core | REQ-F05, REQ-F14 |
+| [SCR-S05](#scr-s05) | Prices, discounts and sales agreements | Team / Core | REQ-F05 |
+| [SCR-S06](#scr-s06) | Credit control and fulfilment/billing queue | Team / Core | REQ-F05, REQ-F06, REQ-F14 |
+| [SCR-S07](#scr-s07) | Customer invoice, cash sale and credit | Team / Core | REQ-F06, REQ-F10, REQ-F14 |
+| [SCR-S08](#scr-s08) | Customer account, recurring billing and collections | Team / Core | REQ-F06, REQ-F09, REQ-F23 |
+| [SCR-P01](#scr-p01) | Suppliers and purchasing defaults | Team / Core | REQ-F01, REQ-F07, REQ-F08 |
+| [SCR-P02](#scr-p02) | Requests, RFQs and supplier comparison | Team / Core | REQ-F07 |
+| [SCR-P03](#scr-p03) | Purchase order | Team / Core | REQ-F07, REQ-F08 |
+| [SCR-P04](#scr-p04) | Goods receipt and service acceptance | Team / Core | REQ-F07, REQ-F08, REQ-F14 |
+| [SCR-P05](#scr-p05) | Supplier bill and receipt matching | Team / Core | REQ-F08, REQ-F10, REQ-F15 |
+| [SCR-P06](#scr-p06) | Supplier return, credit and landed costs | Team / Core | REQ-F08, REQ-F14, REQ-F15 |
+| [SCR-M01](#scr-m01) | Money received and payments | Team / Core | REQ-F09, REQ-F10 |
+| [SCR-M02](#scr-m02) | Match payments, credits and advances | Team / Core | REQ-F09, REQ-F06, REQ-F08 |
+| [SCR-M03](#scr-m03) | Bank import and reconciliation | Team / Core | REQ-F09, REQ-F23, REQ-F24 |
+| [SCR-M04](#scr-m04) | Payment runs, deposits and cash transfers | Team / Core | REQ-F09, REQ-F03 |
+| [SCR-W01](#scr-w01) | Items, variants and units | Team / Core | REQ-F13, REQ-F15 |
+| [SCR-W02](#scr-w02) | Warehouses, locations and inventory dimensions | Team / Core | REQ-F01, REQ-F13, REQ-F14 |
+| [SCR-W03](#scr-w03) | Availability and reservations | Team / Core | REQ-F14, REQ-F05, REQ-F07 |
+| [SCR-W04](#scr-w04) | Picking, putaway and warehouse tasks | Team / Core | REQ-F14 |
+| [SCR-W05](#scr-w05) | Delivery and dispatch | Team / Core | REQ-F05, REQ-F14 |
+| [SCR-W06](#scr-w06) | Returns, exchanges and disposition | Team / Core | REQ-F06, REQ-F08, REQ-F14, REQ-F15, REQ-F28 |
+| [SCR-W07](#scr-w07) | Stock movement and transfer | Team / Core | REQ-F14, REQ-F15 |
+| [SCR-W08](#scr-w08) | Stock count and reconciliation | Team / Core | REQ-F14, REQ-F15 |
+| [SCR-W09](#scr-w09) | Convert stock and repack | Team / Core | REQ-F14, REQ-F15, REQ-F16 |
+| [SCR-W10](#scr-w10) | Batch, serial, quality hold and traceability | Team / Core | REQ-F13, REQ-F14, REQ-F18 |
+| [SCR-W11](#scr-w11) | Stock ledger | Team / Core | REQ-F14, REQ-F15, REQ-F23 |
+| [SCR-W12](#scr-w12) | Movement cost and landed-cost history | Team / Core | REQ-F15, REQ-F23 |
+| [SCR-W13](#scr-w13) | Cost close, adjustments and write-downs | Team / Core | REQ-F15, REQ-F23 |
+| [SCR-D01](#scr-d01) | Delivery and load planning | Team / Priority | REQ-F05, REQ-F14, REQ-F28 |
+| [SCR-D02](#scr-d02) | Driver route and stop | Team / Priority | REQ-F09, REQ-F14, REQ-F28 |
+| [SCR-D03](#scr-d03) | Load reconciliation and collections | Team / Priority | REQ-F09, REQ-F14, REQ-F28 |
+| [SCR-D04](#scr-d04) | Returnable containers and charges | Team / Priority | REQ-F14, REQ-F15, REQ-F28 |
+| [SCR-R01](#scr-r01) | Rebate agreement and eligibility | Team / Priority | REQ-F23, REQ-F28 |
+| [SCR-R02](#scr-r02) | Rebate calculation and accrual review | Team / Priority | REQ-F23, REQ-F28 |
+| [SCR-R03](#scr-r03) | Rebate credit, payable and settlement | Team / Priority | REQ-F09, REQ-F28 |
+| [SCR-F01](#scr-f01) | Finance workspace and period checklist | Team / Core | REQ-F11, REQ-F23 |
+| [SCR-F02](#scr-f02) | Accounts, dimensions and books | Team / Core | REQ-F01, REQ-F11 |
+| [SCR-F03](#scr-f03) | Posting profiles and accounting preview | Team / Core | REQ-F01, REQ-F10, REQ-F11, REQ-F15 |
+| [SCR-F04](#scr-f04) | Journals, vouchers and allocations | Team / Core | REQ-F11, REQ-F23 |
+| [SCR-F05](#scr-f05) | Generic tax setup and review | Team / Core | REQ-F10, REQ-F23 |
+| [SCR-F06](#scr-f06) | Exchange rates and revaluation | Team / Core | REQ-F09, REQ-F11 |
+| [SCR-F07](#scr-f07) | Period lock and financial year end | Team / Core | REQ-F11, REQ-F23 |
+| [SCR-F08](#scr-f08) | Reports, statements and contribution | Team / Core | REQ-F06, REQ-F08, REQ-F09, REQ-F10, REQ-F11, REQ-F12, REQ-F14, REQ-F15, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F23 |
+| [SCR-O01](#scr-o01) | Budgets and commitments | Team / Selected | REQ-F12, REQ-F23 |
+| [SCR-O02](#scr-o02) | Assets, depreciation and disposal | Team / Selected | REQ-F19, REQ-F23 |
+| [SCR-O03](#scr-o03) | BOMs, routings and production resources | Team / Selected | REQ-F16 |
+| [SCR-O04](#scr-o04) | Demand, MRP and production planning | Team / Selected | REQ-F16, REQ-F07, REQ-F14 |
+| [SCR-O05](#scr-o05) | Work orders and WIP | Team / Selected | REQ-F16, REQ-F14, REQ-F15 |
+| [SCR-O06](#scr-o06) | Operator job and output tablet | Team / Selected | REQ-F16, REQ-F18 |
+| [SCR-O07](#scr-o07) | Subcontract processing and custody | Team / Selected | REQ-F17, REQ-F14, REQ-F15 |
+| [SCR-O08](#scr-o08) | Quality inspections and nonconformance | Team / Selected | REQ-F18, REQ-F14 |
+| [SCR-O09](#scr-o09) | Projects, tasks, time and service billing | Team / Selected | REQ-F20, REQ-F23 |
+| [SCR-O10](#scr-o10) | Support, warranty and maintenance | Team / Selected | REQ-F22, REQ-F18, REQ-F19 |
+| [SCR-O11](#scr-o11) | POS sale, return and tenders | Team / Selected | REQ-F21, REQ-F06, REQ-F09 |
+| [SCR-O12](#scr-o12) | POS shift and cash-up | Team / Selected | REQ-F21, REQ-F09, REQ-F23 |
+| [SCR-A01](#scr-a01) | Users, roles, devices and approvals | Team / Core | REQ-F03, REQ-F21, REQ-F26 |
+| [SCR-A02](#scr-a02) | Forms, fields and workflow designer | Team / Core | REQ-F02, REQ-F03 |
+| [SCR-A03](#scr-a03) | Print formats, reports and workspace configuration | Team / Core | REQ-F02, REQ-F23 |
+| [SCR-A04](#scr-a04) | Business setup, opening and history import | Team / Core | REQ-F01, REQ-F25, REQ-F27 |
+| [SCR-A05](#scr-a05) | Integrations and durable job queues | Team / Core | REQ-F24, REQ-F25, REQ-F26 |
+| [SCR-A06](#scr-a06) | Backup, restore and upgrade | Team / Core | REQ-F26, REQ-F25 |
+| [SCR-A07](#scr-a07) | Audit, diagnostics and data health | Team / Core | REQ-F03, REQ-F26, REQ-F23 |
+| [SCR-A08](#scr-a08) | Module and commercial profile selection | Team / Core | REQ-F01, REQ-F03, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F27, REQ-F28 |
+| [SCR-L01](#scr-l01) | Solo welcome and guided setup | Solo / Solo later | REQ-F01, REQ-F03 |
+| [SCR-L02](#scr-l02) | Solo home | Solo / Solo later | REQ-F06, REQ-F09, REQ-F14, REQ-F23 |
+| [SCR-L03](#scr-l03) | Solo sale and invoice | Solo / Solo later | REQ-F05, REQ-F06, REQ-F10, REQ-F14 |
+| [SCR-L04](#scr-l04) | Solo costs, purchases and bills | Solo / Solo later | REQ-F07, REQ-F08, REQ-F10 |
+| [SCR-L05](#scr-l05) | Solo money and what is unpaid | Solo / Solo later | REQ-F06, REQ-F08, REQ-F09, REQ-F23 |
+| [SCR-L06](#scr-l06) | Solo products and stock check | Solo / Solo later | REQ-F13, REQ-F14, REQ-F15 |
+| [SCR-L07](#scr-l07) | Solo fix a sale, return or refund | Solo / Solo later | REQ-F06, REQ-F08, REQ-F09, REQ-F14 |
+| [SCR-L08](#scr-l08) | Solo send to accountant | Solo / Solo later | REQ-F23, REQ-F25 |
+| [SCR-L09](#scr-l09) | Solo customers, suppliers and products | Solo / Solo later | REQ-F01, REQ-F05, REQ-F07, REQ-F13 |
+| [SCR-L10](#scr-l10) | Solo backup, device and help | Solo / Solo later | REQ-F26, REQ-F03 |
+
+## 15. Detailed screens and proposed wireframes
+
+<a id="scr-c01"></a>
+
+### SCR-C01 — Sign in and choose business
+
+**Team · Workspace · Core · Proposed design**
+
+Enter an authorised business and role workspace without exposing another organisation’s records.
+
+![Proposed screen C01: Sign in and choose business](screens/wireframes/C01.svg)
+
+**Users:** All Team users.
+
+**Fields:** *Service address [address]; *Sign-in method [choice]; *Credentials [protected]; Verification [conditional]; *Business [authorised lookup]; Workspace [role choice].
+
+**Actions:** Sign in; Verify; Choose business; Recover access; Sign out.
+
+**Rules:** Only assigned businesses appear after authentication; Failed sign-in has a recoverable generic message; Switching business clears prior selections and unsaved cross-business context; Session revocation takes effect on the next protected request.
+
+**States:** Signed out; Verifying; Business selection; Active; Expired; Access denied.
+
+**Effects:** No business or accounting entries.
+
+**Acceptance:** A user with access to one business cannot find, open, search or export another business (A35/A38).
+
+**Requirements:** REQ-F01, REQ-F03. **Related screens:** [SCR-C02](#scr-c02), [SCR-A01](#scr-a01).
+
+<a id="scr-c02"></a>
+
+### SCR-C02 — Team home and work queues
+
+**Team · Workspace · Core · Proposed design**
+
+See today’s work, exceptions and business position with a role-specific starting page.
+
+![Proposed screen C02: Team home and work queues](screens/wireframes/C02.svg)
+
+**Users:** Operators; Manager; Finance; CFO.
+
+**Fields:** *Business [read-only]; Date range [filter]; Workspace [choice]; Tasks [read-only]; Due approvals [read-only]; Cash/stock indicators [permission filtered]; Data updated [timestamp].
+
+**Actions:** Open task; Create document; Review exception; Open report; Change workspace; Refresh.
+
+**Rules:** Operators see actionable work before finance totals; CFO tiles open reports with identical filters; Restricted cost or margin is not exposed through totals or tooltips; Cached figures display their age and connection state.
+
+**States:** Loading; Ready; No tasks; Partly unavailable; Offline read-only.
+
+**Effects:** Navigation only; task actions use the owning document command.
+
+**Acceptance:** Every tile drills to the same scoped totals and an operator completes a queued task without opening GL (A31/A35).
+
+**Requirements:** REQ-F03, REQ-F23. **Related screens:** [SCR-C03](#scr-c03), [SCR-C05](#scr-c05), [SCR-F01](#scr-f01), [SCR-F08](#scr-f08).
+
+<a id="scr-c03"></a>
+
+### SCR-C03 — Search, lists and saved views
+
+**Team · Workspace · Core · Proposed design**
+
+Find records quickly and manage consistent filtered lists across all enabled modules.
+
+![Proposed screen C03: Search, lists and saved views](screens/wireframes/C03.svg)
+
+**Users:** All authorised users.
+
+**Fields:** Search [text/barcode]; Business [read-only]; Status/date/owner [filters]; Module fields [filters]; Columns [choice]; Saved view [name]; Selection [record set].
+
+**Actions:** Search; Filter; Sort; Save view; Open record; Create; Export; Run allowed bulk action.
+
+**Rules:** Pagination and totals use the whole permitted result set; Bulk actions preview affected records and report per-record failure; Export repeats screen permissions and filters; No global delete or post is implied by selecting rows.
+
+**States:** Loading; Results; No matching records; Empty business; Failed; Partial bulk completion.
+
+**Effects:** Read-only except explicit authorised bulk commands.
+
+**Acceptance:** A filtered export equals the visible query and bulk retry does not repeat completed operations (A35/A40).
+
+**Requirements:** REQ-F02, REQ-F03, REQ-F23. **Related screens:** [SCR-C04](#scr-c04), [SCR-C06](#scr-c06), [SCR-A02](#scr-a02).
+
+<a id="scr-c04"></a>
+
+### SCR-C04 — Document detail and linked history
+
+**Team · Workspace · Core · Proposed design**
+
+Understand a document and its related goods, billing, money and cost events.
+
+![Proposed screen C04: Document detail and linked history](screens/wireframes/C04.svg)
+
+**Users:** Document users; Finance.
+
+**Fields:** Number/type [read-only]; Business [read-only]; Document/accounting/goods dates [distinct]; Revision [read-only]; Goods progress [read-only]; Billing progress [read-only]; Money progress [read-only]; Related documents [links]; Audit [read-only].
+
+**Actions:** Open source; View line history; View stock; View accounting; Attach; Print; Request correction.
+
+**Rules:** Posted fields are immutable; Repeated item lines keep separate identities; A zero or unknown source code does not hide a real event; Cost/accounting tabs require permissions; Correction shows dependent documents before proceeding.
+
+**States:** Draft; Awaiting approval; Confirmed; Part fulfilled; Completed; Reversed; Correction pending.
+
+**Effects:** Viewing creates no posting; corrections add linked authorised events.
+
+**Acceptance:** From one invoice line, navigate to exact deliveries, returns, allocations, adjustments and permitted GL entries (A05/A31).
+
+**Requirements:** REQ-F02, REQ-F11, REQ-F14, REQ-F25. **Related screens:** [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-M02](#scr-m02), [SCR-C06](#scr-c06).
+
+<a id="scr-c05"></a>
+
+### SCR-C05 — Approvals, alerts and work inbox
+
+**Team · Workspace · Core · Proposed design**
+
+Resolve work requiring a decision and see why a document cannot progress.
+
+![Proposed screen C05: Approvals, alerts and work inbox](screens/wireframes/C05.svg)
+
+**Users:** Approver; Manager; Document owner.
+
+**Fields:** Type [filter]; Priority [filter]; Assigned user [lookup]; Due date [date]; Document/revision [read-only]; Exception [read-only]; *Decision reason [conditional]; Delegation [permission].
+
+**Actions:** Open request; Approve; Reject; Request changes; Reassign; Acknowledge alert.
+
+**Rules:** Approval is bound to the reviewed revision; Changes affecting approval invalidate it; Maker/checker and amount limits apply at action time; An alert acknowledgement is not financial approval; Rejection retains the draft and reason.
+
+**States:** Open; In review; Approved; Rejected; Returned; Superseded.
+
+**Effects:** Approval changes authority to proceed; posting remains an explicit owning operation.
+
+**Acceptance:** Changing a supplier amount after approval requires fresh approval where policy says so (A32/A33/A35).
+
+**Requirements:** REQ-F02, REQ-F03. **Related screens:** [SCR-C04](#scr-c04), [SCR-A01](#scr-a01), [SCR-A02](#scr-a02).
+
+<a id="scr-c06"></a>
+
+### SCR-C06 — Attachments, output and operation status
+
+**Team · Workspace · Core · Proposed design**
+
+Manage evidence and printable documents and recover safely from uncertain operations.
+
+![Proposed screen C06: Attachments, output and operation status](screens/wireframes/C06.svg)
+
+**Users:** All permitted users.
+
+**Fields:** Attachment [file]; Description [text]; Visibility [scope]; Print template [choice]; Recipient [conditional]; Output version [read-only]; Operation/reference [read-only]; Last confirmed state [read-only].
+
+**Actions:** Upload; Preview; Print; Export; Send approved output; Check status; Retry same operation; Download diagnostics.
+
+**Rules:** Sending is an explicit action with recipients visible; Reprints identify version/copy according to document policy; Uncertain timeout checks the original operation before retry; Diagnostic export excludes credentials and unrelated records; File errors do not silently discard the saved document.
+
+**States:** Queued; Working; Confirmed; Failed; Outcome unknown; Retry available.
+
+**Effects:** Output and recovery status do not independently repost the business document.
+
+**Acceptance:** A timeout followed by status check/retry produces one document and one set of effects (A34/A37).
+
+**Requirements:** REQ-F02, REQ-F24, REQ-F26. **Related screens:** [SCR-C04](#scr-c04), [SCR-A05](#scr-a05), [SCR-A07](#scr-a07).
+
+<a id="scr-s01"></a>
+
+### SCR-S01 — Customers and contacts
+
+**Team · Sales · Core · Proposed design**
+
+Maintain customer identity, contacts, addresses, commercial terms and credit defaults.
+
+![Proposed screen S01: Customers and contacts](screens/wireframes/S01.svg)
+
+**Users:** Sales; Finance.
+
+**Fields:** *Customer name [text]; Account code [generated/editable before use]; Contacts/addresses [list]; Currency [default]; Price list [lookup]; Payment terms [lookup]; Credit limit [money]; Tax treatment [profile]; Account group/dimensions [finance]; Active/block [status].
+
+**Actions:** Create; Edit; Add contact/address; Review balance; Place/release hold; Open statement.
+
+**Rules:** Duplicate identity is reviewed rather than silently merged; Historical documents keep their posted names/addresses/profile snapshots; Credit overrides need authority and reason; Deactivation preserves history and open obligations.
+
+**States:** Prospect; Active; On hold; Inactive.
+
+**Effects:** Master data only; credit limits do not create ledger entries.
+
+**Acceptance:** An address or price-list change affects new eligible documents without rewriting an issued invoice (A32/A35).
+
+**Requirements:** REQ-F01, REQ-F05, REQ-F06. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-S08](#scr-s08), [SCR-F03](#scr-f03).
+
+<a id="scr-s02"></a>
+
+### SCR-S02 — CRM pipeline and activities
+
+**Team · Sales · Core · Proposed design**
+
+Manage leads, opportunities, campaigns and follow-up through quotation and conversion.
+
+![Proposed screen S02: CRM pipeline and activities](screens/wireframes/S02.svg)
+
+**Users:** Sales; Sales manager.
+
+**Fields:** *Name/contact [text]; Stage [choice]; Owner [user]; Expected value/currency [money]; Expected date [date]; Source/campaign [lookup]; Activities [dated list]; Lost reason [conditional].
+
+**Actions:** Add lead; Schedule activity; Move stage; Create quotation; Convert party; Mark lost; Review pipeline.
+
+**Rules:** Conversions retain original references and do not duplicate customers; Forecast value has no financial effect; Activity visibility follows record permissions; Lost or reopened opportunities keep their history.
+
+**States:** New; Qualified; Proposal; Won; Lost; Reopened.
+
+**Effects:** No stock, revenue or GL from prospects and forecasts.
+
+**Acceptance:** Convert a won opportunity to one customer and a linked quotation while preserving its activity trail (F04).
+
+**Requirements:** REQ-F04. **Related screens:** [SCR-S01](#scr-s01), [SCR-S03](#scr-s03), [SCR-F08](#scr-f08).
+
+<a id="scr-s03"></a>
+
+### SCR-S03 — Quotation and pricing review
+
+**Team · Sales · Core · Proposed design**
+
+Prepare a priced offer with options, delivery terms and controlled discounting.
+
+![Proposed screen S03: Quotation and pricing review](screens/wireframes/S03.svg)
+
+**Users:** Sales; Approver.
+
+**Fields:** *Customer/prospect [lookup]; *Quote date/valid until [dates]; Currency/rate [money basis]; *Items/services [lines]; Quantity/UOM [decimal]; Unit price/discount [decimal]; Tax/charges [profile]; Alternatives [optional lines]; Delivery/payment terms [choices].
+
+**Actions:** Save draft; Compare prices; Request approval; Issue quote; Revise; Convert selected lines to order.
+
+**Rules:** Expired offers require deliberate revision; Discounts and minimum margin overrides require relevant permission; Alternatives are not duplicated on conversion; Quotation expiry and conversion retain revision history.
+
+**States:** Draft; Approval required; Issued; Accepted; Expired; Superseded; Lost.
+
+**Effects:** Commercial commitment only; no actual stock or ordinary GL.
+
+**Acceptance:** Accepted lines convert once with agreed price and lineage; no stock moves at quotation stage (J02/A04).
+
+**Requirements:** REQ-F04, REQ-F05. **Related screens:** [SCR-S02](#scr-s02), [SCR-S04](#scr-s04), [SCR-S05](#scr-s05), [SCR-C05](#scr-c05).
+
+<a id="scr-s04"></a>
+
+### SCR-S04 — Sales order and mixed exchange
+
+**Team · Sales · Core · Proposed design**
+
+Control partial fulfilment, repeated items and positive sale/negative return lines on one order.
+
+![Proposed screen S04: Sales order and mixed exchange](screens/wireframes/S04.svg)
+
+**Users:** Sales; Warehouse; Manager.
+
+**Fields:** *Customer [lookup]; *Order/date [identity]; Currency/payment terms [defaults]; *Signed quantity/UOM [line]; *Item/service [line]; Price/discount/tax [line]; Delivery/return warehouse [conditional]; Original return source [conditional]; Delivery schedule [dates]; Goods/billing/money progress [read-only].
+
+**Actions:** Save; Confirm; Reserve; Release to warehouse; Receive return; Create invoice/credit; Cancel remainder.
+
+**Rules:** Keep +10 and -2 as separate lines and physical operations; Expected returns cannot provide available stock; Cancellation only closes unperformed portions; Blanket releases, drop shipment and intercompany flows require activated policies; Mixed billing follows one configured invoice/credit representation.
+
+**States:** Draft; Confirmed; On hold; Part fulfilled; Part billed; Completed; Remainder cancelled.
+
+**Effects:** Order/reservation commitments stay distinct from actual goods and invoice effects.
+
+**Acceptance:** A same-item +10/-2 order retains a delivery of 10 and return of 2 even when net value or quantity is zero (J02/J04/A07).
+
+**Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-W06](#scr-w06), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02).
+
+<a id="scr-s05"></a>
+
+### SCR-S05 — Prices, discounts and sales agreements
+
+**Team · Sales · Core · Proposed design**
+
+Maintain effective price lists, item/customer relations, promotions, charges and blanket terms.
+
+![Proposed screen S05: Prices, discounts and sales agreements](screens/wireframes/S05.svg)
+
+**Users:** Sales manager; Finance.
+
+**Fields:** *Rule/name [text]; *Valid dates [range]; Customer/group [relation]; Item/group/variant [relation]; Currency/UOM [basis]; Quantity breaks [decimal]; Price/discount [decimal]; Priority/combinability [policy]; Exclusions [relations]; Approval limit [money].
+
+**Actions:** Create version; Simulate price; Review conflicts; Approve; Activate; Expire.
+
+**Rules:** Specific/group/default precedence is explicit; Stacking and rounding have a declared policy; Existing confirmed price commitments require explicit repricing; Rebate eligibility is separate from invoice discounting.
+
+**States:** Draft; Approved; Scheduled; Active; Expired; Superseded.
+
+**Effects:** Configuration only until a document uses the resolved version.
+
+**Acceptance:** A simulation explains the selected price and rejected competing rules and reproduces the order total (F05/A32).
+
+**Requirements:** REQ-F05. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-R01](#scr-r01), [SCR-F03](#scr-f03).
+
+<a id="scr-s06"></a>
+
+### SCR-S06 — Credit control and fulfilment/billing queue
+
+**Team · Sales · Core · Proposed design**
+
+Review credit exposure and convert eligible delivery portions into invoices without duplicate work.
+
+![Proposed screen S06: Credit control and fulfilment/billing queue](screens/wireframes/S06.svg)
+
+**Users:** Sales manager; Finance; Sales.
+
+**Fields:** Customer/date/status [filters]; Credit limit/exposure [read-only]; Due/overdue/ordered/delivered [separate measures]; Ready lines [selection]; Billing quantity [decimal]; Hold reason [text]; Override [permission]; Consolidation basis [choice].
+
+**Actions:** Review hold; Approve release; Open order; Select delivery portions; Preview invoice; Create invoice; Send reminder.
+
+**Rules:** Exposure components and treatment of unbilled deliveries are profile-defined; Revalidate available-to-bill quantity at commit; Consolidation preserves every original line; Credit release is not stock allocation; Reminders show selected recipients and content.
+
+**States:** Ready; Credit hold; Awaiting goods; Part billed; Exception; Cleared.
+
+**Effects:** Queue selection alone has no effect; invoice creation uses the canonical billing operation.
+
+**Acceptance:** Two users cannot bill the same remaining delivery portion twice, even with separate requests (A05/A09/A34).
+
+**Requirements:** REQ-F05, REQ-F06, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W05](#scr-w05), [SCR-S07](#scr-s07), [SCR-S08](#scr-s08).
+
+<a id="scr-s07"></a>
+
+### SCR-S07 — Customer invoice, cash sale and credit
+
+**Team · Sales · Core · Proposed design**
+
+Issue direct or staged stock/service invoices and separate commercial credits from goods and refunds.
+
+![Proposed screen S07: Customer invoice, cash sale and credit](screens/wireframes/S07.svg)
+
+**Users:** Sales; Finance; Cashier where enabled.
+
+**Fields:** *Customer [lookup]; *Document kind [invoice/cash sale/credit]; *Accounting/document dates [dates]; *Lines [source allocations or direct]; Signed quantity/price [decimals]; Tax/discount/charges [details]; Goods action [conditional]; Original invoice/reason [credit]; Payment now [optional]; Totals/progress [read-only].
+
+**Actions:** Save draft; Preview; Post invoice; Post credit; Record payment; Print/send; Open correction.
+
+**Rules:** Already delivered goods are not issued again; Price-only credit has no goods action; A paid invoice credit becomes available credit until allocated/refunded; Combined sale/payment uses one recoverable operation; Mixed invoice or linked credit follows the chosen document policy exactly once.
+
+**States:** Draft; Approval required; Posting; Issued; Part paid; Paid; Credit available; Reversed.
+
+**Effects:** Authorised revenue/tax/AR and optional goods/payment operations, with distinct source links.
+
+**Acceptance:** Direct cash sale and staged invoice produce the selected stock/tax/party effects once; price-only credit changes no stock (J01/A04/A08).
+
+**Requirements:** REQ-F06, REQ-F10, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-C04](#scr-c04).
+
+<a id="scr-s08"></a>
+
+### SCR-S08 — Customer account, recurring billing and collections
+
+**Team · Sales · Core · Proposed design**
+
+View dated outstanding balances, subscriptions/recurring schedules and collections history.
+
+![Proposed screen S08: Customer account, recurring billing and collections](screens/wireframes/S08.svg)
+
+**Users:** Sales; Finance.
+
+**Fields:** *Customer [lookup]; *As-of date [date]; Due-date basis [choice]; Invoices/credits/advances [read-only]; Recurring schedule [frequency/date]; Terms/instalments [schedule]; Reminder history [read-only]; Disputed amounts [reason].
+
+**Actions:** Open statement; Match receipt/credit; Create reminder; Generate due recurring draft; Pause schedule; Export statement.
+
+**Rules:** Historical outstanding reverses the effect of settlements after the cutoff; Recurring jobs use period/source identity to avoid duplicates; Disputes do not silently change the ledger; Reminder and billing recipients are explicit.
+
+**States:** Current; Overdue; Disputed; Credit available; Schedule active; Paused; Generation failed.
+
+**Effects:** Statements are views; generated billing/payment/settlement effects use their owning commands.
+
+**Acceptance:** An invoice paid after the selected date still appears outstanding at that date and a repeated recurring run creates no second invoice (A27/A34).
+
+**Requirements:** REQ-F06, REQ-F09, REQ-F23. **Related screens:** [SCR-S07](#scr-s07), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-F08](#scr-f08).
+
+<a id="scr-p01"></a>
+
+### SCR-P01 — Suppliers and purchasing defaults
+
+**Team · Purchasing · Core · Proposed design**
+
+Maintain supplier identities, contacts, ordering terms and payable defaults.
+
+![Proposed screen P01: Suppliers and purchasing defaults](screens/wireframes/P01.svg)
+
+**Users:** Purchasing; Finance.
+
+**Fields:** *Supplier name [text]; Supplier code [identity]; Addresses/contacts [lists]; Currency/terms [defaults]; Tax treatment [profile]; Payment details [restricted]; Item/vendor references [relations]; Approval/block status [choice]; Account group [finance].
+
+**Actions:** Create; Edit; Validate payment detail change; Review performance; Open payable statement.
+
+**Rules:** Bank detail changes are audited and independently approved where configured; Historical bills retain posted snapshots; Blocked suppliers retain open balances; Duplicate supplier identities are reviewed.
+
+**States:** Draft; Active; On hold; Inactive.
+
+**Effects:** No financial posting from master changes.
+
+**Acceptance:** An unauthorised purchaser cannot alter payment details or view restricted finance fields (A35).
+
+**Requirements:** REQ-F01, REQ-F07, REQ-F08. **Related screens:** [SCR-P02](#scr-p02), [SCR-P03](#scr-p03), [SCR-P05](#scr-p05), [SCR-M04](#scr-m04).
+
+<a id="scr-p02"></a>
+
+### SCR-P02 — Requests, RFQs and supplier comparison
+
+**Team · Purchasing · Core · Proposed design**
+
+Turn demand into approved buying decisions and compare equivalent supplier offers.
+
+![Proposed screen P02: Requests, RFQs and supplier comparison](screens/wireframes/P02.svg)
+
+**Users:** Requester; Purchasing; Approver.
+
+**Fields:** *Request purpose [choice]; *Needed date [date]; *Items/services and quantities [lines]; Warehouse/project [conditional]; Budget [read-only]; Suppliers [list]; Quote currency/UOM/lead time [comparables]; Approval reason [text].
+
+**Actions:** Submit request; Approve; Send RFQ; Record quote; Compare normalised offers; Award; Create purchase order.
+
+**Rules:** Comparison exposes currency/UOM assumptions; Partial awards cannot exceed unfulfilled approved demand without authority; Sending requests does not commit stock or payables; Supplier scores retain calculation basis.
+
+**States:** Draft; Submitted; Approved; RFQ sent; Offers received; Part awarded; Closed.
+
+**Effects:** Demand/commitment only; actual GL depends on separately activated commitment policy.
+
+**Acceptance:** Split an approved requirement between suppliers with traceable quantities and no duplicated commitment (F07/F12).
+
+**Requirements:** REQ-F07. **Related screens:** [SCR-P01](#scr-p01), [SCR-P03](#scr-p03), [SCR-O01](#scr-o01).
+
+<a id="scr-p03"></a>
+
+### SCR-P03 — Purchase order
+
+**Team · Purchasing · Core · Proposed design**
+
+Order stock, services or assets with staged receipts, approvals and matching tolerances.
+
+![Proposed screen P03: Purchase order](screens/wireframes/P03.svg)
+
+**Users:** Purchasing; Approver.
+
+**Fields:** *Supplier [lookup]; *Dates/currency [basis]; *Item/service/asset lines [type]; *Quantity/UOM [decimal]; Price/discount/charges [decimal]; Receiving warehouse [conditional]; Receipt/invoice tolerances [profile]; Requested delivery [schedule]; Goods/billing/payment [read-only].
+
+**Actions:** Save; Approve; Confirm/send; Receive; Match bill; Change remaining schedule; Cancel remainder.
+
+**Rules:** Received or billed portions cannot be erased by editing the order; Service acceptance and asset destination are explicit; Charge debit/credit treatment comes from configured policy; Excess receipts and price overrides require reason/authority.
+
+**States:** Draft; Awaiting approval; Ordered; Part received; Part billed; Complete; Closed remainder.
+
+**Effects:** Purchase commitments stay separate from actual receipt, cost, payable and payment events.
+
+**Acceptance:** One order supports two receipts and a partial supplier invoice while retaining exact remaining quantities (J03/A05).
+
+**Requirements:** REQ-F07, REQ-F08. **Related screens:** [SCR-P04](#scr-p04), [SCR-P05](#scr-p05), [SCR-P06](#scr-p06), [SCR-W01](#scr-w01).
+
+<a id="scr-p04"></a>
+
+### SCR-P04 — Goods receipt and service acceptance
+
+**Team · Purchasing · Core · Proposed design**
+
+Record actual accepted/rejected receipts and service acceptance against orders or authorised direct receipts.
+
+![Proposed screen P04: Goods receipt and service acceptance](screens/wireframes/P04.svg)
+
+**Users:** Warehouse; Purchasing; Quality.
+
+**Fields:** *Supplier/source [lookup]; *Goods date [date]; *Received quantity/UOM [line]; Accepted/rejected quantity [line]; Warehouse/location/status [dimensions]; Batch/serial/expiry [conditional]; Provisional unit cost [policy/default]; Supplier reference [text]; Inspection [conditional].
+
+**Actions:** Scan/select; Split accepted/rejected; Record receipt; Create inspection; Print receipt; Open matching bill.
+
+**Rules:** Rejected goods remain physically traceable in an ineligible location/status; Receipt can create configured accounting before an invoice; Received quantities are revalidated concurrently; Service acceptance creates no fictitious item stock.
+
+**States:** Draft; Needs inspection; Part accepted; Received; Reversal requested.
+
+**Effects:** Actual stock/acceptance once, plus configured provisional valuation and accrual entries.
+
+**Acceptance:** Receive 100 at provisional 10 and later bill 40 at 12: value becomes 1,080, not 1,480 (A06/A11).
+
+**Requirements:** REQ-F07, REQ-F08, REQ-F14. **Related screens:** [SCR-P03](#scr-p03), [SCR-P05](#scr-p05), [SCR-W02](#scr-w02), [SCR-W10](#scr-w10), [SCR-O08](#scr-o08).
+
+<a id="scr-p05"></a>
+
+### SCR-P05 — Supplier bill and receipt matching
+
+**Team · Purchasing · Core · Proposed design**
+
+Match supplier invoices to one or more receipts, or record direct service/asset/stock bills.
+
+![Proposed screen P05: Supplier bill and receipt matching](screens/wireframes/P05.svg)
+
+**Users:** Finance; Purchasing with permission.
+
+**Fields:** *Supplier/reference [lookup/text]; *Document/accounting/due dates [dates]; *Currency/rate [basis]; Receipt portions [allocations]; Quantity/unit price [lines]; Tax/recoverability [profile]; Freight/other charges [lines]; Capitalise/expense basis [configured]; Differences [read-only].
+
+**Actions:** Capture bill; Select receipts; Review tolerance; Preview accounting; Post; Schedule payment; Link cost source.
+
+**Rules:** Supplier/reference duplicate checks allow explicit reviewed exceptions; Matching goods does not receive them twice; Only billed portions relieve receipt accrual; Invoice-before-goods uses an explicitly enabled policy; Separate recoverable tax from inventory cost.
+
+**States:** Draft; Matching; Difference approval; Ready; Posted; Part paid; Paid; Reversed.
+
+**Effects:** Payable/tax and configured expense, accrual relief or value adjustments with receipt allocations.
+
+**Acceptance:** A bill spanning two receipts clears only matched accrual and explains any price and charge differences (J03/A05/A06).
+
+**Requirements:** REQ-F08, REQ-F10, REQ-F15. **Related screens:** [SCR-P04](#scr-p04), [SCR-P06](#scr-p06), [SCR-M01](#scr-m01), [SCR-M04](#scr-m04), [SCR-W12](#scr-w12).
+
+<a id="scr-p06"></a>
+
+### SCR-P06 — Supplier return, credit and landed costs
+
+**Team · Purchasing · Core · Proposed design**
+
+Handle goods sent back, supplier credits and late cost allocation as related but independent operations.
+
+![Proposed screen P06: Supplier return, credit and landed costs](screens/wireframes/P06.svg)
+
+**Users:** Purchasing; Warehouse; Finance.
+
+**Fields:** *Action [return/credit/cost]; *Supplier/source [lookup]; Eligible return quantity [read-only]; Actual quantity/location [conditional]; Credit amount/reason [conditional]; Cost-source amount [conditional]; Receipt allocation basis [quantity/value/weight/manual]; Already allocated [read-only].
+
+**Actions:** Dispatch return; Record credit; Allocate credit/refund; Allocate landed cost; Preview differences; Post authorised action.
+
+**Rules:** Return carrying value can differ from supplier credit; Cost already allocated cannot be consumed again under another run; Fully sold stock can receive later cost in COGS; Supplier credit does not imply goods returned or cash refunded; Manual allocations must conserve the source total.
+
+**States:** Draft; Goods returned; Awaiting credit; Credit available; Cost partly allocated; Complete.
+
+**Effects:** Separate authorised goods, credit, settlement/refund and value-only cost events.
+
+**Acceptance:** A restocking fee is explained separately and a repeated freight allocation adds no second cost (J05/J07/A12/A27).
+
+**Requirements:** REQ-F08, REQ-F14, REQ-F15. **Related screens:** [SCR-P05](#scr-p05), [SCR-W06](#scr-w06), [SCR-W12](#scr-w12), [SCR-M02](#scr-m02).
+
+<a id="scr-m01"></a>
+
+### SCR-M01 — Money received and payments
+
+**Team · Money · Core · Proposed design**
+
+Record receipts, supplier payments, advances, refunds and split payment methods.
+
+![Proposed screen M01: Money received and payments](screens/wireframes/M01.svg)
+
+**Users:** Finance; Cashier; Collections operator.
+
+**Fields:** *Direction/type [choice]; *Party or authorised account [lookup]; *Date [date]; *Amount/currency [decimal]; *Cash/bank/clearing source [lookup]; Method/reference [text]; Allocations [optional]; Fees/discounts [conditional]; Available credit [read-only].
+
+**Actions:** Record receipt; Record payment; Record advance; Refund available credit; Preview; Print acknowledgement.
+
+**Rules:** Money movement and allocation are separate; Overpayments remain unapplied unless allocated explicitly; Refund limits consider prior refunds and credits under concurrency; A credit note alone is not a bank payment; Split tenders sum to the confirmed amount.
+
+**States:** Draft; Approval required; Confirmed; Unapplied; Part allocated; Allocated; Reversed.
+
+**Effects:** Cash/bank/clearing and party/account entries, plus only explicitly selected settlement effects.
+
+**Acceptance:** Two concurrent refunds cannot consume the same available credit; retries create one money event (A08/A09/A27).
+
+**Requirements:** REQ-F09, REQ-F10. **Related screens:** [SCR-M02](#scr-m02), [SCR-M03](#scr-m03), [SCR-S08](#scr-s08), [SCR-P05](#scr-p05), [SCR-D03](#scr-d03).
+
+<a id="scr-m02"></a>
+
+### SCR-M02 — Match payments, credits and advances
+
+**Team · Money · Core · Proposed design**
+
+Allocate balances to invoices and undo allocations with dated history.
+
+![Proposed screen M02: Match payments, credits and advances](screens/wireframes/M02.svg)
+
+**Users:** Finance; Collections operator.
+
+**Fields:** *Party [lookup]; *Settlement date [date]; Open invoices/credits/advances [selection]; *Allocated amount [per target]; Currency/rate [basis]; Discount/write-off [permission]; Remaining/unapplied [read-only]; Reason [conditional].
+
+**Actions:** Suggest matches; Allocate; Apply advance; Preview discount/FX; Undo selected allocation; Open statement.
+
+**Rules:** Remaining balance is rechecked at commit; Allocation has no stock effect; Different currencies require the configured conversion/FX policy; Undo respects dependent allocations and period restrictions; Historic balances include settlements only when effective.
+
+**States:** Unallocated; Part allocated; Settled; Undo pending; Reversed allocation.
+
+**Effects:** Dated settlement links and applicable FX/discount/tax/write-off entries; no duplicate cash posting.
+
+**Acceptance:** Historical outstanding is correct before and after a dated allocation and its later reversal (A27/A31).
+
+**Requirements:** REQ-F09, REQ-F06, REQ-F08. **Related screens:** [SCR-M01](#scr-m01), [SCR-S08](#scr-s08), [SCR-P05](#scr-p05), [SCR-F06](#scr-f06).
+
+<a id="scr-m03"></a>
+
+### SCR-M03 — Bank import and reconciliation
+
+**Team · Money · Core · Proposed design**
+
+Compare statement and book transactions and resolve unmatched money without duplicate booking.
+
+![Proposed screen M03: Bank import and reconciliation](screens/wireframes/M03.svg)
+
+**Users:** Finance.
+
+**Fields:** *Bank account [lookup]; *Statement/date range [file/scope]; Opening/closing balance [money]; Imported reference [read-only]; Book candidates [selection]; Match amounts [decimal]; Fee/adjustment [conditional]; Reconciliation difference [read-only].
+
+**Actions:** Import; Review duplicate lines; Suggest match; Split/multi-match; Create missing receipt/payment; Reconcile; Undo match.
+
+**Rules:** Import identity prevents duplicate statements/lines; Matching existing entries does not post money again; Rule suggestions need review under policy; Reconciliation preserves statement provenance and cutoff; Difference cannot be hidden with an unexplained balancing line.
+
+**States:** Imported; Unmatched; Suggested; Part matched; Reconciled; Exception.
+
+**Effects:** Match links only unless a distinct authorised missing-transaction command is selected.
+
+**Acceptance:** Reimporting the same statement and matching a posted receipt leaves cash and GL unchanged (A28/A31).
+
+**Requirements:** REQ-F09, REQ-F23, REQ-F24. **Related screens:** [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-M04](#scr-m04), [SCR-F08](#scr-f08).
+
+<a id="scr-m04"></a>
+
+### SCR-M04 — Payment runs, deposits and cash transfers
+
+**Team · Money · Core · Proposed design**
+
+Prepare due payments, cash deposits, ordinary cheque tracking and bank/cash transfers.
+
+![Proposed screen M04: Payment runs, deposits and cash transfers](screens/wireframes/M04.svg)
+
+**Users:** Finance; Payment approver.
+
+**Fields:** *Operation [payment run/deposit/transfer]; *Date/source account [basis]; Destination account/payee [conditional]; Due documents [selection]; *Amount/currency [decimal]; Method/bank details [restricted]; Approval [status]; Instrument/reference [conditional].
+
+**Actions:** Propose payments; Review payees; Approve batch; Generate supported payment file; Confirm execution; Deposit; Transfer; Cancel unexecuted instruction.
+
+**Rules:** A payment instruction/file is not confirmation of bank execution; Maker/checker and bank-detail controls apply; Deposit clears the selected cash/driver balance without recollecting it; Cross-company central settlement and specialist negotiable instruments are deferred.
+
+**States:** Proposed; Approved; Submitted; Execution uncertain; Executed; Rejected; Reversed.
+
+**Effects:** Approved execution posts cash/bank/clearing once; proposals and files alone do not.
+
+**Acceptance:** A failed/retried batch and a later bank import reconcile to one payment per intended instruction (A28/A34).
+
+**Requirements:** REQ-F09, REQ-F03. **Related screens:** [SCR-M01](#scr-m01), [SCR-M03](#scr-m03), [SCR-A01](#scr-a01), [SCR-D03](#scr-d03).
+
+<a id="scr-w01"></a>
+
+### SCR-W01 — Items, variants and units
+
+**Team · Stock · Core · Proposed design**
+
+Define items and services, their tracking, commercial units and valuation defaults.
+
+![Proposed screen W01: Items, variants and units](screens/wireframes/W01.svg)
+
+**Users:** Stock administrator; Purchasing; Finance.
+
+**Fields:** *Item code/name [identity]; *Stock/service/asset kind [choice]; Group/brand/variant [relations]; *Stock UOM [lookup]; Alternative UOM conversions [decimal]; Barcodes [unique list]; Batch/serial/expiry policy [choice]; Valuation method/cost pool [finance]; Negative-stock policy [profile]; Prices/suppliers [relations].
+
+**Actions:** Create; Add variant/barcode; Set UOM; Review model; Activate; Deactivate; Open transactions.
+
+**Rules:** Posted UOM conversions and valuation scope remain historical facts; Cost and tracking dimensions are distinct; Method changes require qualified transition; Physical and financial negative-stock policies are separate; Standard-cost returnables are not assumed to have zero value.
+
+**States:** Draft; Active; Blocked for trade; Inactive.
+
+**Effects:** Configuration only; revaluation is a separate authorised process.
+
+**Acceptance:** A service invoice creates no stock, and an item’s conversion change does not rewrite posted quantities (A11/A20/A32).
+
+**Requirements:** REQ-F13, REQ-F15. **Related screens:** [SCR-W02](#scr-w02), [SCR-W03](#scr-w03), [SCR-W11](#scr-w11), [SCR-F03](#scr-f03).
+
+<a id="scr-w02"></a>
+
+### SCR-W02 — Warehouses, locations and inventory dimensions
+
+**Team · Stock · Core · Proposed design**
+
+Configure storage, transit, quarantine and ownership scopes with appropriate accounting mappings.
+
+![Proposed screen W02: Warehouses, locations and inventory dimensions](screens/wireframes/W02.svg)
+
+**Users:** Warehouse manager; Finance; Admin.
+
+**Fields:** *Warehouse/name [identity]; Parent/site [lookup]; Location hierarchy [list]; Eligible stock status [choice]; Ownership/custody [choice]; Active dimensions [configuration]; Financial dimensions/cost pool [finance]; Capacity/rules [optional].
+
+**Actions:** Create location; Configure status; Review account mapping; Set warehouse defaults; Retire unused location.
+
+**Rules:** Custody does not imply ownership; Quarantine status affects eligibility independently of quantity; Referenced dimensions cannot be destructively removed; Internal bin moves do not automatically change ownership or create P&L.
+
+**States:** Draft; Active; Restricted; Retired.
+
+**Effects:** Setup only; actual moves occur through stock commands.
+
+**Acceptance:** Moving goods to quarantine retains their quantity and trace while removing them from normal availability (A10/A19).
+
+**Requirements:** REQ-F01, REQ-F13, REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W07](#scr-w07), [SCR-W10](#scr-w10), [SCR-F03](#scr-f03).
+
+<a id="scr-w03"></a>
+
+### SCR-W03 — Availability and reservations
+
+**Team · Stock · Core · Proposed design**
+
+See truthful on-hand, eligible, reserved and expected quantities and reserve the right source.
+
+![Proposed screen W03: Availability and reservations](screens/wireframes/W03.svg)
+
+**Users:** Sales; Warehouse; Production.
+
+**Fields:** *Item/UOM [lookup]; Warehouse/dimensions [filters]; As-of/current basis [choice]; On hand/eligible/reserved [read-only]; Expected supply/returns [separate]; Source demand [lookup]; *Reserve quantity [decimal]; Reservation priority [policy].
+
+**Actions:** Check availability; Reserve; Release reservation; Reassign with authority; Open supply/demand.
+
+**Rules:** Expected returns and orders do not count as available on hand; Reservations are atomic against the selected policy; Work-order ownership is preserved even in shared warehouses; Negative stock limits are profile-specific, not a global screen toggle.
+
+**States:** Available; Part available; Reserved; Shortage; Awaiting supply; Stale view.
+
+**Effects:** Commitment/availability allocation only; no artificial value or GL row.
+
+**Acceptance:** Concurrent reservations cannot allocate the same last units under a no-negative profile (A09/A20/A22).
+
+**Requirements:** REQ-F14, REQ-F05, REQ-F07. **Related screens:** [SCR-S04](#scr-s04), [SCR-W04](#scr-w04), [SCR-O05](#scr-o05), [SCR-O06](#scr-o06).
+
+<a id="scr-w04"></a>
+
+### SCR-W04 — Picking, putaway and warehouse tasks
+
+**Team · Stock · Core · Proposed design**
+
+Execute scan-friendly warehouse work with source and destination traceability.
+
+![Proposed screen W04: Picking, putaway and warehouse tasks](screens/wireframes/W04.svg)
+
+**Users:** Warehouse operator; Warehouse manager.
+
+**Fields:** *Task/source [lookup]; *Item/barcode [scan]; *Quantity/UOM [decimal]; From/to location [dimensions]; Batch/serial/status [conditional]; Tote/container [optional]; Exception/reason [conditional]; Remaining work [read-only].
+
+**Actions:** Start; Scan; Confirm pick/putaway; Split task; Report shortage; Reassign; Complete.
+
+**Rules:** Ordinary picking changes task/location/availability, not automatic COGS; Internal issue/receipt legs retain one work identity; Scans validate item and destination before confirmation; Partial tasks remain visible; Retry does not repeat a move.
+
+**States:** Ready; Assigned; In progress; Part done; Exception; Completed; Reversed.
+
+**Effects:** Operational location/status events; valuation only where a distinct qualified economic event applies.
+
+**Acceptance:** A pick and subsequent delivery produce one economic stock issue while internal work remains traceable (A11/A19/A34).
+
+**Requirements:** REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W05](#scr-w05), [SCR-D01](#scr-d01).
+
+<a id="scr-w05"></a>
+
+### SCR-W05 — Delivery and dispatch
+
+**Team · Stock · Core · Proposed design**
+
+Confirm actual outbound goods, including partial deliveries and direct sales.
+
+![Proposed screen W05: Delivery and dispatch](screens/wireframes/W05.svg)
+
+**Users:** Warehouse; Dispatch; Sales.
+
+**Fields:** *Customer/source lines [lookup]; *Goods date [date]; *Quantity/UOM [line]; Warehouse/batch/serial [dimensions]; Picked quantities [read-only]; Delivery address [snapshot]; Carrier/load [optional]; Proof/reference [attachment].
+
+**Actions:** Select eligible lines; Confirm dispatch; Print delivery note; Assign load; Invoice delivered portion; Request reversal.
+
+**Rules:** Revalidate remaining quantity and stock at commit; Dispatch and invoice dates remain distinct; Direct invoice may combine goods and billing through the same rules; Cost visibility is role-based; A printed note alone is not a second dispatch.
+
+**States:** Draft; Ready; Dispatched; Part delivered; Proof pending; Complete; Correction required.
+
+**Effects:** Actual issue and configured inventory/interim accounting; invoicing remains separately linked.
+
+**Acceptance:** Partial dispatch followed by invoice changes physical stock only once (J02/A04/A05).
+
+**Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-S06](#scr-s06), [SCR-S07](#scr-s07), [SCR-D01](#scr-d01), [SCR-W11](#scr-w11).
+
+<a id="scr-w06"></a>
+
+### SCR-W06 — Returns, exchanges and disposition
+
+**Team · Stock · Core · Proposed design**
+
+Coordinate goods, credit and cash independently for customer and supplier returns.
+
+![Proposed screen W06: Returns, exchanges and disposition](screens/wireframes/W06.svg)
+
+**Users:** Sales; Purchasing; Warehouse; Finance.
+
+**Fields:** *Party/direction [choice]; Original movement [lookup or permitted exception]; Original invoice [independent lookup]; *Return quantity/UOM [decimal]; *Reason/disposition [choice]; Warehouse/batch/serial [conditional]; Credit requested [money]; Refund requested [separate]; Remaining rights [read-only].
+
+**Actions:** Authorise return; Receive/dispatch goods; Inspect; Issue/request credit; Allocate credit; Refund; Open dependent history.
+
+**Rules:** Separate returnable quantity, creditable amount and refundable balance limits; Damaged goods do not become saleable automatically; Price-only credit creates no stock; Source-linked return cost is distinct from credit price; Unreferenced returns require permitted valuation/tax basis.
+
+**States:** Requested; Authorised; Goods pending; Goods received/sent; Credit pending; Credit available; Refund pending; Complete.
+
+**Effects:** Explicit linked goods, billing and money commands; no automatic inference that all three happened.
+
+**Acceptance:** A 40 credit and 16 stock return value remain distinct; concurrent returns/credits/refunds cannot exceed their own limits (J04/J05/A08–A10).
+
+**Requirements:** REQ-F06, REQ-F08, REQ-F14, REQ-F15, REQ-F28. **Related screens:** [SCR-S07](#scr-s07), [SCR-P06](#scr-p06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-W10](#scr-w10), [SCR-W12](#scr-w12).
+
+<a id="scr-w07"></a>
+
+### SCR-W07 — Stock movement and transfer
+
+**Team · Stock · Core · Proposed design**
+
+Move stock between locations/sites and record approved gains, losses and in-transit transfers.
+
+![Proposed screen W07: Stock movement and transfer](screens/wireframes/W07.svg)
+
+**Users:** Warehouse; Warehouse manager.
+
+**Fields:** *Movement type [choice]; *Item/quantity/UOM [lines]; From/to warehouse/location [dimensions]; *Effective date [date]; Transit location [conditional]; Ownership/interunit basis [profile]; Reason/approval [conditional]; Shipped/received/reversed [read-only].
+
+**Actions:** Move locally; Ship transfer; Receive transfer; Record gain/loss; Report transit difference; Reverse eligible portion.
+
+**Rules:** Transfer shipment and receipt are separate where transit is enabled; Equal row counts are not quantity reconciliation; Same-account transfer does not invent an expense; Interunit and ownership accounting follow profile; Intercompany trade uses explicit linked commercial documents.
+
+**States:** Draft; Approved; Shipped; Part received; In transit; Received; Difference; Reversed.
+
+**Effects:** Actual movements and applicable transfer/interunit or gain/loss accounting.
+
+**Acceptance:** A partial transit transfer reconciles source, transit and destination at each cutoff with no fictitious purchase (A19).
+
+**Requirements:** REQ-F14, REQ-F15. **Related screens:** [SCR-W02](#scr-w02), [SCR-W03](#scr-w03), [SCR-W11](#scr-w11), [SCR-F03](#scr-f03).
+
+<a id="scr-w08"></a>
+
+### SCR-W08 — Stock count and reconciliation
+
+**Team · Stock · Core · Proposed design**
+
+Record physical counts and post explained quantity differences without resetting unaffected costs.
+
+![Proposed screen W08: Stock count and reconciliation](screens/wireframes/W08.svg)
+
+**Users:** Warehouse counter; Warehouse manager; Finance.
+
+**Fields:** *Count scope/cutoff [selection]; Count mode [blind/frozen/reconciled]; Item/dimensions [lines]; *Observed quantity/UOM [decimal]; Book quantity [restricted until review]; Intervening movements [read-only]; Difference/reason [line]; Approval [status].
+
+**Actions:** Start count; Assign counters; Scan/enter; Recount; Reconcile movements; Review difference; Post adjustment.
+
+**Rules:** Blind count does not leak book quantity to counters; Freeze or movement reconciliation is explicit; Posting uses current eligible revisions; Only differences affect quantity/value; Cost of unaffected layers is preserved.
+
+**States:** Planned; Counting; Recount; Review; Approved; Posted; Superseded.
+
+**Effects:** Approved quantity difference and corresponding valuation/GL, not whole-stock replacement.
+
+**Acceptance:** 100 book units counted as 98 at cost 10 produce -2 quantity/-20 value and a 20 shortage (J06/A17).
+
+**Requirements:** REQ-F14, REQ-F15. **Related screens:** [SCR-W03](#scr-w03), [SCR-W07](#scr-w07), [SCR-W11](#scr-w11), [SCR-F04](#scr-f04).
+
+<a id="scr-w09"></a>
+
+### SCR-W09 — Convert stock and repack
+
+**Team · Stock · Core · Proposed design**
+
+Consume defined components to create output items, packs or returnable conversions with linked costs.
+
+![Proposed screen W09: Convert stock and repack](screens/wireframes/W09.svg)
+
+**Users:** Warehouse; Production; Approver.
+
+**Fields:** *Conversion/BOM version [lookup]; *Output item/quantity/UOM [decimal]; *Components/actual consumption [lines]; Warehouse/batch [dimensions]; Additional costs [source]; Yield/scrap [decimal]; Effective date [date]; Reversal source [conditional].
+
+**Actions:** Choose recipe; Calculate requirements; Record actuals; Preview cost; Confirm conversion; Reverse eligible conversion.
+
+**Rules:** No fictitious raw-material cost item is required for monetary charges; Components/output retain source lineage; Reversal checks downstream consumption and substitutions; Bounded conversion does not activate route/WIP production automatically; Quantity and cost differences require reason.
+
+**States:** Draft; Short components; Ready; Confirmed; Part reversed; Reversal blocked.
+
+**Effects:** Linked input/output quantity/value and applicable conversion/variance accounting.
+
+**Acceptance:** Component consumption and output post once; reversal preserves links and does not restore already consumed output blindly (A19–A21).
+
+**Requirements:** REQ-F14, REQ-F15, REQ-F16. **Related screens:** [SCR-W01](#scr-w01), [SCR-W03](#scr-w03), [SCR-O03](#scr-o03), [SCR-W12](#scr-w12).
+
+<a id="scr-w10"></a>
+
+### SCR-W10 — Batch, serial, quality hold and traceability
+
+**Team · Stock · Core · Proposed design**
+
+Trace lots/serials from origin to use and control expiry, quarantine, disposition and recalls.
+
+![Proposed screen W10: Batch, serial, quality hold and traceability](screens/wireframes/W10.svg)
+
+**Users:** Warehouse; Quality; Service.
+
+**Fields:** *Item/batch/serial [lookup]; Expiry/manufacture dates [conditional]; Warehouse/status/ownership [read-only]; Source and downstream links [read-only]; Inspection result [reference]; *Disposition/reason [conditional]; Recall scope [selection].
+
+**Actions:** Trace backward/forward; Place hold; Release after approval; Create inspection; Move to quarantine; Initiate recall; Propose disposal.
+
+**Rules:** A hold changes eligibility without deleting stock; Disposal/write-down is separately authorised; Serial quantities and uniqueness follow item policy; Missing historical trace is marked unknown rather than invented; Return disposition is independent of credit issuance.
+
+**States:** Available; Held; Quarantined; Released; Expired; Recalled; Disposed.
+
+**Effects:** Trace/status changes plus only explicit movement/disposal/value commands.
+
+**Acceptance:** A returned quarantined batch remains visible but cannot satisfy an ordinary sales reservation (A10/A19).
+
+**Requirements:** REQ-F13, REQ-F14, REQ-F18. **Related screens:** [SCR-W06](#scr-w06), [SCR-W07](#scr-w07), [SCR-O08](#scr-o08), [SCR-W13](#scr-w13).
+
+<a id="scr-w11"></a>
+
+### SCR-W11 — Stock ledger
+
+**Team · Stock · Core · Proposed design**
+
+Explain every quantity or stock-value change, including zero-quantity closing entries by default.
+
+![Proposed screen W11: Stock ledger](screens/wireframes/W11.svg)
+
+**Users:** Warehouse with cost permission; Finance; CFO.
+
+**Fields:** *Item/business [scope]; Warehouse/dimensions/UOM [filters]; *As-of/effective date [basis]; Recorded/report version [optional cutoff]; Movement/value entries [table]; Running quantity/value [read-only]; Cost/GL source [links]; Movement-only filter [explicit exclusion].
+
+**Actions:** Filter; Expand atomic batch; Open source line; Open cost history; Open GL allocation; Compare close; Export.
+
+**Rules:** Zero-quantity adjustments are visible by default and have blank movement unit cost; Orders/picks/payments without stock effects stay in related history; Batch subtotals are not separately committed balances; Never combine incompatible UOM/currencies into a unit cost.
+
+**States:** Loading; Complete result; Filter excludes adjustments; Restricted cost; Historical detail unavailable.
+
+**Effects:** Read-only view of canonical stock/value entries and exact source/GL allocations.
+
+**Acceptance:** The agreed five-row example shows quantity 12 and value 136 after the close, including both zero-quantity rows (A13–A15/A31).
+
+**Requirements:** REQ-F14, REQ-F15, REQ-F23. **Related screens:** [SCR-C04](#scr-c04), [SCR-W12](#scr-w12), [SCR-W13](#scr-w13), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08).
+
+<a id="scr-w12"></a>
+
+### SCR-W12 — Movement cost and landed-cost history
+
+**Team · Stock · Core · Proposed design**
+
+Explain original, provisional, financial and later attributed cost of a movement and its allocations.
+
+![Proposed screen W12: Movement cost and landed-cost history](screens/wireframes/W12.svg)
+
+**Users:** Finance; Cost accountant; CFO.
+
+**Fields:** *Movement/source line [lookup]; Valuation method/scope [read-only]; Original cost [read-only]; Financial recognition [allocations]; Previous adjustments [dated list]; Cost source [links]; As-of/latest basis [choice]; Remaining/sold/returned attribution [read-only].
+
+**Actions:** Open receipt/issue allocation; Compare original and adjusted; Trace charge; View consumed entitlement; Open close run; Export explanation.
+
+**Rules:** Zero cost and not-yet-financially-recognised are different states; Invoice replaces provisional basis for its allocated portion; Late costs can reach COGS after all units sell; Source-linked older returns do not inherit unrelated new-receipt freight; Imported AX cost is labelled separately.
+
+**States:** Provisional; Part financially recognised; Financial; Adjusted; Reversed adjustment; Incomplete legacy detail.
+
+**Effects:** Analysis only; adjustments are posted through the declared cost-source or close command.
+
+**Acceptance:** Original +200/-100/+16 stays visible while attributed cost becomes +240/-120/+16 in the agreed example (A11–A15).
+
+**Requirements:** REQ-F15, REQ-F23. **Related screens:** [SCR-P05](#scr-p05), [SCR-P06](#scr-p06), [SCR-W06](#scr-w06), [SCR-W11](#scr-w11), [SCR-W13](#scr-w13).
+
+<a id="scr-w13"></a>
+
+### SCR-W13 — Cost close, adjustments and write-downs
+
+**Team · Stock · Core · Proposed design**
+
+Preview and post remaining cost allocations or approved valuation changes with before/after evidence.
+
+![Proposed screen W13: Cost close, adjustments and write-downs](screens/wireframes/W13.svg)
+
+**Users:** Cost accountant; Finance approver.
+
+**Fields:** *Run kind [close/recalculation/adjustment/write-down]; *Business/book/date [scope]; Item/cost-pool filters [selection]; Eligible sources [read-only]; Policy/input revisions [read-only]; Before/delta/after [table]; Posting batch [read-only]; *Reason/approval [conditional].
+
+**Actions:** Preview; Resolve blockers; Approve; Post batch; Check progress; Compare run; Reverse with dependencies; Issue reconciliation.
+
+**Rules:** Do not reallocate already consumed cost sources; Close with no new cost adds no entries; Posted/cancelled settlement flags alone do not prove GL; Standard-cost change and rounding roles stay distinct pending exact mapping; Reversal adds dated entries; Write-down/limited reversal tracks allowance and later disposal.
+
+**States:** Draft; Analysing; Blocked; Preview ready; Approved; Posting; Complete; Partial/recoverable; Reversed.
+
+**Effects:** Atomic value-only entries with exact allocations/GL links; quantity remains unchanged for cost adjustments.
+
+**Acceptance:** Stock 116 becomes 136 and COGS 84 becomes 104; a second new charge yields 146/114, while replay adds zero (J07/A12–A18).
+
+**Requirements:** REQ-F15, REQ-F23. **Related screens:** [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-F07](#scr-f07).
+
+<a id="scr-d01"></a>
+
+### SCR-D01 — Delivery and load planning
+
+**Team · Distribution · Priority · Proposed design**
+
+Prepare feasible loads and trips from ready orders/deliveries and identify missing prerequisites.
+
+![Proposed screen D01: Delivery and load planning](screens/wireframes/D01.svg)
+
+**Users:** Dispatcher; Warehouse manager.
+
+**Fields:** *Date/route [schedule]; Vehicle/crew [lookup]; Ready orders/deliveries [selection]; Address/time window [details]; Capacity [limits]; Credit/pick readiness [read-only]; Returnables [expected]; Planning notes [text].
+
+**Actions:** Select work; Group stops; Assign crew/vehicle; Review readiness; Release load; Print manifest; Replan unperformed work.
+
+**Rules:** Credit, address, stock, pick, vehicle and crew blockers remain visible; Suggested routing is reviewable and does not post; Released work cannot be silently assigned twice; Map/optimisation integrations are optional adapters, not posting dependencies.
+
+**States:** Draft; Missing prerequisites; Ready; Released; In progress; Reconciliation pending; Complete.
+
+**Effects:** Planning and assignment; actual goods, invoices and money use their owning commands.
+
+**Acceptance:** A load with unresolved credit or unavailable stock cannot be released by an unauthorised dispatcher (A35/A41).
+
+**Requirements:** REQ-F05, REQ-F14, REQ-F28. **Related screens:** [SCR-S06](#scr-s06), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-D02](#scr-d02), [SCR-D03](#scr-d03).
+
+<a id="scr-d02"></a>
+
+### SCR-D02 — Driver route and stop
+
+**Team · Distribution · Priority · Proposed design**
+
+Record delivery outcomes, returns, returnables, proof and tenders at a stop with simple mobile controls.
+
+![Proposed screen D02: Driver route and stop](screens/wireframes/D02.svg)
+
+**Users:** Driver; Route supervisor.
+
+**Fields:** *Assigned stop [lookup]; Delivered/undelivered quantities [lines]; Return reason/quantity [conditional]; Containers in/out [lines]; Money collected/method [decimal]; Signature/photo [optional evidence]; Timestamp [read-only]; Connection/server status [read-only].
+
+**Actions:** Start stop; Scan; Record outcome; Add return; Record tender; Capture proof; Submit; Resume pending capture.
+
+**Rules:** Only assigned stops and permitted contact data are shown; Offline capture is pending evidence, never server-confirmed stock/payment/settlement; Goods, returnables and tenders remain gross facts; Duplicate submission uses original operation identity; Driver cannot silently write off differences.
+
+**States:** Assigned; Arrived; Captured locally; Awaiting server; Confirmed; Exception; Reconciliation pending.
+
+**Effects:** Server-authorised child operations after validation; local evidence does not grant financial authority.
+
+**Acceptance:** A reconnect after repeated submission produces one confirmed outcome and makes any rejected portion visible (A34/A38/A41).
+
+**Requirements:** REQ-F09, REQ-F14, REQ-F28. **Related screens:** [SCR-D01](#scr-d01), [SCR-D03](#scr-d03), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01).
+
+<a id="scr-d03"></a>
+
+### SCR-D03 — Load reconciliation and collections
+
+**Team · Distribution · Priority · Proposed design**
+
+Reconcile delivered/returned goods, credits, collected tenders, driver clearing and bank deposit.
+
+![Proposed screen D03: Load reconciliation and collections](screens/wireframes/D03.svg)
+
+**Users:** Route supervisor; Finance; Approver.
+
+**Fields:** *Load/route [lookup]; Expected/actual goods [gross lines]; Returns/credits [linked]; Returnables/charges [separate]; Cash/cheque/card tenders [totals]; Driver clearing [balance]; Child posting states [read-only]; *Difference reason [conditional].
+
+**Actions:** Review stop; Generate allowed credit/payment; Match allocations; Resolve discrepancy; Submit cash deposit; Retry failed child; Complete reconciliation.
+
+**Rules:** Every generated child has stable identity and exact source lines; Collected cash is distinct from bank settlement; A partially failed load remains incomplete with successful children retained; Completion blocks unexplained differences; No fictitious settlement clears an exception.
+
+**States:** Open; Awaiting outcomes; Review; Posting children; Exceptions; Reconciled; Closed.
+
+**Effects:** Orchestrates canonical return/credit/payment/allocation operations and clearing; no second posting engine.
+
+**Acceptance:** A failed credit with a successful collection can be resumed without duplicating money or hiding the failed credit (J12/A41).
+
+**Requirements:** REQ-F09, REQ-F14, REQ-F28. **Related screens:** [SCR-D02](#scr-d02), [SCR-D04](#scr-d04), [SCR-S07](#scr-s07), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-M04](#scr-m04).
+
+<a id="scr-d04"></a>
+
+### SCR-D04 — Returnable containers and charges
+
+**Team · Distribution · Priority · Proposed design**
+
+Track containers with customers and explain related refundable charges independently of stock cost.
+
+![Proposed screen D04: Returnable containers and charges](screens/wireframes/D04.svg)
+
+**Users:** Sales; Warehouse; Finance.
+
+**Fields:** *Customer/item [lookup]; Container type/UOM [lookup]; Delivered/returned/lost [quantities]; Custody balance [read-only]; Charge/credit balance [money]; Valuation model [permission]; Source documents [links]; Loss/replacement reason [conditional].
+
+**Actions:** Issue container; Receive container; Review balance; Create linked charge/credit; Record approved loss; Open statement.
+
+**Rules:** Container quantity, commercial charge and monetary advance are distinct; Value derives from the item model, not the word deposit; Charge price is not the container cost; Returns cannot exceed applicable custody/credit limits without authorised exception.
+
+**States:** With customer; Part returned; Charge outstanding; Credit available; Lost/damaged; Settled.
+
+**Effects:** Explicit stock and commercial charge/credit operations with configured valuation.
+
+**Acceptance:** Returning a container can restore quantity while its charge credit and cash refund remain pending independently (A09/A26/A41).
+
+**Requirements:** REQ-F14, REQ-F15, REQ-F28. **Related screens:** [SCR-W06](#scr-w06), [SCR-W12](#scr-w12), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02), [SCR-D03](#scr-d03).
+
+<a id="scr-r01"></a>
+
+### SCR-R01 — Rebate agreement and eligibility
+
+**Team · Rebates · Priority · Proposed design**
+
+Define a reusable commercial rebate agreement and explain which sales qualify.
+
+![Proposed screen R01: Rebate agreement and eligibility](screens/wireframes/R01.svg)
+
+**Users:** Commercial manager; Finance; Approver.
+
+**Fields:** *Agreement/version [identity]; *Valid dates [range]; Customer/group [relations]; Item/group inclusions [relations]; Exclusions [relations]; Rate/threshold/basis [decimal/policy]; Cumulation [invoice/selected period]; Tax treatment [profile]; Settlement route [customer deduction/payable]; Validation/approval [separate].
+
+**Actions:** Create revision; Simulate eligibility; Validate; Request approval; Activate; Expire; Review source sales.
+
+**Rules:** Date-valid is not automatically validated, approved or payable; Exclusions have explicit precedence; Eligibility retains invoice/line and agreement version; Payment-mode names do not prove bank instrument; Activate only qualified commercial routes.
+
+**States:** Draft; Invalid; Validated; Approval pending; Scheduled; Active; Expired; Superseded.
+
+**Effects:** Agreement configuration only; no accrual, credit or payable from activation alone.
+
+**Acceptance:** An excluded item remains excluded even when its group qualifies, and an unvalidated agreement cannot create payable entitlement (A42).
+
+**Requirements:** REQ-F23, REQ-F28. **Related screens:** [SCR-S05](#scr-s05), [SCR-R02](#scr-r02), [SCR-R03](#scr-r03), [SCR-C05](#scr-c05).
+
+<a id="scr-r02"></a>
+
+### SCR-R02 — Rebate calculation and accrual review
+
+**Team · Rebates · Priority · Proposed design**
+
+Calculate eligible earned rebates, reconcile exclusions and approve accrual or adjustment.
+
+![Proposed screen R02: Rebate calculation and accrual review](screens/wireframes/R02.svg)
+
+**Users:** Commercial manager; Finance.
+
+**Fields:** *Agreement/period [scope]; Source invoices/returns [read-only]; Eligible basis [read-only]; Rate/tier [resolved]; Prior entitlement/accrual [read-only]; Proposed amount/tax [read-only]; Excluded rows/reason [detail]; Adjustment reason [conditional].
+
+**Actions:** Calculate; Explain line; Compare prior run; Review exclusions; Approve accrual; Post adjustment; Export calculation.
+
+**Rules:** Returns/corrections affect only linked entitlement under policy; Source invoice lines cannot be consumed twice; Input revisions and agreement version are checked before posting; Adjustment history is retained; Invoice discount and rebate are not counted twice.
+
+**States:** Draft; Calculating; Review; Source changed; Approved; Accrued; Adjusted; Reversed.
+
+**Effects:** Approved accrual/adjustment entries only; calculation itself is non-posting.
+
+**Acceptance:** Repeated calculation/posting does not duplicate earned entitlement and a later return produces a traceable adjustment (J13/A42).
+
+**Requirements:** REQ-F23, REQ-F28. **Related screens:** [SCR-R01](#scr-r01), [SCR-R03](#scr-r03), [SCR-S07](#scr-s07), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08).
+
+<a id="scr-r03"></a>
+
+### SCR-R03 — Rebate credit, payable and settlement
+
+**Team · Rebates · Priority · Proposed design**
+
+Convert approved entitlement to customer deduction/credit or the selected payable route and settle it.
+
+![Proposed screen R03: Rebate credit, payable and settlement](screens/wireframes/R03.svg)
+
+**Users:** Finance; Approver.
+
+**Fields:** *Approved entitlement [selection]; *Route [qualified choice]; Recipient/party relation [lookup]; Amount/tax [resolved]; Accrual/offset profile [read-only]; Credit/payable reference [linked]; Allocation/payment [separate]; Remaining entitlement [read-only].
+
+**Actions:** Preview route; Issue customer credit; Transfer to payable; Allocate credit; Schedule payment; Reverse eligible outcome.
+
+**Rules:** Consume each entitlement once across both routes; A rebate does not create returned goods; Recipient and account mapping are configurable; A payable transfer is not proof cash was paid; Reversal checks downstream credit allocation/payment and periods.
+
+**States:** Approved entitlement; Credit created; Payable created; Part settled; Settled; Reversal blocked.
+
+**Effects:** One authorised commercial outcome plus distinct allocation/payment operations.
+
+**Acceptance:** Switching/retrying the route cannot create both a customer credit and a payable from the same entitlement (A26/A27/A42).
+
+**Requirements:** REQ-F09, REQ-F28. **Related screens:** [SCR-R02](#scr-r02), [SCR-S07](#scr-s07), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-M04](#scr-m04).
+
+<a id="scr-f01"></a>
+
+### SCR-F01 — Finance workspace and period checklist
+
+**Team · Finance · Core · Proposed design**
+
+Monitor books, reconciliation exceptions and the actions needed to issue period reports.
+
+![Proposed screen F01: Finance workspace and period checklist](screens/wireframes/F01.svg)
+
+**Users:** Accountant; Controller; CFO.
+
+**Fields:** *Business/book/period [scope]; Trial balance [summary]; AR/AP/bank/stock differences [indicators]; Pending close/approval [tasks]; Report version [read-only]; Owner/due date [work items].
+
+**Actions:** Open exception; Review voucher; Reconcile subledger; Run report; Review close; Lock authorised period.
+
+**Rules:** Every indicator states cutoff and currency; Different books or companies are not silently mixed; A green checklist is based on current revisions; Read-only CFO access does not imply posting rights.
+
+**States:** Open period; Review; Exceptions; Ready for approval; Locked.
+
+**Effects:** Navigation/checklist only; close and posting remain explicit commands.
+
+**Acceptance:** Stock and AR/AP differences drill to their contributing records and reappear if later eligible postings change the basis (A31/A32).
+
+**Requirements:** REQ-F11, REQ-F23. **Related screens:** [SCR-F04](#scr-f04), [SCR-F07](#scr-f07), [SCR-F08](#scr-f08), [SCR-W13](#scr-w13), [SCR-M03](#scr-m03).
+
+<a id="scr-f02"></a>
+
+### SCR-F02 — Accounts, dimensions and books
+
+**Team · Finance · Core · Proposed design**
+
+Maintain the chart, dimension structures, books and accounting defaults used by documents.
+
+![Proposed screen F02: Accounts, dimensions and books](screens/wireframes/F02.svg)
+
+**Users:** Finance administrator; Controller.
+
+**Fields:** *Account code/name [identity]; *Account category [choice]; Control/offset role [policy]; Allowed dimensions [structure]; Active dates [range]; Posting restrictions [rules]; Book/currencies [configuration]; Reporting mapping [relation].
+
+**Actions:** Create; Validate structure; Map report line; Restrict posting; Retire unused code; View usage.
+
+**Rules:** Referenced accounts/dimensions cannot be deleted from history; Control-account direct posting is restricted; Different books retain separate policy; Chart changes do not rewrite previous vouchers; Generic tax and country compliance are distinct.
+
+**States:** Draft; Active; Restricted; Retired.
+
+**Effects:** Configuration only; reclassification requires a dated authorised journal.
+
+**Acceptance:** An invalid dimension combination fails before any source effects commit, with the missing setup identified (A32/A33).
+
+**Requirements:** REQ-F01, REQ-F11. **Related screens:** [SCR-F03](#scr-f03), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08), [SCR-A04](#scr-a04).
+
+<a id="scr-f03"></a>
+
+### SCR-F03 — Posting profiles and accounting preview
+
+**Team · Finance · Core · Proposed design**
+
+Configure versioned account resolution for qualified common business events and explain expected output.
+
+![Proposed screen F03: Posting profiles and accounting preview](screens/wireframes/F03.svg)
+
+**Users:** Finance administrator; Cost accountant; Approver.
+
+**Fields:** *Profile/version/effective date [identity]; *Business/book/event [scope]; Specific/group/default relations [precedence]; Account/dimension rules [mapping]; Physical/financial options [policy]; Valuation/rounding [policy]; Tax/recognition [policy]; Example input [synthetic fixture].
+
+**Actions:** Create version; Validate missing/conflicting rules; Preview event; Compare expected lines; Approve activation; View historic resolution.
+
+**Rules:** Unknown event or missing account blocks posting rather than using suspense silently; Source category, stock origin and posting role are distinct; Previews bind to input/profile revisions; Old postings retain their resolution snapshot; Role 225 is not automatically converted to 210.
+
+**States:** Draft; Invalid; Previewed; Approved; Effective; Superseded.
+
+**Effects:** Configuration/preview only until a source command posts under the activated version.
+
+**Acceptance:** The same economic inputs reproduce approved accounts, dimensions, signs, currencies and source allocations for the selected profile (A02/A32/A33).
+
+**Requirements:** REQ-F01, REQ-F10, REQ-F11, REQ-F15. **Related screens:** [SCR-F02](#scr-f02), [SCR-F04](#scr-f04), [SCR-W13](#scr-w13), [SCR-A08](#scr-a08).
+
+<a id="scr-f04"></a>
+
+### SCR-F04 — Journals, vouchers and allocations
+
+**Team · Finance · Core · Proposed design**
+
+Create authorised journals and inspect lossless accounting output from every supported source.
+
+![Proposed screen F04: Journals, vouchers and allocations](screens/wireframes/F04.svg)
+
+**Users:** Accountant; Finance approver; Auditor.
+
+**Fields:** *Journal/type/date/book [scope]; *Account/dimensions [lines]; *Signed amounts/currency [decimal]; Debit/credit/correction [separate]; Source/attachment [reference]; Recurring/accrual schedule [conditional]; Allocation basis [conditional]; Reversal date/reason [conditional].
+
+**Actions:** Save journal; Balance/validate; Preview; Approve/post; Generate recurring/accrual; Allocate; Reverse; Drill to source.
+
+**Rules:** Balanced journals and open-period rules apply; Control accounts cannot bypass subledger policy; Negative debit corrections retain their stored signs; Source-generated vouchers are read-only; Consolidated GL lines retain exact source allocations; Recurring/reversal identity prevents duplicate runs.
+
+**States:** Draft; Unbalanced; Awaiting approval; Posted; Part reversed; Reversed; Source-linked read-only.
+
+**Effects:** Authorised GL only with explicit links to any relevant subledger; never silent balancing plugs.
+
+**Acceptance:** A consolidated voucher drills to every contributing source amount and reversal preserves original signs and history (A03/A30/A31/A34).
+
+**Requirements:** REQ-F11, REQ-F23. **Related screens:** [SCR-F03](#scr-f03), [SCR-F07](#scr-f07), [SCR-F08](#scr-f08), [SCR-C04](#scr-c04).
+
+<a id="scr-f05"></a>
+
+### SCR-F05 — Generic tax setup and review
+
+**Team · Finance · Core · Proposed design**
+
+Configure generic tax treatments and reconcile tax bases, recovery and corrections.
+
+![Proposed screen F05: Generic tax setup and review](screens/wireframes/F05.svg)
+
+**Users:** Tax accountant; Finance administrator.
+
+**Fields:** *Tax code/template [identity]; *Rate/effective date [decimal/date]; Inclusive/exclusive [choice]; Recovery percentage [decimal]; Tax point [policy]; Accounts/dimensions [mapping]; Withholding [optional qualified mode]; Source correction basis [policy]; Period/book [report scope].
+
+**Actions:** Configure version; Simulate document; Review tax register; Drill to source; Reconcile GL; Post permitted adjustment.
+
+**Rules:** Rounding and inclusive price basis are explicit; Nonrecoverable tax follows selected expense/capitalisation policy; Credits retain original applicable tax basis; Country returns, fiscal certification and national e-invoicing are deferred; No compliance claim is implied by a generic report.
+
+**States:** Draft setup; Validated; Active; Period exceptions; Reconciled.
+
+**Effects:** Setup/report only except explicit qualified tax adjustment/settlement commands.
+
+**Acceptance:** Invoice and credit tax bases/amounts reconcile by code and account without duplicate recognition (A29/A31).
+
+**Requirements:** REQ-F10, REQ-F23. **Related screens:** [SCR-F03](#scr-f03), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08), [SCR-S07](#scr-s07), [SCR-P05](#scr-p05).
+
+<a id="scr-f06"></a>
+
+### SCR-F06 — Exchange rates and revaluation
+
+**Team · Finance · Core · Proposed design**
+
+Maintain rates and qualify realised/unrealised currency differences with reproducible dates.
+
+![Proposed screen F06: Exchange rates and revaluation](screens/wireframes/F06.svg)
+
+**Users:** Finance; Controller.
+
+**Fields:** *Currency pair/date [identity]; *Rate/source [decimal/reference]; Rate type [choice]; Business/book/cutoff [scope]; Eligible balances [read-only]; Previous valuation [read-only]; Proposed gain/loss [read-only]; Reversal policy [choice].
+
+**Actions:** Maintain rate; Preview revaluation; Explain balance; Approve/post; Reverse where required; Open realised FX.
+
+**Rules:** Transaction, accounting and reporting currency are separate; Revaluation does not settle party balances or change stock quantity; Duplicate valuation is prevented by source/cutoff identity; A foreign-currency invoice alone is not evidence that FX gain/loss is qualified.
+
+**States:** Missing rate; Ready; Previewed; Approved; Posted; Reversed.
+
+**Effects:** Configured gain/loss and reversal entries; rates alone create no postings.
+
+**Acceptance:** A later payment and prior revaluation reconcile without recognising the same FX difference twice (A20/A27/A30).
+
+**Requirements:** REQ-F09, REQ-F11. **Related screens:** [SCR-M02](#scr-m02), [SCR-F04](#scr-f04), [SCR-F07](#scr-f07), [SCR-F08](#scr-f08).
+
+<a id="scr-f07"></a>
+
+### SCR-F07 — Period lock and financial year end
+
+**Team · Finance · Core · Proposed design**
+
+Close fiscal work, issue reports and lock or reopen periods separately from inventory cost closing.
+
+![Proposed screen F07: Period lock and financial year end](screens/wireframes/F07.svg)
+
+**Users:** Controller; Finance approver.
+
+**Fields:** *Business/book/period [scope]; Subledger/stock/tax checks [checklist]; Unfinished transactions [read-only]; Retained earnings mapping [year-end]; Report snapshot [reference]; Lock/reopen reason [conditional]; Effective transfer date [conditional].
+
+**Actions:** Review checklist; Issue reports; Lock period; Request reopen; Preview year-end transfer; Post transfer; Review opening.
+
+**Rules:** Inventory close, fiscal lock and year-end transfer are distinct; Backdating requires permitted period and recorded-time history; Opening/closing classification comes from fiscal/source facts, not source-category zero alone; Reopening requires authority and audit; Unfinished work remains visible.
+
+**States:** Open; Review; Ready; Locked; Reopen requested; Reopened; Year transfer posted.
+
+**Effects:** Period controls and explicit year-end/opening entries; no forced monthly inventory posting.
+
+**Acceptance:** A prior issued report is reproducible after an authorised backdated correction and year-end does not duplicate opening balances (J09/A15/A30/A36).
+
+**Requirements:** REQ-F11, REQ-F23. **Related screens:** [SCR-F01](#scr-f01), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08), [SCR-W13](#scr-w13), [SCR-A04](#scr-a04).
+
+<a id="scr-f08"></a>
+
+### SCR-F08 — Reports, statements and contribution
+
+**Team · Finance · Core · Proposed design**
+
+Run reconciled operational and financial reports with understandable basis and exact drill-down.
+
+![Proposed screen F08: Reports, statements and contribution](screens/wireframes/F08.svg)
+
+**Users:** Finance; CFO; Permitted operators.
+
+**Fields:** *Report [catalogue]; *Business/book/currency [scope]; *Effective cutoff/period [dates]; Recorded/report-version cutoff [optional]; Dimensions/party/item [filters]; Original/as-of/latest cost [choice]; Comparative/budget [optional]; Detail/subtotals [options].
+
+**Actions:** Run; Explain measure; Drill to source/allocations; Save view; Export PDF/CSV; Issue versioned report; Compare periods.
+
+**Rules:** Report headers declare basis and exclusions; As-of outstanding includes later settlements correctly; Latest-attributed cost is labelled and does not rewrite issued financial reports; Legacy profitability remains labelled evidence; Every export obeys field/record permissions; Group views cannot overwrite subsidiary books.
+
+**States:** Parameters; Running; Complete; Partial/incomplete basis; Saved snapshot; Failed/resumable.
+
+**Effects:** Read-only reports; drill-down never posts another adjustment.
+
+**Acceptance:** GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40).
+
+**Requirements:** REQ-F06, REQ-F08, REQ-F09, REQ-F10, REQ-F11, REQ-F12, REQ-F14, REQ-F15, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F23. **Related screens:** [SCR-C03](#scr-c03), [SCR-C04](#scr-c04), [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-A03](#scr-a03).
+
+<a id="scr-o01"></a>
+
+### SCR-O01 — Budgets and commitments
+
+**Team · Optional modules · Selected · Proposed design**
+
+Plan period/dimension budgets and compare commitments and actual spending.
+
+![Proposed screen O01: Budgets and commitments](screens/wireframes/O01.svg)
+
+**Users:** Budget owner; Controller; Approver.
+
+**Fields:** *Budget/version/year [identity]; *Dimension/project/account [scope]; Period amounts [decimal]; Distribution [policy]; Warning/stop thresholds [decimal]; Commitments [read-only]; Actuals/variance [read-only]; Revision reason [text].
+
+**Actions:** Create; Distribute; Submit/approve; Revise; Review commitment; Explain variance.
+
+**Rules:** Request, order and actual expenditure are not summed twice; Warning versus stop policy is explicit; Budget revision retains previous version; Public-sector encumbrance engines remain deferred.
+
+**States:** Draft; Approved; Active; Revised; Closed.
+
+**Effects:** Budget/commitment records; actual GL only under explicitly activated supported policy.
+
+**Acceptance:** Receiving/invoicing a committed order replaces the correct commitment measure rather than adding duplicate expenditure (A30).
+
+**Requirements:** REQ-F12, REQ-F23. **Related screens:** [SCR-P02](#scr-p02), [SCR-P03](#scr-p03), [SCR-F08](#scr-f08).
+
+<a id="scr-o02"></a>
+
+### SCR-O02 — Assets, depreciation and disposal
+
+**Team · Optional modules · Selected · Proposed design**
+
+Maintain asset custody and books from acquisition/CWIP to depreciation, maintenance and disposal.
+
+![Proposed screen O02: Assets, depreciation and disposal](screens/wireframes/O02.svg)
+
+**Users:** Asset accountant; Custodian; Approver.
+
+**Fields:** *Asset/category [identity]; Acquisition source/date [reference]; Cost/CWIP components [allocations]; *Book/method/life [policy]; Custodian/location [lookup]; Depreciation schedule [read-only]; Impairment/revaluation [permission]; Disposal proceeds/date [conditional].
+
+**Actions:** Create from purchase; Capitalise; Assign/move custody; Preview depreciation run; Post adjustment; Sell/scrap; Open book history.
+
+**Rules:** Purchasing/inventory acquisition is capitalised once; Book schedules and accumulated depreciation reconcile independently; Custody movement is not a second acquisition; Disposal accounts for carrying value and gain/loss; Country-specific depreciation variants are deferred.
+
+**States:** CWIP; Ready; In service; Held; Fully depreciated; Disposed.
+
+**Effects:** Qualified asset/book acquisition, depreciation, adjustment and disposal events.
+
+**Acceptance:** Acquisition, depreciation and disposal tie to GL by book without capitalising the same invoice twice (A24/A31).
+
+**Requirements:** REQ-F19, REQ-F23. **Related screens:** [SCR-P05](#scr-p05), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08), [SCR-O10](#scr-o10).
+
+<a id="scr-o03"></a>
+
+### SCR-O03 — BOMs, routings and production resources
+
+**Team · Optional modules · Selected · Proposed design**
+
+Define versioned recipes, operations, workstations and planned material/labour/overhead costs.
+
+![Proposed screen O03: BOMs, routings and production resources](screens/wireframes/O03.svg)
+
+**Users:** Production planner; Cost accountant.
+
+**Fields:** *Output item/version [identity]; *Components/UOM/yield [lines]; Effective dates [range]; Operations/workstations [optional route]; Planned time/rates [decimal]; Scrap/co-output [qualified mode]; Cost estimate [read-only]; Approval [status].
+
+**Actions:** Create version; Compare versions; Estimate cost; Validate cycles/UOM; Approve; Activate.
+
+**Rules:** A released work order keeps its BOM/route snapshot; Cyclic BOM and invalid UOM block activation; Bounded stock conversion can use a simple BOM without activating full routing/WIP; Specialist process/lean variants stay deferred.
+
+**States:** Draft; Invalid; Approved; Active; Superseded.
+
+**Effects:** Production definitions and estimates only.
+
+**Acceptance:** A BOM revision changes future eligible work without rewriting an existing released order (A21/A32).
+
+**Requirements:** REQ-F16. **Related screens:** [SCR-W09](#scr-w09), [SCR-O04](#scr-o04), [SCR-O05](#scr-o05).
+
+<a id="scr-o04"></a>
+
+### SCR-O04 — Demand, MRP and production planning
+
+**Team · Optional modules · Selected · Proposed design**
+
+Turn demand and forecast into reviewable production and purchase proposals.
+
+![Proposed screen O04: Demand, MRP and production planning](screens/wireframes/O04.svg)
+
+**Users:** Production planner; Purchasing.
+
+**Fields:** *Planning horizon [dates]; Demand sources [selection]; Stock/reservations [snapshot]; BOM versions [resolved]; Lead times/calendars [settings]; Capacity [constraints]; Proposed orders [read-only]; Exception messages [read-only].
+
+**Actions:** Run plan; Explain shortage; Adjust proposal; Approve selected proposals; Create purchase/work orders; Replan.
+
+**Rules:** Forecast and plan suggestions do not create actual stock or GL; Existing firm supply is not ordered twice; Plan basis/revision is visible; Capacity conflicts and missing BOM/lead times are explicit.
+
+**States:** Draft inputs; Calculating; Exceptions; Proposals ready; Part released; Superseded.
+
+**Effects:** Proposals and explicitly released commitments only.
+
+**Acceptance:** Rerunning unchanged demand does not duplicate released work/purchase orders (A21/A34/A40).
+
+**Requirements:** REQ-F16, REQ-F07, REQ-F14. **Related screens:** [SCR-O03](#scr-o03), [SCR-O05](#scr-o05), [SCR-P02](#scr-p02), [SCR-P03](#scr-p03), [SCR-W03](#scr-w03).
+
+<a id="scr-o05"></a>
+
+### SCR-O05 — Work orders and WIP
+
+**Team · Optional modules · Selected · Proposed design**
+
+Control material, work, partial/SFG/FG output and final costs for selected manufacturing.
+
+![Proposed screen O05: Work orders and WIP](screens/wireframes/O05.svg)
+
+**Users:** Production planner; Supervisor; Cost accountant.
+
+**Fields:** *Work order/BOM/version [identity]; *Target quantity/UOM [decimal]; Source/WIP/output warehouses [dimensions]; Reservations [links]; Materials/operations [progress]; Partial outputs/scrap [lines]; WIP/estimated/actual cost [permission]; Completion date [date].
+
+**Actions:** Release; Reserve/transfer; Start work; Record consumption; Record partial output; Review WIP; Finish/settle; Correct.
+
+**Rules:** Reservations remain owned by the correct work order even when source and WIP warehouse coincide; Output does not duplicate earlier consumption; Unused material and scrap have explicit disposition; Finishing checks unresolved quantities and cost sources.
+
+**States:** Draft; Released; In progress; Part output; Ready to finish; Finished; Correction pending.
+
+**Effects:** Qualified material/WIP/work/output/settlement operations with exact lineage.
+
+**Acceptance:** Material, labour, overhead, partial output and final variance reconcile without consuming another work order’s reservation (A21/A22).
+
+**Requirements:** REQ-F16, REQ-F14, REQ-F15. **Related screens:** [SCR-O03](#scr-o03), [SCR-O06](#scr-o06), [SCR-W03](#scr-w03), [SCR-W12](#scr-w12), [SCR-F08](#scr-f08).
+
+<a id="scr-o06"></a>
+
+### SCR-O06 — Operator job and output tablet
+
+**Team · Optional modules · Selected · Proposed design**
+
+Capture simple shop-floor starts, consumption, time, inspection and output at the workstation.
+
+![Proposed screen O06: Operator job and output tablet](screens/wireframes/O06.svg)
+
+**Users:** Operator; Production supervisor.
+
+**Fields:** *Assigned work/job [lookup]; Operation/workstation [read-only]; *Quantity/UOM [decimal]; Batch/serial [conditional]; Start/stop/time [capture]; Scrap/rework reason [conditional]; Inspection result [reference]; Server confirmation [read-only].
+
+**Actions:** Start/pause; Scan material; Record time; Record output; Report scrap/rework; Request help; Submit.
+
+**Rules:** Large controls support gloves/tablets; Permissions and work-order state revalidate at submit; Pending local capture is not official Team posting; Partial/SFG/FG output is explicitly identified; Failed submit preserves entered facts.
+
+**States:** Assigned; Working; Paused; Captured; Awaiting confirmation; Confirmed; Exception.
+
+**Effects:** Confirmed production/time/quality events under server authority; no local financial fallback.
+
+**Acceptance:** Submitting the same partial output after a connection loss produces one accepted output event (A21/A34/A38).
+
+**Requirements:** REQ-F16, REQ-F18. **Related screens:** [SCR-O05](#scr-o05), [SCR-O08](#scr-o08), [SCR-C06](#scr-c06).
+
+<a id="scr-o07"></a>
+
+### SCR-O07 — Subcontract processing and custody
+
+**Team · Optional modules · Selected · Proposed design**
+
+Manage supplier-held materials and inward work on customer-owned materials.
+
+![Proposed screen O07: Subcontract processing and custody](screens/wireframes/O07.svg)
+
+**Users:** Purchasing; Warehouse; Production; Finance.
+
+**Fields:** *Direction/customer/supplier [choice]; *Processing order [identity]; Material owner [read-only]; Supplied/consumed/returned [quantities]; Service rate/charges [decimal]; Partial outputs [lines]; Custody locations [dimensions]; Billing source [links].
+
+**Actions:** Send/receive materials; Record consumption; Receive/issue output; Return unused materials; Match service bill; Review custody.
+
+**Rules:** Ownership is distinct from custody; Customer-owned material is not company inventory value; Service charges and output valuation link once; Partial processing and unused returns preserve source identity.
+
+**States:** Ordered; Materials pending; In process; Part output; Billing pending; Complete.
+
+**Effects:** Qualified custody, material/output and service-cost/billing effects without fictitious ownership.
+
+**Acceptance:** Inward subcontract material remains customer-owned through processing while the service invoice is billed correctly (A23).
+
+**Requirements:** REQ-F17, REQ-F14, REQ-F15. **Related screens:** [SCR-P03](#scr-p03), [SCR-P04](#scr-p04), [SCR-P05](#scr-p05), [SCR-W07](#scr-w07), [SCR-O05](#scr-o05).
+
+<a id="scr-o08"></a>
+
+### SCR-O08 — Quality inspections and nonconformance
+
+**Team · Optional modules · Selected · Proposed design**
+
+Record incoming, in-process and outgoing results and control permitted disposition.
+
+![Proposed screen O08: Quality inspections and nonconformance](screens/wireframes/O08.svg)
+
+**Users:** Quality inspector; Quality manager.
+
+**Fields:** *Source/item/batch [lookup]; *Inspection template/version [lookup]; Sample size [decimal]; *Readings/pass criteria [typed]; Accepted/rejected quantity [decimal]; Nonconformance/cause [text]; Corrective action/owner [task]; Disposition approval [status].
+
+**Actions:** Inspect; Record reading; Accept/reject; Open nonconformance; Assign action; Approve release/disposal; Review trend.
+
+**Rules:** Required readings cannot be skipped; Quality release requires authorised disposition; Rejection does not delete quantity or automatically expense goods; Template changes preserve past result interpretation.
+
+**States:** Required; In progress; Passed; Failed; Quarantined; Action open; Released/closed.
+
+**Effects:** Quality/eligibility records; stock/value changes only through explicit linked commands.
+
+**Acceptance:** Rejected receipts remain traceable and unavailable until an approved disposition command completes (A10/A23).
+
+**Requirements:** REQ-F18, REQ-F14. **Related screens:** [SCR-P04](#scr-p04), [SCR-W10](#scr-w10), [SCR-O06](#scr-o06), [SCR-O10](#scr-o10).
+
+<a id="scr-o09"></a>
+
+### SCR-O09 — Projects, tasks, time and service billing
+
+**Team · Optional modules · Selected · Proposed design**
+
+Track operational project work and supported actual-cost/billing outcomes.
+
+![Proposed screen O09: Projects, tasks, time and service billing](screens/wireframes/O09.svg)
+
+**Users:** Project manager; Contributor; Finance.
+
+**Fields:** *Project/customer [identity]; Tasks/milestones [schedule]; Budget/rates [policy]; Time entries [date/hours]; Expense/material source [links]; Billable/approved [separate]; Billing quantities [selection]; Actual cost/profit [read-only].
+
+**Actions:** Plan task; Record time/expense; Approve; Allocate materials; Create linked invoice; Review profitability.
+
+**Rules:** Time recording alone is not a GL posting; Billing uses approved eligible entries once; Expenses/materials retain their original posting owners; Advanced AX WIP/accrued profit/retention recognition remains deferred.
+
+**States:** Planned; Active; Time pending approval; Ready to bill; Part billed; Completed.
+
+**Effects:** Operational time/tasks and explicit supported cost/billing commands.
+
+**Acceptance:** Approved time bills once and imported cost is not reposted when attached to a project (A25/A31).
+
+**Requirements:** REQ-F20, REQ-F23. **Related screens:** [SCR-S07](#scr-s07), [SCR-P05](#scr-p05), [SCR-W07](#scr-w07), [SCR-O01](#scr-o01), [SCR-F08](#scr-f08).
+
+<a id="scr-o10"></a>
+
+### SCR-O10 — Support, warranty and maintenance
+
+**Team · Optional modules · Selected · Proposed design**
+
+Manage issues, service levels, installed items and planned maintenance through completion.
+
+![Proposed screen O10: Support, warranty and maintenance](screens/wireframes/O10.svg)
+
+**Users:** Service desk; Technician; Service manager.
+
+**Fields:** *Customer/asset/item [lookup]; *Issue/category [text]; Priority/SLA [policy]; Serial/warranty [reference]; Assigned technician [user]; Visit/work details [capture]; Parts/time [lines]; Quote/invoice/replacement [links].
+
+**Actions:** Log issue; Triage; Schedule visit; Record work; Request parts; Create quote/service invoice; Complete; Reopen.
+
+**Rules:** Warranty eligibility and billability are explicit; Parts/replacement movements use stock commands; Service history survives asset/customer changes; Closing an issue does not invent an invoice or financial write-off.
+
+**States:** Open; Assigned; Waiting customer/parts; In progress; Resolved; Closed; Reopened.
+
+**Effects:** Service records plus explicitly linked stock/billing events.
+
+**Acceptance:** A warranty replacement and a paid repair retain independent stock and billing outcomes without duplication (F22/A31).
+
+**Requirements:** REQ-F22, REQ-F18, REQ-F19. **Related screens:** [SCR-W10](#scr-w10), [SCR-O02](#scr-o02), [SCR-S03](#scr-s03), [SCR-S07](#scr-s07), [SCR-W06](#scr-w06).
+
+<a id="scr-o11"></a>
+
+### SCR-O11 — POS sale, return and tenders
+
+**Team · Optional modules · Selected · Proposed design**
+
+Complete quick sales and source-linked returns with safe offline operation where enabled.
+
+![Proposed screen O11: POS sale, return and tenders](screens/wireframes/O11.svg)
+
+**Users:** Cashier; POS supervisor.
+
+**Fields:** *Register/shift [read-only]; Customer [optional policy]; *Scanned items/quantity [lines]; Price/discount [permission]; Original receipt [return]; *Tenders [split amounts]; Loyalty/coupon [qualified]; Receipt/confirmation status [read-only].
+
+**Actions:** Scan; Hold cart; Apply permitted discount; Take payment; Return item; Print receipt; View sync status.
+
+**Rules:** Offline POS follows its explicit device/stock/credit/numbering limits; Pending receipts are visibly distinct from server-confirmed outcomes; Loyalty and coupons cannot be consumed twice; Sync uses original receipt/operation identity; Fiscal certification remains deferred.
+
+**States:** Cart; Held; Tendering; Locally recorded; Pending sync; Confirmed; Conflict needing review.
+
+**Effects:** Canonical sale/payment/return under the enabled offline POS contract; no unrestricted Team fallback.
+
+**Acceptance:** An offline sale reconnects without duplicate sale/payment and its receipt identity remains stable (A28/A34/A38).
+
+**Requirements:** REQ-F21, REQ-F06, REQ-F09. **Related screens:** [SCR-O12](#scr-o12), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01), [SCR-A01](#scr-a01), [SCR-C06](#scr-c06).
+
+<a id="scr-o12"></a>
+
+### SCR-O12 — POS shift and cash-up
+
+**Team · Optional modules · Selected · Proposed design**
+
+Open and close tills, compare declared tenders and resolve shift differences.
+
+![Proposed screen O12: POS shift and cash-up](screens/wireframes/O12.svg)
+
+**Users:** Cashier; POS supervisor; Finance.
+
+**Fields:** *Register/cashier/shift [identity]; Opening float [money]; Expected tender totals [read-only]; *Counted cash/tenders [decimal]; Drops/payouts [links]; Unconfirmed receipts [read-only]; Difference/reason [conditional]; Approval [status].
+
+**Actions:** Open shift; Record authorised cash movement; Count; Review pending sync; Submit cash-up; Approve difference; Deposit.
+
+**Rules:** Consolidation does not repost already recognised sales or payments; Pending sync is visible and affects completeness; Cash differences need explicit authorised treatment; Shift and bank settlement remain different events.
+
+**States:** Opening; Open; Closing count; Sync pending; Difference review; Closed; Reopened with authority.
+
+**Effects:** Shift evidence and authorised cash difference/deposit entries, not duplicate sales.
+
+**Acceptance:** Closing a shift containing already posted receipts leaves revenue unchanged and reconciles only cash/clearing differences (A28/A31).
+
+**Requirements:** REQ-F21, REQ-F09, REQ-F23. **Related screens:** [SCR-O11](#scr-o11), [SCR-M03](#scr-m03), [SCR-M04](#scr-m04), [SCR-F08](#scr-f08).
+
+<a id="scr-a01"></a>
+
+### SCR-A01 — Users, roles, devices and approvals
+
+**Team · Administration · Core · Proposed design**
+
+Grant scoped capabilities and revoke access without making system administration financial authority.
+
+![Proposed screen A01: Users, roles, devices and approvals](screens/wireframes/A01.svg)
+
+**Users:** Security administrator; Authorised approver.
+
+**Fields:** *User/device [identity]; *Business membership [scope]; Roles [selection]; Record/field/export policy [rules]; Approval limits/maker-checker [policy]; Session/device status [read-only]; Offline POS allowance [qualified]; Revocation reason [conditional].
+
+**Actions:** Invite/create user; Assign role; Preview effective access; Register device; Revoke session/device; Review access audit.
+
+**Rules:** Default deny applies beyond granted scope; Administrative access does not automatically grant posting/approval; Revocation applies on the next protected request; Offline POS has bounded permitted behaviour; Audit captures who changed access and when.
+
+**States:** Invited; Active; Suspended; Device trusted; Revoked; Expired.
+
+**Effects:** Access and device policy only.
+
+**Acceptance:** A revoked operator cannot post or export through an old session, even if a screen remains cached (A35/A38).
+
+**Requirements:** REQ-F03, REQ-F21, REQ-F26. **Related screens:** [SCR-C01](#scr-c01), [SCR-C05](#scr-c05), [SCR-O11](#scr-o11), [SCR-A07](#scr-a07).
+
+<a id="scr-a02"></a>
+
+### SCR-A02 — Forms, fields and workflow designer
+
+**Team · Administration · Core · Proposed design**
+
+Adapt metadata, custom records and workflows without bypassing financial contracts.
+
+![Proposed screen A02: Forms, fields and workflow designer](screens/wireframes/A02.svg)
+
+**Users:** System configurator; Module owner.
+
+**Fields:** *Entity/field/workflow [identity]; Field type/required/default [definition]; Layout/visibility [rules]; Validation [safe rule]; Role access [scope]; Transition/action [qualified]; Version/migration [read-only]; Preview sample [synthetic].
+
+**Actions:** Add field/entity; Arrange form; Define workflow; Preview by role; Validate; Publish version; Retire safely.
+
+**Rules:** Customisation cannot edit posted facts or call arbitrary posting effects; Required custom fields appear in import and screen validation; Renames preserve stored identity; Workflow permissions revalidate at commit; Metadata rollback requires compatible migration.
+
+**States:** Draft; Invalid; Preview; Published; Superseded.
+
+**Effects:** Versioned presentation/data definitions; financial commands remain protected.
+
+**Acceptance:** A required custom field behaves consistently on screen and import, and hiding a field cannot bypass authority (F02/A32/A35).
+
+**Requirements:** REQ-F02, REQ-F03. **Related screens:** [SCR-C03](#scr-c03), [SCR-C04](#scr-c04), [SCR-C05](#scr-c05), [SCR-A03](#scr-a03), [SCR-A04](#scr-a04).
+
+<a id="scr-a03"></a>
+
+### SCR-A03 — Print formats, reports and workspace configuration
+
+**Team · Administration · Core · Proposed design**
+
+Maintain reusable document outputs, report templates and role workspaces.
+
+![Proposed screen A03: Print formats, reports and workspace configuration](screens/wireframes/A03.svg)
+
+**Users:** Configurator; Finance report owner.
+
+**Fields:** *Template/type/version [identity]; Layout/sections [definition]; Permitted fields [selection]; Group/formula basis [report]; Branding [configured]; Locale/number format [choice]; Delivery defaults [optional]; Preview [synthetic].
+
+**Actions:** Design; Preview; Validate totals/permissions; Publish; Assign to role/document; Restore prior version.
+
+**Rules:** Printed/exported amounts use canonical calculations; Hidden costs remain hidden in outputs; Issued outputs retain version identity; Country fiscal layouts are not claimed certified; Workspace shortcuts do not grant new permissions.
+
+**States:** Draft; Validated; Published; Superseded.
+
+**Effects:** Presentation/configuration only.
+
+**Acceptance:** A report and its PDF/CSV match totals and access restrictions for the same scope (A31/A35).
+
+**Requirements:** REQ-F02, REQ-F23. **Related screens:** [SCR-C02](#scr-c02), [SCR-C06](#scr-c06), [SCR-F08](#scr-f08), [SCR-A02](#scr-a02).
+
+<a id="scr-a04"></a>
+
+### SCR-A04 — Business setup, opening and history import
+
+**Team · Administration · Core · Proposed design**
+
+Set up a fresh business or import opening/full history while preserving pending work and provenance.
+
+![Proposed screen A04: Business setup, opening and history import](screens/wireframes/A04.svg)
+
+**Users:** Implementation administrator; Finance approver.
+
+**Fields:** *Business/profile [identity]; Fiscal years/currencies [settings]; Masters/accounts/tax [mappings]; *Opening or history scope [choice]; Source/date/key [file metadata]; Stock layers/open AR/AP [datasets]; External payroll journal [optional batch]; Exceptions/control totals [read-only].
+
+**Actions:** Configure business; Upload/map; Preview; Reconcile; Import resumably; Continue pending work; Approve handover.
+
+**Rules:** Opening and history overlap cannot be counted twice; Imported IDs/dates and unknown fields retain provenance; Import does not send historical messages, collect money or dispatch goods; External payroll import is not native payroll; Cutover is separately authorised.
+
+**States:** Setup; Mapping; Preview exceptions; Ready; Importing; Partial/resumable; Reconciled; Approved.
+
+**Effects:** Reconciled master/history/opening commands under one declared authority and scope.
+
+**Acceptance:** Reimport adds no duplicates and an imported part-received order can continue correctly (J11/A36/A43).
+
+**Requirements:** REQ-F01, REQ-F25, REQ-F27. **Related screens:** [SCR-F02](#scr-f02), [SCR-F03](#scr-f03), [SCR-A05](#scr-a05), [SCR-A06](#scr-a06), [SCR-F08](#scr-f08).
+
+<a id="scr-a05"></a>
+
+### SCR-A05 — Integrations and durable job queues
+
+**Team · Administration · Core · Proposed design**
+
+Configure selected adapters and reconcile external requests, callbacks and jobs.
+
+![Proposed screen A05: Integrations and durable job queues](screens/wireframes/A05.svg)
+
+**Users:** Integration administrator; Support.
+
+**Fields:** *Adapter/purpose [choice]; Source/destination ownership [contract]; Credentials [secret input]; Mapping/version [reference]; Idempotency/reference [read-only]; Queue/state [read-only]; Failure details [redacted]; Retry policy [bounded].
+
+**Actions:** Configure/test connection; Enable; Pause; Inspect payload safely; Retry same job; Reconcile duplicate; Rotate secret.
+
+**Rules:** Document ownership prevents two systems posting the same event; Secrets never appear in ordinary exports; Callbacks and retries retain source identity; Restored systems start integrations paused; Unsupported country/specialist adapters remain disabled.
+
+**States:** Disabled; Configured; Healthy; Queued; Failed; Quarantined; Paused.
+
+**Effects:** Only declared adapter-owned commands; job delivery itself is not a new business event.
+
+**Acceptance:** Duplicate callbacks create one result and retry after restore does not resend a completed external action (A34/A36/A37).
+
+**Requirements:** REQ-F24, REQ-F25, REQ-F26. **Related screens:** [SCR-C06](#scr-c06), [SCR-A04](#scr-a04), [SCR-A06](#scr-a06), [SCR-A07](#scr-a07).
+
+<a id="scr-a06"></a>
+
+### SCR-A06 — Backup, restore and upgrade
+
+**Team · Administration · Core · Proposed design**
+
+Protect and recover business data, cost history, attachments and pending operations.
+
+![Proposed screen A06: Backup, restore and upgrade](screens/wireframes/A06.svg)
+
+**Users:** System administrator; Recovery operator.
+
+**Fields:** *Business/environment [scope]; Backup location/version [reference]; Last successful backup [read-only]; Restore target [isolated choice]; Compatibility checks [read-only]; Checkpoint/report controls [read-only]; Upgrade package/version [reference]; Approval/reason [conditional].
+
+**Actions:** Back up; Verify archive; Restore to isolated target; Reconcile; Upgrade preview; Resume approved service; Export recovery evidence.
+
+**Rules:** Restore preserves IDs, allocations, outstanding work and report versions; Integrations remain paused until deliberately resumed; Destructive replacement needs explicit authority; Recovery and timing targets are measured, not implied by a green job; Existing supported books remain readable.
+
+**States:** Ready; Backing up; Verified; Restoring; Validation; Upgrade blocked; Recovered; Failed/resumable.
+
+**Effects:** Recovery/upgrade of existing facts; no replayed business effects or duplicate integrations.
+
+**Acceptance:** A restored copy reproduces document, stock, GL and pending-operation controls before it serves live users (A37/A40).
+
+**Requirements:** REQ-F26, REQ-F25. **Related screens:** [SCR-A04](#scr-a04), [SCR-A05](#scr-a05), [SCR-A07](#scr-a07), [SCR-F08](#scr-f08).
+
+<a id="scr-a07"></a>
+
+### SCR-A07 — Audit, diagnostics and data health
+
+**Team · Administration · Core · Proposed design**
+
+Investigate errors and trace operations without altering history or leaking private data.
+
+![Proposed screen A07: Audit, diagnostics and data health](screens/wireframes/A07.svg)
+
+**Users:** Auditor; Support; Administrator.
+
+**Fields:** *Scope/time range [filters]; Operation/document/user [lookup]; Audit events [read-only]; Queue/performance [measures]; Reconciliation checks [read-only]; Diagnostic selection [redacted]; Support access expiry [permission].
+
+**Actions:** Search audit; Trace operation; Open source; Run permitted health check; Export redacted diagnostics; Revoke support access.
+
+**Rules:** Audit is append-only and permission filtered; Diagnostic exports omit secrets and unrelated businesses; Health checks do not silently repair financial data; Performance targets reference representative workloads; Unknown outcome is investigated before retry.
+
+**States:** Healthy; Warning; Blocking issue; Investigating; Resolved with evidence.
+
+**Effects:** Read-only diagnostics except explicit authorised operational actions.
+
+**Acceptance:** An auditor explains who changed a posting profile and which later documents used it without modifying any voucher (A32/A35/A40).
+
+**Requirements:** REQ-F03, REQ-F26, REQ-F23. **Related screens:** [SCR-C06](#scr-c06), [SCR-A01](#scr-a01), [SCR-A05](#scr-a05), [SCR-F04](#scr-f04).
+
+<a id="scr-a08"></a>
+
+### SCR-A08 — Module and commercial profile selection
+
+**Team · Administration · Core · Proposed design**
+
+Declare the supported business profile and activate only qualified optional capabilities.
+
+![Proposed screen A08: Module and commercial profile selection](screens/wireframes/A08.svg)
+
+**Users:** Product/deployment administrator; Business owner.
+
+**Fields:** *Business/profile version [identity]; Included core [read-only]; Optional modules [selection]; Qualified costing/posting modes [reference]; Dependencies [read-only]; Candidate evidence [links]; Effective activation [date]; Exclusions [read-only].
+
+**Actions:** Review capability; Select module; Check prerequisites; Approve activation; Disable future use safely; Export profile.
+
+**Rules:** Selection is not implementation acceptance; Disabling a module preserves historical records; Deferred country/payroll/specialist engines cannot be enabled by relabelling an import; Same commercial build supports independent configured businesses; Team app never changes edition dynamically.
+
+**States:** Proposed profile; Prerequisites missing; Qualified; Active; Retired for new use.
+
+**Effects:** Declared capability and configuration scope; no financial events from toggling a module.
+
+**Acceptance:** Two synthetic companies with different accounts use the same commands and a fresh book requires no customer-specific seeds (A43).
+
+**Requirements:** REQ-F01, REQ-F03, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F27, REQ-F28. **Related screens:** [SCR-F03](#scr-f03), [SCR-A01](#scr-a01), [SCR-A04](#scr-a04), [SCR-O01](#scr-o01), [SCR-O11](#scr-o11), [SCR-R01](#scr-r01).
+
+<a id="scr-l01"></a>
+
+### SCR-L01 — Solo welcome and guided setup
+
+**Solo · Solo · Solo later · Proposed design**
+
+Start ordinary business work without choosing debit/credit accounts or needing a finance professional.
+
+![Proposed screen L01: Solo welcome and guided setup](screens/wireframes/L01.svg)
+
+**Users:** Solo owner.
+
+**Fields:** *Business name [text]; *Business activity [plain choice]; Currency [guided default]; Address/contact [text]; Sell products/services [choice]; Add tax to prices [guided choice]; Starting stock/money owed [optional guided steps]; Local backup location [choice].
+
+**Actions:** Start business; Choose validated defaults; Add first product/customer; Review opening totals; Finish setup.
+
+**Rules:** Validated packages supply internal accounts and ordinary posting defaults; Explain choices with everyday examples; Missing defaults show a named setup action rather than raw account codes; Optional advanced/accountant review does not block ordinary supported setup; National fiscal compliance is not implied.
+
+**States:** Welcome; Business details; Selling setup; Opening information; Ready.
+
+**Effects:** Local supported setup/opening commands; Solo remains a separate standalone edition.
+
+**Acceptance:** A representative non-finance owner sets up a supported business and creates a first invoice without ledger-account selection (A39).
+
+**Requirements:** REQ-F01, REQ-F03. **Related screens:** [SCR-L02](#scr-l02), [SCR-L03](#scr-l03), [SCR-L09](#scr-l09), [SCR-L10](#scr-l10).
+
+<a id="scr-l02"></a>
+
+### SCR-L02 — Solo home
+
+**Solo · Solo · Solo later · Proposed design**
+
+Answer what needs attention using business language and a small set of primary actions.
+
+![Proposed screen L02: Solo home](screens/wireframes/L02.svg)
+
+**Users:** Solo owner.
+
+**Fields:** Today/period [filter]; Customers owe you [read-only]; Bills to pay [read-only]; Money in/out [read-only]; Low stock [optional]; Things to finish [task cards]; Backup status [read-only].
+
+**Actions:** Make a sale; Record a cost; Money received; Pay a bill; Count stock; Send to accountant.
+
+**Rules:** Explain every headline in plain language; Distinguish sales from money received and profit from cash; Offline use is normal for supported core work; Hide finance vocabulary and advanced modules from the default home; Show actionable missing information.
+
+**States:** Ready; No activity yet; Tasks due; Backup overdue; Local operation pending.
+
+**Effects:** Local navigation and truthful views; no extra postings from dashboard totals.
+
+**Acceptance:** An owner can find an unpaid invoice and record money received without knowing AR or settlement terminology (J10/A39).
+
+**Requirements:** REQ-F06, REQ-F09, REQ-F14, REQ-F23. **Related screens:** [SCR-L03](#scr-l03), [SCR-L04](#scr-l04), [SCR-L05](#scr-l05), [SCR-L06](#scr-l06), [SCR-L08](#scr-l08), [SCR-L10](#scr-l10).
+
+<a id="scr-l03"></a>
+
+### SCR-L03 — Solo sale and invoice
+
+**Solo · Solo · Solo later · Proposed design**
+
+Make a sale in a guided flow that handles ordinary stock, invoice and optional payment together.
+
+![Proposed screen L03: Solo sale and invoice](screens/wireframes/L03.svg)
+
+**Users:** Solo owner.
+
+**Fields:** *Who is buying? [customer]; *What are you selling? [products/services]; *How many? [quantity]; Price/discount [money]; Tax included? [guided default]; Goods handed over now? [choice]; Paid now or later? [choice]; Date [default].
+
+**Actions:** Save for later; Review total; Finish sale; Print/share invoice; Record later payment.
+
+**Rules:** Ordinary owner never chooses posting types or accounts; Goods already delivered are not issued twice; Show sale amount and amount received separately; Delayed goods or payment remains a visible task; Sensitive send/share is an explicit action.
+
+**States:** Draft; Ready to finish; Invoice made; Goods still to deliver; Waiting for payment; Paid.
+
+**Effects:** Local qualified sale/goods/payment commands with the same accounting and history rules.
+
+**Acceptance:** An owner creates a direct sale and a pay-later sale offline, then explains the difference between invoice and money received (A04/A39).
+
+**Requirements:** REQ-F05, REQ-F06, REQ-F10, REQ-F14. **Related screens:** [SCR-L02](#scr-l02), [SCR-L05](#scr-l05), [SCR-L07](#scr-l07), [SCR-L09](#scr-l09).
+
+<a id="scr-l04"></a>
+
+### SCR-L04 — Solo costs, purchases and bills
+
+**Solo · Solo · Solo later · Proposed design**
+
+Record what the business bought and whether it has arrived and been paid.
+
+![Proposed screen L04: Solo costs, purchases and bills](screens/wireframes/L04.svg)
+
+**Users:** Solo owner.
+
+**Fields:** *Who did you buy from? [supplier]; *What was it for? [guided category/items]; *Amount/date [money/date]; Receipt or bill [attachment]; Products received now? [conditional]; Already paid? [choice]; Due date [conditional]; Tax details [guided defaults].
+
+**Actions:** Add receipt/photo; Record cost; Record bill to pay; Receive products; Mark money paid; Correct mistake.
+
+**Rules:** Product purchases and ordinary expenses use validated defaults; Recording a bill is not recording its payment; Receipt and invoice allocation prevent duplicate stock; Asset/complex-cost cases route to the selected guided capability rather than a guessed expense.
+
+**States:** Draft; Products expected; Received; Bill to pay; Paid; Needs information.
+
+**Effects:** Local receipt/bill/payment as selected; no accounting terminology required for ordinary supported work.
+
+**Acceptance:** An unpaid supplier bill and its later payment appear once in costs and once in money paid (A05/A39).
+
+**Requirements:** REQ-F07, REQ-F08, REQ-F10. **Related screens:** [SCR-L05](#scr-l05), [SCR-L06](#scr-l06), [SCR-L07](#scr-l07), [SCR-L09](#scr-l09).
+
+<a id="scr-l05"></a>
+
+### SCR-L05 — Solo money and what is unpaid
+
+**Solo · Solo · Solo later · Proposed design**
+
+See who owes money, which bills are due and record receipts/payments or use available credit.
+
+![Proposed screen L05: Solo money and what is unpaid](screens/wireframes/L05.svg)
+
+**Users:** Solo owner.
+
+**Fields:** *Customer/supplier [lookup]; *Money received or paid [choice]; *Amount/date/method [money]; Invoice/bill [optional matching]; Left over [read-only]; Available credit [plain label]; Notes/reference [text].
+
+**Actions:** Record money; Choose invoices/bills; Leave as credit; Pay back available credit; Print acknowledgement; View statement.
+
+**Rules:** Use plain wording such as left to pay and money on account; Matching does not change stock; Overpayment remains visible and reusable; Refund limits and date cutoffs use the same controls as Team; Bank connectivity is optional, local recording is supported offline.
+
+**States:** Waiting for payment; Part paid; Paid; Credit available; Refund pending.
+
+**Effects:** Local cash/party and explicit allocation/refund commands with preserved dates.
+
+**Acceptance:** An owner records a part payment, sees the remainder and later returns an overpayment without finance assistance (A27/A39).
+
+**Requirements:** REQ-F06, REQ-F08, REQ-F09, REQ-F23. **Related screens:** [SCR-L03](#scr-l03), [SCR-L04](#scr-l04), [SCR-L07](#scr-l07), [SCR-L08](#scr-l08).
+
+<a id="scr-l06"></a>
+
+### SCR-L06 — Solo products and stock check
+
+**Solo · Solo · Solo later · Proposed design**
+
+See products available, receive stock and correct a physical count in understandable steps.
+
+![Proposed screen L06: Solo products and stock check](screens/wireframes/L06.svg)
+
+**Users:** Solo owner.
+
+**Fields:** *Product [lookup/scan]; Available/expected [separate]; Location [simple default]; *Counted quantity [decimal]; Why different? [plain reason]; Date [default]; Last movements [read-only]; Cost impact [explained where permitted].
+
+**Actions:** Look up product; Receive purchase; Count stock; Review difference; Confirm correction; View product history.
+
+**Rules:** Expected stock is not available stock; Count changes only the difference and preserves old costs; Returns and damage use appropriate guided actions; Owner is not required to run monthly closing to sell; Internal later cost adjustments remain recorded.
+
+**States:** Available; Low stock; Expected; Count draft; Difference to review; Corrected.
+
+**Effects:** Local supported receipt/count/movement commands; original and dated cost history remains intact.
+
+**Acceptance:** Counting 98 instead of 100 explains a two-unit shortage rather than asking the owner to create a journal (A17/A39).
+
+**Requirements:** REQ-F13, REQ-F14, REQ-F15. **Related screens:** [SCR-L04](#scr-l04), [SCR-L07](#scr-l07), [SCR-L09](#scr-l09), [SCR-L08](#scr-l08).
+
+<a id="scr-l07"></a>
+
+### SCR-L07 — Solo fix a sale, return or refund
+
+**Solo · Solo · Solo later · Proposed design**
+
+Correct a mistake through separate plain-language questions about goods, price and money.
+
+![Proposed screen L07: Solo fix a sale, return or refund](screens/wireframes/L07.svg)
+
+**Users:** Solo owner.
+
+**Fields:** *Original sale/purchase [lookup]; *What happened? [goods back/price wrong/money back]; Quantity returned [conditional]; Amount to reduce [conditional]; Returned condition [choice]; Refund amount/method [separate]; Explanation [text].
+
+**Actions:** Review original; Receive goods back; Reduce bill/issue credit; Pay money back; Leave credit for next time; Confirm summary.
+
+**Rules:** Show goods, credit and refund as separate choices and completion states; Price reduction alone does not add stock; A paid invoice credit does not imply money returned; Defaults preserve original tax and cost basis; Dependent work and concurrent limits still apply.
+
+**States:** Needs details; Goods back; Credit ready; Money still to return; Credit left for next time; Finished.
+
+**Effects:** Local linked corrections; posted history is preserved rather than edited away.
+
+**Acceptance:** A non-finance owner makes a price-only correction and a goods return without confusing either with a refund (A08/A39).
+
+**Requirements:** REQ-F06, REQ-F08, REQ-F09, REQ-F14. **Related screens:** [SCR-L03](#scr-l03), [SCR-L04](#scr-l04), [SCR-L05](#scr-l05), [SCR-L06](#scr-l06).
+
+<a id="scr-l08"></a>
+
+### SCR-L08 — Solo send to accountant
+
+**Solo · Solo · Solo later · Proposed design**
+
+Prepare a complete period pack and understand missing documents without doing finance administration.
+
+![Proposed screen L08: Solo send to accountant](screens/wireframes/L08.svg)
+
+**Users:** Solo owner; Accountant reviewer.
+
+**Fields:** *Period [date range]; Sales and credits [summary]; Purchases/costs [summary]; Money received/paid [summary]; Customers owe/bills due [as-of]; Stock/tax where applicable [summary]; Missing receipts [task list]; Include attachments [choice].
+
+**Actions:** Review missing items; Preview pack; Export PDF/CSV/attachments; Save local copy; Share explicitly; Accountant open detailed reports.
+
+**Rules:** Works offline for local export; Export includes corrections, credits, unpaid items and applicable stock/tax basis; Owner does not choose debit/credit accounts; Sharing shows exact files and recipient; Detailed accountant terminology is in the review pack, not the owner journey.
+
+**States:** Choose period; Missing information; Ready with disclosed exceptions; Exported; Shared.
+
+**Effects:** Read-only export of local canonical facts; no postings or automatic sending.
+
+**Acceptance:** An owner produces an offline period-complete pack and an accountant reconciles it to the same underlying records (J10/A31/A39).
+
+**Requirements:** REQ-F23, REQ-F25. **Related screens:** [SCR-L03](#scr-l03), [SCR-L04](#scr-l04), [SCR-L05](#scr-l05), [SCR-L06](#scr-l06), [SCR-L10](#scr-l10).
+
+<a id="scr-l09"></a>
+
+### SCR-L09 — Solo customers, suppliers and products
+
+**Solo · Solo · Solo later · Proposed design**
+
+Maintain the small amount of contact/product information needed for daily work.
+
+![Proposed screen L09: Solo customers, suppliers and products](screens/wireframes/L09.svg)
+
+**Users:** Solo owner.
+
+**Fields:** *Type/name [person/business/product]; Contact/address [optional]; Product/service [choice]; Selling price [money]; Buying price [optional default]; Unit/barcode [optional]; Tax default [guided]; Payment due in [plain days].
+
+**Actions:** Add; Edit; Scan product; Review past activity; Stop using record.
+
+**Rules:** Ask only relevant fields with plain examples; Advanced defaults are supplied by validated setup; Editing a record does not rewrite older invoices; Deactivating preserves unpaid balances and history.
+
+**States:** New; Active; Inactive; Missing required information.
+
+**Effects:** Local master data only.
+
+**Acceptance:** An owner adds a customer and product during a sale and completes it without understanding posting profiles (A39).
+
+**Requirements:** REQ-F01, REQ-F05, REQ-F07, REQ-F13. **Related screens:** [SCR-L01](#scr-l01), [SCR-L03](#scr-l03), [SCR-L04](#scr-l04), [SCR-L06](#scr-l06).
+
+<a id="scr-l10"></a>
+
+### SCR-L10 — Solo backup, device and help
+
+**Solo · Solo · Solo later · Proposed design**
+
+Protect local records, recover a backup and find plain-language help.
+
+![Proposed screen L10: Solo backup, device and help](screens/wireframes/L10.svg)
+
+**Users:** Solo owner; Authorised support.
+
+**Fields:** Business/device [read-only]; Last successful backup [timestamp]; Backup destination [choice]; Recovery file [selection]; What will be restored [summary]; Help topic [search]; Support export contents [review].
+
+**Actions:** Back up now; Verify backup; Restore to reviewed target; Export selected diagnostics; Open help; Lock application.
+
+**Rules:** Show clear backup success/failure without technical jargon; Restore preview identifies replacement and requires confirmation; Data, attachments, cost history and pending work remain together; Online services are optional; Support export excludes secrets and unrelated private data.
+
+**States:** Protected; Backup overdue; Backup failed; Restore preview; Restoring; Recovered.
+
+**Effects:** Local protection/recovery; no replayed invoices, payments or automatic external sends.
+
+**Acceptance:** An owner restores a local backup and sees the same invoices, unpaid balances and stock history offline (A37/A39).
+
+**Requirements:** REQ-F26, REQ-F03. **Related screens:** [SCR-L01](#scr-l01), [SCR-L02](#scr-l02), [SCR-L08](#scr-l08).
+
+
+## 16. Requirement coverage
+
+All 28 published requirement families remain visible. These are normative targets; the mapped screens must be connected to implemented and qualified business commands.
+
+| Requirement | Capability | Principal condition | Proposed screens |
+| --- | --- | --- | --- |
+| REQ-F01 | **Business setup:** legal entities, fiscal years, charts, base/reporting currencies, branches, warehouses, numbering, addresses, contacts, bank accounts, opening balances and generic tax defaults. Support a fresh business and a business with history. | Setup produces usable defaults; legal-entity data cannot mix; imported balances reconcile before normal use. | SCR-C01, SCR-S01, SCR-P01, SCR-W02, SCR-F02, SCR-F03, SCR-A04, SCR-A08, SCR-L01, SCR-L09 |
+| REQ-F02 | **Metadata and customisation:** fields, custom entities, lists, forms, workflows, print formats, reports, imports, notifications and role workspaces. Preserve existing customer extensions and custom values. | Metadata changes are versioned and migratable; form customisation cannot bypass posting rules or mutate posted facts. | SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03 |
+| REQ-F03 | **Users and governance:** role/company/record/field permissions, approval limits, segregation of duties, device membership, session revocation and audit. | Server or local authority validates permissions at commit; reports and exports enforce the same scope as screens. | SCR-C01, SCR-C02, SCR-C03, SCR-C05, SCR-M04, SCR-A01, SCR-A02, SCR-A07, SCR-A08, SCR-L01, SCR-L10 |
+| REQ-F04 | **CRM:** leads, prospects, opportunities, quotations, campaigns, activities, appointments, contacts, pipeline, lost reasons and conversion history. | Conversion preserves party, quotation and source links; forecasting or a lead does not create financial entries. | SCR-S02, SCR-S03 |
+| REQ-F05 | **Sales:** quotations, orders, blanket arrangements, repeated items, alternatives, variants, price lists, promotions, discounts, charges, payment terms, credit limits and delivery schedules; optional drop shipment/intercompany trading. | Partial delivery/billing works by stable line identity; commitments and actual movements remain distinct; mixed positive/negative order lines are supported. | SCR-S01, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-W03, SCR-W05, SCR-D01, SCR-L03, SCR-L09 |
+| REQ-F06 | **Customer billing:** invoices, cash sales, free-text/service invoices, subscriptions, recurring invoices, credit notes, advances, instalments, dunning and statements. | Stock and non-stock lines post once; credit, refund and goods return remain independent; original taxes/discounts and correction reasons are traceable. | SCR-S01, SCR-S06, SCR-S07, SCR-S08, SCR-M02, SCR-W06, SCR-F08, SCR-O11, SCR-L02, SCR-L03, SCR-L05, SCR-L07 |
+| REQ-F07 | **Procurement:** material requests, RFQs, supplier quotations/comparison, purchase orders, supplier scorecards, approvals, receipts, rejected goods, price/quantity tolerances and matching. | Order → multiple receipts → partial/multiple supplier invoices reconciles without receiving stock twice. | SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-W03, SCR-O04, SCR-L04, SCR-L09 |
+| REQ-F08 | **Supplier bills:** stock/service/asset purchases, direct bills, purchase credits/debit notes, supplier advances, charges, withholding and landed-cost invoices. | Payables, received-not-billed, recoverable tax, capitalised costs and expenses reconcile independently. | SCR-P01, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-M02, SCR-W06, SCR-F08, SCR-L04, SCR-L05, SCR-L07 |
+| REQ-F09 | **Money and banking:** receipts, payments, payment requests/orders, split tenders, bank imports/rules, matching, deposits, cash/bank transfers, fees, cheques, overpayments and refunds. | Money movement and settlement are separate facts; bank import/matching does not book the same cash twice; allocations can be reversed with history. | SCR-S08, SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-D02, SCR-D03, SCR-R03, SCR-F06, SCR-F08, SCR-O11, SCR-O12, SCR-L02, SCR-L05, SCR-L07 |
+| REQ-F10 | **Generic tax:** configurable codes/templates, inclusive/exclusive pricing, exemptions, recoverable/nonrecoverable tax, adjustments, generic tax reports and optional configurable withholding. Country rules/returns and fiscal adapters are deferred. | Calculation, recognition date, correction basis, rounding and settlement match the selected generic policy; document identity survives reversals and imports. No national compliance claim is implied. | SCR-S07, SCR-P05, SCR-M01, SCR-F03, SCR-F05, SCR-F08, SCR-L03, SCR-L04 |
+| REQ-F11 | **General ledger:** journals, templates, recurring/accrual/deferral entries, source vouchers, dimensions, allocations, exchange revaluation, write-offs, period locks and year-end; optional books/layers and group reporting. | Balanced entries with exact source links; versioned account resolution and financial reporting; no unexplained plug entries. | SCR-C04, SCR-F01, SCR-F02, SCR-F03, SCR-F04, SCR-F06, SCR-F07, SCR-F08 |
+| REQ-F12 | **Budgets and commitments:** cost-centre/project/dimension budgets, revisions, multi-period distribution, purchase commitments, warning/stop policies and variance reporting. | Request, order and actual expenditure are not double-counted. Commitment accounting is kept separate from ordinary actual GL unless the configured AX policy explicitly posts it. | SCR-F08, SCR-O01 |
+| REQ-F13 | **Items and storage:** stock/service/asset flags, variants, groups, brands, barcodes, UOMs, suppliers, prices, lead times, warehouse hierarchy, enabled inventory dimensions and item/warehouse account mappings. | Tracking dimensions and financial cost-pool dimensions are distinct and immutable for posted facts. | SCR-W01, SCR-W02, SCR-W10, SCR-L06, SCR-L09 |
+| REQ-F14 | **Warehouse operations:** availability, reservations, picking, putaway, receipts, deliveries, transfers/in-transit, shipment/trip work, returns, counts, quarantine, serials, batches, expiry and traceability. | Quantities move only on actual applicable events; reservations and expected returns do not create stock; batch/serial selection remains auditable. | SCR-C04, SCR-S04, SCR-S06, SCR-S07, SCR-P04, SCR-P06, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-F08, SCR-O04, SCR-O05, SCR-O07, SCR-O08, SCR-L02, SCR-L03, SCR-L06, SCR-L07 |
+| REQ-F15 | **Inventory costing:** provisional receipts, invoice price adjustments, freight/duty/landed costs, original-source return costs, supported valuation methods, production costs, write-downs, recalculation/closing and stock-to-GL reconciliation. | Immutable original values plus dated adjustments; fully consumed items and zero-quantity adjustments are supported; no repeated allocation. | SCR-P05, SCR-P06, SCR-W01, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W11, SCR-W12, SCR-W13, SCR-D04, SCR-F03, SCR-F08, SCR-O05, SCR-O07, SCR-L06 |
+| REQ-F16 | **Manufacturing — optional common module:** BOMs, versions, routings, operations, workstations, planning/MRP/MPS, work orders, material reservation/transfer/consumption, job cards, time, semi-finished/finished outputs, scrap, rework and cost analysis. Specialist process/lean variants are deferred. | Input/output quantities and costs retain lineage; staged production and WIP reconcile; completion does not duplicate earlier material consumption. | SCR-W09, SCR-F08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-A08 |
+| REQ-F17 | **Subcontracting:** outbound processing, supplier-held materials, service costs, partial orders/receipts, unused material returns and inward subcontracting using customer-owned materials. | Ownership differs from custody: customer-owned materials are tracked without becoming the company's inventory asset; consumption, service billing and returns reconcile. | SCR-F08, SCR-O07, SCR-A08 |
+| REQ-F18 | **Quality:** incoming/in-process/outgoing inspections, templates, acceptance/rejection, nonconformance, actions, reviews and quality costs. | Inspection status controls eligible use; rejection does not silently erase goods or book an unsupported loss. | SCR-W10, SCR-F08, SCR-O06, SCR-O08, SCR-O10, SCR-A08 |
+| REQ-F19 | **Assets:** acquisition, capitalisation/CWIP, books and schedules, depreciation, location/custody movement, repair/maintenance, value adjustment, sale/scrap and disposal gains/losses. | Asset subledger agrees with GL by book; acquisition via purchasing or inventory cannot be capitalised twice. | SCR-F08, SCR-O02, SCR-O10, SCR-A08 |
+| REQ-F20 | **Projects and services — optional common module:** projects/tasks, templates, timesheets, expenses/materials, billing, milestones, actual costing, budgets and profitability. Advanced AX WIP/accrued-profit/retention/investment accounting is deferred. | Operational time does not automatically imply a GL posting; supported cost/billing recognition remains separate and reconciles. | SCR-F08, SCR-O09, SCR-A08 |
+| REQ-F21 | **POS and retail:** opening/closing shifts, cashiers, sales/returns, tenders, cash differences, loyalty/coupons, payments, printing, stock and safe offline operation. | Shift consolidation does not repost already recognised sales or payments; failed sync retries preserve original operation identity. | SCR-F08, SCR-O11, SCR-O12, SCR-A01, SCR-A08 |
+| REQ-F22 | **Support and maintenance:** issues, priorities, service levels, warranty claims, maintenance schedules/visits and installation/service history. | Work is traceable to customer/item/serial and can generate a linked quote, service invoice or replacement without duplicate billing. | SCR-F08, SCR-O10, SCR-A08 |
+| REQ-F23 | **Reporting and analysis:** GL, statements, AR/AP, bank, tax, stock, operational, manufacturing, asset, project and management reports; configurable financial report templates and group views. | Every financial total has a declared date/currency/book basis and drill-down; exports agree with the visible report. | SCR-C02, SCR-C03, SCR-S08, SCR-M03, SCR-W11, SCR-W12, SCR-W13, SCR-R01, SCR-R02, SCR-F01, SCR-F04, SCR-F05, SCR-F07, SCR-F08, SCR-O01, SCR-O02, SCR-O09, SCR-O12, SCR-A03, SCR-A07, SCR-L02, SCR-L05, SCR-L08 |
+| REQ-F24 | **Integration:** documented APIs, durable import/export, webhooks, email, payments, banking, shipping, barcode/printing and optional external services. | Each adapter declares document ownership, idempotency, external status and reconciliation; secrets are excluded from business exports. | SCR-C06, SCR-M03, SCR-A05 |
+| REQ-F25 | **Migration and continuity:** opening-only and full-history imports, reusable AX/ERPNext adapters, masters, documents, stock/cost layers, GL, tax, open balances and settlements. | IDs and dates are preserved through mappings; imported outstanding work can continue; historical ledger and opening entries are never counted twice. | SCR-C04, SCR-A04, SCR-A05, SCR-A06, SCR-L08 |
+| REQ-F26 | **Operations:** backups, restore, upgrades, health/queue visibility, diagnostics, support exports, retention and measured performance. | A tested restore reproduces documents, stock/cost history, vouchers, pending work and report results, with integrations paused until explicitly resumed. | SCR-C06, SCR-A01, SCR-A05, SCR-A06, SCR-A07, SCR-L10 |
+| REQ-F27 | **HR/payroll and adjacent apps:** preserve employee references and controlled journal import from external payroll/expense systems. Native payroll, lending, education, healthcare and country-specific engines are deferred; other integrations require explicit selection. | Imported financial batches reconcile through supported journal commands. An import does not claim that Atlas implements the source application or its specialist posting lifecycle. | SCR-A04, SCR-A08 |
+| REQ-F28 | **Distribution and commercial modules:** prioritise reusable delivery reconciliation, driver collections, returns/deposits and commercial rebates. Select actual posting modes from reference configuration and voucher evidence. Assess specialised loan/facility and marine-insurance programmes separately. | Reuse qualified invoice/return/payment/settlement commands; preserve source-line, load/agreement and voucher links. Each enabled variation needs a fixture; a helper/report or historical import is not a live posting capability. | SCR-W06, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-R01, SCR-R02, SCR-R03, SCR-A08 |
+
+## 17. Acceptance coverage
+
+The full published A01–A43 catalogue is retained below. Optional module conditions remain conditional; a design or mockup is not execution evidence. Use these checks alongside each screen's acceptance contract.
+
+| Check | Acceptance condition | Main screen families |
+| --- | --- | --- |
+| A01 | The register records retained, optional and deferred/reference dispositions. Each feature selected for the candidate has an Atlas implementation/adapter and qualification evidence; unselected inventory rows do not become release gates. | SCR-A08, SCR-A04 |
+| A02 | The common posting register identifies selected common/optional paths; sections 1.3 and 5.3 identify deferred/history-only boundaries. Every **enabled common** source/event has a qualified handler; the full 47/224 inventory is not an implementation gate. | SCR-F03, SCR-A08 |
+| A03 | For each enabled source/configuration, Atlas matches approved AX account/dimension/date/currency/posting-type and subledger fixtures. | SCR-F03, SCR-F04 |
+| A04 | Same-day direct versus staged sale/purchase yields the correct policy outcome without duplicate stock, tax, party or payment effects. | SCR-S07, SCR-P05, SCR-M01 |
+| A05 | Repeated items, partial fulfilment, many-receipt invoices and cross-period billing clear only allocated original interim amounts. | SCR-S04, SCR-S06, SCR-P04, SCR-P05, SCR-C04 |
+| A06 | Goods before invoice and permitted invoice before goods retain correct progress, quantity and accrual/exception reporting. | SCR-S06, SCR-P05, SCR-W03 |
+| A07 | Positive/negative mixed order and zero-net exchange retain gross operations, independent costs and a single commercial effect. | SCR-S04, SCR-W06, SCR-S07 |
+| A08 | Goods-first/credit-first/combined returns, price-only credit, paid-invoice refund and pre-invoice advance refund behave independently. | SCR-W06, SCR-S07, SCR-P06, SCR-M01, SCR-M02 |
+| A09 | Concurrent return, credit and settlement requests cannot exceed separate limits, including different idempotency keys. | SCR-W06, SCR-S06, SCR-M02 |
+| A10 | Damaged/quarantined returns, different warehouses, UOM, batches/serials and unreferenced-return permissions preserve truthful stock and provenance. | SCR-W06, SCR-W10 |
+| A11 | Physical/original financial/adjustment costs remain distinct; 100-at-10/40-at-12 partial recognition gives 1,080 without double counting. | SCR-P04, SCR-P05, SCR-W12 |
+| A12 | Late cost after partial sale or all stock sold reaches the right inventory/expense destinations under each qualified method. | SCR-P06, SCR-W12, SCR-W13 |
+| A13 | The section 7 fixture yields stock 12/value 136/COGS 104/profit 56; second new charge yields 146/114; replays add zero. | SCR-W11, SCR-W13, SCR-F08 |
+| A14 | Close entries have zero quantity, blank movement unit cost, exact source/value/GL allocations and atomic batch visibility. | SCR-W11, SCR-W12, SCR-W13, SCR-F04 |
+| A15 | Before/after, prior-close, as-of, latest-attributed and previously issued report views remain distinguishable and reproducible. | SCR-W11, SCR-W13, SCR-F08 |
+| A16 | Close reversal/restart with subsequent issues, returns, invoices and period locks preserves history and adds no duplicate effects. | SCR-W13, SCR-F07 |
+| A17 | Count 100→98 at cost 10 posts −2/−20 and a 20 shortage; concurrent movements and unaffected layers are preserved. | SCR-W08, SCR-W11 |
+| A18 | Write-down/limited reversal, subsequent sale/disposal and allowance release do not expense the same loss twice. | SCR-W13, SCR-W12 |
+| A19 | Transfers/transit, interunit balances, ownership and intercompany effects reconcile without fictitious purchases or losses. | SCR-W07, SCR-W02, SCR-F04 |
+| A20 | FIFO/moving-average and additional enabled model fixtures pass independently, including negative stock/backdating, variance and rounding policies. | SCR-W01, SCR-W13, SCR-F03 |
+| A21 | If the common manufacturing module is enabled, material, labour, overhead, partial/SFG/FG outputs, ordinary scrap, WIP and final variances reconcile. Specialist process/lean variants remain deferred. | SCR-O03, SCR-O04, SCR-O05, SCR-O06 |
+| A22 | Same-source/WIP warehouse reservations remain owned by the correct work order; another work order cannot consume them improperly. | SCR-O05, SCR-W03 |
+| A23 | Outward/inward subcontracting preserves custody/ownership, raw-material consumption/returns, service charges and output costs. | SCR-O07 |
+| A24 | Asset acquisition, depreciation, adjustment and disposal reconcile by book; purchasing cannot duplicate asset capitalisation. | SCR-O02, SCR-P05 |
+| A25 | Enabled basic project time, actual cost, billing and non-GL operational records follow the configured policy. Advanced WIP/accrued-profit/retention paths are outside the current gate. | SCR-O09 |
+| A26 | Free-text credits and any explicitly enabled standard rebate/commission path preserve their source and GL. Qualify Priority rebate/AP, return/deposit and route-collection modes when selected; specialised loan/facility programmes remain separate candidates. | SCR-S07, SCR-D03, SCR-D04, SCR-R02, SCR-R03 |
+| A27 | Settlement/undo, cash discounts, overpayment, write-off, tax and FX agree with historical AR/AP at every cutoff. | SCR-M01, SCR-M02, SCR-F06, SCR-S08 |
+| A28 | Bank matching, payment fees, ordinary cheques and enabled POS shifts never duplicate cash or existing sales. Specialist negotiable-instrument lifecycles are deferred. | SCR-M03, SCR-M04, SCR-O11, SCR-O12 |
+| A29 | Generic tax and enabled configurable withholding fixtures pass for codes, recoverability, recognition, adjustments and settlement. Country-specific fixtures/certification are not required in this scope. | SCR-F05, SCR-F03 |
+| A30 | Deferrals, period close, opening transfer and activated ordinary budget/group-reporting features have distinct ledger ownership. Public-sector and advanced consolidation/elimination paths are deferred. | SCR-F04, SCR-F07, SCR-O01 |
+| A31 | GL/stock/party/tax/asset/project reports reconcile; consolidated GL lines retain exact source allocation drill-down. | SCR-F08, SCR-C04, SCR-W11, SCR-W12 |
+| A32 | Posting-profile changes affect new applicable postings; old snapshots/reversals retain the intended original policy. | SCR-F03, SCR-C05, SCR-S05 |
+| A33 | Stale preview/revision, missing account, invalid decimal or unknown event fails before financial effects are committed. | SCR-F03, SCR-C05, SCR-C06 |
+| A34 | Retry, timeout, process failure and different-key concurrency preserve numbering and atomic stock/GL/subledger effects. | SCR-C06, SCR-A05, SCR-W13, SCR-M02 |
+| A35 | Tenant/company/role/field/export restrictions and session revocation apply to commands, reports and attachments. | SCR-A01, SCR-C01, SCR-C03, SCR-C06 |
+| A36 | Migration preserves history and pending work; import retry and history/opening combination produce no duplicates. | SCR-A04 |
+| A37 | Backup/restore and upgrades preserve all IDs, cost/GL links, settlements, queued operations and report checkpoints. | SCR-A06, SCR-A07 |
+| A38 | Team candidate passes integrated backend, multi-user/device and selected native-platform checks; no local authority fallback. | SCR-C01, SCR-C02, SCR-A05 |
+| A39 | Supported Solo operations and accountant export run offline; representative non-finance owners complete ordinary journeys without finance assistance. | SCR-L01, SCR-L02, SCR-L03, SCR-L04, SCR-L05, SCR-L06, SCR-L07, SCR-L08, SCR-L09, SCR-L10 |
+| A40 | Performance and bulk processing meet measured, agreed workload budgets; failed large jobs resume with accurate progress. | SCR-C03, SCR-A04, SCR-A05 |
+| A41 | Delivery reconciliation retains gross goods/return/credit/tender/clearing effects, source-line links and retry-safe child progress; unresolved differences block completion without fabricated settlement. | SCR-D01, SCR-D02, SCR-D03, SCR-D04 |
+| A42 | Selected rebate modes preserve eligible sales, exclusions, agreement version, accrual/credit/payable/payment links and correction history; retries and changes cannot double-consume entitlement. | SCR-R01, SCR-R02, SCR-R03 |
+| A43 | Two independent synthetic company profiles with different identities/accounts and a fresh book use the same build and domain commands; no customer-specific branch, label, seeded account or fixed migration date is required. | SCR-A04, SCR-A08, SCR-F03 |
+
+## 18. Reference links
+
+- [Published specification v1.3](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md)
+- [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
+- [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)
+- [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md)
+- [CI policy](../CI_POLICY.md)
+- [Screen catalogue JSON](screens/SCREEN_CATALOG.json)
+- [Screen register CSV](screens/SCREEN_REGISTER.csv)
+- [ERPNext screen traceability CSV](screens/ERPNext16_Screen_Traceability.csv)
+- [Pinned ERPNext primary source](https://github.com/frappe/erpnext/tree/0ff50b0e620615441e7af81eafc6be14661f6bbf)

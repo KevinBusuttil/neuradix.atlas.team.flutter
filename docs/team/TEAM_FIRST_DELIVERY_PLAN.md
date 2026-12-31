@@ -89,6 +89,23 @@ groups above; they add no milestone or automatic CI gate.
 
 The [follow-up implementation handoff](../specification/POSTING_QUALIFICATION_FINDINGS.md) advances the reviewed profile to bounded implementation work. No repeat broad extraction is a prerequisite. Capture missing source facts per case; complete voucher review does not qualify a full lifecycle. Keep correction signs, warehouse work, close/cancellation lineage and distinct variance roles explicit.
 
+### Functional screens inside the existing milestones
+
+Use the [user functional specification and screens](../specification/USER_FUNCTIONAL_SPECIFICATION.md)
+as the user-facing design contract: 72 Team screen families and ten later Solo
+families, with roles, fields, actions, states, reports and acceptance. Connect each
+enabled screen to its actual authoritative command/report and exact candidate
+revision; retain the published financial and stock contracts. A wireframe is not
+runtime acceptance. Screen families can share routes, dialogs and components.
+
+Implement the common core and selected priority flows within M3, then resolve
+pilot and release findings in M4. Optional screen families retain explicit module
+selection. Simple BOM-based conversion does not require full manufacturing/WIP
+activation. Dedicated Solo interface implementation remains deferred. Add screen
+IDs and usability evidence to the existing candidate record rather than creating
+new milestones or per-screen CI workflows. Documentation-only publication requires
+no hosted validation run.
+
 ### One candidate scope and evidence record
 
 Use `docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md` as the existing baseline
