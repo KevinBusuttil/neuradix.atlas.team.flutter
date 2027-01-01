@@ -1,0 +1,51 @@
+{
+  "scope": "Synthetic reference book SP56. Other sections are independent cases, never add them to this book.",
+  "currency": "EUR",
+  "policy": "Two decimals, half up. Immediate cost adjustments. Net invoice tax. No tax on the rebate accrual in this test. Original cost on return includes linked adjustment.",
+  "book": {
+    "input": {
+      "opening": "200.00", "receipt_qty": "10", "receipt_unit": "10.00",
+      "delivery_qty": "6", "list_unit": "20.00", "line_pct": "10", "end_pct": "5",
+      "sales_tax_pct": "10", "bill_unit": "12.00", "input_tax_pct": "10",
+      "return_qty": "1", "receipt_cash": "70.00", "payment_cash": "100.00", "rebate_pct": "5"
+    },
+    "journal": [
+      {"id":"OPEN","debit":{"Cash":"200.00"},"credit":{"Capital":"200.00"},"units":"0"},
+      {"id":"RECEIVE","debit":{"Stock":"100.00"},"credit":{"GRNI":"100.00"},"units":"10"},
+      {"id":"DISPATCH","debit":{"Interim":"60.00"},"credit":{"Stock":"60.00"},"units":"-6"},
+      {"id":"SALE","debit":{"AR":"112.86","Cost":"60.00"},"credit":{"Revenue":"102.60","OutputTax":"10.26","Interim":"60.00"},"units":"0"},
+      {"id":"BILL","debit":{"GRNI":"100.00","Stock":"8.00","Cost":"12.00","InputTax":"12.00"},"credit":{"AP":"132.00"},"units":"0"},
+      {"id":"RETURN","debit":{"Stock":"12.00"},"credit":{"Cost":"12.00"},"units":"1"},
+      {"id":"CREDIT","debit":{"Revenue":"17.10","OutputTax":"1.71"},"credit":{"AR":"18.81"},"units":"0"},
+      {"id":"COLLECT","debit":{"Cash":"70.00"},"credit":{"AR":"70.00"},"units":"0"},
+      {"id":"PAY","debit":{"AP":"100.00"},"credit":{"Cash":"100.00"},"units":"0"},
+      {"id":"ACCRUE","debit":{"Rebate":"4.28"},"credit":{"RebateAccrual":"4.28"},"units":"0"}
+    ],
+    "expected_close": {
+      "units":"5","stock":"60.00","GRNI":"0.00","interim":"0.00","cash":"170.00","AR":"24.05","AP":"32.00",
+      "net_sales":"85.50","cost":"60.00","output_tax":"8.55","input_tax":"12.00","tax_asset":"3.45",
+      "rebate":"4.28","profit":"21.22","balance_with_net_tax":"257.50"
+    },
+    "next_period": [
+      {"id":"COLLECT2","debit":{"Cash":"24.05"},"credit":{"AR":"24.05"},"units":"0"},
+      {"id":"PAY2","debit":{"AP":"32.00"},"credit":{"Cash":"32.00"},"units":"0"}
+    ],
+    "expected_next_cash":"162.05"
+  },
+  "quotes": {"offered":10,"accepted":6,"ordered":4,"accepted_left":2,"undecided":4},
+  "pricing": {"bases":["33.33","33.33","33.33","20.00"],"eligible":[true,true,true,false],"end_pct":"10","discount":"9.99","net":"110.00","approved_zero":"0","default_price":"14","resolved_zero":"0"},
+  "lines": {"ordered":{"A":5,"B":5},"price":{"A":"10","B":"12"},"fulfilled":{"A":0,"B":3},"open":{"A":5,"B":2},"open_value":"74.00"},
+  "blanket": {"limit":100,"actions":[60,41,40,-10],"accept":[true,false,true,true],"left":10},
+  "credit": {"limit":"1000","ar":"750","unbilled":"200","proposed":"100","excess":"50","after_billing":"1050","race":["40","40"],"winners":1},
+  "sale": {"start":10,"cost":"10","deliver":6,"bill":4,"price":"20","cash":"50","stock":"40","interim":"20","cogs":"40","due":"30","after_undo":["80","50"]},
+  "free_text":{"net":["100","50"],"rates":["18","0"],"gross":"168","credit":"59","applied":"100","open":"9","undo_due":"109"},
+  "service":{"cycle":"90","days":30,"active":10,"charge":"30","certified":"400","supplier_claim":"450","dispute":"50"},
+  "rebate":{"sales":"1000","excluded":"100","returned":"100","later":"100","pct":"5","initial":"40","delta":"-5","pooled":["1000","1000"],"pooled_threshold":"1500","pooled_pct":"3","group_return":"600","pool_award":"60","pool_delta":"-60"},
+  "bids":{"required":100,"units_per_case":10,"case_price":"90","release_fee":"35","other_unit":"10","rate":"0.92","other_capacity":40,"quotes":["900","920"],"delivered":["935","920"],"split":"943"},
+  "arrival":{"order":100,"arrived":82,"owned_free":75,"owned_held":5,"supplier_reject":2,"owned":80,"remaining":20,"eligible":75},
+  "match":{"received":100,"cost":"10","billed":40,"price":"12","grni_relief":"400","grni_left":"600","variance":"80","ap":"480","stock":"1080"},
+  "multi":{"receipt_quantities":[6,4],"receipt_costs":["10","12"],"allocations":[5,2],"price":"11","grni_relief":["50","24"],"line_deltas":["5","-2"],"grni_left":"34","ap":"77"},
+  "tolerance":{"approval":"100","pct":"2","max":"3","slices":["1.00","1.01"],"allowed":[true,false]},
+  "residual":{"amount":"10","shares":3,"last":["3.33","3.33","3.34"],"cumulative":["3.33","3.34","3.33"]},
+  "score":{"observed":[8,95,9],"total":[10,100,10],"weights":["50","30","20"],"threshold":"90","score":"86.50","review":true}
+}

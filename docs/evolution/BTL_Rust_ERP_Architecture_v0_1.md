@@ -1,5 +1,7 @@
 # Neuradix Atlas — architecture and product boundaries
 
+**1 January 2027 · Team sales and purchasing authority.** Apply [specification 1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#trading-authority) and the [commercial commands](../specification/trading/TRADING_COMMANDS.md) to native Flutter, imports, jobs and extensions. Persist exact source shares, decisions, accruals, value and correction links in the same authoritative transaction. Resolve stale or ambiguous intent before posting. Recover an unknown result by operation identity. Core completeness is mandatory for M3.
+
 Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.10
 
 Status: target architecture and implementation requirements. This document replaces the initial independent-platform brief with an evolution of existing Atlas. No application changes or new acceptance results are claimed. The original filename is retained; the revision in this header identifies the design version.
@@ -170,7 +172,7 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.12](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 defines the retained ERPNext 16 business outcomes, selected AX-compatible source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put

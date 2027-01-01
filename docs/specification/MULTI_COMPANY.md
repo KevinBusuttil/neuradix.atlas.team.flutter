@@ -171,6 +171,8 @@ Use one currency, no tax, no payments and no other activity. A opens with ten un
 
 In the group layer debit internal sales and credit cost of sales €1,000. Debit payables and credit receivables €1,000. Defer the €160 unrealised margin on four units by debiting cost of sales and crediting inventory. Consolidated assets of €1,340 equal opening equity of €800 plus €540 profit. Source trial balances are unchanged. Reissue the same run with no duplicate effects. Sell the remaining four units externally next period and release the €160 once. Separately test a return, a late cost adjustment and a version superseded after approval.
 
+**Specification 1.13 · Trading acceptance.** Use [SP01, SP17–SP18, SP40 and SP49](trading/TRADING_ACCEPTANCE.csv) for the mandatory sales and purchasing decision. Prove local and authorised group exposure, supplier identity by issuer scope, independent partner approvals and linked reversal. In the pilot reconcile every open obligation by company and eliminate internal results in the group only.
+
 <a id="qualification"></a>
 
 ## 10. Acceptance within the existing delivery plan

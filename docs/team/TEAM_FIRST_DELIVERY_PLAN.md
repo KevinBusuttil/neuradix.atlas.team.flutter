@@ -1,5 +1,22 @@
 # Atlas Team — current delivery priority
 
+<a id="trading-delivery"></a>
+
+## Mandatory M3 sales and purchasing completeness · 1 January 2027
+
+[Specification 1.13](../specification/CORE_SALES_AND_PURCHASING.md#gates) adds acceptance to the [existing 47 tasks](../specification/trading/TRADING_WORKSTREAMS.csv). Keep native Flutter, only M3 and M4, five workstreams, the existing target dates and minimal CI. Status remains pending.
+
+| Review | Required handoff |
+| --- | --- |
+| 15 January | A freezes the 145 outcome decisions with C. Agree line and allocation identity, approvals, price and rounding, account roles, beneficiary and credit policy, service intervals, posting evidence, two synthetic profiles and a fresh book. Document exclusions with reasons, owners and preserved history. |
+| 31 January | C proves qualification, versioned offers, accepted quantities, pricing, agreement releases and credit races. B demonstrates repeated item lines and exact residuals on both sides. A verifies approval and replay on the same commands. |
+| 15–19 February | C joins order, dispatch, billing and credits to requisition, award, goods or service acceptance, bill and supplier debit. B tracks accrual and layer relief. A reconciles interim, cash, tax and settlements. Test the seven [conflicts](../specification/CORE_SALES_AND_PURCHASING.md#sp-section-3) first. |
+| 28 February and March integration | A and B reconcile a populated month. C completes rebates and contribution. D demonstrates linked Flutter panes, route custody, Studio and issued output. E imports pending work, interrupts processing and proves recovery and volume. Reforecast any unresolved dependency. |
+| 24 and 26 March | [T35 and T36](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence) require SP01–56, resolution of 28 findings, SP57, existing finance, stock, extension and Studio gates and independent approvals on one pinned pair. Target M3 by 31 March. |
+| M4 | Prove SP58 before entry. Complete [SP59 and SP60](TEAM_1_0_SCOPE_AND_PILOT.md#trading-pilot) with the existing April pilot, 14 May review and conditional 17 May 2027 readiness. |
+
+A failed mandatory workflow stays in M3. If entry slips, preserve four actual pilot weeks and a real month-end. Use local checks first and the existing coordinated manual candidate validation in each milestone.
+
 **Current execution status · 1 January 2027** use the [M3/M4 task register and evidence ledger](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md). It contains 36 M3 tasks (3 completed, 28 partial, 5 outstanding) and 11 M4 tasks (0 completed, 7 partial, 4 outstanding), with GitHub issues, remaining work and test-revision boundaries. Neither milestone is complete. Historical checkmarks and the first dashboard increment do not establish acceptance of the revised ERP scope. Tasks are work inside the same two milestones and add no per-task CI.
 
 Decision: Kevin, 31 December 2026. **Prioritise Team over Solo for the time being.**
@@ -128,7 +145,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.12](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a

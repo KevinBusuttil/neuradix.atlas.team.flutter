@@ -1,12 +1,25 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+<a id="trading-pilot"></a>
+
+## Sales and purchasing evidence · 1 January 2027
+
+[SP01–57](../specification/CORE_SALES_AND_PURCHASING.md#gates) must pass for core and selected scope on the same M3 candidate as Finance, Warehouse, Atlas Studio and extensions. Record explicit dispositions for all [145 outcomes](../specification/trading/TRADING_COVERAGE.csv). Run SP56, FC31 and SW52 on separate books. Require Sales and Purchasing attestations, independent Warehouse and Finance reconciliation and two real users on two actual devices. No missing core workflow can pass into M4.
+
+- **M4-T01–T06 · SP58.** Prove enabled email, providers, integrations, jobs, deployment, restore, monitoring and access controls before pilot entry. Check duplicates across failover and preserve original output. Retain STU13.
+- **M4-T07 · SP59.** Run P1–P10, FC34, SW47, live SW49 where selected and STU14 in three actual companies for four full weeks through month-end. Each week retain dated open orders, commitments, exceptions, accountable owners, recoveries and matching outcomes. Exercise a credit hold, a partial delivery and return, supplier price difference and dispute, rebate and intercompany correction. Keep safe rehearsals distinct from actual operating evidence.
+- **Month-end.** Sales signs promises, billed shares, credits and contribution. Purchasing signs awards, acceptance, unbilled receipts, disputes and expected credits. Warehouse reconciles custody, quantities, ownership and layers. Local Finance reconciles AR, AP, interim, GRNI, cash, tax, charges, claims and GL. Group Finance compares paired legs, timing differences and eliminations. Record exceptions and dated independent decisions per company and group.
+- **M4-T08–T11 · SP60.** Fix and rerun affected cases, renew invalidated operating evidence and approvals, verify SW48, STU15, signed packages, guidance, upgrade and support. Withhold release for missing proof or unresolved material or core differences. Retain a separate deployment decision.
+
+Use [acceptance procedures](../specification/trading/README.md) with the [existing plan](TEAM_FIRST_DELIVERY_PLAN.md#trading-delivery). Preserve the pilot duration if the schedule changes.
+
 Current priority, 31 December 2026: **Team RC and Team 1.0 come first**.
 Follow [the Team delivery plan](TEAM_FIRST_DELIVERY_PLAN.md). The scope/evidence
 below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 1 January 2027.** The product owner's requested
-[specification v1.12](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -57,7 +70,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.12 are implementation gaps to
+The common capabilities required by specification v1.13 are implementation gaps to
 resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.

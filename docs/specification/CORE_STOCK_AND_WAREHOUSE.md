@@ -599,6 +599,8 @@ Use a stable source namespace, company, object type, row ID and source revision.
 
 *Checks SW43–45, SW50   /   [Q16](WORKED_ACCEPTANCE_CASES.md#q16), [Q17](WORKED_ACCEPTANCE_CASES.md#q17)   /   Team #34–37*
 
+**Specification 1.13 · Trading acceptance.** Qualify [sales and purchasing](CORE_SALES_AND_PURCHASING.md#gates) with this warehouse candidate. SP16, SP21–SP22, SP26, SP38–SP46 and SP56 require the same source, operation and cost links as SW13, SW27–SW33 and SW50–SW52. Relieve exact original value. A goods return alone cannot create a commercial refund or reopen demand. Retain independent SP57 and SW46 decisions.
+
 <a id="gates"></a>
 <a id="sw-section-21"></a>
 

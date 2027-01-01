@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.10",
+  "edition": "1.11",
   "date": "2027-01-01",
-  "baseline": "Product specification 1.12. Mandatory M3 Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
+  "baseline": "Product specification 1.13. Mandatory M3 sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
   "screen_count": 82,
   "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -74,7 +74,11 @@
         "Q16"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#workspace"
+      "company_contract": "../MULTI_COMPANY.md#workspace",
+      "trading_checks": [
+        "SP01"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-5"
     },
     {
       "id": "C02",
@@ -329,7 +333,13 @@
         "FC29",
         "FC31"
       ],
-      "studio_contract": "../ATLAS_STUDIO.md#workspace"
+      "studio_contract": "../ATLAS_STUDIO.md#workspace",
+      "trading_checks": [
+        "SP22",
+        "SP42",
+        "SP51"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
     },
     {
       "id": "C05",
@@ -410,7 +420,19 @@
         "FC03",
         "FC05",
         "FC28"
-      ]
+      ],
+      "trading_checks": [
+        "SP03",
+        "SP05",
+        "SP06",
+        "SP15",
+        "SP18",
+        "SP37",
+        "SP43",
+        "SP50",
+        "SP54"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "C06",
@@ -500,7 +522,16 @@
       "finance_checks": [
         "FC03",
         "FC40"
-      ]
+      ],
+      "trading_checks": [
+        "SP02",
+        "SP06",
+        "SP07",
+        "SP31",
+        "SP33",
+        "SP58"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
     },
     {
       "id": "S01",
@@ -529,7 +560,8 @@
         "Active/block [status]",
         "Sales pool, sales group, delivery mode, Incoterm and shipping rule [defaults]",
         "Critical date policy and Exclude from payment days [credit]",
-        "Group party, company extension and local terms [identity]"
+        "Group party, company extension and local terms [identity]",
+        "Sold-to, bill-to, payer, delivery site, effective address and party version"
       ],
       "actions": [
         "Create",
@@ -540,7 +572,8 @@
         "Open statement",
         "Review inherited and overridden defaults",
         "Compare local overrides",
-        "Propose shared identity"
+        "Propose shared identity",
+        "Verify a proposed match and release a site for this company"
       ],
       "rules": [
         "Duplicate identity is reviewed rather than silently merged",
@@ -549,15 +582,17 @@
         "Deactivation preserves history and open obligations",
         "Payment-days exemption retains the monetary limit",
         "Local credit, accounts and tax remain independent",
-        "A shared identity grants no access to another company balance"
+        "A shared identity grants no access to another company balance",
+        "Check each role, tax and credit setting before use and retain the issued snapshot"
       ],
       "states": [
         "Prospect",
         "Active",
         "On hold",
-        "Inactive"
+        "Inactive",
+        "Site held or superseded"
       ],
-      "acceptance": "An address or price-list change affects new eligible documents without rewriting an issued invoice (A32/A35).",
+      "acceptance": "An address or price-list change affects new eligible documents without rewriting an issued invoice (A32/A35). A new address does not rewrite a confirmed order, output or historic contribution.",
       "pattern": "form",
       "scope": "Core",
       "edition": "Team",
@@ -575,7 +610,14 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing",
-      "company_contract": "../MULTI_COMPANY.md#masters"
+      "company_contract": "../MULTI_COMPANY.md#masters",
+      "trading_checks": [
+        "SP01",
+        "SP02",
+        "SP04",
+        "SP30"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-5"
     },
     {
       "id": "S02",
@@ -597,7 +639,8 @@
         "Expected date [date]",
         "Source/campaign [lookup]",
         "Activities [dated list]",
-        "Lost reason [conditional]"
+        "Lost reason [conditional]",
+        "Lead source, opportunity stage, owner, consent, next action, probability and reason"
       ],
       "actions": [
         "Add lead",
@@ -606,13 +649,15 @@
         "Create quotation",
         "Convert party",
         "Mark lost",
-        "Review pipeline"
+        "Review pipeline",
+        "Qualify, transfer responsibility or close and reopen with history"
       ],
       "rules": [
         "Conversions retain original references and do not duplicate customers",
         "Forecast value has no financial effect",
         "Activity visibility follows record permissions",
-        "Lost or reopened opportunities keep their history"
+        "Lost or reopened opportunities keep their history",
+        "Deduplicate campaign actions and retain the conversion chain"
       ],
       "states": [
         "New",
@@ -620,9 +665,10 @@
         "Proposal",
         "Won",
         "Lost",
-        "Reopened"
+        "Reopened",
+        "Won, lost or overdue follow-up"
       ],
-      "acceptance": "Retry converting a won opportunity after losing the reply. One customer and one linked quotation retain the activity trail (F04/A34).",
+      "acceptance": "Retry converting a won opportunity after losing the reply. One customer and one linked quotation retain the activity trail (F04/A34). Trace conversion to the accepted quote and suppress a second send after retry.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -636,7 +682,13 @@
       "worked_cases": [
         "Q11"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "trading_checks": [
+        "SP02",
+        "SP04",
+        "SP05"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-5"
     },
     {
       "id": "S03",
@@ -660,7 +712,8 @@
         "Unit price/discount [decimal]",
         "Tax/charges [profile]",
         "Alternatives [optional lines]",
-        "Delivery/payment terms [choices]"
+        "Delivery/payment terms [choices]",
+        "Issued revision, expiry, currency, quantities accepted and still convertible, outcome channel"
       ],
       "actions": [
         "Save draft",
@@ -668,13 +721,15 @@
         "Request approval",
         "Issue quote",
         "Revise",
-        "Convert selected lines to order"
+        "Convert selected lines to order",
+        "Issue, supersede, record a decision, convert a remaining share or produce a pro forma"
       ],
       "rules": [
         "Expired offers require deliberate revision",
         "Discounts and minimum margin overrides require relevant permission",
         "Alternatives are not duplicated on conversion",
-        "Quotation expiry and conversion retain revision history"
+        "Quotation expiry and conversion retain revision history",
+        "Accept only the current valid revision and consume each accepted share once"
       ],
       "states": [
         "Draft",
@@ -683,9 +738,10 @@
         "Accepted",
         "Expired",
         "Superseded",
-        "Lost"
+        "Lost",
+        "Expired, partially converted or replaced"
       ],
-      "acceptance": "Accepted lines convert once with agreed price and lineage; no stock moves at quotation stage (J02/A04).",
+      "acceptance": "Accepted lines convert once with agreed price and lineage; no stock moves at quotation stage (J02/A04). Race acceptance on two channels and block conversion above the accepted amount. A pro forma posts nothing.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -700,7 +756,16 @@
       "worked_cases": [
         "Q11"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "trading_checks": [
+        "SP04",
+        "SP06",
+        "SP07",
+        "SP08",
+        "SP09",
+        "SP10"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-6"
     },
     {
       "id": "S04",
@@ -730,7 +795,8 @@
         "Inherited delivery and sales fields [override history]",
         "Published price version and line eligibility [terms]",
         "Selling and buying company, partner rule, pair and remaining share [intercompany]",
-        "Gross ordered, assigned, picked and open shares by immutable line ID"
+        "Gross ordered, assigned, picked and open shares by immutable line ID",
+        "Source share, ordered and base units, schedule, requested and confirmed date, reserved, delivered and open quantities"
       ],
       "actions": [
         "Save",
@@ -744,7 +810,8 @@
         "Inspect end discount and document layout",
         "Generate or view paired purchase order",
         "Review partner status",
-        "Compare site promises and request a split with authority"
+        "Compare site promises and request a split with authority",
+        "Recheck supply and credit, amend remaining demand, split schedules or short-close with reason"
       ],
       "rules": [
         "Keep +10 and -2 as separate lines and physical operations",
@@ -759,7 +826,8 @@
         "Resolve conflicting order layouts before combined billing",
         "Generate once per approved source share",
         "Link partial shipments, invoices and amendments without reciprocal loops",
-        "Never distribute prior fulfilment greedily across identical lines or consume another owner’s balance"
+        "Never distribute prior fulfilment greedily across identical lines or consume another owner’s balance",
+        "Reapprove material changes and release only unused commitments"
       ],
       "states": [
         "Draft",
@@ -769,9 +837,10 @@
         "Part billed",
         "Completed",
         "Remainder cancelled",
-        "Short at selected site"
+        "Short at selected site",
+        "Short, rescheduled or partially fulfilled"
       ],
-      "acceptance": "Same-item +10 and −2 net to +8. The separate +3 and −3 exchange at equal prices nets to zero. Both retain independent delivery and return tasks and costs (J02/J04/A07). Deliver three from the second of two five-unit lines. Keep five and two open after row reordering.",
+      "acceptance": "Same-item +10 and −2 net to +8. The separate +3 and −3 exchange at equal prices nets to zero. Both retain independent delivery and return tasks and costs (J02/J04/A07). Deliver three from the second of two five-unit lines. Keep five and two open after row reordering. Two rows for the same item at different prices retain independent promises, billing and balances through amendments.",
       "pattern": "mixed",
       "scope": "Core",
       "edition": "Team",
@@ -808,7 +877,25 @@
         "SW14",
         "SW30"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-7"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-7",
+      "trading_checks": [
+        "SP02",
+        "SP08",
+        "SP12",
+        "SP13",
+        "SP14",
+        "SP15",
+        "SP16",
+        "SP17",
+        "SP19",
+        "SP26",
+        "SP37",
+        "SP49",
+        "SP52",
+        "SP55",
+        "SP59"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-8"
     },
     {
       "id": "S05",
@@ -837,7 +924,8 @@
         "Valid dates and priority [policy]",
         "Trade Agreement Journal and matrix [revision]",
         "End discount eligibility [row]",
-        "Group applicability, effective version and company override [terms]"
+        "Group applicability, effective version and company override [terms]",
+        "Effective version, eligible price candidates, priority, concession, promotion usage and agreement balance"
       ],
       "actions": [
         "Create version",
@@ -851,7 +939,8 @@
         "Simulate matrix",
         "Approve journal",
         "Publish complete version",
-        "Simulate across permitted companies"
+        "Simulate across permitted companies",
+        "Explain the price waterfall, preview a release and publish with approval"
       ],
       "rules": [
         "Specific/group/default precedence is explicit",
@@ -863,7 +952,8 @@
         "Apply the end discount to eligible discounted lines with per-line rounding",
         "Preserve original terms for credits and offline sales",
         "Show the winning version per company",
-        "Protect issued prices when a group list changes"
+        "Protect issued prices when a group list changes",
+        "Distinguish blank and authorised zero, cap combined discounts and preserve rounding shares"
       ],
       "states": [
         "Draft",
@@ -872,9 +962,10 @@
         "Active",
         "Expired",
         "Superseded",
-        "Publication blocked"
+        "Publication blocked",
+        "Conflicting price or exhausted agreement"
       ],
-      "acceptance": "A simulation explains the selected price and rejected competing rules and reproduces the order total (F05/A32).",
+      "acceptance": "A simulation explains the selected price and rejected competing rules and reproduces the order total (F05/A32). Reproduce the net and tax basis from the approved version after a price change.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -897,7 +988,16 @@
         "SW02",
         "SW03"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-5"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-5",
+      "trading_checks": [
+        "SP09",
+        "SP10",
+        "SP11",
+        "SP12",
+        "SP14",
+        "SP36"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-7"
     },
     {
       "id": "S06",
@@ -925,7 +1025,8 @@
         "Consolidation basis [choice]",
         "Due and critical dates, invoice tolerance and days exemption [policy]",
         "Exposure, rule, stage, scope and release expiry [decision]",
-        "Local limit, group decision, rate and commitment [credit]"
+        "Local limit, group decision, rate and commitment [credit]",
+        "Exposure by stage, oldest overdue, local and shared limits, grace, exceptions and hold owner"
       ],
       "actions": [
         "Review hold",
@@ -939,7 +1040,8 @@
         "Compare proposed policy",
         "Grant one-use release",
         "Recheck free-text billing",
-        "Compare authorised group exposure"
+        "Compare authorised group exposure",
+        "Compare policy, submit or approve a bounded release and inspect outstanding demand"
       ],
       "rules": [
         "Exposure components and treatment of unbilled deliveries are profile-defined",
@@ -954,7 +1056,8 @@
         "A days exemption never bypasses the limit",
         "Reject changed or consumed releases",
         "Enforce both policies when configured and reserve headroom atomically",
-        "A local exception cannot release a group hold"
+        "A local exception cannot release a group hold",
+        "Recheck exposure when progressing a line and consume an override once"
       ],
       "states": [
         "Ready",
@@ -964,9 +1067,10 @@
         "Exception",
         "Cleared",
         "Comparison only",
-        "Release consumed"
+        "Release consumed",
+        "Held, expired release or awaiting supply"
       ],
-      "acceptance": "Two users cannot bill the same remaining delivery portion twice, even with separate requests (A05/A09/A34).",
+      "acceptance": "Two users cannot bill the same remaining delivery portion twice, even with separate requests (A05/A09/A34). Race two releases at one limit. Only authorised demand proceeds and every hold has an owner.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -986,7 +1090,16 @@
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#credit",
-      "company_contract": "../MULTI_COMPANY.md#commercial"
+      "company_contract": "../MULTI_COMPANY.md#commercial",
+      "trading_checks": [
+        "SP16",
+        "SP17",
+        "SP18",
+        "SP21",
+        "SP22",
+        "SP57"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-9"
     },
     {
       "id": "S07",
@@ -1020,7 +1133,8 @@
         "Unapplied credit and live outstanding [balance]",
         "Issuing company, supplier bill share and pair [intercompany]",
         "Source invoice row, undelivered or unbilled share, creditable tax and original value",
-        "Original delivery share and interim balance by line"
+        "Original delivery share and interim balance by line",
+        "Delivered and unbilled share, service period, tax split, instalments, invoice issuer and original reference"
       ],
       "actions": [
         "Save draft",
@@ -1040,7 +1154,8 @@
         "Inspect linked bill and correction",
         "Compare credit basis",
         "Trace settlement",
-        "Inspect billed share and issue owner"
+        "Inspect billed share and issue owner",
+        "Split or consolidate eligible deliveries, bill a service, issue a linked partial credit or trace the original"
       ],
       "rules": [
         "Already delivered goods are not issued again",
@@ -1057,7 +1172,8 @@
         "Validate tax, periods and numbering in the issuer",
         "Keep free-text and goods evidence separate",
         "Keep price-only and item-free credits separate from physical returns",
-        "Already delivered goods are never issued a second time. Free-text credits have no stock effect"
+        "Already delivered goods are never issued a second time. Free-text credits have no stock effect",
+        "Keep free-text entries item-free and separate invoicing, goods acceptance, payment and refund"
       ],
       "states": [
         "Draft",
@@ -1072,9 +1188,10 @@
         "Written off",
         "Amended",
         "Over-credit blocked",
-        "Awaiting remaining delivery"
+        "Awaiting remaining delivery",
+        "Part billed, disputed or corrected"
       ],
-      "acceptance": "Verify direct and staged billing without repeat stock. Post a €168 free-text invoice. Apply €59 credit and €100 receipt for €9 due. Undo only the receipt allocation and verify €109 due plus €100 unapplied (Q03/Q05/A26). A 59 credit against the Q03 free-text invoice reverses 50 income and 9 tax with no stock movement. Bill four of six delivered at €10 cost and leave €20 delivered unbilled.",
+      "acceptance": "Verify direct and staged billing without repeat stock. Post a €168 free-text invoice. Apply €59 credit and €100 receipt for €9 due. Undo only the receipt allocation and verify €109 due plus €100 unapplied (Q03/Q05/A26). A 59 credit against the Q03 free-text invoice reverses 50 income and 9 tax with no stock movement. Bill four of six delivered at €10 cost and leave €20 delivered unbilled. Bill identical items from different deliveries at their own agreed prices. Reconcile interim, tax, cost and receivables.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -1111,7 +1228,23 @@
         "SW28",
         "SW33"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16",
+      "trading_checks": [
+        "SP11",
+        "SP13",
+        "SP18",
+        "SP21",
+        "SP22",
+        "SP23",
+        "SP24",
+        "SP25",
+        "SP26",
+        "SP31",
+        "SP54",
+        "SP56",
+        "SP57"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
     },
     {
       "id": "S08",
@@ -1137,7 +1270,8 @@
         "Reminder history [read-only]",
         "Disputed amounts [reason]",
         "Free-text balances and unused credit [account]",
-        "Service interval, rate revision, billing date, dispute, unused credit and reminder status"
+        "Service interval, rate revision, billing date, dispute, unused credit and reminder status",
+        "Schedule version, billed interval, due share, unapplied credit, rebate and refund reference"
       ],
       "actions": [
         "Open statement",
@@ -1148,7 +1282,8 @@
         "Export statement",
         "View original and credit allocations",
         "Review proration",
-        "Recheck reminder"
+        "Recheck reminder",
+        "Preview an as-of statement, retry a run, allocate or request a refund"
       ],
       "rules": [
         "Historical outstanding reverses the effect of settlements after the cutoff",
@@ -1156,7 +1291,8 @@
         "Disputes do not silently change the ledger",
         "Reminder and billing recipients are explicit",
         "Explain any difference between invoice due and net customer position",
-        "Recheck current eligibility at delivery without rewriting the issued statement"
+        "Recheck current eligibility at delivery without rewriting the issued statement",
+        "Protect period uniqueness and show credits and later allocations separately"
       ],
       "states": [
         "Current",
@@ -1166,9 +1302,10 @@
         "Schedule active",
         "Paused",
         "Generation failed",
-        "Reminder suppressed"
+        "Reminder suppressed",
+        "Paused, unapplied or partially settled"
       ],
-      "acceptance": "An invoice paid after the selected date still appears outstanding at that date and a repeated recurring run creates no second invoice (A27/A34). Billing 10 days of a 30-day cycle at 90 produces exactly one 30 charge even after interruption.",
+      "acceptance": "An invoice paid after the selected date still appears outstanding at that date and a repeated recurring run creates no second invoice (A27/A34). Billing 10 days of a 30-day cycle at 90 produces exactly one 30 charge even after interruption. A lost reply cannot rebill an interval. Later receipts do not change the earlier statement.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1193,7 +1330,15 @@
         "FC19",
         "FC38",
         "FC40"
-      ]
+      ],
+      "trading_checks": [
+        "SP13",
+        "SP24",
+        "SP27",
+        "SP30",
+        "SP51"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
     },
     {
       "id": "P01",
@@ -1219,7 +1364,8 @@
         "Item/vendor references [relations]",
         "Approval/block status [choice]",
         "Account group [finance]",
-        "Shared party identity, reciprocal customer and company overrides [relationship]"
+        "Shared party identity, reciprocal customer and company overrides [relationship]",
+        "Approved categories, compliance status, settlement currency, beneficiary version and performance window"
       ],
       "actions": [
         "Create",
@@ -1227,7 +1373,8 @@
         "Validate payment detail change",
         "Review performance",
         "Open payable statement",
-        "Review supplier extension"
+        "Review supplier extension",
+        "Qualify a source, request a payee change or inspect a score"
       ],
       "rules": [
         "Bank detail changes are audited and independently approved where configured",
@@ -1235,15 +1382,17 @@
         "Blocked suppliers retain open balances",
         "Duplicate supplier identities are reviewed",
         "A change of bank details requires fresh approval of affected payments",
-        "Local bank changes, control accounts and settlement rights require local authority"
+        "Local bank changes, control accounts and settlement rights require local authority",
+        "Require independent verification and stop affected payments after a change"
       ],
       "states": [
         "Draft",
         "Active",
         "On hold",
-        "Inactive"
+        "Inactive",
+        "Unverified payee or suspended supplier"
       ],
-      "acceptance": "An unauthorised purchaser cannot alter payment details or view restricted finance fields (A35).",
+      "acceptance": "An unauthorised purchaser cannot alter payment details or view restricted finance fields (A35). A changed beneficiary invalidates an earlier proposal. Performance measures drill to eligible events.",
       "pattern": "form",
       "scope": "Core",
       "edition": "Team",
@@ -1261,7 +1410,14 @@
         "Q11"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#masters"
+      "company_contract": "../MULTI_COMPANY.md#masters",
+      "trading_checks": [
+        "SP01",
+        "SP03",
+        "SP43",
+        "SP48"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-5"
     },
     {
       "id": "P02",
@@ -1284,7 +1440,8 @@
         "Budget [read-only]",
         "Suppliers [list]",
         "Quote currency/UOM/lead time [comparables]",
-        "Approval reason [text]"
+        "Approval reason [text]",
+        "Demand and budget reference, invitation version, quote validity, comparable cost, pack, capacity and award shares"
       ],
       "actions": [
         "Submit request",
@@ -1294,14 +1451,16 @@
         "Compare normalised offers",
         "Award",
         "Create purchase order",
-        "Open purchase demand"
+        "Open purchase demand",
+        "Request, invite, normalise offers, split an award and release unused funds"
       ],
       "rules": [
         "Comparison exposes currency/UOM assumptions",
         "Partial awards cannot exceed unfulfilled approved demand without authority",
         "Sending requests does not commit stock or payables",
         "Supplier scores retain calculation basis",
-        "Transfer and issue demand uses W07. Planning and subcontract routes require their selected modes"
+        "Transfer and issue demand uses W07. Planning and subcontract routes require their selected modes",
+        "Protect sealed responses and recheck aggregate commitments and limits"
       ],
       "states": [
         "Draft",
@@ -1310,9 +1469,10 @@
         "RFQ sent",
         "Offers received",
         "Part awarded",
-        "Closed"
+        "Closed",
+        "Awaiting response, incomparable or partly awarded"
       ],
-      "acceptance": "Compare converted offers, split approved demand and retry the award without duplicate commitments. Trace the winning supplier, amounts and units (F07/F12/A05/A34).",
+      "acceptance": "Compare converted offers, split approved demand and retry the award without duplicate commitments. Trace the winning supplier, amounts and units (F07/F12/A05/A34). Compare offers in different units and currencies. Block excess award and duplicate purchase creation.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1334,7 +1494,17 @@
         "SW12",
         "SW19"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-7"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-7",
+      "trading_checks": [
+        "SP19",
+        "SP32",
+        "SP33",
+        "SP34",
+        "SP35",
+        "SP48",
+        "SP57"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-12"
     },
     {
       "id": "P03",
@@ -1360,7 +1530,8 @@
         "Requested delivery [schedule]",
         "Goods/billing/payment [read-only]",
         "Supplier agreement and unused limit [conditional]",
-        "Partner, order pair, transfer price, unit, FX and ownership point [policy]"
+        "Partner, order pair, transfer price, unit, FX and ownership point [policy]",
+        "Supplier agreement and remaining commitment, acknowledged quantities, schedule, delivery site and revision"
       ],
       "actions": [
         "Save",
@@ -1372,7 +1543,8 @@
         "Cancel remainder",
         "Release against supplier agreement",
         "Generate or match sales order",
-        "Open linked demand"
+        "Open linked demand",
+        "Release, confirm supply, revise a remainder, expedite or short-close"
       ],
       "rules": [
         "Received or billed portions cannot be erased by editing the order",
@@ -1380,7 +1552,8 @@
         "Charge debit/credit treatment comes from configured policy",
         "Excess receipts and price overrides require reason/authority",
         "Check expiry, concurrent releases and original limit on release and cancellation",
-        "A buyer can initiate the same pair without creating a second order cycle"
+        "A buyer can initiate the same pair without creating a second order cycle",
+        "Reapprove material changes without changing received or invoiced shares"
       ],
       "states": [
         "Draft",
@@ -1389,9 +1562,10 @@
         "Part received",
         "Part billed",
         "Complete",
-        "Closed remainder"
+        "Closed remainder",
+        "Awaiting confirmation, changed or overdue"
       ],
-      "acceptance": "One order supports two receipts and a partial supplier invoice while retaining exact remaining quantities (J03/A05).",
+      "acceptance": "One order supports two receipts and a partial supplier invoice while retaining exact remaining quantities (J03/A05). Show the original and revised promise. A repeated confirmation consumes the agreement once.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -1416,7 +1590,18 @@
         "SW13",
         "SW32"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-6"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-6",
+      "trading_checks": [
+        "SP15",
+        "SP16",
+        "SP35",
+        "SP36",
+        "SP37",
+        "SP49",
+        "SP52",
+        "SP55"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-13"
     },
     {
       "id": "P04",
@@ -1444,7 +1629,8 @@
         "Supplier reference [text]",
         "Inspection [conditional]",
         "Partner dispatch, transit owner, lot and remaining quantity [receipt]",
-        "Supplier custody, acceptance split, title event and unresolved dock quantity"
+        "Supplier custody, acceptance split, title event and unresolved dock quantity",
+        "Received, held, accepted and rejected quantities, ownership, lot and service milestone"
       ],
       "actions": [
         "Scan/select",
@@ -1455,7 +1641,8 @@
         "Open matching bill",
         "View transactions",
         "Compare expected and received goods",
-        "Record accepted, held and rejected goods separately"
+        "Record accepted, held and rejected goods separately",
+        "Record a split receipt, send for inspection or certify a service"
       ],
       "rules": [
         "Rejected goods remain physically traceable in an ineligible location/status",
@@ -1465,7 +1652,8 @@
         "Record the original provisional amount against each accepted receipt line independently of the bill",
         "Require physical receipt evidence",
         "Track transit and shortages by paired line",
-        "Unowned rejections create no acquisition. Block over-receipt without authorised tolerance"
+        "Unowned rejections create no acquisition. Block over-receipt without authorised tolerance",
+        "Respect cumulative tolerances and require independent acceptance for services"
       ],
       "states": [
         "Draft",
@@ -1473,9 +1661,10 @@
         "Part accepted",
         "Received",
         "Reversal requested",
-        "Awaiting handback"
+        "Awaiting handback",
+        "Awaiting inspection, rejected or certified"
       ],
-      "acceptance": "Receive 100 at provisional 10 and later bill 40 at 12: value becomes 1,080, not 1,480 (A06/A11). Of 82 arriving on an order of 100, own 80, leave 20 open and track two supplier-owned rejects.",
+      "acceptance": "Receive 100 at provisional 10 and later bill 40 at 12: value becomes 1,080, not 1,480 (A06/A11). Of 82 arriving on an order of 100, own 80, leave 20 open and track two supplier-owned rejects. Rejected shares cannot be paid as accepted goods. A service certificate creates no stock.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -1503,7 +1692,13 @@
         "SW21",
         "SW32"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-6"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-6",
+      "trading_checks": [
+        "SP38",
+        "SP39",
+        "SP44"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-14"
     },
     {
       "id": "P05",
@@ -1533,7 +1728,8 @@
         "Beneficiary and source VAT [rebate payable]",
         "Partner invoice, matched share and discrepancy [intercompany]",
         "Original receipt share, bill reference, settled amount, supplier statement balance and difference",
-        "Original unrelieved quantity and amount by receipt line"
+        "Original unrelieved quantity and amount by receipt line",
+        "External identity, source receipt or certificate, accrued value, prior matches, remaining quantity, tolerance and held amount"
       ],
       "actions": [
         "Capture bill",
@@ -1550,7 +1746,8 @@
         "Resume a blocked bill",
         "Trace original accrual",
         "Compare supplier statement",
-        "Explain the price difference and its destinations"
+        "Explain the price difference and its destinations",
+        "Allocate across receipts, inspect the variance, park, dispute and release an approved share"
       ],
       "rules": [
         "Supplier/reference duplicate checks allow explicit reviewed exceptions",
@@ -1565,7 +1762,8 @@
         "Preserve local invoice numbering, tax, locks and AP",
         "Show a blocked counterpart without repeating the sale",
         "Unpaid approved expenses create a settleable item with one owner",
-        "Release the attributable accrual and assign the final rounding balance once"
+        "Release the attributable accrual and assign the final rounding balance once",
+        "Clear each original accrual proportionally and split cost changes between remaining stock and expense"
       ],
       "states": [
         "Draft",
@@ -1577,9 +1775,10 @@
         "Paid",
         "Reversed",
         "Unmatched supplier item",
-        "Quantity mismatch"
+        "Quantity mismatch",
+        "Unmatched, part disputed or awaiting goods"
       ],
-      "acceptance": "A bill spanning two receipts clears only matched accrual and explains any price and charge differences (J03/A05/A06). A 480 bill clears 400 original receipt accrual and adds 80 to value under the agreed policy. A €480 bill on 40 of 100 at provisional €10 clears €400, increases value €80 and leaves €600 GRNI.",
+      "acceptance": "A bill spanning two receipts clears only matched accrual and explains any price and charge differences (J03/A05/A06). A 480 bill clears 400 original receipt accrual and adds 80 to value under the agreed policy. A €480 bill on 40 of 100 at provisional €10 clears €400, increases value €80 and leaves €600 GRNI. For 100 received at 10 and 40 billed at 12, leave 600 accrued and stock worth 1,080 before sales. A duplicate cannot post twice.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1616,7 +1815,24 @@
         "SW33",
         "SW50"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16",
+      "trading_checks": [
+        "SP16",
+        "SP39",
+        "SP40",
+        "SP41",
+        "SP42",
+        "SP43",
+        "SP44",
+        "SP47",
+        "SP49",
+        "SP51",
+        "SP54",
+        "SP56",
+        "SP57",
+        "SP59"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-15"
     },
     {
       "id": "P06",
@@ -1644,7 +1860,8 @@
         "Already allocated [read-only]",
         "Original paired share, remaining amount and quantity [correction]",
         "Source cost share, prior credited amount, recoverable tax and separate refund",
-        "Return cost, supplier credit, carrier charge and consumed share"
+        "Return cost, supplier credit, carrier charge and consumed share",
+        "Original lot and layer, expected credit, cost allocation basis, rejected share and recovery state"
       ],
       "actions": [
         "Dispatch return",
@@ -1657,7 +1874,8 @@
         "Reconcile linked return and commercial credit",
         "Show unallocated credit",
         "Trace return cost",
-        "Reconcile shipment value to supplier credit and variance"
+        "Reconcile shipment value to supplier credit and variance",
+        "Return goods, request or apply a debit, reconcile supplier credit and allocate a late charge"
       ],
       "rules": [
         "Return carrying value can differ from supplier credit",
@@ -1667,7 +1885,8 @@
         "Manual allocations must conserve the source total",
         "Check outstanding goods and money independently in both companies",
         "A supplier credit does not imply a cash refund or a physical return",
-        "Supplier handback of unowned rejects clears custody only"
+        "Supplier handback of unowned rejects clears custody only",
+        "Separate physical return, financial correction and settlement and preserve the closed-period trail"
       ],
       "states": [
         "Draft",
@@ -1677,9 +1896,10 @@
         "Cost partly allocated",
         "Complete",
         "Refund remains open",
-        "Credit difference open"
+        "Credit difference open",
+        "Awaiting credit or partially recovered"
       ],
-      "acceptance": "A restocking fee is explained separately and a repeated freight allocation adds no second cost (J05/J07/A12/A27). Reversing a credit restores the eligible source share once and keeps the bank unchanged. Two units costing €24 and a €22 supplier credit leave €2 in the configured variance account.",
+      "acceptance": "A restocking fee is explained separately and a repeated freight allocation adds no second cost (J05/J07/A12/A27). Reversing a credit restores the eligible source share once and keeps the bank unchanged. Two units costing €24 and a €22 supplier credit leave €2 in the configured variance account. Reconcile supplier credit and return in either order. Trace a late charge to inventory and sold units.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1708,7 +1928,12 @@
         "SW29",
         "SW37"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16",
+      "trading_checks": [
+        "SP45",
+        "SP46"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-16"
     },
     {
       "id": "M01",
@@ -1796,7 +2021,13 @@
         "FC17",
         "FC22",
         "FC23"
-      ]
+      ],
+      "trading_checks": [
+        "SP21",
+        "SP23",
+        "SP27"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
     },
     {
       "id": "M02",
@@ -1893,7 +2124,16 @@
       "stock_checks": [
         "SW28"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9",
+      "trading_checks": [
+        "SP13",
+        "SP25",
+        "SP27",
+        "SP46",
+        "SP47",
+        "SP56"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
     },
     {
       "id": "M03",
@@ -2065,7 +2305,15 @@
         "FC22",
         "FC37",
         "FC40"
-      ]
+      ],
+      "trading_checks": [
+        "SP03",
+        "SP43",
+        "SP47",
+        "SP58",
+        "SP59"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-16"
     },
     {
       "id": "W01",
@@ -2155,7 +2403,12 @@
         "SW41",
         "SW46"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-5"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-5",
+      "trading_checks": [
+        "SP10",
+        "SP34"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-7"
     },
     {
       "id": "W02",
@@ -2228,7 +2481,11 @@
         "SW34",
         "SW51"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-5"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-5",
+      "trading_checks": [
+        "SP38"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-14"
     },
     {
       "id": "W03",
@@ -2330,7 +2587,13 @@
         "SW51",
         "SW52"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-7"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-7",
+      "trading_checks": [
+        "SP12",
+        "SP19",
+        "SP32"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-8"
     },
     {
       "id": "W04",
@@ -2423,7 +2686,11 @@
         "SW49",
         "SW52"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-6"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-6",
+      "trading_checks": [
+        "SP20"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
     },
     {
       "id": "W05",
@@ -2524,7 +2791,12 @@
         "SW50",
         "SW52"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-8"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-8",
+      "trading_checks": [
+        "SP20",
+        "SP21"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
     },
     {
       "id": "W06",
@@ -2623,7 +2895,12 @@
         "SW30",
         "SW44"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9",
+      "trading_checks": [
+        "SP26",
+        "SP46"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
     },
     {
       "id": "W07",
@@ -2961,7 +3238,12 @@
         "SW49",
         "SW51"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-12"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-12",
+      "trading_checks": [
+        "SP38",
+        "SP54"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-14"
     },
     {
       "id": "W11",
@@ -3055,7 +3337,11 @@
         "SW50",
         "SW51"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-18"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-18",
+      "trading_checks": [
+        "SP57"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-20"
     },
     {
       "id": "W12",
@@ -3146,7 +3432,14 @@
         "SW50",
         "SW51"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-15"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-15",
+      "trading_checks": [
+        "SP41",
+        "SP42",
+        "SP45",
+        "SP56"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-15"
     },
     {
       "id": "W13",
@@ -3242,7 +3535,11 @@
         "SW46",
         "SW48"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-17"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-17",
+      "trading_checks": [
+        "SP45"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-16"
     },
     {
       "id": "D01",
@@ -3354,7 +3651,13 @@
         "SW16",
         "SW17"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-8"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-8",
+      "trading_checks": [
+        "SP17",
+        "SP18",
+        "SP20"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
     },
     {
       "id": "D02",
@@ -3443,7 +3746,11 @@
       "stock_checks": [
         "SW17"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9",
+      "trading_checks": [
+        "SP20"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
     },
     {
       "id": "D03",
@@ -3544,7 +3851,11 @@
         "SW46",
         "SW47"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9",
+      "trading_checks": [
+        "SP20"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
     },
     {
       "id": "D04",
@@ -3625,7 +3936,11 @@
         "SW18",
         "SW35"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9",
+      "trading_checks": [
+        "SP20"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
     },
     {
       "id": "R01",
@@ -3722,7 +4037,11 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#rebates",
-      "company_contract": "../MULTI_COMPANY.md#commercial"
+      "company_contract": "../MULTI_COMPANY.md#commercial",
+      "trading_checks": [
+        "SP28"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
     },
     {
       "id": "R02",
@@ -3819,7 +4138,13 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#review",
-      "company_contract": "../MULTI_COMPANY.md#commercial"
+      "company_contract": "../MULTI_COMPANY.md#commercial",
+      "trading_checks": [
+        "SP28",
+        "SP29",
+        "SP54"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
     },
     {
       "id": "R03",
@@ -3930,7 +4255,13 @@
       "finance_checks": [
         "FC13",
         "FC31"
-      ]
+      ],
+      "trading_checks": [
+        "SP29",
+        "SP30",
+        "SP59"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
     },
     {
       "id": "F01",
@@ -4093,7 +4424,11 @@
         "FC02",
         "FC06",
         "FC36"
-      ]
+      ],
+      "trading_checks": [
+        "SP01"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-17"
     },
     {
       "id": "F03",
@@ -4174,7 +4509,14 @@
         "FC03",
         "FC05",
         "FC06"
-      ]
+      ],
+      "trading_checks": [
+        "SP23",
+        "SP41",
+        "SP44",
+        "SP50"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-15"
     },
     {
       "id": "F04",
@@ -4279,7 +4621,11 @@
         "SW39",
         "SW50"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16",
+      "trading_checks": [
+        "SP21"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
     },
     {
       "id": "F05",
@@ -4361,7 +4707,15 @@
       "finance_checks": [
         "FC24",
         "FC25"
-      ]
+      ],
+      "trading_checks": [
+        "SP09",
+        "SP11",
+        "SP13",
+        "SP25",
+        "SP45"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
     },
     {
       "id": "F06",
@@ -4439,7 +4793,11 @@
       "finance_checks": [
         "FC26",
         "FC40"
-      ]
+      ],
+      "trading_checks": [
+        "SP34"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
     },
     {
       "id": "F07",
@@ -4667,7 +5025,21 @@
         "SW47",
         "SW48"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-18"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-18",
+      "trading_checks": [
+        "SP28",
+        "SP29",
+        "SP30",
+        "SP48",
+        "SP49",
+        "SP51",
+        "SP52",
+        "SP56",
+        "SP57",
+        "SP59",
+        "SP60"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
     },
     {
       "id": "O01",
@@ -4734,7 +5106,11 @@
       "finance_contract": "../CORE_FINANCE.md#gates",
       "finance_checks": [
         "FC32"
-      ]
+      ],
+      "trading_checks": [
+        "SP32"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "O02",
@@ -5111,7 +5487,11 @@
       ],
       "effects": "Qualified custody, material/output and service-cost/billing effects without fictitious ownership.",
       "design_status": "Proposed functional design; implementation acceptance pending",
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "trading_checks": [
+        "SP55"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "O08",
@@ -5236,7 +5616,11 @@
       ],
       "effects": "Operational time/tasks and explicit supported cost/billing commands.",
       "design_status": "Proposed functional design; implementation acceptance pending",
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "trading_checks": [
+        "SP39"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "O10",
@@ -5376,7 +5760,12 @@
         "Q18"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing",
+      "trading_checks": [
+        "SP12",
+        "SP55"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "O12",
@@ -5512,7 +5901,11 @@
         "Q10"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#authority"
+      "company_contract": "../MULTI_COMPANY.md#authority",
+      "trading_checks": [
+        "SP50"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "A02",
@@ -5613,7 +6006,11 @@
         "../studio/Atlas_Studio.html",
         "../studio/Atlas_Studio_Designer.png",
         "../studio/Atlas_Sales_User.png"
-      ]
+      ],
+      "trading_checks": [
+        "SP54"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "A03",
@@ -5683,7 +6080,11 @@
       "stock_checks": [
         "SW43"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-18"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-18",
+      "trading_checks": [
+        "SP31"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
     },
     {
       "id": "A04",
@@ -5780,7 +6181,11 @@
       "finance_checks": [
         "FC27",
         "FC36"
-      ]
+      ],
+      "trading_checks": [
+        "SP52"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
     },
     {
       "id": "A05",
@@ -5861,7 +6266,16 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#controls",
-      "company_contract": "../MULTI_COMPANY.md#authority"
+      "company_contract": "../MULTI_COMPANY.md#authority",
+      "trading_checks": [
+        "SP05",
+        "SP07",
+        "SP24",
+        "SP40",
+        "SP53",
+        "SP58"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "A06",
@@ -5944,7 +6358,12 @@
         "FC27",
         "FC33",
         "FC35"
-      ]
+      ],
+      "trading_checks": [
+        "SP53",
+        "SP58"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "A07",
@@ -6018,7 +6437,12 @@
         "FC29",
         "FC33",
         "FC35"
-      ]
+      ],
+      "trading_checks": [
+        "SP53",
+        "SP60"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
     },
     {
       "id": "A08",
@@ -6096,7 +6520,12 @@
         "Q18"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#scope"
+      "company_contract": "../MULTI_COMPANY.md#scope",
+      "trading_checks": [
+        "SP55",
+        "SP60"
+      ],
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-22"
     },
     {
       "id": "L01",
@@ -6813,6 +7242,18 @@
     "checks": "../ATLAS_STUDIO.md#acceptance",
     "m3": "STU01–STU12",
     "m4": "STU13–STU15",
+    "acceptance": "Pending"
+  },
+  "trading_contract": {
+    "edition": "Team",
+    "source": "../CORE_SALES_AND_PURCHASING.md",
+    "scope": "Mandatory M3 sales and purchasing completeness",
+    "commands": "../trading/TRADING_COMMANDS.md",
+    "procedures": "../trading/TRADING_ACCEPTANCE.csv",
+    "reference_outcomes": "../trading/TRADING_COVERAGE.csv",
+    "decision": "../CORE_SALES_AND_PURCHASING.md#gates",
+    "worked": "../WORKED_ACCEPTANCE_CASES.md#trading-run",
+    "workstreams": "../trading/TRADING_WORKSTREAMS.csv",
     "acceptance": "Pending"
   }
 }

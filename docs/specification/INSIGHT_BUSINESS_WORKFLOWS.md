@@ -176,6 +176,8 @@ Team uses native Flutter for user interaction. Rust is the financial and operati
 | Inquiry | Provide role-filtered paginated queries, as-of totals and stable source links. Separate unavailable data, withheld values, no results and actual zeros. Scope bulk export to the same authorised snapshot. Protect originals, review evidence, private mappings and usage records on backup and restore. |
 | Compatibility | Negotiate schema, command and capability versions across the supported client and backend pin. Reject unsupported writes explicitly. Preserve prior IDs, agreements, documents, outbox records and settlement history. Rehearse interrupted upgrades, rollback and restore with pending work. |
 
+**Specification 1.13 · Trading acceptance.** The [trading contract](CORE_SALES_AND_PURCHASING.md) makes these commercial controls part of the same mandatory M3 sales and purchasing decision. Apply SP09–SP18 to approved terms and credit. Tie SP25 and SP28–SP31 to owned free-text postings, dated Customer Rebate entitlements, original output and signed corrections. Preserve the existing choice of settlement paths and legacy agreement ownership.
+
 <a id="qualification"></a>
 
 ## 15. Qualification in the existing milestones

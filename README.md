@@ -1,5 +1,7 @@
 # Neuradix Atlas Team
 
+**Team M3 requires sales and purchasing completeness.** [Specification 1.13](docs/specification/CORE_SALES_AND_PURCHASING.md#gates) · [Native Flutter workflows](docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#trading-workflows) · [60 checks](docs/specification/trading/README.md) · [Team decisions](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence). Application evidence remains pending across the existing five workstreams. Keep manual CI.
+
 **M3/M4 task status:** [47-task register and actual test evidence](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) · [M3 Team RC tasks](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) · [M4 Team 1.0 tasks](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2).
 M3: 3 completed, 28 partial, 5 outstanding tasks. M4: 0 completed, 7 partial, 4 outstanding. Neither milestone is complete. These counts are not an effort-weighted percentage. Team is canonical; Solo delivery remains deferred. CI stays manual-only.
 

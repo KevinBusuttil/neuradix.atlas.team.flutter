@@ -1,5 +1,7 @@
 # Neuradix Atlas — phased evolution plan
 
+**Team first · 1 January 2027.** [Trading completeness](../team/TEAM_FIRST_DELIVERY_PLAN.md#trading-delivery) is mandatory in M3. Agree source allocations and authority before developing conversions. Prove the [integrated transaction](../specification/WORKED_ACCEPTANCE_CASES.md#trading-run) and independent decisions on the pinned candidate. M4 covers live operation and release. Keep all [47 assignments](../specification/trading/TRADING_WORKSTREAMS.csv), two milestones, five workstreams, native Flutter and manual CI.
+
 **Current execution status — 31 December 2026:** use the [M3/M4 task register and evidence ledger](phase-0/TEAM_ACCEPTANCE_BASELINE.md). It contains 36 M3 tasks (3 completed, 28 partial, 5 outstanding) and 11 M4 tasks (0 completed, 7 partial, 4 outstanding), with GitHub issues, remaining work and test-revision boundaries. Neither milestone is complete. Historical checkmarks and the first dashboard increment do not establish acceptance of the revised ERP scope. Tasks are work inside the same two milestones and add no per-task CI.
 
 31 December 2026 · Plan revision 1.8 · Status: phased programme; consolidation evidence tracked separately
@@ -119,7 +121,7 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.12](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and

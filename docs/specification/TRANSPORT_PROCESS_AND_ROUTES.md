@@ -110,6 +110,8 @@ Declare and version the receipt policy. For capture into driver clearing, a conf
 
 **Company ownership.** Apply the [paired trade contract](MULTI_COMPANY.md#trade) to intercompany deliveries. A route, its stock issues, originals, child operations, assignments, collections, custody and Feedback remain in the originating company. The partner's expected receipt cannot become an accepted receipt solely because a driver completed a stop. Prevent conflicting use of a shared vehicle without exposing another company's protected work. A driver changing context cannot replay a queued event against the new company. Reconcile partial and rejected quantities to the original pair. Keep the existing route closure checks.
 
+**Specification 1.13 · Trading acceptance.** Apply [SP17–SP23 and SP26–SP27](trading/TRADING_ACCEPTANCE.csv) alongside Q13. A schedule, direct invoice and assigned route must see the same authorised source shares and credit decision. Reconcile dispatch, undelivered units, commercial credits, empties and collections without duplicate issues or cash. Retain Insight Transport Process and Routes as the operating model.
+
 <a id="qualification"></a>
 
 ## 8. Acceptance within the existing milestones

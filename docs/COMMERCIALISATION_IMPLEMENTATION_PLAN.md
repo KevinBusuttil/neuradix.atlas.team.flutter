@@ -1,5 +1,7 @@
 # Neuradix Atlas — Commercialisation Implementation Plan
 
+**1 January 2027 · Mandatory M3 sales and purchasing completeness.** Require [SP01–57](specification/CORE_SALES_AND_PURCHASING.md#gates) on the finance, warehouse, Studio and extension candidate. M4 requires [SP58–60](team/TEAM_1_0_SCOPE_AND_PILOT.md#trading-pilot), a four-week three-company pilot and renewed evidence for changes. Preserve native Flutter, five workstreams, manual CI and the conditional 17 May 2027 target.
+
 **Current execution status — 31 December 2026:** use the [M3/M4 task register and evidence ledger](evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md). It contains 36 M3 tasks (3 completed, 28 partial, 5 outstanding) and 11 M4 tasks (0 completed, 7 partial, 4 outstanding), with GitHub issues, remaining work and test-revision boundaries. Neither milestone is complete. Historical checkmarks and the first dashboard increment do not establish acceptance of the revised ERP scope. Tasks are work inside the same two milestones and add no per-task CI.
 
 **Delivery targets for 2027.** Follow the [five parallel workstreams](team/TEAM_FIRST_DELIVERY_PLAN.md#parallel-workstreams) towards M3 RC by 31 March, the four-week pilot through April month-end and M4 Team 1.0 readiness on 17 May. Keep all existing financial, pilot and release conditions. Approval for any deployment remains separate.
@@ -20,7 +22,7 @@
 
 ---
 
-> **Current functional scope — 1 January 2027:** [specification v1.12](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common AX posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
+> **Current functional scope — 1 January 2027:** [specification v1.13](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common AX posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
 >
 > **Mandatory M3 stock and warehouse completeness.** Apply [the stock decision](specification/CORE_STOCK_AND_WAREHOUSE.md#gates) alongside finance and extensions. The [five workstreams](team/TEAM_FIRST_DELIVERY_PLAN.md#stock-delivery) retain the 31 March M3 target, full April pilot through month-end and 17 May 2027 readiness target subject to approval.
 
@@ -1058,7 +1060,7 @@ Retained authority gates:
 - [x] Tenant-isolation/security tests have no unresolved critical finding. *(all 25 company routes attacked)*
 - [ ] Two-user/two-device acceptance with forced concurrency and intermittent connectivity, run by real users on real devices. *(automated equivalent passes; the human run is still to do)*
 
-- [ ] Specification v1.12 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
+- [ ] Specification v1.13 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
 - [ ] M3-T35 and T36 prove [stock and warehouse completeness](specification/stock/README.md) on the same pair as finance and extensions. Require SW46, independent Warehouse and Finance approval and two real users on two devices.
 - [ ] Stock before/after closing, mixed returns, delivery/collection and selected rebate cases pass with exact source/GL links.
 - [ ] Independent synthetic companies with different identities/mappings use the same build; optional/deferred scope is explicit.

@@ -107,6 +107,8 @@ Implement these operations at the existing Team authority boundary. The names be
 
 A denied preview, test or extension hook leaves live documents, allocations, inventory, costing, tax, journals and the outbox untouched. Active operations use normal Atlas commands and server validation on all entry paths. Use the same rule and effective grants for UI, direct API, sync, import and jobs. Retain the separate approved historical import path. Activation and recovery must preserve the [warehouse rules](CORE_STOCK_AND_WAREHOUSE.md#gates) and [finance controls](CORE_FINANCE.md#gates).
 
+**Specification 1.13 · Trading acceptance.** [SP54](trading/TRADING_ACCEPTANCE.csv) joins STU01–STU12 to the mandatory M3 sales and purchasing decision. Prove credit and inspection overlays separately from vanilla. The authorised invoice draft survives entry and exit. An ordinary seller sees the credit panel without designer access. A supplier, return or rebate preview cannot consume approval, stock, number, settlement or claim. Verify [trading authority](trading/TRADING_COMMANDS.md) independently of a private application.
+
 <a id="acceptance"></a>
 
 ## Acceptance and evidence

@@ -1,6 +1,8 @@
 # Atlas product specification
 
-**Version 1.12 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+**Version 1.13 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+
+**M3 requires [sales and purchasing completeness](CORE_SALES_AND_PURCHASING.md#gates).** Qualify the entire order-to-cash and procure-to-pay chain on the same candidate as the other mandatory gates. [60 procedures](trading/TRADING_ACCEPTANCE.csv) and [145 outcomes](trading/TRADING_COVERAGE.csv) refine existing tasks. Implementation evidence is pending.
 
 **[Atlas Studio](ATLAS_STUDIO.md) is mandatory for M3.** Deliver the native Flutter designer and the underlying Rust and Flutter framework on the same candidate. [Design references](ATLAS_STUDIO.md#design) include the offline walkthrough and both mockups. [Acceptance](ATLAS_STUDIO.md#decision) remains pending.
 
@@ -12,7 +14,9 @@
 
 | Document | Purpose |
 | --- | --- |
-| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.10 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.11 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [Sales and purchasing](CORE_SALES_AND_PURCHASING.md) | [User journeys](USER_FUNCTIONAL_SPECIFICATION.md#trading-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#trading-authority), [commands](trading/TRADING_COMMANDS.md) and [the integrated example](WORKED_ACCEPTANCE_CASES.md#trading-run) |
+| [Trading acceptance](trading/README.md) | [28 findings](trading/TRADING_FINDINGS.csv), [workstream assignments](trading/TRADING_WORKSTREAMS.csv), [inputs and results](trading/TRADING_SCENARIOS.json) and [approvals](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence) |
 | [Stock and warehouse management](CORE_STOCK_AND_WAREHOUSE.md) | [User workflows](USER_FUNCTIONAL_SPECIFICATION.md#stock-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#stock-authority), [command rules](stock/STOCK_COMMANDS.md) and [worked warehouse run](CORE_STOCK_AND_WAREHOUSE.md#sw-section-19) |
 | [Stock acceptance](stock/README.md) | [52 checks](stock/STOCK_ACCEPTANCE.csv), [97 stock and 18 related outcomes](stock/STOCK_COVERAGE.csv), [example inputs](stock/STOCK_SCENARIOS.json) and [five workstreams](stock/STOCK_WORKSTREAMS.csv) |
 | [Atlas Studio](ATLAS_STUDIO.md) | [Interactive prototype](studio/Atlas_Studio.html), [designer](studio/Atlas_Studio_Designer.png), [sales user](studio/Atlas_Sales_User.png), [15 checks](ATLAS_STUDIO.md#acceptance) and [ownership](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#studio-evidence) |

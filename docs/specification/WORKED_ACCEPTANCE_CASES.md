@@ -1,12 +1,14 @@
 # Atlas Team · Worked acceptance cases
 
-**1 January 2027 · Product specification 1.12 · Screen edition 1.10**
+**1 January 2027 · Product specification 1.13 · Screen edition 1.11**
 
 These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
 
 **How to use these cases.** The rules about identity, conservation, authority, history and recovery apply to every supported path. Monetary examples use synthetic data, EUR and no tax unless specified. The stated policy is a test input. It cannot establish a customer's configuration or AX parity. Run a separately approved expectation for each enabled variation. Record differences explicitly. All new tests below await execution.
 
 [Scope](#q01) · [Navigation](#q02) · [Sales](#q03) · [Purchasing](#q04) · [Returns](#q05) · [Cost close](#q06) · [Vouchers](#q07) · [Commands](#q08) · [Decimals](#q09) · [Access](#q10) · [Commercial rules](#q11) · [Stock](#q12) · [Routes](#q13) · [Rebates](#q14) · [Reports](#q15) · [Imports](#q16) · [Operations](#q17) · [Pilot](#q18) · [Solo later](#q19)
+
+**Sales and purchasing completeness is mandatory for M3.** Require the [60 trading checks by stage](trading/README.md) with their existing Q, A, FC, SW, STU and XF cases. Q03, Q04, Q05, Q11 and Q14 meet in [SP56](#trading-run). Prove the unextended business first. Retain the approved distribution profile, credit overlay and independent inspection application. The same candidate must pass the other mandatory gates.
 
 **Stock evidence is mandatory for M3.** Follow the [procedure](stock/README.md) and [release decisions](CORE_STOCK_AND_WAREHOUSE.md#gates). Record the same candidate and independent inputs as Finance. Run Q03–Q06, Q08–Q10, Q12–Q13 and Q15–Q17 on the appropriate profiles, SW46 at the human decision and SW47–48 in M4. Keep SW49 conditional only for selected interfaces. Keep Q19 deferred.
 
@@ -88,6 +90,12 @@ On a separate copy reapply the payment. Deny a €9 write-off at a €5 limit. W
 
 **J14 · Paired trade.** Follow the [seller and buyer](MULTI_COMPANY.md#trade) through linked order lines, delivery, expected receipt, confirmed receipt, customer invoice, supplier bill, AR/AP and payment matching. Initiate from each direction without a loop. Compare both independent local vouchers and numbers. With different company policies verify separate tax codes, currency rates, dimensions and periods. A one-company user gets only authorised status, even on a failed counterpart.
 
+### SP21–SP25 · Check both invoice routes
+
+On a separate example bill three of a six-unit delivery through the order. The delivery path must now offer only the other three. Add two compatible delivered units to that invoice. Verify eight billed in all and eight goods issues in units, including a competing request and a lost acknowledgement. Split different issuer, payer, required reference, tax treatment and incompatible layout groups. Repeat with early billing denied and then with a specifically authorised provisional clearing profile.
+
+For service work, certify the dated occurrence in the server job. Ten days of a 30-day €90 cycle give exactly one €30 invoice. Interrupt after draft creation and retry from another device. Resume that occurrence, stop the next cycle, credit a documented correction and verify the customer statement before and after each allocation. Keep the existing free-text examples above separate.
+
 <a id="q04"></a>
 
 ## Q04 · Match receipts, bills and price differences
@@ -102,6 +110,14 @@ On a separate copy reapply the payment. Deny a €9 write-off at a €5 limit. W
 **Selected capture and worksheet options.** Rescan the same supplier attachment from a different device and require one reviewed draft. Test each enabled purchase invoice, order or journal destination. Reject conflicting supplier policy, unauthorised AI and budget exhaustion while retaining manual entry. Import a transfer CSV twice with a duplicate reference and an invalid VAT row. Verify review, dimensions, corrected preview, one voucher per approved grouping, bank matching without reposting and authorised reversal. See [Finance](INSIGHT_BUSINESS_WORKFLOWS.md#finance) and [capture controls](INSIGHT_BUSINESS_WORKFLOWS.md#controls).
 
 **Paired receiving.** Dispatch six of ten units and acknowledge four. Under the agreed title policy show two in transit with one economic owner and four yet to dispatch. Check unit conversion, packing, batch identity, shortages, price tolerance and the unreceived share before accepting a paired supplier invoice. Another company's stock cannot fill the shortage automatically.
+
+### SP32–SP48 · Sourcing and supplier exceptions
+
+- Add €35 freight per release to the €900 quote. Compare against 100 singles at 10 foreign units translated at €0.92. Show A €935 and B €920. If B can deliver only 40, six boxes from A cost €575 and the 40 singles cost €368. Explain the €943 split and obtain approval where needed. Two buyers cannot award the same demand. An amendment retains the supplier's original promise.
+- Accept 75 free and five on a company-owned hold out of 82 arriving on an order of 100. Show two unowned rejects in custody, 20 still due and 75 billable under an inspection-release rule. On a service order of €1,000, certify €400. A €450 bill is blocked under the whole-bill policy. In a separate permitted split record €400 once, €50 disputed and €600 remaining contract capacity.
+- For SP42 receive six at €10 and four at €12. Bill five and two respectively at €11. Relieve €50 plus €24 original accrual. Record +€5 and −€2 separately, €3 net cost increase, €77 payable and €34 remaining GRNI. Reverse the second allocation on an independent copy. Preserve the carrying values actually posted. A different invoice number must not reuse a billed quantity.
+- Race manual and imported supplier references differing only by case and spaces under the selected canonicalisation policy. One payable. Preserve punctuation and leading zeroes. A changed amount on the same identity requires review. Apply cumulative tolerances across bills. At 2% of €100 and an absolute €3 cap the tighter limit is €2. Splitting €2.01 into €1 and €1.01 cannot evade review.
+- Use ten due schedules, eight complete on time, 95 accepted of 100 units and nine correct of ten first bills. Weights 50/30/20 yield 86.50. At a test threshold of 90 require review. Altering the promised date after closing does not rewrite the grade. A missing required denominator produces no automatic score.
 
 <a id="q05"></a>
 
@@ -237,6 +253,14 @@ Exercise session removal and company switch. Clear sensitive selections and inac
 
 **Shared terms and exposure.** Reuse one approved party and product. Change the group price from €10 to €11 while B retains €12. Preserve earlier prices and reject duplicate barcodes. For exposure of €600 and €300 across two companies, enforce a €1,000 group limit. A new €150 passes A's local limit and fails group control by €50. Two concurrent €75 commitments can consume the remaining €100 capacity only once. A local exception cannot release the group hold. Verify the independent local-only policy as well.
 
+### SP06–SP19 · Commitment, source identity and limits
+
+Offer ten units. Accept six and convert four. Only two remain accepted and available. Four await a decision. A denied, unissued, superseded or expired offer cannot convert. Compare native Flutter and the enabled portal under competing decisions. Recover the first result after a lost reply. Archive the same terms shown to the customer.
+
+Compare an approved zero, a missing rate, a tied economic conflict, a substituted unit, a kit, an excluded line and a manual override. Distinguish original and realised terms by line. Two schedules for the same product carry five at €10 and five at €12. Deliver three from the latter. Five at €10 and two at €12 leave €74. Reject the item-only result of €80 even though both show seven. Sort again and repeat on the purchasing side.
+
+With €950 exposure and €1,000 limit, race two €40 commitments. Only one may reserve ordinary headroom. Exposure becomes €990. Recheck a changed stage, group hold or revocation before consumption of a scoped release. Keep Studio and native approval requirements independent.
+
 <a id="q12"></a>
 
 ## Q12 · Preserve stock through warehouse work and conversion
@@ -348,6 +372,23 @@ Use [the line-by-line consolidation example](MULTI_COMPANY.md#examples). Reconci
 Compare the [customer and supplier statements](MULTI_COMPANY.md#reports) at consecutive cutoffs. The combined open amount changes from 170 to 130 after the first company settles 40. Confirm the second company's 70 is unchanged, and the earlier statement still shows 170. Test a dated membership change against an issued report and an open pair.
 
 Verify duplicate group membership rejection, dates, currency, rate direction, mapping gaps, one missing leg and a subsequent restatement. Translate 100 at 0.90 plus 50 to 140. Preserve that approved result after a new rate changes the draft to 145. Re-run identical inputs without duplicate journals. Grant a restricted subset and confirm no full-group issue or back-calculation of hidden balances. Compare exports and permissions to the same snapshot.
+
+<a id="trading-run"></a>
+
+### SP56 · One purchase, a sale, a late cost, a return and a rebate
+
+Run [the source facts](trading/TRADING_SCENARIOS.json) on a fresh book. Use exact decimal amounts rounded half up to cents, FIFO, immediate attribution of cost changes, 10% illustrative tax on sales and purchases, full input recovery and no tax at rebate accrual. These are fixture settings. Compare actual records to the [event-by-event result](CORE_SALES_AND_PURCHASING.md#sp-section-20). Do not post the expected journals manually.
+
+| Fact entered through the product | Required inspection |
+| --- | --- |
+| Open €200 cash against capital. Receive ten at €10. | €100 inventory against €100 GRNI. No supplier bill yet. |
+| Dispatch six. Invoice at €20 each less 10% then 5%. | Unit €17.10, net €102.60, output €10.26, AR €112.86 and cost €60. Interim clears. Four remain at €40. |
+| Bill all ten at €12 plus input tax. | Debit GRNI €100, stock €8, cost €12 and input tax €12. Credit AP €132. No second receipt. Four now worth €48. |
+| Take back one of those six. Issue and apply the linked credit. | Restore stock at corrected €12. Reduce revenue €17.10 and output tax €1.71 against AR €18.81. Five units worth €60. Cost of sales €60. |
+| Collect €70, pay €100 and accrue a 5% Customer Rebate on €85.50. | Cash €170, AR €24.05, AP €32, input €12, output €8.55, accrual €4.28 and profit €21.22. No rebate cash or credit implied. |
+| Reconcile close. Settle the two trade residuals next month. | Both sides €257.50 with net tax in this test. Next cash €162.05 and zero customer and supplier residuals. Reproduce the original period unchanged. |
+
+Repeat with a duplicate attempt, interrupted reply and authorised correction on a copy. Inspect direct and related effects, gross quantities, original prices and cost attribution at both cutoffs. SP56, FC31 and SW52 use independent books on the same build. SP57 requires dated Sales and Purchasing decisions, independent Warehouse and Finance approvals and real operator evidence. All results remain pending.
 
 <a id="finance-month"></a>
 

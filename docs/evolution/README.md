@@ -6,7 +6,9 @@ Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
-| [Product specification](../specification/README.md) | Version 1.12 · functional/technical requirements, business priorities and source/acceptance registers |
+| [Product specification](../specification/README.md) | Version 1.13 · functional/technical requirements, business priorities and source/acceptance registers |
+| [Sales and purchasing completeness](../specification/CORE_SALES_AND_PURCHASING.md#gates) | Mandatory M3 journeys, [60 procedures](../specification/trading/README.md) and [approval evidence](phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence) |
+
 | [Stock and warehouse completeness](../specification/CORE_STOCK_AND_WAREHOUSE.md#gates) | Mandatory M3 physical and financial stock, [52 checks](../specification/stock/README.md) and [stock evidence](phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence) |
 | [Atlas Studio](../specification/ATLAS_STUDIO.md) | Mandatory M3 native workspace, [prototype and mockups](../specification/ATLAS_STUDIO.md#design) and [M3/M4 decisions](phase-0/TEAM_ACCEPTANCE_BASELINE.md#studio-evidence) |
 | [Application extension framework](../specification/EXTENSION_FRAMEWORK.md) | Mandatory M3 Rust and native Flutter extensions, including the independent lot inspection case |

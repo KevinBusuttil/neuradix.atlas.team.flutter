@@ -274,6 +274,8 @@ All screens, statement PDFs, data exports and scheduled outputs share one author
 
 The JSON ends before a fiscal-year transfer. Exercise the year-end and reopening variants on a copy. Repeat the month with a second chart and calendar and the independent [group example](MULTI_COMPANY.md#examples). Require the documented 540 consolidated gross profit and 240 group stock without changing local figures.
 
+**Specification 1.13 · Trading acceptance.** Sales and purchasing completeness is an independent M3 gate. Verify the [combined trading book](WORKED_ACCEPTANCE_CASES.md#trading-run) separately from FC31 and SW52. Retain FC09–FC13, FC15–FC19 and FC38–FC39. Finance reconciles each source allocation, interim, open balance, dispute, settlement and signed reversal. A balanced header does not prove correct allocation. Preserve original and adjusted contribution separately.
+
 <a id="gates"></a>
 
 ## 12. Acceptance inside M3 and M4

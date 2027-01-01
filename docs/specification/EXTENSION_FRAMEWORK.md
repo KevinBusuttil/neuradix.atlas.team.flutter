@@ -65,6 +65,8 @@ Use the server-approved effective schema in lists, forms, import preview, workfl
 
 Address components by stable key and version. Resolve registration, current rights and compatibility before navigation, including deep links. Clear inaccessible cached data and detach listeners on switch, revocation or disable. Invalidate outdated previews. Preserve unsent work under its original scope. Show actionable errors for unavailable components and a safe read-only view where permitted. Never bypass a mandatory control with a fallback. Support keyboard navigation, focus restoration, screen readers, scaling and the existing desktop and offline contracts.
 
+**Specification 1.13 · Trading acceptance.** Apply [SP50 and SP54](trading/TRADING_ACCEPTANCE.csv) to the same M3 candidate. Require core sales and purchasing behaviour without private applications. Test denial and one accepted effect with each scoped example under XF05 and XF06. Preserve the linked Studio cases, pending operation history, issued facts and exact source allocations across package changes.
+
 <a id="acceptance"></a>
 
 ## Required M3 acceptance
