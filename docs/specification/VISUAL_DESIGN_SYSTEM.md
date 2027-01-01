@@ -2,7 +2,7 @@
 
 **Revision 1.2 · 1 January 2027 · Required product direction**
 
-Atlas must have a **Revolut Business-inspired UI: modern, visually engaging and easy to use**. Apply this across Team and Solo, with original Atlas branding, graphics and components. The reference informs the clear hierarchy, prominent balances, quick actions, restrained colour, rounded surfaces and coherent desktop/mobile experience. The product remains an ERP with its full document, stock and financial history.
+Atlas must have a **modern, original, accessible Atlas interface**. Apply this across Team and Solo, with original Atlas branding, graphics and components. The reference informs the clear hierarchy, prominent balances, quick actions, restrained colour, rounded surfaces and coherent desktop/mobile experience. The product remains an ERP with its full document, stock and financial history.
 
 This document supersedes the neutral visual styling of the edition 1.0 screen wireframes. The 82 screen-family functional contracts, selected scope and accounting rules remain unchanged. Revision 1.1 provides a new light design for every family and matching dark previews in the HTML catalogue. These are proposed visual designs, not screenshots of implemented Flutter screens.
 
@@ -109,4 +109,4 @@ Implement this direction within **M3 Team RC → M4 Team 1.0**. Dedicated Solo i
 
 The owner requested Revolut Business as the inspiration. Official reference pages consulted were the [Revolut Business redesign overview](https://www.revolut.com/business/rb5/) and [RB6 product/design update](https://www.revolut.com/blog/post/the-new-standard-for-revolut-business/). They describe simpler navigation, coherent web/mobile experiences and reduced workflow friction. The Atlas layouts, tokens, graphics, examples and ERP behaviours are original design choices for this product.
 
-This revision updates design assets and specification only. It does not claim that the new theme has been implemented in Flutter, verified on real devices, or accepted by business users. No fresh AX posting/source audit is implied by a visual revision.
+This revision updates design assets and specification only. It does not claim that the new theme has been implemented in Flutter, verified on real devices, or accepted by business users. No fresh posting or source audit is implied by a visual revision.

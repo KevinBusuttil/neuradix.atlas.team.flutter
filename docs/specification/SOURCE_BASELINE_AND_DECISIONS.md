@@ -1,5 +1,7 @@
 # Neuradix Atlas — Source Evidence and Scope Decisions
 
+**Historical evidence only · Superseded for implementation on 2 January 2027.** The text below records prior research. Exclude its instructions, linked extraction scripts, source inventories and numeric role registers from product development, AI context, build inputs, tests and releases. Keep any authorised source work in a separate private adapter. Review earlier materials under [IE01](INDEPENDENT_ENGINEERING.md#checks). Use [Q07](WORKED_ACCEPTANCE_CASES.md#q07) for active posting expectations.
+
 1 January 2027 · Companion to functional/technical specification version 1.9
 
 ## 1. Scope decisions incorporated

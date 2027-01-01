@@ -1,5 +1,7 @@
 # Atlas Team · Stock and warehouse management
 
+**Product 1.14 · Required M3 addition.** [Inventory Profiles](INVENTORY_PROFILES.md) govern storage, traceability, availability, allocation and valuation. Apply IP01–IP12 with SW01–SW52. Test labelled handling units, partial allocations, independent rotation and costing, saved enquiry groupings and version changes. Use [historical import](HISTORICAL_IMPORT.md) for opening continuity, late costs and restart. Require IE01–IE04 at their [respective decisions](INDEPENDENT_ENGINEERING.md#checks).
+
 **1 January 2027 · Product specification 1.11 · User edition 1.9 · Mandatory for M3 Team RC.** Implementation and application acceptance are pending.
 
 [Product requirements](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#stock-authority) · [User journeys](USER_FUNCTIONAL_SPECIFICATION.md#stock-workflows) · [Command contracts](stock/STOCK_COMMANDS.md) · [Release decisions](#gates) · [Ownership and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence)

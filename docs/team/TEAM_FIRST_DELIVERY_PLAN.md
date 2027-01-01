@@ -1,5 +1,25 @@
 # Atlas Team — current delivery priority
 
+<a id="independent-delivery"></a>
+## Independent engineering, Inventory Profiles and continuity
+
+**2 January 2027 · Specification 1.14 · Required.** [Independent engineering](../specification/INDEPENDENT_ENGINEERING.md) · [Inventory Profiles](../specification/INVENTORY_PROFILES.md) · [Historical import](../specification/HISTORICAL_IMPORT.md)
+
+| Existing stream | First handoff by 15 January | Evidence for the same candidate |
+| --- | --- | --- |
+| A · Finance and multi-company | Publish versioned account roles, company scope, recognition, signs, book and rounding examples. Own shared schema decisions. | Approve both voucher sides, original effects, reversals and cross-company totals. Coordinate provenance review with all owners. |
+| B · Inventory and costing | Freeze canonical position, handling-unit, claim and cost-pool identities with A and E. | Run IP01–IP12. Prove location and status changes, commitment races, traceability, rotation, valuation, close and residual layers. |
+| C · Trading and rebates | Define ordered, reserved, delivered, returned and billed shares on synthetic lines. | Qualify partials, open claims and settlement continuity. Historical sales generate no duplicate fees, rebates, deposits or new tasks. |
+| D · Flutter and distribution | Supply original profile, enquiry, control comparison and exception flows against the frozen interfaces. | Prove W01–W03, W10 and A04–A06, package contents, role limits, device evidence and restore UX. |
+| E · Migration and reconciliation | Publish a source-neutral manifest, exact control totals, package example and restart semantics. Own migration numbering. | Prove HI01–HI07. Record HI08 separately in M4. Keep source extraction and deployment approvals private. |
+
+Publish path claims and interface versions on existing issues. One writer per shared file. Test against agreed fixtures until integration. Use the existing [task decisions](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence) and retain all preceding obligations.
+
+- **31 January** · Preview profiles and reconcile opening and layer evidence. Interrupt and resume.
+- **15–28 February** · Exercise linked trading and warehouse work. By 28 February reconcile a full period, its successor and a backdated change. Use a peak workload on populated books to reforecast. Product results and each deployment’s actual rates are separate.
+- **19–31 March** · Recheck performance by 19 March and integrate under T35–T36 with independent review by 24–26 March. M3 decision by 31 March includes IE01–IE03, IP01–IP12 and HI01–HI07. No blanket acceptance from a synthetic run.
+- **April and May** · Complete the existing April three-company pilot through actual month-end. Rehearse twice on isolated copies, including the final release candidate. Require IE04 and HI08 for the 14 May decision. Aim for 17 May 2027 subject to approval. Migration activation remains a private decision. Use only the existing manual CI budget.
+
 <a id="trading-delivery"></a>
 
 ## Mandatory M3 sales and purchasing completeness · 1 January 2027
@@ -145,13 +165,13 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.14](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
-qualifying AX-compatible GL only for selected common source families. The
+qualifying policy-driven GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
 representative trading/distribution business into reusable product requirements.
-Country implementations and unrelated specialist AX branches are deferred.
-The full AX catalogue is not an implementation checklist.
+Country implementations and unrelated specialist branches are deferred.
+Independently specify each workflow. Previous catalogues are historical evidence only.
 
 Work in this order **inside M3**, reusing verified capabilities and completing
 unblocked work after the baseline. These are work groups, not extra milestones:
@@ -185,10 +205,7 @@ profile as well as ordinary sales, purchases and GL. Product acceptance and
 customer data/cutover acceptance are separate records. M3 does not authorise a
 production cutover. No additional customer milestone is added to this product plan.
 
-Use the [read-only AX settings/usage extract](../specification/AX2012_DATA_COLLECTION.md)
-to obtain actual posting profiles and dated usage, then request focused voucher
-fixtures for the selected modes. Keep real results private; source-derived
-counts and settings are qualification inputs, not application completion.
+Use [Q07](../specification/WORKED_ACCEPTANCE_CASES.md#q07) and independent business scenarios. Obtain actual settings and voucher comparisons only in an authorised private deployment, outside product development.
 
 Follow the [initial common posting profile](../specification/INITIAL_COMMON_POSTING_PROFILE.md)
 for the first qualification pass: ordinary returns include the selected return
@@ -198,7 +215,7 @@ Qualify physical posting and negative-stock policies separately. Preserve
 source/type-zero history and resolve its actual context. These refine the work
 groups above; they add no milestone or automatic CI gate.
 
-The [follow-up implementation handoff](../specification/POSTING_QUALIFICATION_FINDINGS.md) advances the reviewed profile to bounded implementation work. No repeat broad extraction is a prerequisite. Capture missing source facts per case; complete voucher review does not qualify a full lifecycle. Keep correction signs, warehouse work, close/cancellation lineage and distinct variance roles explicit.
+Review the exact commercial and accounting outcomes, correction signs, warehouse work, close lineage and distinct variance roles. Preserve partial evidence and qualify full lifecycles independently.
 
 ### Functional screens inside the existing milestones
 
@@ -260,7 +277,7 @@ M4 verifies service operation, deployment and recovery on the commercial pair. F
 
 ### Transport delivery inside M3 and M4
 
-**Decision.** Use the [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) for the Team distribution profile. One run owns the physical work. Keep AX-based stock and financial checks, with no AX load workflow or extra controller. Direct deliveries remain available. Native Flutter uses the existing Rust authority.
+**Decision.** Use the [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) for the Team distribution profile. One run owns the physical work. Keep independent stock and financial checks, with no parallel load workflow or extra controller. Direct deliveries remain available. Native Flutter uses the existing Rust authority.
 
 **M3.** [M3-T25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27) owns D01–D03. Use T09/T16 for remaining order quantities, credit and warehouse verification, T10/T17 for documents and exactly one issue, T12/T13 for returns and custody, T26 for D04 and T23/T24 for traceability. Exercise manual planning even when optional AI Plan is enabled. Prove [Q13](../specification/WORKED_ACCEPTANCE_CASES.md#q13) with two users and two devices and retain normal direct-delivery tests. Do not treat a technician dispatch board, a completed last stop or a proof-of-delivery screen as distribution acceptance.
 
@@ -287,7 +304,7 @@ For each requirement or register row selected for M3, record:
 - current state: unassessed, existing/verified, limited, missing, selected for
   implementation, or explicitly deferred with reason;
 - owning client/backend command, schema/report, exact revision and matching pin;
-- approved AX source/configuration fixture where parity is claimed, independent
+- selected business case, policy version, independent reviewer and approved
   expected values, actual result and relevant A/ACC/N/C acceptance IDs;
 - applicable finance check and reference IDs, expected and actual debit and credit distributions, reconciliations, checkpoints, difference, resolution, reviewer and date,
 - blocker classification, next bounded implementation step and release claim.

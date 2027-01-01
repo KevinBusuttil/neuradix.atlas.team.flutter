@@ -1,10 +1,12 @@
 # Atlas Team · Worked acceptance cases
 
+**Specification 1.14.** Apply [IE01–IE04](INDEPENDENT_ENGINEERING.md#checks), [IP01–IP12](INVENTORY_PROFILES.md#acceptance) and [HI01–HI08](HISTORICAL_IMPORT.md#acceptance-and-evidence) with the existing Q cases. Use independently prepared expectations. Preserve all earlier acceptance requirements.
+
 **1 January 2027 · Product specification 1.13 · Screen edition 1.11**
 
 These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
 
-**How to use these cases.** The rules about identity, conservation, authority, history and recovery apply to every supported path. Monetary examples use synthetic data, EUR and no tax unless specified. The stated policy is a test input. It cannot establish a customer's configuration or AX parity. Run a separately approved expectation for each enabled variation. Record differences explicitly. All new tests below await execution.
+**How to use these cases.** The rules about identity, conservation, authority, history and recovery apply to every supported path. Monetary examples use synthetic data, EUR and no tax unless specified. The stated policy is a test input. It cannot establish a customer's configuration or product acceptance. Run a separately approved expectation for each enabled variation. Record differences explicitly. All new tests below await execution.
 
 [Scope](#q01) · [Navigation](#q02) · [Sales](#q03) · [Purchasing](#q04) · [Returns](#q05) · [Cost close](#q06) · [Vouchers](#q07) · [Commands](#q08) · [Decimals](#q09) · [Access](#q10) · [Commercial rules](#q11) · [Stock](#q12) · [Routes](#q13) · [Rebates](#q14) · [Reports](#q15) · [Imports](#q16) · [Operations](#q17) · [Pilot](#q18) · [Solo later](#q19)
 
@@ -160,18 +162,18 @@ Interrupt before and after each commit, restart and restore. Verify unchanged re
 
 <a id="q07"></a>
 
-## Q07 · Qualify a posting profile against source evidence
+## Q07 · Verify an independently defined accounting policy
 
 **M3-T04, T08, T14, T15, T20 · F02–F06 · A02–A06, A20, A26–A33 · Review page 5**
 
-The [initial register](Initial_Common_Posting_Profile.csv) contains nine source categories and 39 posting roles. The 41 selected voucher-output reviews lack accepted source-to-Atlas comparisons. The other seven roles require complete originating transactions **and** voucher output. Obtain gains and losses (1, 2), customer revenue (32, distinguish from ordinary sales), sales/purchase freight and charges (55, 74, 79, 201). For the latter identify the billing party, eligible receipts, tax, capitalisation and subsequent cost attribution. All 48 await qualification, including the two zero classifications. Restrict development to selected common events. Request only missing evidence for the specific case.
+Qualify every enabled posting role and the full source-to-voucher journey. Include exchange gain, exchange loss, distinct customer revenue, outbound freight, inbound freight, purchase freight surcharges and other purchasing charges. For charges record the billing party, eligible receipts, tax, capitalisation and subsequent cost attribution. Preserve ambiguous and zero classifications for review. Missing evidence cannot silently disable an economic effect. Use independent business examples and [the common profile](INITIAL_COMMON_POSTING_PROFILE.md).
 
 | Capture before executing | Compare on the selected build |
 | --- | --- |
 | Company, book/layer, event and accounting date, settings version, inventory model, physical posting switches, summarisation, tax point, currencies/rates, precision and rounding | Selected account, full dimensions, posting role, resolved rule and source allocation. Exercise a specific relation, group and permitted fallback. Missing or tied required rules stop before issuing a number. |
 | Source document and line, earlier goods and invoice allocations, due dates, original costs, matched quantities and expected voucher groups | Direct and staged flows, GL on/off, pre-billing where allowed, interim, relief, final, corrections, settlement and period effects. Classifications of zero require the real context. Only an explicit no-GL rule may produce that outcome. |
 | Independent signed transaction, accounting and reporting amounts, debit/credit side, correction flag, tax, subledger and settlement | Compare debit and credit separately at each cutoff per account, dimension, currency, layer, event and role. Preserve negative debit and positive credit corrections. A balanced €100 debit and credit on the wrong account fails. Summarisation requires a lossless line allocation. |
-| Movement, cost source, variance, settlement and actual voucher chain | Keep standard cost change 210 distinct from rounding 225. Never infer the emitted GL role from a settlement role. Test the enabled model's late-cost and negative-stock behaviour independently. |
+| Movement, cost source, variance, settlement and actual voucher chain | Keep standard cost changes distinct from settlement rounding. Never infer the emitted GL role from a settlement role. Test the enabled model's late-cost and negative-stock behaviour independently. |
 
 Repeat with different identities, account maps and dimensions in two synthetic companies and a fresh book. Store source evidence privately. Publish only opaque case references and synthetic expectations. Keep review, approval, execution and reconciliation separate.
 

@@ -1,5 +1,7 @@
 # Neuradix Atlas development
 
+**Independent development · 2 January 2027.** Apply [the engineering policy](docs/specification/INDEPENDENT_ENGINEERING.md) to staff and coding assistants. Begin from agreed outcomes, original designs and synthetic tests. Keep source exports, legacy SQL and role catalogues, schema maps, private routines and real records out of development prompts, worktrees used for generation, build inputs, tests and releases. Keep authorised readers and migrations in a separate restricted project. Record origin, decision, reviewer and independent expected results in the owning issue. Stop reuse of questionable material and send it for review. Continue unaffected work. Use [Inventory Profiles](docs/specification/INVENTORY_PROFILES.md) and [the neutral import contract](docs/specification/HISTORICAL_IMPORT.md) for all new stock and adoption work.
+
 **Current priority: Team first (31 December 2026).** Follow
 `docs/team/TEAM_FIRST_DELIVERY_PLAN.md`: Team app/backend baseline and M3/M4
 readiness precede dedicated Solo M1/M2 work. Solo-only UX, observations, pilots
@@ -52,11 +54,11 @@ Read `docs/specification/README.md` and the functional/technical specification
 before selecting implementation scope. Prioritise common trading, stock and
 finance, then delivery reconciliation/driver collections, returns/returnables
 and rebates under the Team delivery plan. Optional modules are selected and
-qualified; country implementations and specialist AX branches are deferred.
-Do not turn the complete ERPNext or AX inventory into a mandatory release list.
+qualified; country implementations and specialist regional branches are deferred.
+Do not turn the complete third-party feature inventory into a mandatory release list.
 Track requirements, current capabilities, fixtures, exact revisions and remaining
 blockers in the existing Team baseline/evidence record; source inspection alone
-does not establish configured AX parity or completed Atlas implementation.
+does not establish numerical approval or completed Atlas implementation.
 
 Use generic domain names in code, schemas, routes, flags, tests, UI and GitHub
 labels. Do not include a reference customer's name or abbreviation in product
@@ -72,7 +74,7 @@ Wireframes are proposed designs, not proof of implementation. Map enabled screen
 to the existing requirement/fixture/candidate evidence; keep financial and stock
 contracts authoritative. Screen work stays inside M3/M4 and adds no automatic CI.
 
-The required UI direction is a modern Revolut Business-inspired Atlas experience.
+The required UI direction is a modern original, accessible Atlas experience.
 Follow `docs/specification/VISUAL_DESIGN_SYSTEM.md` and the design tokens for
 coherent typography, rounded surfaces, clear figures/actions and accessible light
 and dark themes. Preserve Team role detail and Solo's plain-language workflows.

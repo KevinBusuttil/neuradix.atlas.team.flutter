@@ -1,6 +1,8 @@
 # Neuradix Atlas — architecture and product boundaries
 
-**1 January 2027 · Team sales and purchasing authority.** Apply [specification 1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#trading-authority) and the [commercial commands](../specification/trading/TRADING_COMMANDS.md) to native Flutter, imports, jobs and extensions. Persist exact source shares, decisions, accruals, value and correction links in the same authoritative transaction. Resolve stale or ambiguous intent before posting. Recover an unknown result by operation identity. Core completeness is mandatory for M3.
+**2 January 2027 · Independent product design.** [Independent engineering](../specification/INDEPENDENT_ENGINEERING.md) · [Inventory Profiles](../specification/INVENTORY_PROFILES.md) · [Historical import](../specification/HISTORICAL_IMPORT.md). A position has stable identity and event-time policy. Physical scope may span several positions in one valuation pool. Enforce quantity and claim invariants separately from book-level cost attribution. Rust validates exact amounts, references and paired effects atomically. Historical imports use the same authority with a distinct command preserving posted outcomes. The reader, source schema and private mapping remain external. Both import modes are mandatory capabilities for M3. Their use by a new business is optional.
+
+**1 January 2027 · Team sales and purchasing authority.** Apply [specification 1.14](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#trading-authority) and the [commercial commands](../specification/trading/TRADING_COMMANDS.md) to native Flutter, imports, jobs and extensions. Persist exact source shares, decisions, accruals, value and correction links in the same authoritative transaction. Resolve stale or ambiguous intent before posting. Recover an unknown result by operation identity. Core completeness is mandatory for M3.
 
 Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.10
 
@@ -26,7 +28,7 @@ Revision 0.10 adopts specification v1.1 and the common-business priorities, excl
 
 **Neuradix Atlas is being developed as a commercial ERP product for multiple independent customer organisations.** Its architecture and roadmap serve a repeatable, supported product, with configuration and extensions for different business needs. Customer projects supply requirements and validation evidence; they do not define the identity or full scope of Atlas.
 
-Evolve the existing Atlas product into an independent Rust-based ERP foundation with Frappe-style metadata and robust transaction relationships informed by established ERP designs. Preserve existing functionality and the current Flutter investment. Neither an AX installation nor a relationship with a particular customer is required to adopt Atlas.
+Evolve the existing Atlas product into an independent Rust-based ERP foundation with versioned metadata and robust transaction relationships informed by established ERP designs. Preserve existing functionality and the current Flutter investment. Neither a legacy installation nor a relationship with a particular customer is required to adopt Atlas.
 
 **Atlas Solo remains a simple, standalone application for a small business whose books are managed by one operator. It remains fully usable offline for its core business operations. Atlas Team adds shared working and central authority; advanced operational processes are optional.**
 
@@ -46,7 +48,7 @@ These are requirements for every phase:
 
 “Preserve functionality” requires a baseline inventory. A feature name or UI button alone does not establish that a workflow is currently complete. Record each existing capability as working, limited, unfinished or not applicable; preserve working behaviour and track existing gaps explicitly.
 
-Migration is an optional product adoption capability. Source-system adapters, including a planned AX adapter, use the same canonical import contract when implemented and qualified. Customer source mappings and opening dates are configuration. Historical imports appear in ordinary Atlas documents and reports while retaining their source identity. Migration must not add a service dependency or mandatory ERP stages to normal Solo operation. A new customer can also start a fresh book without a legacy system.
+Migration is an optional product adoption capability. Source-system adapters, maintained outside the product, use the same canonical import contract when implemented and qualified. Customer source mappings and opening dates are configuration. Historical imports appear in ordinary Atlas documents and reports while retaining their source identity. Migration must not add a service dependency or mandatory ERP stages to normal Solo operation. A new customer can also start a fresh book without a legacy system.
 
 ### 1.1 Commercial product, adapters and deployment profiles
 
@@ -54,7 +56,7 @@ Migration is an optional product adoption capability. Source-system adapters, in
 | --- | --- |
 | Shared Atlas product | Accounting, stock, costing, documents, reporting, metadata, permissions, upgrade/recovery and supported Solo/Team operation; use domain concepts independent of any customer's name or source database |
 | Optional product capabilities | Reusable workflows such as advanced fulfilment, reservations, tracking dimensions and cost allocation, enabled through documented profiles and permissions |
-| Source-system adapters | Extract and map AX or another explicitly supported source into the canonical Atlas import model; source-specific table/status knowledge stays outside the core financial engine |
+| Source-system adapters | Extract and map an authorised source into the canonical Atlas import model; source-specific table/status knowledge stays outside the core financial engine |
 | Customer deployment profiles/extensions | Account and dimension mappings, dates, rules, templates and integrations selected for an installation; keep any exceptional customer behaviour in a versioned extension rather than a fork of the core product |
 | Validation datasets and pilots | Representative synthetic books and authorised customer data used to prove declared behaviour; passing one customer's pilot is evidence for its tested scope, not the definition of commercial product readiness |
 
@@ -172,8 +174,8 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
-defines the retained ERPNext 16 business outcomes, selected AX-compatible source
+The [functional and technical specification v1.14](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+defines the retained ERPNext 16 business outcomes, selected policy-driven source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put
 trading, stock and finance first, followed by reusable returns, delivery
@@ -186,16 +188,13 @@ Share versioned identities and policies through approved mappings with local ove
 
 **Commercial decision · 1 January 2027.** Follow the [Customer Rebates and Insight contract](../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority). Native Flutter owns interaction and uses one Rust/PostgreSQL Team authority. Resolve CRA and supported earlier terms through one effective owner and the same evaluator. Keep immutable source contributions, approved period differences, claims and settlement shares. Persist durable child outcomes and protect against duplicate consumption across credit and payable commands. Model free-text documents with typed account lines and independently settleable customer open items. Pricing publication, credit releases, output originals, capture and Finance evidence use the same permission and recovery boundaries. Preserve offline POS and independent Solo behaviour.
 
-**Distribution decision · 1 January 2027.** Adopt [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) for outbound distribution. A Transport Plan groups runs. The Transport Route owns immutable stops, allocations from order lines, releases and manifest links. Transport Route Feedback records reconciliation. Warehouse checks and delivery completion cannot grant closure. Preserve direct sales, internal warehouse work and AX-derived valuation and accounting evidence. Do not introduce a parallel AX load or work hierarchy. Native Flutter and the Rust/PostgreSQL Team authority own the implementation. Preserve historical links without a runtime ERP dependency.
+**Distribution decision · 1 January 2027.** Adopt [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) for outbound distribution. A Transport Plan groups runs. The Transport Route owns immutable stops, allocations from order lines, releases and manifest links. Transport Route Feedback records reconciliation. Warehouse checks and delivery completion cannot grant closure. Preserve direct sales, internal warehouse work and independent valuation and accounting evidence. Do not introduce a parallel legacy load or work hierarchy. Native Flutter and the Rust/PostgreSQL Team authority own the implementation. Preserve historical links without a runtime ERP dependency.
 
 Bounded W09 conversion and repacking remain ordinary stock operations even with full production disabled. Bind changed retries, decimal values and effective permissions to the [versioned posting requirements](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#111-command-and-response-contract).
-Country implementations and unrelated specialist AX paths remain deferred.
-Do not treat every ERPNext object or AX enum as an M3 release obligation.
+Country implementations and unrelated specialist paths remain deferred.
+Do not treat a third-party catalogue entry as an M3 release obligation.
 
-Core posting scope is configured and qualified. Capture actual posting profiles
-and source/voucher fixtures before claiming AX output equivalence; source code
-alone does not prove active setup or financial results. Preserve every enabled
-source's exact financial effects, dimensions, currencies and reversal lineage.
+Native events resolve account roles through versioned business policies with independent examples. Historical effects use their recorded amounts, allocations, currency, dates and reversals. Verify both modes separately under Q07. An external system supplies neither the native policy engine nor its acceptance oracle.
 
 Use domain names in code, schemas, API routes, flags, tests, UI and GitHub labels.
 Customer names/abbreviations, fixed accounts and opening dates are configuration
@@ -203,7 +202,7 @@ or private source-mapping data, never product branches. The first live customer
 uses the same commercial Team build as subsequent customers. Its migration,
 posting setup, live data and cutover acceptance stay in a separate deployment
 plan. Test two distinct synthetic profiles and a fresh book; no legacy customer
-or AX installation may be required to use Atlas. M3 candidate acceptance is not
+or legacy installation may be required to use Atlas. M3 candidate acceptance is not
 production authorisation; M4 retains pilot and commercial release gates.
 
 ## 3. Verified starting point

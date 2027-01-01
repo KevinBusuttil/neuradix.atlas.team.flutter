@@ -1,5 +1,7 @@
 # Atlas Team · Core finance
 
+**Specification 1.14.** Require versioned native policy, independent expected results and exact historical reconciliation. [Inventory pools](INVENTORY_PROFILES.md#authority) govern costing. [Historical vouchers](HISTORICAL_IMPORT.md#hi03) own imported effects. Use [independent engineering](INDEPENDENT_ENGINEERING.md) for all examples.
+
 **1 January 2027 · Specification 1.9 · Required Team finance contract and acceptance criteria · Native Flutter, Rust and PostgreSQL**
 
 [What exists](#review) · [Posting rules](#posting) · [Journals](#journals) · [Trading](#trading) · [Open items](#items) · [Banking](#bank) · [Tax](#tax) · [Currency](#fx) · [Close](#close) · [Reporting](#reports) · [Worked month](#month) · [Acceptance](#gates) · [Ledger checks](#retained) · [Billing and analytics](#reference)
@@ -289,7 +291,7 @@ The JSON ends before a fiscal-year transfer. Exercise the year-end and reopening
 
 **M4 boundary.** FC34 is the live pilot and release decision. FC23, FC33, FC38 and FC40 require controlled accounting, recovery, scheduling and output tests in M3. M4 verifies their real provider, production recovery, scheduler and communication boundaries. FC32 records the scope decision and tests each activated module in M3. M4 confirms the shipped scope. The four-week pilot tests the signed solution already qualified for RC. If a financial regression is found, block release, correct it and requalify the affected M3 evidence.
 
-**M3 Team RC.** Keep the current source inquiry and permission work. Establish exact values and repeatable recovery alongside it. Follow one complete purchase, receipt, sale, credit and payment from Flutter through the pinned Rust/PostgreSQL server and back to the reports. Run the synthetic month, then the independent exceptions below. Use independent expected outputs for each activated profile. Preserve existing [worked cases](WORKED_ACCEPTANCE_CASES.md#q01), including Q03–Q10 and Q13–Q18. The [initial profile](Initial_Common_Posting_Profile.csv) contains 41 rows with prior output review and seven aggregate-only rows. Neither evidence level establishes approved source-to-voucher parity.
+**M3 Team RC.** Keep the current source inquiry and permission work. Establish exact values and repeatable recovery alongside it. Follow one complete purchase, receipt, sale, credit and payment from Flutter through the pinned Rust/PostgreSQL server and back to the reports. Run the synthetic month, then the independent exceptions below. Use independent expected outputs for each activated profile. Preserve existing [worked cases](WORKED_ACCEPTANCE_CASES.md#q01), including Q03–Q10 and Q13–Q18. Apply [Q07](WORKED_ACCEPTANCE_CASES.md#q07) and [the common profile](INITIAL_COMMON_POSTING_PROFILE.md). Require both sides of each posting and exact allocations. Prior reviews alone establish no product acceptance.
 
 | Required challenge | Pass condition | Existing owners |
 | --- | --- | --- |

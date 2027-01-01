@@ -1,5 +1,7 @@
 # Atlas Team · Stock and warehouse acceptance
 
+**Specification 1.14.** Add [IP01–IP12](../INVENTORY_PROFILES.md#acceptance) and [HI01–HI08](../HISTORICAL_IMPORT.md#acceptance-and-evidence) to the existing linked work. Record exact outcomes at the [M3/M4 decisions](../../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence).
+
 **Product 1.11 · Screen edition 1.9 · 1 January 2027.** Stock and warehouse completeness is mandatory for M3 alongside finance and the Rust and Flutter framework. All application results remain pending. The [Team baseline](../../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence) and its issues are the single record of completion.
 
 ## Use the same candidate throughout

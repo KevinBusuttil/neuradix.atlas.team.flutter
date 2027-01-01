@@ -1,5 +1,7 @@
 # AX posting settings and actual usage
 
+**Historical evidence only · Superseded for implementation on 2 January 2027.** The text below records prior research. Exclude its instructions, linked extraction scripts, source inventories and numeric role registers from product development, AI context, build inputs, tests and releases. Keep any authorised source work in a separate private adapter. Review earlier materials under [IE01](INDEPENDENT_ENGINEERING.md#checks). Use [Q07](WORKED_ACCEPTANCE_CASES.md#q07) for active posting expectations.
+
 31 December 2026 · Extract version 1.3 · SQL Server 2012 / AX 2012 R3.
 
 Run [AX2012_Posting_Profile_Extract.sql](../../tool/ax/AX2012_Posting_Profile_Extract.sql)
@@ -142,16 +144,4 @@ fixtures belong in the Atlas repositories.
 
 ## How this feeds the two milestones
 
-During **M3 Team RC**, use these results to select and qualify the common modes
-in the [business priorities](BUSINESS_WORKFLOW_PRIORITIES.csv) and
-[common posting register](AX2012_Common_Posting_Coverage_Register.csv). Record
-current usage, intended future need, active setup, expected examples and the
-resulting implementation scope in the existing Team baseline record. Missing
-private configuration blocks a claim of exact parity for that mode; it does not
-stop unrelated reusable product implementation.
-
-During **M4 Team 1.0**, confirm the declared commercial profile with the first
-live deployment's accountant and operational users, including period-end,
-stock/GL, collections and rebate reconciliation. Customer data acceptance is
-separate from the product release. This data-gathering step adds no milestone,
-no automatic CI and no customer-specific product code or label.
+The active product gates use only [independent business cases](WORKED_ACCEPTANCE_CASES.md#q07) and [generic import acceptance](HISTORICAL_IMPORT.md). Rights, source settings, readers and deployment decisions belong to a separate private project.

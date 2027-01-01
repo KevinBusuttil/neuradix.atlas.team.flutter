@@ -1,5 +1,7 @@
 # Neuradix Atlas Team
 
+**Team M3 · Specification 1.14.** [Independent engineering](docs/specification/INDEPENDENT_ENGINEERING.md) · [Inventory Profiles](docs/specification/INVENTORY_PROFILES.md) · [Historical import](docs/specification/HISTORICAL_IMPORT.md). [M3/M4 decisions](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence) retain the five streams, 17 May 2027 conditional target and minimal manual CI. Verification remains pending.
+
 **Team M3 requires sales and purchasing completeness.** [Specification 1.13](docs/specification/CORE_SALES_AND_PURCHASING.md#gates) · [Native Flutter workflows](docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#trading-workflows) · [60 checks](docs/specification/trading/README.md) · [Team decisions](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence). Application evidence remains pending across the existing five workstreams. Keep manual CI.
 
 **M3/M4 task status:** [47-task register and actual test evidence](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) · [M3 Team RC tasks](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) · [M4 Team 1.0 tasks](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2).
@@ -38,11 +40,11 @@ performed by this repository consolidation.
 **Financial completeness is mandatory for M3 Team RC.** The [financial contract](docs/specification/CORE_FINANCE.md#gates), [worked checks](docs/specification/finance/README.md) and [task evidence](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) require a reproducible financial close on the native Flutter and pinned Rust/PostgreSQL candidate. Sign-off remains pending. M4 includes independent member and group reconciliation during the existing pilot.
 
 The [functional and technical specification](docs/specification/README.md)
-defines the retained ERPNext 16 business features, common AX-compatible posting
+defines the retained ERPNext 16 business features, common policy-driven posting
 scope and detailed stock/cost history. [Business priorities](docs/specification/BUSINESS_WORKFLOW_PRIORITIES.csv)
 and the [Team delivery plan](docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 keep execution within M3 Team RC and M4 Team 1.0. Country implementations and
-specialist AX paths are deferred. These are target requirements, not completed
+specialist regional paths are deferred. These are target requirements, not completed
 feature claims. Code, labels and fixtures use generic business names; the first
 live customer uses the commercial Team build with separate deployment configuration.
 

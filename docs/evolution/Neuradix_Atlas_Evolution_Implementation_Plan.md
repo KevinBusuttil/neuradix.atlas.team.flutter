@@ -1,5 +1,7 @@
 # Neuradix Atlas — phased evolution plan
 
+**Specification 1.14 · 2 January 2027.** [Independent engineering](../specification/INDEPENDENT_ENGINEERING.md) · [Inventory Profiles](../specification/INVENTORY_PROFILES.md) · [Historical import](../specification/HISTORICAL_IMPORT.md). P0 records provenance and independent approvals. P1–P3 cover policy versions, position and value events, recovery and import. P4 uses original native screens. P6/P7 prove populated-book throughput and operational reliability. [M3 and M4](phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence) retain all current owners, dates and checks. No extra milestone or hosted job.
+
 **Team first · 1 January 2027.** [Trading completeness](../team/TEAM_FIRST_DELIVERY_PLAN.md#trading-delivery) is mandatory in M3. Agree source allocations and authority before developing conversions. Prove the [integrated transaction](../specification/WORKED_ACCEPTANCE_CASES.md#trading-run) and independent decisions on the pinned candidate. M4 covers live operation and release. Keep all [47 assignments](../specification/trading/TRADING_WORKSTREAMS.csv), two milestones, five workstreams, native Flutter and manual CI.
 
 **Current execution status — 31 December 2026:** use the [M3/M4 task register and evidence ledger](phase-0/TEAM_ACCEPTANCE_BASELINE.md). It contains 36 M3 tasks (3 completed, 28 partial, 5 outstanding) and 11 M4 tasks (0 completed, 7 partial, 4 outstanding), with GitHub issues, remaining work and test-revision boundaries. Neither milestone is complete. Historical checkmarks and the first dashboard increment do not establish acceptance of the revised ERP scope. Tasks are work inside the same two milestones and add no per-task CI.
@@ -121,7 +123,7 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.14](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and
@@ -137,12 +139,12 @@ Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) w
 
 **Commercial implementation.** Follow the [Insight workflow requirements](../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) within the existing sequence. M3-T09/T10 and T12–T15 implement commercial terms, credit decisions, free-text documents, tax and settlement. T27 owns Customer Rebates through period review and recoverable settlement. T23/T24 cover inspection and contribution. Verify selected capture, POS, worksheets, classifications and migration under their existing owners. Preserve legacy terms and prove unique effective ownership with T32. M4 repeats the applicable cases in the signed pilot and reconciles the Finance pack. Keep the existing two milestones and manual candidate CI.
 
-**Distribution implementation.** Follow [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) under M3-T25. Bind T09/T16 source quantities to runs, stops and load lines, then pick, verify, generate, dispatch, capture and reconcile with T10/T12/T13/T17/T26. Reuse posting authority and exact allocation history. Preserve direct sale and existing route evidence on upgrade. M4 uses the same Q13 flow through a signed month-end pilot. No AX load hierarchy, extra milestone or hosted job.
+**Distribution implementation.** Follow [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) under M3-T25. Bind T09/T16 source quantities to runs, stops and load lines, then pick, verify, generate, dispatch, capture and reconcile with T10/T12/T13/T17/T26. Reuse posting authority and exact allocation history. Preserve direct sale and existing route evidence on upgrade. M4 uses the same Q13 flow through a signed month-end pilot. No parallel load hierarchy, extra milestone or hosted job.
 
 Map the included trading/finance/stock core first, then distribution returns,
 returnables/deposits, delivery reconciliation/driver collections and rebates.
 Select ordinary manufacturing/repacking, POS, assets, projects/budgets and other
-common modules explicitly. Country implementations and specialist AX paths are
+common modules explicitly. Country implementations and specialist regional paths are
 deferred. Broad ERPNext retention is a product target; the full source inventory
 does not become an automatic implementation or CI checklist.
 
@@ -158,8 +160,7 @@ does not become an automatic implementation or CI checklist.
 Keep one candidate scope/evidence record at the existing Team baseline location
 specified by the delivery plan. Record requirements, enabled modes, exact code
 and fixture revisions, expected/actual results, remaining blockers and deferred
-scope. A configuration/voucher review is required for AX equivalence; inventing
-account numbers or copying enum names is not implementation evidence.
+scope. Use independent business examples and approved account, dimension, sign and cutoff expectations. A particular source installation is never a dependency of core engineering.
 
 The first live installation uses the commercial Team product. Its identity,
 source mappings, posting setup, datasets and cutover plan remain private
@@ -419,7 +420,7 @@ The product supports a configurable opening plus preserved transaction-level his
 | Handover/recovery tools | P6.4 | Final checkpoint/change capture, one authority and recovery preserving new target work |
 | Supported commercial adoption | P7 | Edition/host/adapter qualification, documented limitations and repeatable deployment/support |
 
-The AX adapter is an initial planned source implementation. Its table/status interpretation stays outside the kernel; client-specific mappings remain profiles/extensions. Qualifying AX does not automatically qualify other ERP sources. Further adapters are prioritised, implemented and tested against the same contract. Publishing a support claim requires evidence on the stated source version and target host/edition.
+Qualify the common importer on neutral, versioned packages with independent mappings and a fresh book. Each private source adapter has its own scope, rights review, source-version evidence and deployment decision. Never require adapter installation for normal use or ship a reader with the product.
 
 ### 11.2 Reusable proof scenarios
 

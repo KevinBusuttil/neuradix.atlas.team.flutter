@@ -1,10 +1,10 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.11",
-  "date": "2027-01-01",
-  "baseline": "Product specification 1.13. Mandatory M3 sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
+  "edition": "1.12",
+  "date": "2027-01-02",
+  "baseline": "Product specification 1.14. Mandatory M3 independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
   "screen_count": 82,
-  "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
+  "visual_design": "Original Atlas native Flutter design with light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
   "screens": [
     {
@@ -2342,7 +2342,8 @@
         "Prices/suppliers [relations]",
         "Linked item defaults and charge eligibility [policy]",
         "Shared product, barcode, unit and local overrides [identity]",
-        "Pack barcode, exact base factor, effective variant, substitute consent and owner override"
+        "Pack barcode, exact base factor, effective variant, substitute consent and owner override",
+        "Effective Inventory Profile, company, variant and revision"
       ],
       "actions": [
         "Create",
@@ -2354,7 +2355,8 @@
         "Open transactions",
         "Inspect linked item suggestions",
         "Compare group and local versions",
-        "Test a pack scan and inspect the posted conversion"
+        "Test a pack scan and inspect the posted conversion",
+        "Assign a dated profile and compare overrides"
       ],
       "rules": [
         "Posted UOM conversions and valuation scope remain historical facts",
@@ -2365,7 +2367,8 @@
         "A linked template alone creates no charge or container custody",
         "Reject barcode collisions within scope",
         "Preserve local lots, cost and tracking policy",
-        "Ambiguous codes, unsupported precision and silent unit fallback block confirmation"
+        "Ambiguous codes, unsupported precision and silent unit fallback block confirmation",
+        "Preserve the posted revision and block an ambiguous conversion"
       ],
       "states": [
         "Draft",
@@ -2374,7 +2377,7 @@
         "Inactive",
         "Revision conflict"
       ],
-      "acceptance": "A service invoice creates no stock, and an item’s conversion change does not rewrite posted quantities (A11/A20/A32). Two cases of 12 at €120 each add 24 units at €10. Changing the factor preserves the posted quantity.",
+      "acceptance": "A service invoice creates no stock, and an item’s conversion change does not rewrite posted quantities (A11/A20/A32). Two cases of 12 at €120 each add 24 units at €10. Changing the factor preserves the posted quantity. Release the same variant under two profiles and prove independence (IP01, IP10).",
       "pattern": "form",
       "scope": "Core",
       "edition": "Team",
@@ -2434,7 +2437,8 @@
         "Active dimensions [configuration]",
         "Financial dimensions/cost pool [finance]",
         "Capacity/rules [optional]",
-        "Leaf location, owner, custodian, capacity, mixing rule and type"
+        "Leaf location, owner, custodian, capacity, mixing rule and type",
+        "Storage, traceability, availability, allocation stages, handling units and book-level valuation"
       ],
       "actions": [
         "Create location",
@@ -2442,14 +2446,16 @@
         "Review account mapping",
         "Set warehouse defaults",
         "Retire unused location",
-        "Inspect capacity, live work and closure blockers"
+        "Inspect capacity, live work and closure blockers",
+        "Copy a preset, preview the impact and approve a dated change"
       ],
       "rules": [
         "Custody does not imply ownership",
         "Quarantine status affects eligibility independently of quantity",
         "Referenced dimensions cannot be destructively removed",
         "Internal bin moves do not automatically change ownership or create P&L",
-        "Only compatible active leaves can receive goods. One physical unit has one economic owner"
+        "Only compatible active leaves can receive goods. One physical unit has one economic owner",
+        "Resolve open claims, unidentified quantities and layer changes before activation"
       ],
       "states": [
         "Draft",
@@ -2458,7 +2464,7 @@
         "Retired",
         "Capacity reserved"
       ],
-      "acceptance": "Moving goods to quarantine retains their quantity and trace while removing them from normal availability (A10/A19). Race two operators for the final slot. A stale allocation must replan or leave work on the dock.",
+      "acceptance": "Moving goods to quarantine retains their quantity and trace while removing them from normal availability (A10/A19). Race two operators for the final slot. A stale allocation must replan or leave work on the dock. Reject an unsafe change and retain historical balances after migration (IP02, IP11).",
       "pattern": "form",
       "scope": "Core",
       "edition": "Team",
@@ -2512,7 +2518,8 @@
         "*Reserve quantity [decimal]",
         "Reservation priority [policy]",
         "Owning company, authorised warehouse, comparable unit and freshness [comparison]",
-        "Physical, owned, held, staged, loaded, transit, free and projected amounts by horizon"
+        "Physical, owned, held, staged, loaded, transit, free and projected amounts by horizon",
+        "Saved grouping, selected dimensions, units, cutoff and eligibility reason"
       ],
       "actions": [
         "Check availability",
@@ -2523,7 +2530,8 @@
         "Inspect route allocations and pick limits",
         "Compare stock across companies",
         "Request paired trade",
-        "Explain promise date, replenish a pick face or request a transfer"
+        "Explain promise date, replenish a pick face or request a transfer",
+        "Regroup, explain a shortage, refine an existing claim and drill into a position"
       ],
       "rules": [
         "Expected returns and orders do not count as available on hand",
@@ -2534,7 +2542,8 @@
         "Group availability is read-only",
         "Reserve only in the owning company",
         "Suppress restricted quantities and cost",
-        "Deduct each active claim once. Staged units cannot be freed by ordinary expiry"
+        "Deduct each active claim once. Staged units cannot be freed by ordinary expiry",
+        "Filter permissions before grouping and count each claim once"
       ],
       "states": [
         "Available",
@@ -2545,7 +2554,7 @@
         "Stale view",
         "Unstage required"
       ],
-      "acceptance": "Concurrent reservations cannot allocate the same last units under a no-negative profile (A09/A20/A22). With six free plus four confirmed inbound and seven unreserved due, show projected three and suggest 12 once at target 15.",
+      "acceptance": "Concurrent reservations cannot allocate the same last units under a no-negative profile (A09/A20/A22). With six free plus four confirmed inbound and seven unreserved due, show projected three and suggest 12 once at target 15. Group by status then bin, retain the same 65 free units after release and test concurrent claims (IP04, IP05, IP09).",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -3180,7 +3189,8 @@
         "Inspection result [reference]",
         "*Disposition/reason [conditional]",
         "Recall scope [selection]",
-        "Sample results, remaining shelf life, serial chain, recall case and unresolved units"
+        "Sample results, remaining shelf life, serial chain, recall case and unresolved units",
+        "Handling unit, label, parent, contents and custody history"
       ],
       "actions": [
         "Trace backward/forward",
@@ -3190,7 +3200,8 @@
         "Move to quarantine",
         "Initiate recall",
         "Propose disposal",
-        "Trace in both directions, isolate a lot and review affected picks, stops and customers"
+        "Trace in both directions, isolate a lot and review affected picks, stops and customers",
+        "Split, repack, scan and trace contents in both directions"
       ],
       "rules": [
         "A hold changes eligibility without deleting stock",
@@ -3198,7 +3209,8 @@
         "Serial quantities and uniqueness follow item policy",
         "Missing historical trace is marked unknown rather than invented",
         "Return disposition is independent of credit issuance",
-        "Native trace and holds persist independently of installed packages. One serial has one current owner and location"
+        "Native trace and holds persist independently of installed packages. One serial has one current owner and location",
+        "Enforce one live serial position and prevent cycles or double counting"
       ],
       "states": [
         "Available",
@@ -3210,7 +3222,7 @@
         "Disposed",
         "Recall in progress"
       ],
-      "acceptance": "A returned quarantined batch remains visible but cannot satisfy an ordinary sales reservation (A10/A19). Trace an input through conversion, transfer, dispatch and return. Reconcile XF06 refusal and the €20 to €12 to €20 sequence.",
+      "acceptance": "A returned quarantined batch remains visible but cannot satisfy an ordinary sales reservation (A10/A19). Trace an input through conversion, transfer, dispatch and return. Reconcile XF06 refusal and the €20 to €12 to €20 sequence. Replay a six-unit pallet split and reconcile all 24 units (IP03, IP06).",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -3382,7 +3394,7 @@
         "Invoice replaces provisional basis for its allocated portion",
         "Late costs can reach COGS after all units sell",
         "Source-linked older returns do not inherit unrelated new-receipt freight",
-        "Imported AX cost is labelled separately",
+        "Imported historical cost is labelled separately",
         "Relieve original interim amounts by quantity and show separately allocated price changes and residuals",
         "Keep stock rotation distinct from financial valuation. Preserve the final exact residual"
       ],
@@ -4472,7 +4484,7 @@
         "Source category, stock origin and posting role are distinct",
         "Previews bind to input/profile revisions",
         "Old postings retain their resolution snapshot",
-        "Role 225 is not automatically converted to 210",
+        "Distinguish settlement rounding from standard-cost changes using the original allocation",
         "Preserve source sign, debit or credit side and correction flag independently in every applicable currency",
         "Revalidate every winning rule and grant at commit"
       ],
@@ -5593,7 +5605,7 @@
         "Time recording alone is not a GL posting",
         "Billing uses approved eligible entries once",
         "Expenses/materials retain their original posting owners",
-        "Advanced AX WIP/accrued profit/retention recognition remains deferred"
+        "Advanced WIP/accrued profit/retention recognition remains deferred"
       ],
       "states": [
         "Planned",
@@ -6112,7 +6124,8 @@
         "Exceptions/control totals [read-only]",
         "Import destination, live mode, owner dates and cutoff [rebates]",
         "Tenant, company code, name, colour, hierarchy, dates and reporting currency [organisation]",
-        "Historic paid amount, remaining item, source key, original due date and control comparison"
+        "Historic paid amount, remaining item, source key, original due date and control comparison",
+        "Package revision, scope, coverage, checkpoints, controls and quarantined groups"
       ],
       "actions": [
         "Configure business",
@@ -6129,7 +6142,8 @@
         "Map shared masters",
         "Migrate a verified local book",
         "Compare opening with history",
-        "Review duplicates"
+        "Review duplicates",
+        "Preview openings or full history, resume, inspect a delta and reconcile"
       ],
       "rules": [
         "Opening and history overlap cannot be counted twice",
@@ -6142,7 +6156,8 @@
         "Distinguish reference history from collectible or payable amounts",
         "Reject group cycles, duplicate members and ambiguous legacy records",
         "Never infer a tenant from email",
-        "Disallow overlapping opening and history effects"
+        "Disallow overlapping opening and history effects",
+        "Require same-view controls and isolate unresolved facts before accepting any affected period"
       ],
       "states": [
         "Setup",
@@ -6155,7 +6170,7 @@
         "Approved",
         "Opening discrepancy"
       ],
-      "acceptance": "Reimport adds no duplicates and an imported part-received order can continue correctly (J11/A36/A43). A migrated 100 obligation with 70 already paid opens at 30 without another invoice or delivery.",
+      "acceptance": "Reimport adds no duplicates and an imported part-received order can continue correctly (J11/A36/A43). A migrated 100 obligation with 70 already paid opens at 30 without another invoice or delivery. Load two periods, retry, resolve a late adjustment and continue a migrated invoice on a restored copy (HI01–HI06).",
       "pattern": "wizard",
       "scope": "Core",
       "edition": "Team",
@@ -6211,7 +6226,8 @@
         "Failure details [redacted]",
         "Retry policy [bounded]",
         "Supplier policy, budget and actual usage [when enabled]",
-        "Pair, issuing company, target, child key and recovery state [job]"
+        "Pair, issuing company, target, child key and recovery state [job]",
+        "Historical mode, side-effect audit and source checkpoint"
       ],
       "actions": [
         "Configure/test connection",
@@ -6224,7 +6240,8 @@
         "Review capture routing",
         "Inspect AI usage and failure",
         "Inspect blocked counterpart",
-        "Resolve prior outcome"
+        "Resolve prior outcome",
+        "Inspect blocked sends and recover uncertain outcomes"
       ],
       "rules": [
         "Document ownership prevents two systems posting the same event",
@@ -6235,7 +6252,8 @@
         "Meter once per authorised company request",
         "Manual workflows remain available",
         "Each job resumes in its originating context",
-        "Reject a changed payload on retry"
+        "Reject a changed payload on retry",
+        "Imported transactions cannot emit new documents, collections or outbound events"
       ],
       "states": [
         "Disabled",
@@ -6246,7 +6264,7 @@
         "Quarantined",
         "Paused"
       ],
-      "acceptance": "Duplicate callbacks create one result and retry after restore does not resend a completed external action (A34/A36/A37).",
+      "acceptance": "Duplicate callbacks create one result and retry after restore does not resend a completed external action (A34/A36/A37). Prove replay adds zero side effects and new live work emits once (HI03–HI04).",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -6300,7 +6318,8 @@
         "Upgrade package/version [reference]",
         "Approval/reason [conditional]",
         "Company database, outbox, attachment manifest and group checkpoint [restore]",
-        "Original value, conversion difference, checkpoint and unreconciled external operations"
+        "Original value, conversion difference, checkpoint and unreconciled external operations",
+        "Backup scope, import generation, recovery objective and post-restore checks"
       ],
       "actions": [
         "Back up",
@@ -6312,7 +6331,8 @@
         "Export recovery evidence",
         "Reconcile restored group",
         "Preview conversion",
-        "Compare restored controls"
+        "Compare restored controls",
+        "Restore in isolation, compare controls and resume the last complete group"
       ],
       "rules": [
         "Restore preserves IDs, allocations, outstanding work and report versions",
@@ -6321,7 +6341,8 @@
         "Recovery and timing targets are measured, not implied by a green job",
         "Existing supported books remain readable",
         "Pause linked work after asymmetric restore until child results and source checkpoints reconcile",
-        "Quarantine uncertain differences before switching readers or resuming delivery"
+        "Quarantine uncertain differences before switching readers or resuming delivery",
+        "Protect later native postings during recovery"
       ],
       "states": [
         "Ready",
@@ -6334,7 +6355,7 @@
         "Failed/resumable",
         "Reconciliation required"
       ],
-      "acceptance": "A restored copy reproduces document, stock, GL and pending-operation controls before it serves live users (A37/A40). Interruption and restore preserve original values, pending operations and issued cutoffs.",
+      "acceptance": "A restored copy reproduces document, stock, GL and pending-operation controls before it serves live users (A37/A40). Interruption and restore preserve original values, pending operations and issued cutoffs. Prove current restore and recovery against declared budgets (HI06–HI08).",
       "pattern": "wizard",
       "scope": "Core",
       "edition": "Team",

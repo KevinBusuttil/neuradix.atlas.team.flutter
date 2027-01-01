@@ -1,6 +1,6 @@
 # Atlas Team acceptance baseline and M3/M4 task register
 
-Updated **1 January 2027**. **M3 Team RC is in progress. M4 Team 1.0 is incomplete.**
+Updated **2 January 2027**. **M3 Team RC is in progress. M4 Team 1.0 is incomplete.**
 There are exactly **two active delivery milestones**. Tasks and evidence reviews
 inside them are not additional milestones. Dedicated Solo delivery remains deferred.
 
@@ -11,6 +11,8 @@ The original multi-user foundation, the Core/Hub consolidation, the first modern
 dashboard and acceptance of the full commercial application are distinct results.
 
 ## Start here
+
+- [Independent engineering, Inventory Profiles and historical import](#independent-evidence) · Mandatory M3 and M4 decisions.
 
 - [Five parallel workstreams and integration calendar](../../team/TEAM_FIRST_DELIVERY_PLAN.md#parallel-workstreams) · M3 RC by 31 March and M4 Team 1.0 readiness targeted for **17 May 2027**.
 
@@ -35,6 +37,22 @@ the existing M3/M4 delivery milestones; GitHub's native Milestone field is separ
 administrative metadata. At publication, native milestone records are not created:
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
+
+<a id="independent-evidence"></a>
+
+## Specification 1.14 · Independent engineering, Inventory Profiles and continuity
+
+**2 January 2027 · Required, pending.** [Independent engineering](../../specification/INDEPENDENT_ENGINEERING.md) · [Inventory Profiles](../../specification/INVENTORY_PROFILES.md) · [Historical import](../../specification/HISTORICAL_IMPORT.md). This is an amendment to the same 47 tasks. Keep the three completed foundation tasks and all existing open statuses, ownership, dates, test records and requirements. The [five-stream handoffs](../../team/TEAM_FIRST_DELIVERY_PLAN.md#independent-delivery) supersede earlier use of source code, numeric registers or vendor extracts as implementation instructions.
+
+| Decision | Owners and existing issues | Required result |
+| --- | --- | --- |
+| IE01–IE02 · M3 scope and design | A leads #6 and #10 with all streams | Review prior exposure, rights, architecture, synthetic fixtures, contractor and AI contributions. Resolve or isolate findings. Verify new postings under independently derived policies and a clean installation. |
+| IP01–IP12 · M3 stock | B leads #18–24 with A, C, D and E | Demonstrate five profile decisions, version changes, stable positions, claims, expiry rotation, handling units, costing and grouped drill-down. Use the same candidate as the SW checks. |
+| HI01–HI07 · M3 import | E leads #33–35 with D on #36 and domain reviewers | Prove both modes, subsequent live work, replay, independent control totals, growth, restart and late changes. Document tested budgets, measured times and remaining capacity. |
+| IE03 · M3 acceptance | #37 and #38 | Require complete approved IE01–IE03, IP01–IP12 and HI01–HI07 evidence on the pinned build alongside every existing gate. Product tests use independent synthetic examples. An adapter or deployment requires its own separate proof. |
+| IE04 and HI08 · M4 | #39–44 operational controls, #45 pilot, #46–49 release | Verify actual profiles and three companies through month-end. Rehearse twice on isolated copies, including the final pair, review releases and sign off existing gates. Product release does not authorise a customer switch. |
+
+**Evidence per check.** Record case and owning issue, profile and fixture versions, server revision and app pin, independent expectation, command or user steps, observed result, reviewer and date, disposition, exception and rerun. Keep private details outside GitHub. Include sanitised timing and the basis for throughput. No result or permission is inferred from this update. Keep local verification first and one coordinated manual hosted round per milestone candidate within the existing policy.
 
 <a id="trading-evidence"></a>
 
@@ -190,7 +208,7 @@ New checkboxes below are pending. Keep the 47 execution tasks, prior status evid
 
 [Decision and workflow](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md) · [Screen edition 1.8](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#route-contract) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
 
-The Insight operating model governs outbound distribution. One **Transport Route** controls each vehicle run. No AX load or work hierarchy is part of this workflow. Preserve independent direct delivery, warehouse controls, approved accounting and cost history. Native Flutter and the Rust Team authority remain the targets. Keep 36 M3 tasks and 11 M4 tasks. This change adds pending requirements to existing work and closes no issue.
+The Insight operating model governs outbound distribution. One **Transport Route** controls each vehicle run. No parallel load or work hierarchy is part of this workflow. Preserve independent direct delivery, warehouse controls, approved accounting and cost history. Native Flutter and the Rust Team authority remain the targets. Keep 36 M3 tasks and 11 M4 tasks. This change adds pending requirements to existing work and closes no issue.
 
 | Work | Existing ownership and required outcome |
 | --- | --- |
@@ -272,7 +290,7 @@ owner usability trials are deferred; A39 is not a Team release gate.
 
 Counts describe **47 work packages**, not an effort-weighted percentage. M3-T30
 contains separately listed conditional module tasks. There is substantial existing
-foundation code, but the revised common ERP/AX/stock requirements remain incomplete.
+foundation code, but the revised ERP, accounting and stock requirements remain incomplete.
 
 ## Immediate execution order inside M3
 
@@ -558,11 +576,17 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Requirements:** F01, F02, F03, F04, F05, F06, F07, F08, F13, F14, F15, F25, F27, F28. **Acceptance:** A01, A02, A03, A17, A20, A31, A41, A43. **Screens:** SCR-A08, SCR-P05, SCR-S04.
 
-**What exists:** Specification v1.4, the ERPNext retention register, common AX role register and usage/voucher qualification findings exist. They describe scope and source evidence, not completed Atlas features.
+**What exists:** Prior specifications and functional inventories document earlier coverage. Apply independent requirements and synthetic expected results for acceptance.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Freeze the independent event, account-policy, position and package contracts with A–E. Inventory prior access, code, assets, prompts, fixtures, SQL and catalogues. Record owner, permitted use, review and resolution or exclusion before integration. Keep private extraction outside the candidate.
+
+[IE01](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [IE02](../../specification/INDEPENDENT_ENGINEERING.md#checks)
 
 **Remaining work / completion conditions:**
 
-- [ ] Record enabled common profiles, optional-module decisions and explicit deferred/history-only paths; do not activate every AX enum or country branch.
+- [ ] Record enabled common profiles, optional-module decisions and explicit deferred/history-only paths; exclude unselected source-specific and country branches.
 - [ ] Map approved source fixtures, independent expected results, current commands/reports and exact client/backend revisions for each enabled path.
 - [ ] Qualify two synthetic company profiles with different identities/accounts and a fresh book; keep real deployment mappings private.
 
@@ -638,8 +662,6 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Source/test references inspected (presence is not a new test result):**
 
 - [docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
-- [docs/specification/POSTING_QUALIFICATION_FINDINGS.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/POSTING_QUALIFICATION_FINDINGS.md)
-- [docs/specification/Initial_Common_Posting_Profile.csv](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/Initial_Common_Posting_Profile.csv)
 
 </details>
 
@@ -653,6 +675,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F01, F02, F03, F04, F05, F07, F08, F13, F14. **Acceptance:** A19, A35, A38, A43. **Screens:** SCR-C01, SCR-A01, SCR-A04, SCR-F02, SCR-P01, SCR-S01.
 
 **What exists:** Company setup, invitations, membership and device registration/revocation exist, with historical API and container E2E evidence.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Release the same variant under different company profiles. Switch company and verify permitted custody, barcode and stock rights. No claims, default rules or values cross the boundary.
+
+[IP01](../../specification/INVENTORY_PROFILES.md#ip01) · [IP10](../../specification/INVENTORY_PROFILES.md#ip10)
 
 **Remaining work / completion conditions:**
 
@@ -748,6 +776,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Team sync, conflict handling, official numbering, idempotent submission and offline-till confirmation exist. Historical multi-device tests exercised conflicts, lost responses and stock convergence.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Race two position creations and two competing claims. Lose the reply after commit. Reconnect and verify one identity, one accepted claim and one checkpoint without duplicate ledger or sync effects.
+
+[IP02](../../specification/INVENTORY_PROFILES.md#ip02) · [IP05](../../specification/INVENTORY_PROFILES.md#ip05) · [HI04](../../specification/HISTORICAL_IMPORT.md#hi04)
+
 **Remaining work / completion conditions:**
 
 - [ ] Re-run current pairing for partial pulls, duplicate/different-key commands, concurrent last-stock consumption and lost responses.
@@ -842,6 +876,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Server role/company checks and dashboard document/field filtering exist. Existing generic search/list/form paths still need complete current-user scope qualification.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Revoke cost and warehouse access mid-enquiry. Check grouped totals, pinned views, exports, cached results and import exceptions. No hidden quantity, cost or private mapping may leak.
+
+[IE02](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [IP09](../../specification/INVENTORY_PROFILES.md#ip09) · [IP10](../../specification/INVENTORY_PROFILES.md#ip10)
+
 **Remaining work / completion conditions:**
 
 - [ ] Review and remove privileged default/hard-coded-role paths where inappropriate; enforce record, field, company and export scope end to end.
@@ -935,7 +975,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Requirements:** F01, F02, F05, F06, F07, F08, F10, F11, F13, F14, F15. **Acceptance:** A02, A03, A04, A06, A11, A12, A20, A32, A33, A34. **Screens:** SCR-F03, SCR-P05, SCR-S07.
 
-**What exists:** The posting engine, default account resolution and 16 shared legacy accounting fixtures exist. The selected AX-compatible account/dimension/posting-role profiles and full preview contract are not qualified.
+**What exists:** The posting engine, default account resolution and 16 shared legacy accounting fixtures exist. The selected policy-driven account/dimension/posting-role profiles and full preview contract are not qualified.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Implement native policy and preview from independently approved Q07 cases. Vary account codes and reject ambiguous rules. Imported vouchers own their original effects. Demonstrate a native reversal after import without consulting a source reader.
+
+[IE02](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI03](../../specification/HISTORICAL_IMPORT.md#hi03)
 
 **Remaining work / completion conditions:**
 
@@ -945,8 +991,8 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Specification 1.4 · awaiting verification**
 
-- [ ] Freeze policy versions and the independent source-to-voucher expectation per enabled mode. The 41 output-reviewed and seven aggregate-only rows still need approved comparisons. Obtain complete sources and vouchers for roles 1, 2, 32, 55, 74, 79 and 201.
-- [ ] Compare each side, original signs, correction flag, role, dimensions, three currency bases and exact allocations. Exercise missing and ambiguous rules, zero classification, 210 versus 225, changed preview and different posting stages.
+- [ ] Freeze policy versions and the independent source-to-voucher expectation per enabled mode. Include exchange gain, exchange loss, distinct customer revenue, outbound freight, inbound freight, purchase freight surcharges and other purchasing charges.
+- [ ] Compare each side, original signs, correction flag, role, dimensions, three currency bases and exact allocations. Exercise missing and ambiguous rules, zero classification, standard-cost change versus rounding, changed preview and different posting stages.
 
 **Worked checks** · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
 
@@ -979,7 +1025,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **M3 financial completeness · 1.9 · pending**
 
 - [ ] Preview the exact profile revision, role, signed side, account, dimensions, line shares and transaction, base and reporting values. Reject invalid decimal text, unknown, group and protected accounts, tied rules and stale previews before numbering.
-- [ ] Demonstrate 10 split as 3.33, 3.33 and 3.34 after reordering. Reverse original shares. Match each active profile to approved source vouchers including the aggregate-only gaps. A balanced total alone cannot pass.
+- [ ] Demonstrate 10 split as 3.33, 3.33 and 3.34 after reordering. Reverse original shares. Match each active profile to independently approved business examples including the Q07 gaps. A balanced total alone cannot pass.
 
 [Posting and authority](../../specification/CORE_FINANCE.md#posting) · [FC01–FC03, FC06, FC36](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
@@ -1009,14 +1055,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
-**Verification to close:** Independent expected debit/credit distributions and subledger/stock/tax outcomes for each selected profile; passing old fixture counts is not AX parity.
+**Verification to close:** Independent expected debit/credit distributions and subledger/stock/tax outcomes for each selected profile; historic fixture counts alone cannot qualify a policy.
 
 **Source/test references inspected (presence is not a new test result):**
 
 - [src/posting/engine.rs](https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/5367ea843ad9d7b49c2707238f8cefcf592a9880/src/posting/engine.rs)
 - [tests/fixtures.rs](https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/5367ea843ad9d7b49c2707238f8cefcf592a9880/tests/fixtures.rs)
 - [test/accounting_contract_test.dart](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/test/accounting_contract_test.dart)
-- [docs/specification/AX2012_Common_Posting_Coverage_Register.csv](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/AX2012_Common_Posting_Coverage_Register.csv)
 
 </details>
 
@@ -1030,6 +1075,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F04, F05, F06, F07, F13, F14. **Acceptance:** A04, A05, A07, A09, A32, A33, A34, A35, A42. **Screens:** SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-P02.
 
 **What exists:** CRM/selling metadata, conversion actions, quotation status, pricing and fulfilment helpers exist.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Reserve against eligible supply for the exact order line. Narrow the warehouse claim to a lot without a second deduction. Show a shortage on a conflicting order and release the original once.
+
+[IP04](../../specification/INVENTORY_PROFILES.md#ip04) · [IP05](../../specification/INVENTORY_PROFILES.md#ip05)
 
 **Remaining work / completion conditions:**
 
@@ -1128,6 +1179,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Sales Invoice and Delivery Note server posting, existing forms, conversion and recurring-invoice helpers are present; broader lifecycle and automated Team routes remain incomplete.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Dispatch the selected eligible lot and show the separately allocated issue cost. Bill without a second stock issue. An imported invoice cannot issue new stock, mail or fiscal work.
+
+[IP03](../../specification/INVENTORY_PROFILES.md#ip03) · [IP07](../../specification/INVENTORY_PROFILES.md#ip07) · [HI03](../../specification/HISTORICAL_IMPORT.md#hi03)
+
 **Remaining work / completion conditions:**
 
 - [ ] Qualify direct and staged sales, partial deliveries/invoices, repeated lines, goods-before-billing and permitted billing-before-goods.
@@ -1223,6 +1280,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Purchase documents, receipt/invoice server posting, conversion and duplicate-bill checks exist.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Receive part of a line into inspection under the effective profile. After restoring prior history, bill the outstanding share and clear its interim amount once. Reject an unknown required lot.
+
+[IP01](../../specification/INVENTORY_PROFILES.md#ip01) · [IP03](../../specification/INVENTORY_PROFILES.md#ip03) · [HI02](../../specification/HISTORICAL_IMPORT.md#hi02)
+
 **Remaining work / completion conditions:**
 
 - [ ] Complete requests/RFQs/comparison, supplier defaults/scorecards, approvals, tolerances and service acceptance.
@@ -1310,6 +1373,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F05, F06, F07, F08, F09, F13, F14, F15, F28. **Acceptance:** A07, A08, A09, A10, A12, A26, A27, A34. **Screens:** SCR-W06, SCR-P06, SCR-S07.
 
 **What exists:** Return flags, source-document links, reversal logic and stock-return tests exist. Full independent goods/credit/money limits and disposition policies are not accepted.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Return against the exact earlier portion. Preserve lot or serial, original cost and remaining credit rights. Hold damaged stock outside free quantity. Retry without duplicating goods or cash.
+
+[IP03](../../specification/INVENTORY_PROFILES.md#ip03) · [IP04](../../specification/INVENTORY_PROFILES.md#ip04) · [HI06](../../specification/HISTORICAL_IMPORT.md#hi06)
 
 **Remaining work / completion conditions:**
 
@@ -1401,6 +1470,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F05, F06, F07, F08, F09, F14, F28. **Acceptance:** A06, A08, A09, A26, A27, A28, A35, A41. **Screens:** SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-S08, SCR-P05.
 
 **What exists:** Payment Entry, settlement, deposits, guided payments, bank import/matching and statements exist; some foreign-currency deposit and refund paths remain restricted.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Continue a partially paid imported invoice. Apply payment, undo and a later backdated match. Tie historical and current residuals to original dates by party, currency and book.
+
+[HI02](../../specification/HISTORICAL_IMPORT.md#hi02) · [HI04](../../specification/HISTORICAL_IMPORT.md#hi04) · [HI06](../../specification/HISTORICAL_IMPORT.md#hi06)
 
 **Remaining work / completion conditions:**
 
@@ -1497,6 +1572,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Tax templates/calculation, inclusive pricing and tax transactions exist. The revised common configuration/role matrix remains to be qualified.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Compare historical taxable basis, signed correction, tax date and relief with independent controls. A later policy change must leave earlier tax unchanged. No duplicate tax on replay.
+
+[HI03](../../specification/HISTORICAL_IMPORT.md#hi03) · [HI05](../../specification/HISTORICAL_IMPORT.md#hi05)
+
 **Remaining work / completion conditions:**
 
 - [ ] Qualify inclusive/exclusive, exempt, recoverable/nonrecoverable tax, rounding and selected configurable withholding.
@@ -1583,6 +1664,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F05, F06, F07, F08, F09, F11, F12, F14, F15. **Acceptance:** A13, A16, A19, A27, A30, A31, A32, A33, A35. **Screens:** SCR-F01, SCR-F02, SCR-F04, SCR-F06, SCR-F07, SCR-P03, SCR-P05.
 
 **What exists:** Server journals/expenses/deposits, base-currency stamping and one authoritative period lock exist. Several automatic journal-generating paths still submit locally and are refused in Team.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Reconcile opening, period activity and year transfer once per book. Trace late postings through authorised corrections, counterparty pairs and group totals. Reject a balanced voucher on the wrong account.
+
+[IE02](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI02](../../specification/HISTORICAL_IMPORT.md#hi02) · [HI05](../../specification/HISTORICAL_IMPORT.md#hi05)
 
 **Remaining work / completion conditions:**
 
@@ -1672,6 +1759,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F02, F05, F07, F13, F14, F15, F18. **Acceptance:** A05, A09, A10, A17, A19, A20, A22, A34, A35, A41. **Screens:** SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W10, SCR-P04, SCR-W07, SCR-W09, SCR-S04.
 
 **What exists:** Stock/item/warehouse metadata, UOM conversion, availability and stock checks exist; full dimension, reservation and warehouse-work coverage is not qualified.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Deliver editable Inventory Profiles with all five decisions, configurable tracking requirements, allocation stages, handling units, status restrictions, release dates and safe conversions. Prove unique identities and reject overlapping claims.
+
+[IP01](../../specification/INVENTORY_PROFILES.md#ip01) · [IP02](../../specification/INVENTORY_PROFILES.md#ip02) · [IP03](../../specification/INVENTORY_PROFILES.md#ip03) · [IP04](../../specification/INVENTORY_PROFILES.md#ip04) · [IP05](../../specification/INVENTORY_PROFILES.md#ip05) · [IP06](../../specification/INVENTORY_PROFILES.md#ip06) · [IP07](../../specification/INVENTORY_PROFILES.md#ip07) · [IP09](../../specification/INVENTORY_PROFILES.md#ip09) · [IP10](../../specification/INVENTORY_PROFILES.md#ip10) · [IP11](../../specification/INVENTORY_PROFILES.md#ip11) · [IP12](../../specification/INVENTORY_PROFILES.md#ip12)
 
 **Remaining work / completion conditions:**
 
@@ -1766,6 +1859,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Stock Ledger Entry, Bin and voucher references exist. They do not yet establish the complete agreed line/movement, physical/financial and dated-adjustment model.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Persist original portion, quantity and value events, physical position, tracking, custody, policy revision and linked allocations. Rebuild balances by position. Separate posting batches from product lots and refuse ambiguous keys.
+
+[IP02](../../specification/INVENTORY_PROFILES.md#ip02) · [IP03](../../specification/INVENTORY_PROFILES.md#ip03) · [IP06](../../specification/INVENTORY_PROFILES.md#ip06) · [IP12](../../specification/INVENTORY_PROFILES.md#ip12) · [HI03](../../specification/HISTORICAL_IMPORT.md#hi03)
+
 **Remaining work / completion conditions:**
 
 - [ ] Introduce/preserve stable source-line and movement identities, quantities/UOMs, ownership and physical/financial dates.
@@ -1858,6 +1957,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Stock Entry, count workflow and value-neutral transfer fixtures exist; broader transit/ownership/interunit rules require qualification.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Split and relocate a pallet, repeat a scan and receive only part of a transfer. Preserve owner, unreceived quantity and layer age. Prove a bin change within a pool leaves value unchanged.
+
+[IP04](../../specification/INVENTORY_PROFILES.md#ip04) · [IP06](../../specification/INVENTORY_PROFILES.md#ip06) · [IP10](../../specification/INVENTORY_PROFILES.md#ip10)
+
 **Remaining work / completion conditions:**
 
 - [ ] Complete count snapshots and differences without overwriting concurrent movements or unaffected layers.
@@ -1942,6 +2047,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F05, F07, F13, F14, F15, F16. **Acceptance:** A05, A10, A11, A12, A19, A20, A21, A34. **Screens:** SCR-W09, SCR-W10, SCR-W12, SCR-S05.
 
 **What exists:** BOM/manufacturing and Stock Entry costing components exist; the agreed bounded conversion/reverse workflow is not fully qualified for Team.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Consume tracked inputs into a new output lot, preserving genealogy, exact allocations and package contents. Trace and reverse the conversion once under the original policy.
+
+[IP03](../../specification/INVENTORY_PROFILES.md#ip03) · [IP06](../../specification/INVENTORY_PROFILES.md#ip06) · [IP07](../../specification/INVENTORY_PROFILES.md#ip07)
 
 **Remaining work / completion conditions:**
 
@@ -2028,6 +2139,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** FIFO/moving-average behaviour and existing stock-cost tests are present. Standard-cost returnables, additional selected methods and profile-specific physical/financial policies are not qualified.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Choose an earlier-expiring lot with a different oldest cost layer. Reconcile both independently. Exercise status changes, physical and financial negative rules and a controlled change of pool without rewriting prior facts.
+
+[IP07](../../specification/INVENTORY_PROFILES.md#ip07) · [IP08](../../specification/INVENTORY_PROFILES.md#ip08) · [IP11](../../specification/INVENTORY_PROFILES.md#ip11)
+
 **Remaining work / completion conditions:**
 
 - [ ] Preserve FIFO/moving average; qualify each additional enabled method, including bounded standard-cost returnables and LIFO only when selected.
@@ -2036,7 +2153,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Specification 1.4 · awaiting verification**
 
-- [ ] Select return cost from an exact eligible issue, even for repeated lines. Test later adjustments, physical and financial negative-stock rules, backdating and distinct FIFO and moving-average results. Trace 210 and 225 independently where enabled.
+- [ ] Select return cost from an exact eligible issue, even for repeated lines. Test later adjustments, physical and financial negative-stock rules, backdating and distinct FIFO and moving-average results. Trace standard-cost changes and settlement rounding independently where enabled.
 
 **Worked checks** · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07)
 
@@ -2099,7 +2216,6 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [test/stock_costing_test.dart](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/test/stock_costing_test.dart)
 - [test/ledger_valuation_test.dart](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/test/ledger_valuation_test.dart)
 - [src/posting/stock.rs](https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/5367ea843ad9d7b49c2707238f8cefcf592a9880/src/posting/stock.rs)
-- [docs/specification/POSTING_QUALIFICATION_FINDINGS.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/POSTING_QUALIFICATION_FINDINGS.md)
 
 </details>
 
@@ -2113,6 +2229,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F07, F08, F14, F15, F23. **Acceptance:** A05, A06, A11, A12, A13, A16, A20, A31. **Screens:** SCR-P06, SCR-W12, SCR-P05, SCR-W11, SCR-P04.
 
 **What exists:** Receipt valuation, stock costing and valuation services exist. Full immutable original-versus-adjusted cost allocation and late-cost handling remain incomplete.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Apply a late cost across issued and remaining units by original source. Show the prior basis and signed adjustment. Block duplicate attribution through another bill, import or run.
+
+[IP08](../../specification/INVENTORY_PROFILES.md#ip08) · [HI04](../../specification/HISTORICAL_IMPORT.md#hi04)
 
 **Remaining work / completion conditions:**
 
@@ -2199,6 +2321,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** The agreed model and independent accounting cases are specified. No completed current Team close/recalculation lifecycle or before/after execution evidence was found.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Show before, delta and after value for a dated adjustment. Recalculate, close and reverse, including a prior imported close. Preserve original layers, signed GL links and zero additional quantity or duplicate cost.
+
+[IP08](../../specification/INVENTORY_PROFILES.md#ip08) · [HI03](../../specification/HISTORICAL_IMPORT.md#hi03) · [HI04](../../specification/HISTORICAL_IMPORT.md#hi04)
+
 **Remaining work / completion conditions:**
 
 - [ ] Implement atomic zero-quantity adjustment batches with blank movement unit cost, before/delta/after values and exact source/value/GL allocations.
@@ -2269,7 +2397,6 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Source/test references inspected (presence is not a new test result):**
 
 - [docs/evolution/ACCOUNTING_BASELINE_CASES.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/evolution/ACCOUNTING_BASELINE_CASES.md)
-- [docs/specification/POSTING_QUALIFICATION_FINDINGS.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/POSTING_QUALIFICATION_FINDINGS.md)
 - [docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 
 </details>
@@ -2284,6 +2411,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F03, F05, F06, F07, F08, F11, F13, F14, F15, F23. **Acceptance:** A05, A13, A14, A15, A16, A27, A31, A35. **Screens:** SCR-C04, SCR-F04, SCR-W11, SCR-W12, SCR-W13, SCR-P05, SCR-S07.
 
 **What exists:** Account ledgers, GL/stock registers, voucher references and Related document lineage exist. A consistent document-to-GL/stock/settlement view is missing. Dashboard Open ledger currently lacks an account selection.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Drill from a saved group to positions, claims, movements, value changes and voucher shares. Preserve cutoff, selected line and permissions across pages for imported and native history.
+
+[IP09](../../specification/INVENTORY_PROFILES.md#ip09) · [HI05](../../specification/HISTORICAL_IMPORT.md#hi05)
 
 **Remaining work / completion conditions:**
 
@@ -2376,6 +2509,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23. **Acceptance:** A13, A14, A15, A16, A19, A27, A30, A31, A35, A40, A42. **Screens:** SCR-F08, SCR-S08, SCR-F01, SCR-P01, SCR-P05.
 
 **What exists:** Financial statements, GL/stock/party registers, report builder, customer statements and accountant exports exist. Full cutoff/currency/filter and revised cost/contribution equivalence is incomplete.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Reconcile physical quantities, financial pools, GL and contribution across companies. Distinguish imported original, adjusted and current cost. Demonstrate unchanged totals when regrouping by bin or status.
+
+[IP09](../../specification/INVENTORY_PROFILES.md#ip09) · [HI05](../../specification/HISTORICAL_IMPORT.md#hi05)
 
 **Remaining work / completion conditions:**
 
@@ -2473,6 +2612,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Delivery Route groups Delivery Notes and tracks driver stops and proof. Resolving all stops can set Completed. The technician dispatch board covers service jobs. See E09 for the gap to the Insight process. Warehouse release, checked dispatch, Route Feedback, cashier and supervisor closure require implementation and qualification.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Follow a handling unit from an existing reservation through load, proof and a partial return. Honour inspection and destination rules. Retries cannot issue twice or free staged goods.
+
+[IP03](../../specification/INVENTORY_PROFILES.md#ip03) · [IP05](../../specification/INVENTORY_PROFILES.md#ip05) · [IP06](../../specification/INVENTORY_PROFILES.md#ip06)
+
 **Remaining work / completion conditions:**
 
 - [ ] Connect sales-line readiness, route planning, picking, loading and driver stops to delivered and undelivered quantities and proof of delivery.
@@ -2493,7 +2638,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Transport 1.6 · awaiting verification**
 
-- [ ] Implement the Insight Transport Process and Routes in native Flutter with the Rust Team authority. One Transport Route controls each vehicle run. No parallel AX load, wave or warehouse work hierarchy. Retain normal direct sales.
+- [ ] Implement the Insight Transport Process and Routes in native Flutter with the Rust Team authority. One Transport Route controls each vehicle run. No parallel load, wave or warehouse work hierarchy. Retain normal direct sales.
 - [ ] Deliver D01 Load Planning Hub with daily plans, multiple runs, vehicle and crew conflicts, stop visits by ship-to, partial line allocation, cases and loose units, planned pickups, full readiness and role-specific next steps. Keep manual planning. If AI Plan is enabled, review the proposal and reject stale or duplicate application.
 - [ ] Link W03–W05 to incremental Pick Lists, approved shortages, verified vehicle loading and controlled amendments. Generate linked documents once, preserve successful stops after partial failure, print the manifest and confirm dispatch under server checks.
 - [ ] Deliver D02 assigned route and stop capture, proof, partial and refused delivery, planned and unplanned returns, containers and tenders. Replay the durable outbox safely after a lost reply. Reassignment requires review. A terminal stop cannot declare vehicle return or close the route.
@@ -2572,6 +2717,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** General stock and customer monetary-deposit components exist; neither establishes the selected returnable-container stock/charge lifecycle.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Track reusable packaging by custody and owner separately from deposits. Continue a migrated obligation with a partial return. Verify unit, value and financial settlement exactly once.
+
+[IP06](../../specification/INVENTORY_PROFILES.md#ip06) · [IP10](../../specification/INVENTORY_PROFILES.md#ip10) · [HI06](../../specification/HISTORICAL_IMPORT.md#hi06)
+
 **Remaining work / completion conditions:**
 
 - [ ] Track containers issued/returned/lost by source/customer/location separately from refundable charges and cash advances.
@@ -2646,7 +2797,6 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Source/test references inspected (presence is not a new test result):**
 
 - [docs/specification/INITIAL_COMMON_POSTING_PROFILE.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/INITIAL_COMMON_POSTING_PROFILE.md)
-- [docs/specification/POSTING_QUALIFICATION_FINDINGS.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/POSTING_QUALIFICATION_FINDINGS.md)
 
 </details>
 
@@ -2660,6 +2810,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F05, F06, F09, F14, F15, F23, F28. **Acceptance:** A08, A26, A31, A34, A42. **Screens:** SCR-R01, SCR-R02, SCR-R03, SCR-S07, SCR-S08.
 
 **What exists:** The selected rebate modes and source-output findings are documented. No completed Atlas agreement-to-accrual/credit/payable/payment lifecycle is evidenced.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Preserve historical accruals as recorded. Import only outstanding obligations for continuation. Prove history earns nothing again and an eligible new transaction earns and settles once.
+
+[HI03](../../specification/HISTORICAL_IMPORT.md#hi03) · [HI06](../../specification/HISTORICAL_IMPORT.md#hi06)
 
 **Remaining work / completion conditions:**
 
@@ -2736,7 +2892,6 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Source/test references inspected (presence is not a new test result):**
 
-- [docs/specification/POSTING_QUALIFICATION_FINDINGS.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/POSTING_QUALIFICATION_FINDINGS.md)
 - [docs/specification/INITIAL_COMMON_POSTING_PROFILE.md](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/bb80a3160b68bdbe43681f83dc2cf607fd307e91/docs/specification/INITIAL_COMMON_POSTING_PROFILE.md)
 
 </details>
@@ -2751,6 +2906,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F02, F03, F04, F05, F06, F07, F08, F14, F15, F24, F25, F26. **Acceptance:** A10, A17, A32, A33, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03, SCR-W10, SCR-P02, SCR-P05, SCR-S03, SCR-S07.
 
 **What exists:** Metadata forms/lists, workflow rules, approval inbox, notifications, attachments and print formats exist; complete current Team governance and operation-state UX remain to qualify.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Expose approved profile and hold actions through Studio and scoped applications. No extension may bypass Rust eligibility, alter a posted position, inject historical effects or see a private reader.
+
+[IE02](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [IP04](../../specification/INVENTORY_PROFILES.md#ip04) · [IP11](../../specification/INVENTORY_PROFILES.md#ip11)
 
 **Remaining work / completion conditions:**
 
@@ -2848,6 +3009,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** The first dashboard/nav slice uses the new design. The 72 Team screen families remain a design/functional target; existing generic screens are not completion of their revised contracts.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Deliver original native profile, grouping, enquiry, exception and import workflows. Demonstrate 100 owned, 55 free, then 65 after release. Preserve totals under regrouping and redact restricted exports.
+
+[IE02](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [IP09](../../specification/INVENTORY_PROFILES.md#ip09) · [HI01](../../specification/HISTORICAL_IMPORT.md#hi01)
+
 **Remaining work / completion conditions:**
 
 - [ ] Complete dashboard queues/date filters/report scope and apply the visual system to each enabled operational and finance screen mapped below.
@@ -2942,6 +3109,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Existing manufacturing, assets, projects, service and POS components/tests are present. They are not blanket acceptance of all optional ERPNext modules.
 
+**Specification 1.14 · pending verification**
+
+- [ ] For each enabled module document its own business outcome, provenance, imported opening and pending-work rules. Test independent examples on the common build without a source installation.
+
+[IE01](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [IE02](../../specification/INDEPENDENT_ENGINEERING.md#checks)
+
 **Remaining work / completion conditions:**
 
 - [ ] For each optional family, record enabled-for-candidate or explicitly deferred with reason; preserve existing data/functions. No new milestone is created.
@@ -3031,6 +3204,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F02, F04, F06, F08, F11, F14, F15, F16, F19, F20, F24, F27. **Acceptance:** A10, A26, A28, A30, A33, A34, A35, A37, A41. **Screens:** SCR-A05, SCR-P05, SCR-S03, SCR-S08.
 
 **What exists:** API/protocol contracts, recurring/channel/manufacturing/asset helpers and durable queues exist. Several generated financial flows still use local submit and are blocked in Team.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Publish the versioned neutral package and typed commands. Reject an incompatible manifest and cross-company reference. Remove private adapters and demonstrate normal operation with suppressed historical side effects.
+
+[IE02](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI01](../../specification/HISTORICAL_IMPORT.md#hi01) · [HI03](../../specification/HISTORICAL_IMPORT.md#hi03)
 
 **Remaining work / completion conditions:**
 
@@ -3124,17 +3303,23 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Requirements:** F01, F02, F05, F06, F07, F08, F13, F14, F15, F25, F27. **Acceptance:** A10, A19, A31, A36, A37, A43. **Screens:** SCR-A04, SCR-W10, SCR-M02, SCR-P03, SCR-P05, SCR-S04.
 
-**What exists:** Opening tools and a one-time reconciled Solo-to-Team take-on path exist, with historical tests. A direct general AX/ERPNext full-history Team importer is not assumed implemented.
+**What exists:** Opening tools and a one-time reconciled Solo-to-Team take-on path exist, with historical tests. The generic full-history importer and independent reconciliation have yet to be qualified.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Deliver opening-only and full-history import. Stage distinct keys once, commit complete dependency groups and resume from durable checkpoints. Reconcile an entire period, its successor and a late correction. Restore and continue pending work. Separate private adapter evidence.
+
+[HI01](../../specification/HISTORICAL_IMPORT.md#hi01) · [HI02](../../specification/HISTORICAL_IMPORT.md#hi02) · [HI03](../../specification/HISTORICAL_IMPORT.md#hi03) · [HI04](../../specification/HISTORICAL_IMPORT.md#hi04) · [HI05](../../specification/HISTORICAL_IMPORT.md#hi05) · [HI06](../../specification/HISTORICAL_IMPORT.md#hi06) · [IP12](../../specification/INVENTORY_PROFILES.md#ip12)
 
 **Remaining work / completion conditions:**
 
-- [ ] Select and finish opening-only and/or history take-on needed by the commercial profile, using reusable source-neutral adapters.
+- [ ] Qualify both opening-only and full-history operation through the same neutral package. Keep source-specific adapters, calendars, permissions, mappings and data in private deployment work.
 - [ ] Preserve IDs, dates, cost layers, GL/tax/party history and pending order/receipt/return/credit/payment progress; no historical sends.
 - [ ] Make import resumable/idempotent; avoid opening-plus-history double counting and reconcile private deployment mappings separately.
 
 **Specification 1.4 · awaiting verification**
 
-- [ ] Declare opening-only and full-history support per source, action limits and missing-cost policy. Interrupt and resume both advertised routes on differently mapped companies. Reconcile a fresh book independently.
+- [ ] Declare both import modes, action limits and missing-cost policy. Certify each private reader separately. Interrupt and resume both advertised routes on differently mapped companies. Reconcile a fresh book independently.
 - [ ] Complete partially billed and paid items, a historic return and close. Verify counts, periods, signed voucher sides, tax, settlements, stock layers and no overlap or historical sends.
 
 **Worked checks** · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
@@ -3218,6 +3403,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F02, F05, F06, F07, F08, F14, F15, F25, F26. **Acceptance:** A16, A31, A34, A37, A38. **Screens:** SCR-A06, SCR-A07, SCR-P05, SCR-S07.
 
 **What exists:** Backup/recovery, history divergence, device recovery, protocol and migration components have historical container evidence. Current native/current-pairing qualification remains open.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Upgrade an earlier aggregate balance in a shadow copy, quarantine ambiguous identities and restore a partly committed import. Verify old and new views, unchanged amounts, claim ownership and one resumed outcome.
+
+[IP11](../../specification/INVENTORY_PROFILES.md#ip11) · [IP12](../../specification/INVENTORY_PROFILES.md#ip12) · [HI04](../../specification/HISTORICAL_IMPORT.md#hi04) · [HI06](../../specification/HISTORICAL_IMPORT.md#hi06)
 
 **Remaining work / completion conditions:**
 
@@ -3312,6 +3503,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Native runners, selected-platform workflow, host benchmarks and device benchmark harness exist. New candidate native builds and device workload measurements have not been recorded.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Benchmark reconciliation on a populated book including peak activity, restart and late changes. Record the sustained unique accepted rate, time per stage, review effort, remaining hours and recovery reserve. Distinguish prepared reruns. Inspect release contents.
+
+[IE03](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI07](../../specification/HISTORICAL_IMPORT.md#hi07)
+
 **Remaining work / completion conditions:**
 
 - [ ] Declare the pilot-supported platforms and measured workload budgets; build/install those targets and validate startup, updates and plugin behaviour.
@@ -3402,6 +3599,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F13, F14, F15, F23, F25, F26. **Acceptance:** A01, A02, A03, A04, A05, A06, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A31, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04, SCR-S07.
 
 **What exists:** Earlier broad unit/widget runs and narrower current UI checks exist. There is no complete acceptance run for the revised current M3 profile.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Require all independent design, profile and import checks on the pinned Flutter and Rust/PostgreSQL RC alongside all existing suites. Attach failures, corrections and evidence of reruns. A reference calculation alone cannot pass.
+
+[IE01](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [IE02](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [IE03](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [IP01–IP12](../../specification/INVENTORY_PROFILES.md#ip01) · [HI01–HI07](../../specification/HISTORICAL_IMPORT.md#hi01)
 
 **Remaining work / completion conditions:**
 
@@ -3501,6 +3704,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** The required protocol is documented. Historical multi-device runs used multiple databases in a container, not real users/devices.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Retain independent Warehouse, Finance, operational and technical approval. Demonstrate a profile change, stock enquiry and continuation after restore on two real devices. Confirm provenance and package review before M3 approval.
+
+[IE03](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [IP01–IP12](../../specification/INVENTORY_PROFILES.md#ip01) · [HI05](../../specification/HISTORICAL_IMPORT.md#hi05) · [HI06](../../specification/HISTORICAL_IMPORT.md#hi06) · [HI07](../../specification/HISTORICAL_IMPORT.md#hi07)
+
 **Remaining work / completion conditions:**
 
 - [ ] Run actual operational and accountant journeys with two real users/devices, forced concurrent edits/submissions, intermittent connectivity and revocation.
@@ -3590,6 +3799,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Print/export and reminder preparation exist. The historical Team scope records no complete backend sending/delivery-tracking capability.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Replay historical invoices and confirm no mail is queued or sent. Enable live delivery under the right identity, retry and prove a single new authorised communication with traceable status.
+
+[HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
+
 **Remaining work / completion conditions:**
 
 - [ ] Implement durable sends for the selected quotes, invoices, statements, reminders and purchase orders.
@@ -3672,6 +3887,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F06, F08, F09, F14, F24, F28. **Acceptance:** A27, A28, A34, A41. **Screens:** SCR-M01, SCR-M03, SCR-A05, SCR-P05, SCR-S07.
 
 **What exists:** A provider abstraction, verified Stripe webhook and payment posting tests exist. Full clearing/fees/payout and live end-to-end reconciliation is not complete.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Verify existing receipts and prior settlements create no new provider request, fee or clearing event. Continue one unpaid residual and reconcile exactly one live payment after a retry.
+
+[HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
 
 **Remaining work / completion conditions:**
 
@@ -3762,6 +3983,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F04, F05, F06, F14, F15, F24, F27. **Acceptance:** A26, A34, A35, A40, A41. **Screens:** SCR-A05, SCR-S08, SCR-S03.
 
 **What exists:** Portal and webhook components and client channel/recurring helpers exist. Complete provider/portal security and current Team end-to-end operation are not accepted.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Restart workers after a historical load. Prove scheduled jobs, integrations and portal notifications remain suppressed for prior facts and process only approved new work once.
+
+[HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
 
 **Remaining work / completion conditions:**
 
@@ -3854,6 +4081,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Health/readiness, logs, monitor/backup scripts and deployment/operations runbooks exist. Actual production configuration and firing alerts are not evidenced.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Deploy without a source reader or any private mapping in the release. Observe stage latency and exceptions, control the write boundary, stop before the recovery deadline and prove safe fallback.
+
+[HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
+
 **Remaining work / completion conditions:**
 
 - [ ] Deploy the explicitly qualified client/backend pairing with documented schema migration, rollback, secrets and capacity/retention policy.
@@ -3943,6 +4176,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F02, F05, F06, F07, F08, F14, F15, F25, F26. **Acceptance:** A16, A31, A34, A36, A37, A38. **Screens:** SCR-A06.
 
 **What exists:** Encrypted backup and isolated restore-drill tooling have historical container evidence. Real production-backup drill and explicit recovery-objective acceptance remain pending.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Time two isolated recovery exercises, one on the final candidate. Rebuild positions, claims, cost layers, voucher links and checkpoints. Preserve every new native write if activation has already occurred.
+
+[HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
 
 **Remaining work / completion conditions:**
 
@@ -4034,6 +4273,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Historical tenant-isolation, role, replay, revoked-device and abuse tests exist. Current complete attachment, dependency, portal/provider and native credential qualification is still open.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Review access separation, authorised transfer, prior exposure, retention, private input exclusion and redacted diagnostics. Record permitted use, unresolved risks and independent disposition on the signed candidate.
+
+[IE04](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
+
 **Remaining work / completion conditions:**
 
 - [ ] Revalidate tenant/company enumeration, row/field/export boundaries, roles, stale revisions, revoked credentials and official posting authority.
@@ -4124,6 +4369,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F02, F04, F05, F06, F07, F08, F09, F11, F13, F14, F15, F23, F25, F28. **Acceptance:** A09, A10, A11, A13, A16, A17, A19, A20, A28, A31, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04.
 
 **What exists:** A four-week pilot including one month-end and forced scenarios is documented. No completed real-business pilot evidence is recorded.
+
+**Specification 1.14 · pending verification**
+
+- [ ] During the existing three-company April pilot, explain held, free and committed units, trace a return and reconcile actual month-end layers, vouchers and group results. Keep trial writes isolated and obtain independent approvals.
+
+[IE04](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI08](../../specification/HISTORICAL_IMPORT.md#hi08) · [IP04](../../specification/INVENTORY_PROFILES.md#ip04) · [IP09](../../specification/INVENTORY_PROFILES.md#ip09)
 
 **Remaining work / completion conditions:**
 
@@ -4220,6 +4471,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** No real pilot findings are available because the pilot has not been run.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Classify pilot findings by native policy, UI, package, deployment mapping or permissions. Requalify all affected periods, claims and reports after correction. Keep private fixes and records outside the product.
+
+[IE04](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
+
 **Remaining work / completion conditions:**
 
 - [ ] Triage pilot defects by posting/stock/settlement, data loss, permissions, recovery and user-blocking severity.
@@ -4308,6 +4565,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F02, F05, F06, F07, F08, F14, F15, F25, F26. **Acceptance:** A34, A37, A38. **Screens:** SCR-A06.
 
 **What exists:** Native project identities and manual selected-platform build workflows exist. Signed release/installation/upgrade acceptance for the declared Team platforms is not recorded.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Inspect signed binaries, samples, fixtures, documentation and upgrade bundles for origin and rights. Exclude source readers, mappings, customer material and restricted assets. Match hashes with the final rehearsal.
+
+[IE04](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
 
 **Remaining work / completion conditions:**
 
@@ -4399,6 +4662,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **What exists:** Functional specifications and operations/policy templates exist. Team-specific approved commercial terms, supported-feature claims, user guidance and support acceptance are not recorded.
 
+**Specification 1.14 · pending verification**
+
+- [ ] Publish original profile, import, support and recovery guidance. Include grouping, release, late-cost exceptions, capability limits and measured service budgets. Demonstrate redacted support on a fresh installation.
+
+[IE04](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
+
 **Remaining work / completion conditions:**
 
 - [ ] Publish the actually qualified feature/platform/integration scope, known limitations and support/incident procedures.
@@ -4488,6 +4757,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F13, F14, F15, F23, F25, F26. **Acceptance:** A11, A13, A16, A17, A19, A20, A31, A34, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S07.
 
 **What exists:** The GA gate is documented. No accepted Team 1.0 candidate or final pilot/release sign-off is recorded.
+
+**Specification 1.14 · pending verification**
+
+- [ ] Require provenance and distribution decisions, actual pilot sign-off, two timed isolated rehearsals and a verified recovery margin on the final pair. Record the 14 May decision for the conditional 17 May 2027 target. Preserve a separate private handover decision.
+
+[IE04](../../specification/INDEPENDENT_ENGINEERING.md#checks) · [HI08](../../specification/HISTORICAL_IMPORT.md#hi08)
 
 **Remaining work / completion conditions:**
 
@@ -4756,7 +5031,7 @@ home. This does not start dedicated Solo UX or release work.
 | REQ-F02/F03 | **Limited: new presentation filters verified locally** | New menu/actions use metadata operations; new dashboard uses document/field grants and passes the current operator/roles to row-filtered reads. Owner/Accountant view preference grants no permissions. End-to-end authority across existing forms, search, exports and server sessions remains an RC qualification item. |
 | REQ-F23; A31/A35 | **Limited: dashboard projection only** | Base-currency cash; separate transaction-currency AR/AP amounts; no invented exchange rate or sample production balance. Links open existing ledgers/registers; exact prefiltered reconciliation with every destination is still required before full SCR-C02/A31 acceptance. |
 | REQ-F26; A38 | **Existing behaviour preserved; limited local regression evidence** | Last confirmed sync, pending/rejected work and errors visible. Refresh reloads the device cache. Posting authority tests pass; no live backend, native package, two-device or recovery qualification is claimed. |
-| Other selected screens and accounting/stock requirements | **Unassessed by this increment** | Existing functionality and previous evidence remain in their owning trackers. This UI change does not establish new AX posting parity, stock-close, report/export or migration acceptance. |
+| Other selected screens and accounting/stock requirements | **Unassessed by this increment** | Existing functionality and previous evidence remain in their owning trackers. This UI change does not establish new posting acceptance, stock-close, report/export or migration acceptance. |
 
 #### Implemented behaviour and data basis
 

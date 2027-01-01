@@ -1,5 +1,7 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+**Specification 1.14 · M4 evidence.** Verify the active [Inventory Profiles](../specification/INVENTORY_PROFILES.md) on real warehouse and trading work through April month-end. Reconcile held, reserved, staged and free units with cost history and group results. Include a release or refusal, trace and return. Keep pilot writes separate from any later production candidate. Use two isolated [HI08 rehearsals](../specification/HISTORICAL_IMPORT.md#hi08) for late changes, restart, restoration and the last safe decision time. Apply [IE04](../specification/INDEPENDENT_ENGINEERING.md#checks) to signed binaries, documentation and support materials. M4-T11 records release readiness by 14 May for the conditional 17 May 2027 target. No deployment approval follows from M4.
+
 <a id="trading-pilot"></a>
 
 ## Sales and purchasing evidence · 1 January 2027
@@ -19,7 +21,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 1 January 2027.** The product owner's requested
-[specification v1.13](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.14](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -70,7 +72,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.13 are implementation gaps to
+The common capabilities required by specification v1.14 are implementation gaps to
 resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
