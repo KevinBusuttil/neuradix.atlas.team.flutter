@@ -119,7 +119,7 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.9](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.10](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and
@@ -321,6 +321,8 @@ P2.6 owns the lineage/storage contract, P3.7 owns posting and costing, P4.8 owns
 ## 7. P4 — metadata authority and simple workflows
 
 **Work packages**
+
+**Required inside M3.** P4.1 and P4.5 include the [Rust and Flutter extension framework](../specification/EXTENSION_FRAMEWORK.md). Implement it across the [five leads](../team/TEAM_FIRST_DELIVERY_PLAN.md#extension-delivery) through the current tasks. Qualify typed hooks, compiled Flutter behaviour, metadata, scoped package activation, upgrade and recovery via XF01–XF12 on the same core release. M4 verifies the signed configuration in operation. This bounded requirement leaves the general plugin runtime and marketplace outside scope.
 
 - **P4.1 Metadata contract:** version base entities, extensions, field types, links, validation, actions, permissions and workflow definitions. Preserve existing custom fields/property overrides. Team validates official commands against authoritative definitions; Solo installs the equivalent definitions locally.
 - **P4.2 Profiles:** implement default simple workspaces and optional operational capabilities. Direct sales, payments and purchases remain short journeys. Advanced order approval, picking, dispatch and invoicing steps are configurable and are not compulsory for either edition. Preserve access to existing specialised tools.

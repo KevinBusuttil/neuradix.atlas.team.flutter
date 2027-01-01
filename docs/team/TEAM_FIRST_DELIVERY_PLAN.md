@@ -35,6 +35,24 @@ Run A–E together from January. The lead coordinates integration and evidence f
 | 1–14 May | After pilot acceptance, resolve findings and requalify affected M3/M4 results by 7 May. Verify signed releases and upgrades by 11 May, support readiness by 13 May and final validation and approval by 14 May. Rehearse recovery and migration twice, including the final pair. |
 | 17 May | Target Team 1.0 availability after M4-T11. If evidence is incomplete, publish blockers, affected streams, owners and a revised forecast. Never infer authority to switch a live business from this date. |
 
+<a id="extension-delivery"></a>
+
+### Mandatory Rust and Flutter framework within A–E
+
+**M3 requires both executable layers.** Use the [versioned contract](../specification/EXTENSION_FRAMEWORK.md) and [evidence register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#extension-evidence). D coordinates integration under M3-T28. A is the sole editor for the shared cross-stream contract under T04. Each stream owns its implementation and evidence. Use the existing reviews below.
+
+| Lead | Owned changes and handoff |
+| --- | --- |
+| A · Finance and multi-company | By **15 January** publish the schema, command and hook types, errors, compatibility, signing, isolation choice and numeric budgets under T04 with B–E review. Own Rust execution, grant checks, idempotency, approval and protected posting in T05–T08. Review the paired candidate in T35. |
+| B · Inventory and costing | Own the independent lot inspection extension fixture, domain validation, inventory movement and reversal expectations in T16–T22. Supply its public inputs to D and carry stock regression into M4-T08. |
+| C · Trading and rebates | Own the credit review extension fixture and trading rules in T09–T12. Supply approval, threshold and invoice results to D and check integrations in M4. Keep generic rebates in the product. |
+| D · Flutter and distribution | Own typed Flutter registration, form and custom page support, metadata and developer examples in T28–T29. Integrate both applications with A and E, package in T34 and prove T36 on real devices. |
+| E · Migration and reconciliation | Own registry persistence, install and migration tooling, dependency validation, scoped event delivery, historical replay and restore in T31–T33. Coordinate schema migrations with A and supply recovery and throughput evidence. |
+
+**Integration sequence.** In parallel with ledger inquiry, agree the interface by 15 January and test an allowed and denied Rust action from Flutter by 31 January. Connect both sample workflows and direct API refusal by 15 February. Exercise history and interruption by 28 February. Target T28 and T33 integration on 15 March and the pinned T34 package on 19 March. T35 on 24 March requires XF01–XF11. T36 on 26 March requires XF12. Preserve the 31 March M3 target. M4 verifies the signed versions, pilot, upgrade, support and affected retests for the **17 May 2027** target.
+
+**Concurrent work.** Use isolated worktrees or branches per stream and publish the base revision, claimed paths and next handoff on the existing issues. Work against agreed fixtures until upstream code lands. One writer per shared file. Route contract edits to A, Flutter registration to D and migration numbering to E. A coordinates the integrated pair and consolidates shared evidence from the issue owners before each review. Agree breaking changes with consumers first. Merge compatible contracts before consumers and recheck the combined pair locally. A single coordinator handles the existing manual candidate round.
+
 ### Working across streams
 
 - Agree shared schema, protocol, decimal precision, source identity and posting ownership changes with affected streams before merging. Use small reviewed changes against one pinned pair. Preserve common contracts in both apps. Keep Solo delivery deferred.
@@ -46,8 +64,8 @@ Run A–E together from January. The lead coordinates integration and evidence f
 
 | Active milestone | Implementation scope | Exit evidence |
 | --- | --- | --- |
-| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: single-company and group setup, shared masters, linked trade, consolidated statements, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance. [Financial completeness](#finance-delivery) must pass before RC approval. |
-| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user, three-company month-end pilot evidence. Require independent accountant approval of member and group reconciliations. |
+| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: single-company and group setup, shared masters, linked trade, consolidated statements, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance. [Financial completeness](#finance-delivery) and the [extension framework](#extension-delivery) must pass before RC approval. |
+| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user, three-company month-end pilot evidence. Require independent accountant approval of member and group reconciliations and verified extension operation on the signed package set. |
 | **Deferred — Solo M1/M2** | Dedicated Solo features, owner UX, observations, pilot and release | Resume when reprioritised; preserve its independent/offline and non-finance-user requirements |
 
 There are **two active delivery milestones**. Baseline capture, P0–P7 work
@@ -75,7 +93,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.9](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.10](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -94,10 +112,11 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 | 4 — Distribution workflows | Insight Transport Plan and Routes, allocated sales lines, picking, checked vehicle loading, documents, dispatch, driver evidence, undelivered goods, returns, returnable custody and charges, credits, cashier handover, clearing, exceptions and supervisor closure | BP05/BP06/BP08 · F05/F09/F14/F28 · G02/G05/G06/G09/G22 · J04/J12 · A08–A10/A26/A28/A41 · Q13 |
 | 5 — Commercial agreements | Customer Rebates as primary workflow. Shared contracts, eligible sales and exclusions, calculation, full-period review, approval, accrual, prior credit matching, customer deduction and payable settlement, recoverable runs and history | BP07 · F09/F23/F25/F28 · G18 · J13 · A26/A31/A42 · Q14–Q16 |
 | 6 — Selected ordinary modules | Select wider production/route/WIP beyond the bounded stock conversion, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service from actual product/deployment needs; qualify enabled modes without importing specialist or country scope | BP09/BP10; F12/F16–F22/F24; G11–G13/G15/G17; J08; A21–A25/A28/A30; unselected modules remain explicitly deferred for the candidate |
+| Throughout — Application extensions | Require independent Rust rules, metadata, native Flutter registrations, lifecycle and isolated upgrade on a shared release | F02/F03/F24–F26 · A32–A38/A40/A43 · [XF01–XF12](../specification/EXTENSION_FRAMEWORK.md#acceptance) |
 | Throughout — Multi-company core | One sign-in, simultaneous authorised books, shared and private data, automatic counterpart documents, group credit and rebates, local period controls, consolidated reporting and eliminations | J14 · REP29 · G14/G16 · Q01–Q18 · [Worked examples](../specification/MULTI_COMPANY.md#examples) |
 | Throughout — Adoption and operations | Reusable opening/history take-on, pending transaction continuity, upgrade/restore, performance, diagnostics, attachments and support; use independent synthetic profiles | F25/F26; J11; A36–A40/A43; existing migration/recovery/release gates |
 
-**M3 exit.** Financial completeness is mandatory. The included common core and selected distribution/commercial
+**M3 exit.** Financial completeness and the Rust and Flutter framework are mandatory. The included common core and selected distribution/commercial
 workflows have implementation and execution evidence for the declared profile.
 Optional modes are explicitly selected or deferred, not silently counted as
 complete. No unresolved blocking posting, stock, settlement, data-loss or
@@ -105,7 +124,7 @@ authority difference remains. Real two-user/two-device acceptance, selected
 native packages and current backend integration remain required. Do not mark an
 entire requirement family complete from one happy-path fixture.
 
-**M4 exit:** qualify the same commercial build through the live/parallel pilot,
+**M4 exit** requires qualification of the same commercial build and approved extensions through the live/parallel pilot,
 period-end accountant reconciliation, migration, restore, monitoring, signing,
 release pairing, upgrade and support evidence. Reconcile delivery collections,
 returns/deposits, rebate results and contribution/stock reports for the enabled

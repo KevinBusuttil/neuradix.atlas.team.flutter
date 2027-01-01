@@ -20,8 +20,10 @@
 
 ---
 
-> **Current functional scope — 1 January 2027:** [specification v1.9](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common AX posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
+> **Current functional scope — 1 January 2027:** [specification v1.10](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common AX posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
 >
+> **Rust and Flutter application extensions are mandatory for M3.** The [contract](specification/EXTENSION_FRAMEWORK.md), [five leads](team/TEAM_FIRST_DELIVERY_PLAN.md#extension-delivery) and [existing decision record](evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#extension-evidence) apply to the same release as the financial checks. M4 qualifies signed deployment and operation.
+
 > **Financial completeness is mandatory for M3.** Apply [the decision rule](specification/CORE_FINANCE.md#gates) and [finance evidence requirements](evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) before RC approval. The existing M4 pilot verifies operation and independent reconciliation.
 >
 > Keep product code, schemas, flags, tests and labels customer-neutral. The first live customer uses the commercial Team build with separately controlled configuration, source mappings and deployment acceptance. M3/M4 are product milestones, not an instruction to cut over a customer. Team holds canonical shared product documents and Solo carries identical copies. CI stays manual under [the existing policy](CI_POLICY.md).
@@ -1022,6 +1024,10 @@ Run a two-user/two-device acceptance scenario with forced concurrency and interm
 
 M3 is complete only when the current specification's included core and selected priority workflows have candidate-specific evidence in the Team baseline record, plus the retained gates below. Static inventories and historical checkmarks do not satisfy newly specified behaviour.
 
+**Required application evidence on the current candidate**
+
+- [ ] M3-T28 integrates real Rust rules and native Flutter extensions against the approved contract. M3-T35 proves XF01–XF11 on one pinned pair with both independent synthetic applications and a clean book. M3-T36 proves XF12 with two actual users and devices. No optional-module decision or pilot can waive this gate.
+
 **Required financial evidence on the current candidate**
 
 - [ ] M3-T35 verifies the exact native Flutter client, matching pin and Rust/PostgreSQL backend. Record FC01–FC33 and FC35–FC40 by stage, the 136 reference outcomes, approved optional decisions and independent expectations. No missing or failed core check.
@@ -1046,7 +1052,7 @@ Retained authority gates:
 - [x] Tenant-isolation/security tests have no unresolved critical finding. *(all 25 company routes attacked)*
 - [ ] Two-user/two-device acceptance with forced concurrency and intermittent connectivity, run by real users on real devices. *(automated equivalent passes; the human run is still to do)*
 
-- [ ] Specification v1.9 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
+- [ ] Specification v1.10 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
 - [ ] Stock before/after closing, mixed returns, delivery/collection and selected rebate cases pass with exact source/GL links.
 - [ ] Independent synthetic companies with different identities/mappings use the same build; optional/deferred scope is explicit.
 
@@ -1200,6 +1206,8 @@ Force rather than avoid:
 ## 15. M4 release gate — Atlas Team 1.0
 
 M4 follows Team RC, not Solo GA. Its production, native package, migration, support and pilot obligations remain required for the declared Team scope.
+
+- [ ] Retain M3 extension evidence on the signed pair. Verify approved versions, service safety, access isolation, migration, rollback, restore, pilot observations, support limits and retests for affected changes. Require M4-T11 to record the final package inventory and release decision.
 
 - [ ] Confirm accepted M3 financial evidence remains valid. Retest changes, prove production service and recovery controls, and obtain [FC34](team/TEAM_1_0_SCOPE_AND_PILOT.md) independent accountant sign-off for each member and the group in the same four-week pilot through month-end.
 

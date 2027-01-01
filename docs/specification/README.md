@@ -1,12 +1,15 @@
 # Atlas product specification
 
-**Version 1.9 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+**Version 1.10 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+
+**M3 requires the [Rust and Flutter extension framework](EXTENSION_FRAMEWORK.md).** Deliver working private applications on a common release, including custom DocTypes, server rules and native UI. [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) remain open under [existing tasks](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#extension-evidence).
 
 **M3 requires financial completeness before RC approval.** Run the full finance workflow on the paired native Flutter client and Rust/PostgreSQL server. The [decision rule](CORE_FINANCE.md#gates) distinguishes implementation, current candidate results and M4 pilot evidence. Financial sign-off remains open.
 
 | Document | Purpose |
 | --- | --- |
-| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.7 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.8 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [Application extension framework](EXTENSION_FRAMEWORK.md) | [User workflows](USER_FUNCTIONAL_SPECIFICATION.md#extension-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#extension-authority), package lifecycle, Rust handlers, Flutter components and same-build acceptance |
 | [Core finance](CORE_FINANCE.md) | Binding posting, settlement, tax, currency, finance reports, repair and financial close requirements. [Finance screens](USER_FUNCTIONAL_SPECIFICATION.md#finance-workflows) |
 | [Finance acceptance](finance/README.md) | [40 checks](finance/FINANCE_ACCEPTANCE.csv), [136 outcomes](finance/FINANCE_COVERAGE.csv), [worked month](finance/CORE_FINANCE_MONTH.json) and [task ownership](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) |
 | [Multi-company operations and group reporting](MULTI_COMPANY.md) | Required Team core. Company switching, simultaneous native workspaces, isolated books, shared masters, paired trade, consolidated statements and eliminations. [Acceptance examples](MULTI_COMPANY.md#examples) |
