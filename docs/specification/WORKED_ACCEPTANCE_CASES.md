@@ -16,12 +16,18 @@ These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acc
 
 For each enabled outcome record its source row or business requirement, edition and mode, primary screen or background process, fields and child records, validation, permissions, state changes, command or report, expected calculation and source links. Include a negative case, owner, evidence and any deferred variants with reasons. A list of screens is an index. The test must follow the actual operation.
 
+The [screen mappings](screens/ERPNext16_Screen_Traceability.csv) identify 13 primary references. Transport revises Driver and adds primary screens for Vehicle, Pick List, Delivery Trip and Delivery Note. The 475 source objects and their original qualification status remain unchanged.
+
 | ERPNext reference | Atlas owner and boundary | Required observation |
 | --- | --- | --- |
 | Material Request | P02 purchase demand, W07 transfer/issue, O04 or O07 only when selected | A request creates no physical movement. Follow only the chosen route. Rejected demand releases the commitment. |
 | Blanket Order | S05 agreement → S04 releases. P03 owns selected supplier releases independently of manufacturing | Q11 proves the consumed quantity and controls. |
 | Price List, Item Price, Currency Exchange | S05 prices, F06 exchange rates | Show competing rules, currency and effective dates. A later rate or price change leaves issued documents reproducible. |
-| Authorization Rule, Driver | A01 → C05 approval, D01 → D02 route assignment | Prove effective access on the client and server, including removal and reassignment. |
+| Authorization Rule | A01 → C05 approval | Prove effective access on the client and server, including removal and reassignment. |
+| Driver, Vehicle | D01 assigns resources, D02 scopes driver work, W05 checks the vehicle and D03 receives the returned run | Block conflicting bookings and the wrong truck. Verify reassignment, offline evidence and custody in [Q13](#q13). |
+| Pick List | W04 picks the quantity released from D01 with W03 availability and W05 loading checks | Prove incremental release and approved shortages without duplicating reservations or issuing twice. |
+| Delivery Trip | D01 → D02 → D03 using the Transport Route | Show one vehicle run through dispatch, declared return and supervised closure. Keep every visit and source row linked. |
+| Delivery Note | W05 issues against the verified run or an independent direct sale. Follow returns through W06 and D03 where applicable | Reconcile [Q03](#q03) and [Q13](#q13) with the original issues, invoices and stock. Prove a direct delivery cannot consume routed units. |
 | Bank Guarantee | M04 register under F09 | Capture issuer, beneficiary, unique business/reference, amount, currency, start, expiry, reminder, status, release authority and evidence. Show active, expiring, expired and released records. Reject duplicate registration and a second release. Tracking alone posts no cash or GL. Fees or claims require a separately enabled financial command. |
 | Stock Ledger | W11 / REP11 → W12 cost, W13 close and F04 voucher | Reproduce movement, value and source totals in Q06. |
 

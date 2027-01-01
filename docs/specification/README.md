@@ -10,7 +10,7 @@
 | [Worked acceptance cases](WORKED_ACCEPTANCE_CASES.md) | Q01–Q18 refine Team qualification. Q19 preserves later Solo owner testing. Includes numerical examples, required failure handling and evidence boundaries. |
 | [Visual and interaction design](VISUAL_DESIGN_SYSTEM.md) | Required Revolut Business-inspired original Atlas UI; light/dark themes, typography, components, responsive behaviour and UI acceptance |
 | [Structured screen register](screens/SCREEN_REGISTER.csv) | 72 Team and 10 later Solo screen families, scope and requirement references |
-| [ERPNext screen traceability](screens/ERPNext16_Screen_Traceability.csv) | 475 pinned objects with primary workflows clarified on nine rows. Blanket Order now belongs to common trade. Qualification remains open. |
+| [ERPNext screen traceability](screens/ERPNext16_Screen_Traceability.csv) | 475 pinned objects with 13 primary workflows mapped, including five transport references. Blanket Order now belongs to common trade. Qualification remains open. |
 | [Functional and technical specification](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) | User journeys, edition interfaces, common business scope, AX-compatible GL, stock/cost history, technical contracts and acceptance |
 | [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md) | Configuration/usage-informed qualification order; returns, payable rebates, conversion, interunit stock and costing profiles |
 | [Posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md) | Follow-up conclusions, evidence states and bounded implementation handoff |

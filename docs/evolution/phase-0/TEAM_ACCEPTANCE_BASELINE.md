@@ -390,7 +390,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Transport 1.6 · awaiting verification**
 
-- [ ] Select the Insight Transport Process and Routes for the Team distribution reference profile. Record accounts, stock issue and receipt policy, handling of shortages, tender types, tolerances, periods, warehouse and crew scope. Qualify an unallocated direct sale too. Any planning optimisation remains optional.
+- [ ] Select the Insight Transport Process and Routes for the Team distribution reference profile. Record accounts, stock issue and receipt policy, handling of shortages, tender types, tolerances, periods, warehouse and crew scope. Qualify an unallocated direct sale too. Confirm all 13 primary screen mappings in Q01. Use Q13 for Driver, Vehicle, Pick List, Delivery Trip and Delivery Note. Any planning optimisation remains optional.
 
 [Decision](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#decision) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
