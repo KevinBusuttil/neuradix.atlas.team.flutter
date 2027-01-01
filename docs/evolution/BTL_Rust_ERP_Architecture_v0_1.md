@@ -170,12 +170,14 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.5](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.6](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 defines the retained ERPNext 16 business outcomes, selected AX-compatible source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put
 trading, stock and finance first, followed by reusable returns, delivery
 reconciliation, driver collections, returnables/deposits and rebates. Full production, assets, POS, projects and budgets are selected modules.
+**Distribution decision · 1 January 2027.** Adopt [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) for outbound distribution. A Transport Plan groups runs. The Transport Route owns immutable stops, allocations from order lines, releases and manifest links. Transport Route Feedback records reconciliation. Warehouse checks and delivery completion cannot grant closure. Preserve direct sales, internal warehouse work and AX-derived valuation and accounting evidence. Do not introduce a parallel AX load or work hierarchy. Native Flutter and the Rust/PostgreSQL Team authority own the implementation. Preserve historical links without a runtime ERP dependency.
+
 Bounded W09 conversion and repacking remain ordinary stock operations even with full production disabled. Bind changed retries, decimal values and effective permissions to the [versioned posting requirements](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#111-command-and-response-contract).
 Country implementations and unrelated specialist AX paths remain deferred.
 Do not treat every ERPNext object or AX enum as an M3 release obligation.

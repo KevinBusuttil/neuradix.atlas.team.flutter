@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.3",
+  "edition": "1.4",
   "date": "2027-01-01",
-  "baseline": "Product specification 1.5, worked cases and native Flutter desktop requirements. Proposed designs awaiting implementation acceptance.",
+  "baseline": "Product specification 1.6, Insight Transport Process and Routes, native Flutter desktop requirements and worked cases. Implementation acceptance pending.",
   "screen_count": 82,
   "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -634,7 +634,8 @@
         "Release to warehouse",
         "Receive return",
         "Create invoice/credit",
-        "Cancel remainder"
+        "Cancel remainder",
+        "Allocate eligible lines to a Transport Route"
       ],
       "rules": [
         "Keep +10 and -2 as separate lines and physical operations",
@@ -642,7 +643,9 @@
         "Cancellation only closes unperformed portions",
         "Blanket releases, drop shipment and intercompany flows require activated policies",
         "Mixed billing follows one configured invoice/credit representation",
-        "A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity"
+        "A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity",
+        "Show remaining demand after all active allocations and holds",
+        "Direct delivery cannot consume quantities already committed to another route"
       ],
       "states": [
         "Draft",
@@ -663,18 +666,21 @@
         "W05",
         "W06",
         "S07",
-        "M02"
+        "M02",
+        "D01"
       ],
       "effects": "Order/reservation commitments stay distinct from actual goods and invoice effects.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q02",
         "Q05",
-        "Q11"
+        "Q11",
+        "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_split": "desktop/README.md#split",
-      "desktop_example": "desktop/README.md#orders"
+      "desktop_example": "desktop/README.md#orders",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning"
     },
     {
       "id": "S05",
@@ -776,7 +782,8 @@
         "Select delivery portions",
         "Preview invoice",
         "Create invoice",
-        "Send reminder"
+        "Send reminder",
+        "Open readiness for the selected route"
       ],
       "rules": [
         "Exposure components and treatment of unbilled deliveries are profile-defined",
@@ -784,7 +791,9 @@
         "Consolidation preserves every original line",
         "Credit release is not stock allocation",
         "Reminders show selected recipients and content",
-        "When billing already exposed goods replace the corresponding unbilled exposure without counting it twice"
+        "When billing already exposed goods replace the corresponding unbilled exposure without counting it twice",
+        "Refresh route readiness after a credit decision",
+        "Recheck each eligible billing share before generation"
       ],
       "states": [
         "Ready",
@@ -802,14 +811,17 @@
         "S04",
         "W05",
         "S07",
-        "S08"
+        "S08",
+        "D01"
       ],
       "effects": "Queue selection alone has no effect; invoice creation uses the canonical billing operation.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q11"
+        "Q11",
+        "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning"
     },
     {
       "id": "S07",
@@ -1788,13 +1800,15 @@
         "Reserve",
         "Release reservation",
         "Reassign with authority",
-        "Open supply/demand"
+        "Open supply/demand",
+        "Inspect route allocations and pick limits"
       ],
       "rules": [
         "Expected returns and orders do not count as available on hand",
         "Reservations are atomic against the selected policy",
         "Work-order ownership is preserved even in shared warehouses",
-        "Negative stock limits are profile-specific, not a global screen toggle"
+        "Negative stock limits are profile-specific, not a global screen toggle",
+        "Demand available to plan and physical stock available to pick remain distinct"
       ],
       "states": [
         "Available",
@@ -1812,17 +1826,20 @@
         "S04",
         "W04",
         "O05",
-        "O06"
+        "O06",
+        "D01"
       ],
       "effects": "Commitment/availability allocation only; no artificial value or GL row.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q02",
-        "Q12"
+        "Q12",
+        "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_split": "desktop/README.md#split",
-      "desktop_example": "desktop/README.md#split"
+      "desktop_example": "desktop/README.md#split",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse"
     },
     {
       "id": "W04",
@@ -1844,7 +1861,9 @@
         "Batch/serial/status [conditional]",
         "Tote/container [optional]",
         "Exception/reason [conditional]",
-        "Remaining work [read-only]"
+        "Remaining work [read-only]",
+        "Transport Route, load line and release [where routed]",
+        "Case factor, loose count and short reason [actuals]"
       ],
       "actions": [
         "Start",
@@ -1853,14 +1872,22 @@
         "Split task",
         "Report shortage",
         "Reassign",
-        "Complete"
+        "Complete",
+        "Claim Pick List",
+        "Print remaining work",
+        "Request or approve a short pick within authority"
       ],
       "rules": [
         "Ordinary picking changes task/location/availability, not automatic COGS",
         "Internal issue/receipt legs retain one work identity",
         "Scans validate item and destination before confirmation",
         "Partial tasks remain visible",
-        "Retry does not repeat a move"
+        "Retry does not repeat a move",
+        "Support Picking Hub and handheld scans",
+        "Release only the delta",
+        "Identify actual lots and serials",
+        "Supervisor approval returns the shortage to open demand once",
+        "Never release more than the remaining order share"
       ],
       "states": [
         "Ready",
@@ -1869,7 +1896,8 @@
         "Part done",
         "Exception",
         "Completed",
-        "Reversed"
+        "Reversed",
+        "Short pending approval"
       ],
       "acceptance": "A pick and subsequent delivery produce one economic stock issue while internal work remains traceable (A11/A19/A34).",
       "pattern": "mobile",
@@ -1883,9 +1911,11 @@
       "effects": "Operational location/status events; valuation only where a distinct qualified economic event applies.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q12"
+        "Q12",
+        "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse"
     },
     {
       "id": "W05",
@@ -1908,17 +1938,21 @@
         "Warehouse/batch/serial [dimensions]",
         "Picked quantities [read-only]",
         "Delivery address [snapshot]",
-        "Carrier/load [optional]",
-        "Proof/reference [attachment]"
+        "Carrier and Transport Route [where routed]",
+        "Proof/reference [attachment]",
+        "Verified vehicle, load scan and manifest revision [route]"
       ],
       "actions": [
         "Select eligible lines",
         "Confirm dispatch",
         "Print delivery note",
-        "Assign load",
+        "Open Transport Route",
         "Invoice delivered portion",
         "Request reversal",
-        "View transactions"
+        "View transactions",
+        "Verify vehicle and load",
+        "Generate authorised documents",
+        "Print manifest"
       ],
       "rules": [
         "Revalidate remaining quantity and stock at commit",
@@ -1926,7 +1960,10 @@
         "Direct invoice may combine goods and billing through the same rules",
         "Cost visibility is role-based",
         "A printed note alone is not a second dispatch",
-        "Expose the original movement and the precise delivered share billed by each invoice"
+        "Expose the original movement and the precise delivered share billed by each invoice",
+        "For routed deliveries the dispatcher confirms departure after verified loading and documents",
+        "Reject wrong truck, excess, duplicate scan and open amendment",
+        "Direct delivery remains available outside allocated work"
       ],
       "states": [
         "Draft",
@@ -1949,13 +1986,15 @@
         "W11",
         "C04"
       ],
-      "effects": "Actual issue and configured inventory/interim accounting; invoicing remains separately linked.",
+      "effects": "One actual issue and applicable interim accounting under the selected goods policy. Invoice, departure and proof cannot repeat the movement.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q03",
-        "Q12"
+        "Q12",
+        "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse"
     },
     {
       "id": "W06",
@@ -1984,7 +2023,8 @@
         "Warehouse/batch/serial [conditional]",
         "Credit requested [money]",
         "Refund requested [separate]",
-        "Remaining rights [read-only]"
+        "Remaining rights [read-only]",
+        "Transport Route, stop, planned collection and original row [where applicable]"
       ],
       "actions": [
         "Authorise return",
@@ -1994,7 +2034,8 @@
         "Allocate credit",
         "Refund",
         "Open dependent history",
-        "View transactions"
+        "View transactions",
+        "Verify warehouse receipt against driver evidence"
       ],
       "rules": [
         "Separate returnable quantity, creditable amount and refundable balance limits",
@@ -2002,7 +2043,9 @@
         "Price-only credit creates no stock",
         "Source-linked return cost is distinct from credit price",
         "Unreferenced returns require permitted valuation/tax basis",
-        "Return against the exact eligible original movement and allocation. Reject ambiguity even for the same item and warehouse"
+        "Return against the exact eligible original movement and allocation. Reject ambiguity even for the same item and warehouse",
+        "Separate undelivered goods, subsequent returns, redelivery and unlinked quarantine",
+        "Container custody remains separate from customer credit"
       ],
       "states": [
         "Requested",
@@ -2025,14 +2068,17 @@
         "M02",
         "W10",
         "W12",
-        "C04"
+        "C04",
+        "D03"
       ],
       "effects": "Explicit linked goods, billing and money commands; no automatic inference that all three happened.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q05"
+        "Q05",
+        "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#reconcile"
     },
     {
       "id": "W07",
@@ -2510,7 +2556,7 @@
     },
     {
       "id": "D01",
-      "title": "Delivery and load planning",
+      "title": "Load Planning Hub",
       "module": "Distribution",
       "requirements": [
         "F05",
@@ -2518,62 +2564,83 @@
         "F28"
       ],
       "roles": [
+        "Transport planner",
         "Dispatcher",
         "Warehouse manager"
       ],
-      "goal": "Prepare feasible loads and trips from ready orders/deliveries and identify missing prerequisites.",
+      "goal": "Create a Transport Plan and allocate outstanding sales order quantities to vehicle runs before picking and dispatch.",
       "fields": [
-        "*Date/route [schedule]",
-        "Vehicle/crew [lookup]",
-        "Ready orders/deliveries [selection]",
-        "Address/time window [details]",
-        "Capacity [limits]",
-        "Credit/pick readiness [read-only]",
-        "Returnables [expected]",
-        "Planning notes [text]"
+        "*Company, operating date and warehouse [scope]",
+        "Transport Route and run label [identity]",
+        "Vehicle, driver and helpers [resources]",
+        "Order row, ship-to and visit [source]",
+        "Demand, allocations, available stock and pack conversion [quantity]",
+        "Stop sequence and time window [schedule]",
+        "Capacity and weight [limits]",
+        "Credit, readiness and owner [stage]",
+        "Expected containers and planned collections [links]",
+        "Planning notes and optional proposal [review]"
       ],
       "actions": [
-        "Select work",
-        "Group stops",
-        "Assign crew/vehicle",
-        "Review readiness",
-        "Release load",
+        "New route",
+        "Allocate or split lines",
+        "Assign vehicle and crew",
+        "Attach collection",
+        "Check readiness",
+        "Review and apply optional AI Plan",
+        "Release for picking",
+        "Open picking",
+        "Verify loading",
+        "Request amendment",
+        "Generate documents",
         "Print manifest",
-        "Replan unperformed work"
+        "Confirm dispatch",
+        "Open reconciliation",
+        "Cancel with reason"
       ],
       "rules": [
-        "Credit, address, stock, pick, vehicle and crew blockers remain visible",
-        "Suggested routing is reviewable and does not post",
-        "Released work cannot be silently assigned twice",
-        "Map/optimisation integrations are optional adapters, not posting dependencies"
+        "One route per vehicle run, with distinct stops by address or visit",
+        "Prevent overlapping bookings and double allocation across runs",
+        "Expose unknown capacity and itemised credit, address, crew, unit, stock and pick blockers",
+        "Recheck eligibility for each stage",
+        "Manual planning remains available",
+        "Applying a proposal only changes the plan",
+        "Release additions once and preserve existing picks",
+        "Only verified and documented runs may depart"
       ],
       "states": [
-        "Draft",
-        "Missing prerequisites",
-        "Ready",
+        "Planning",
         "Released",
-        "In progress",
-        "Reconciliation pending",
-        "Complete"
+        "Picking",
+        "Picked",
+        "Loading",
+        "Loaded",
+        "Dispatched",
+        "Returned",
+        "Closed",
+        "Cancelled"
       ],
-      "acceptance": "A load with unresolved credit or unavailable stock cannot be released by an unauthorised dispatcher (A35/A41).",
+      "acceptance": "Split an order across two runs, race the final allocation and approve a short pick. Reject stale, blocked and duplicate release. Verify vehicle, manifest and documents before departure (Q13/A35/A41).",
       "pattern": "workbench",
       "scope": "Priority",
       "edition": "Team",
       "related": [
+        "S04",
         "S06",
+        "W03",
         "W04",
         "W05",
         "D02",
         "D03"
       ],
-      "effects": "Planning and assignment; actual goods, invoices and money use their owning commands.",
+      "effects": "Route allocations and pick work have no automatic economic posting. Use linked goods and billing commands exactly once.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q10",
         "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning"
     },
     {
       "id": "D02",
@@ -2597,7 +2664,9 @@
         "Money collected/method [decimal]",
         "Signature/photo [optional evidence]",
         "Timestamp [read-only]",
-        "Connection/server status [read-only]"
+        "Connection/server status [read-only]",
+        "Assignment revision, event identity and outbox state [sync]",
+        "Planned pickups and empties [quantity]"
       ],
       "actions": [
         "Start stop",
@@ -2607,7 +2676,9 @@
         "Record tender",
         "Capture proof",
         "Submit",
-        "Resume pending capture"
+        "Resume pending capture",
+        "Declare vehicle return",
+        "Review pending or rejected events"
       ],
       "rules": [
         "Only assigned stops and permitted contact data are shown",
@@ -2615,7 +2686,11 @@
         "Goods, returnables and tenders remain gross facts",
         "Duplicate submission uses original operation identity",
         "Driver cannot silently write off differences",
-        "Reassignment removes protected route access and requires offline submissions to be checked again"
+        "Reassignment removes protected route access and requires offline submissions to be checked again",
+        "The dispatcher controls departure",
+        "A terminal stop never closes the route",
+        "Offline captures retain stable IDs",
+        "Late or reassigned events need review"
       ],
       "states": [
         "Assigned",
@@ -2624,9 +2699,11 @@
         "Awaiting server",
         "Confirmed",
         "Exception",
-        "Reconciliation pending"
+        "Reconciliation pending",
+        "Return declared",
+        "Needs review"
       ],
-      "acceptance": "A reconnect after repeated submission produces one confirmed outcome and makes any rejected portion visible (A34/A38/A41).",
+      "acceptance": "Reconnect after a lost reply. Verify one confirmed result, rejected portions and controlled reassignment. Resolve the last stop and declare return separately without closing the route (A34/A38/A41).",
       "pattern": "mobile",
       "scope": "Priority",
       "edition": "Team",
@@ -2634,7 +2711,8 @@
         "D01",
         "D03",
         "W06",
-        "M01"
+        "M01",
+        "D04"
       ],
       "effects": "Server-authorised child operations after validation; local evidence does not grant financial authority.",
       "design_status": "Proposed functional design; implementation acceptance pending",
@@ -2642,11 +2720,12 @@
         "Q10",
         "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#driver"
     },
     {
       "id": "D03",
-      "title": "Load reconciliation and collections",
+      "title": "Route Reconciliation Hub",
       "module": "Distribution",
       "requirements": [
         "F09",
@@ -2654,65 +2733,75 @@
         "F28"
       ],
       "roles": [
+        "Returns receiver",
+        "Cashier",
         "Route supervisor",
         "Finance",
         "Approver"
       ],
-      "goal": "Reconcile delivered/returned goods, credits, collected tenders, driver clearing and bank deposit.",
+      "goal": "Review one Transport Route Feedback record and close the returned route only when all four checks pass.",
       "fields": [
-        "*Load/route [lookup]",
-        "Expected/actual goods [gross lines]",
-        "Returns/credits [linked]",
-        "Returnables/charges [separate]",
-        "Cash/cheque/card tenders [totals]",
-        "Driver clearing [balance]",
-        "Child posting states [read-only]",
-        "*Difference reason [conditional]"
+        "*Transport Route and Feedback [identity]",
+        "Expected and registered documents [manifest]",
+        "Dispatched, delivered, returned and verified goods [gross]",
+        "Returnables, credits and deposits [links]",
+        "Cash, cheque instruments, card and bank [tenders]",
+        "Session, counted amounts and driver clearing [custody]",
+        "Outbox and child status [sync]",
+        "Variance, reason and exception authority [decision]"
       ],
       "actions": [
-        "Review stop",
-        "Generate allowed credit/payment",
-        "Match allocations",
-        "Resolve discrepancy",
-        "Submit cash deposit",
-        "Retry failed child",
-        "Complete reconciliation"
+        "Register document",
+        "Verify goods and empties",
+        "Review stop and source allocations",
+        "Post authorised returns and credits",
+        "Capture or allocate receipt",
+        "Open cashier session",
+        "Count and confirm handover",
+        "Print receipt or session reading",
+        "Review failed children and retry",
+        "Decide scoped exception",
+        "Close returned route",
+        "Review late adjustment"
       ],
       "rules": [
-        "Every generated child has stable identity and exact source lines",
-        "Collected cash is distinct from bank settlement",
-        "A partially failed load remains incomplete with successful children retained",
-        "Completion blocks unexplained differences",
-        "No fictitious settlement clears an exception",
-        "A cash deposit shortfall stays in driver clearing and never creates another customer receipt"
+        "Keep registration, goods, money and technical checks distinct",
+        "A cashier handles only an authorised open session",
+        "Each child has source identity and retry status",
+        "No second customer receipt on custody transfer or bank deposit",
+        "A failed posting or unmatched clearing cannot be waived",
+        "Exceptions require another approver and explicit acceptance",
+        "Late changes leave sealed Feedback immutable"
       ],
       "states": [
-        "Open",
-        "Awaiting outcomes",
-        "Review",
-        "Posting children",
-        "Exceptions",
-        "Reconciled",
+        "Not started",
+        "Awaiting registration",
+        "Registration complete",
+        "Ready to close",
         "Closed"
       ],
-      "acceptance": "A failed credit with a successful collection can be resumed without duplicating money or hiding the failed credit (J12/A41).",
+      "acceptance": "Keep a failed credit visible after collection, retry only the credit and leave the customer settled during a driver shortfall. Deny early closure and self-approval. Apply a late receipt separately (J12/Q13/A41).",
       "pattern": "workbench",
       "scope": "Priority",
       "edition": "Team",
       "related": [
+        "D01",
         "D02",
         "D04",
+        "W06",
         "S07",
         "M01",
         "M02",
-        "M04"
+        "M04",
+        "C04"
       ],
-      "effects": "Orchestrates canonical return/credit/payment/allocation operations and clearing; no second posting engine.",
+      "effects": "Reconcile authorised goods, credit, payment and settlement results. Preserve child progress, exceptions and closure snapshot.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#reconcile"
     },
     {
       "id": "D04",
@@ -2726,7 +2815,8 @@
       "roles": [
         "Sales",
         "Warehouse",
-        "Finance"
+        "Finance",
+        "Returns receiver"
       ],
       "goal": "Track containers with customers and explain related refundable charges independently of stock cost.",
       "fields": [
@@ -2737,7 +2827,8 @@
         "Charge/credit balance [money]",
         "Valuation model [permission]",
         "Source documents [links]",
-        "Loss/replacement reason [conditional]"
+        "Loss/replacement reason [conditional]",
+        "Route, stop, declared quantities and verified receipt [custody]"
       ],
       "actions": [
         "Issue container",
@@ -2745,14 +2836,17 @@
         "Review balance",
         "Create linked charge/credit",
         "Record approved loss",
-        "Open statement"
+        "Open statement",
+        "Verify route empties"
       ],
       "rules": [
         "Container quantity, commercial charge and monetary advance are distinct",
         "Value derives from the item model, not the word deposit",
         "Charge price is not the container cost",
         "Returns cannot exceed applicable custody/credit limits without authorised exception",
-        "Distinguish good stock, custody, credit eligibility, charge balance and actual refund"
+        "Distinguish good stock, custody, credit eligibility, charge balance and actual refund",
+        "Count empties independently of invoices and tenders",
+        "Container custody, goods returns and refundable charges retain separate event IDs"
       ],
       "states": [
         "With customer",
@@ -2778,7 +2872,8 @@
       "worked_cases": [
         "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#reconcile"
     },
     {
       "id": "R01",
@@ -5426,6 +5521,14 @@
     "source": "../DESKTOP_WORKFLOWS.md",
     "applies": "DT01–DT14 wherever the corresponding control or workflow occurs. Keep handheld and optional-module profiles.",
     "gallery": "desktop/README.md",
+    "acceptance": "Pending"
+  },
+  "transport_contract": {
+    "source": "../TRANSPORT_PROCESS_AND_ROUTES.md",
+    "edition": "Team",
+    "operational_record": "Transport Route",
+    "reconciliation_record": "Transport Route Feedback",
+    "case": "Q13",
     "acceptance": "Pending"
   }
 }

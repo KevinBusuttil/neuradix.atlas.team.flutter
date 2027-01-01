@@ -1,10 +1,11 @@
 # Atlas product specification
 
-**Version 1.5 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+**Version 1.6 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
 
 | Document | Purpose |
 | --- | --- |
-| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.3 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.4 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md) | Insight operating model for BP06. Transport Plan, route, warehouse verification, driver evidence, cashier and supervisor closure in M3/M4. |
 | [Desktop workflows](DESKTOP_WORKFLOWS.md) · [Five proposed desktop views](screens/desktop/README.md) | Native Flutter keyboard, grids, Excel transfer, windows, monitors, authorised output and DT01–DT14 acceptance in M3/M4 |
 | [Worked acceptance cases](WORKED_ACCEPTANCE_CASES.md) | Q01–Q18 refine Team qualification. Q19 preserves later Solo owner testing. Includes numerical examples, required failure handling and evidence boundaries. |
 | [Visual and interaction design](VISUAL_DESIGN_SYSTEM.md) | Required Revolut Business-inspired original Atlas UI; light/dark themes, typography, components, responsive behaviour and UI acceptance |

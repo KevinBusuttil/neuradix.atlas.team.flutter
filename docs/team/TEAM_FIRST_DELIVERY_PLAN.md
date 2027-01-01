@@ -39,7 +39,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.5](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.6](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -55,7 +55,7 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 | 1 — Baseline and authority | Map the existing UI to actual server commands; classify current capability and gaps; capture posting profiles and independent expected vouchers; confirm fresh-company setup, roles, periods and exact client/backend pairing | F01–F03, F10/F11; A01–A03, A32–A35, A38/A43; existing authority/protocol gates |
 | 2 — Trading and money | Correct orders, pricing/discounts, credit control, purchases/receipts, delivery/invoicing, stock/service bills, free-text credits, generic tax, AR/AP, cash/bank, advances, settlement and FX | BP01/BP02/BP04; F04–F11; G01–G08/G14; J01–J05/J09; A04–A10/A27–A30 |
 | 3 — Stock and financial evidence | Stable line/movement identities; independent goods, billing and money progress; counts/movements, warehouse/transit and bounded BOM conversion/reversal; original and dated adjusted costs; zero-quantity closing entries with before/after and exact GL links; reconciled operational/accountant reports | BP03; F13–F16/F23; G09–G11/G16; J06–J09; A11–A21/A31; ACC-01–ACC-09, N1–N5, C01–C10 |
-| 4 — Distribution workflows | Return reasons, approvals and disposition; undelivered goods; returnable containers and charges; delivery/load reconciliation; driver collections, clearing, credit application and unresolved differences | BP05/BP06/BP08; F09/F14/F28; G02/G05/G06/G09/G22; J04/J12; A08–A10/A26/A28/A41 |
+| 4 — Distribution workflows | Insight Transport Plan and Routes, allocated sales lines, picking, checked vehicle loading, documents, dispatch, driver evidence, undelivered goods, returns, returnable custody and charges, credits, cashier handover, clearing, exceptions and supervisor closure | BP05/BP06/BP08 · F05/F09/F14/F28 · G02/G05/G06/G09/G22 · J04/J12 · A08–A10/A26/A28/A41 · Q13 |
 | 5 — Commercial agreements | Rebate eligibility/exclusions, calculation, accrual/adjustment, approval, the selected customer credit/deduction and payable routes; source sales and contribution reporting | BP07; F23/F28; G18; J13; A26/A31/A42 |
 | 6 — Selected ordinary modules | Select wider production/route/WIP beyond the bounded stock conversion, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service from actual product/deployment needs; qualify enabled modes without importing specialist or country scope | BP09/BP10; F12/F16–F22/F24; G11–G13/G15–G17; J08; A21–A25/A28/A30; unselected modules remain explicitly deferred for the candidate |
 | Throughout — Adoption and operations | Reusable opening/history take-on, pending transaction continuity, upgrade/restore, performance, diagnostics, attachments and support; use independent synthetic profiles | F25/F26; J11; A36–A40/A43; existing migration/recovery/release gates |
@@ -121,6 +121,14 @@ navigation now use the new visual system in Flutter. The
 [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md)
 records the implemented subset, local checks and remaining screen/release gates.
 This is work inside M3; it does not complete SCR-C02, M3 or the live pilot.
+
+### Transport delivery inside M3 and M4
+
+**Decision.** Use the [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) for the Team distribution profile. One run owns the physical work. Keep AX-based stock and financial checks, with no AX load workflow or extra controller. Direct deliveries remain available. Native Flutter uses the existing Rust authority.
+
+**M3.** [M3-T25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27) owns D01–D03. Use T09/T16 for remaining order quantities, credit and warehouse verification, T10/T17 for documents and exactly one issue, T12/T13 for returns and custody, T26 for D04 and T23/T24 for traceability. Exercise manual planning even when optional AI Plan is enabled. Prove [Q13](../specification/WORKED_ACCEPTANCE_CASES.md#q13) with two users and two devices and retain normal direct-delivery tests. Do not treat a technician dispatch board, a completed last stop or a proof-of-delivery screen as distribution acceptance.
+
+**M4.** Carry the reference route through the existing signed pilot and month-end. Rehearse restore, device and driver changes, late evidence, cashier sessions and exceptions. Record the observed results and independent reconciliations under T05–T11. Keep the existing manual CI budget.
 
 ### Desktop delivery inside M3 and M4
 

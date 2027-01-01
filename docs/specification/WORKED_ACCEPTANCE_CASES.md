@@ -1,6 +1,6 @@
 # Atlas Team · Worked acceptance cases
 
-**1 January 2027 · Product specification 1.5 · Screen edition 1.3**
+**1 January 2027 · Product specification 1.6 · Screen edition 1.4**
 
 These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
 
@@ -193,13 +193,29 @@ Run W09 with full manufacturing disabled. Consume two components at €6 each an
 
 <a id="q13"></a>
 
-## Q13 · Reconcile a route without inventing receipts
+## Q13 · Plan, dispatch and reconcile a Transport Route
 
-**M3-T25, T26 · D01–D04, M01–M04 · A09, A26, A28, A41 · Review page 8**
+**M3-T25/T26 with T06/T07, T09/T10, T12/T13, T16/T17 · D01–D04, W03–W06, M01–M04 · A09, A26, A28, A41 · Review page 8**
+
+Use the [Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md) and native Flutter on the paired Team backend. Each example starts independently unless an explicit continuation is stated. Record the source row, run revision, policy, actor, observed quantities, vouchers and remaining exceptions. These are expected results awaiting execution.
+
+**Planning and warehouse.** Use a sale of 30 pieces at 12 pieces per case. Allocate 24 to the morning route and six to the afternoon route on the same vehicle. The available demand is zero. Reject a concurrent extra piece, overlapping bookings and a stale proposal. Use two stops for a customer with two addresses. Releasing the same request twice produces one pick. Add a different order row before loading and verify only its delta is released. Block a credit hold or capacity failure at the relevant step. Keep manual planning usable when optional optimisation fails.
+
+Pick one case and six loose pieces against the 24. Require a supervisor to approve the short six. The morning allocation becomes 18. The afternoon six remain assigned and six are available to plan. Reject another truck, a wrong-route document, an unknown serial and a nineteenth piece. Replay one scan once without adding quantity. Test an amended or cancelled release. Verify the 18 are issued once, with no second movement on billing or departure. Repeat under both supported stock policies when enabled.
+
+**Dispatch and recovery.** An open amendment, incomplete verification or missing required submitted document blocks departure. Force one stop to fail document generation and resume only its missing documents after correction. Print the current manifest. Confirm dispatch once. Capture without signal, restart the device, send twice and reject changed intent under the same ID. Reassign a stop and retain the old event for review. A resolved, failed or rescheduled final stop cannot close the route. Record return and outbox state separately. A direct sale outside the allocation must still work.
+
+**Goods, custody and money.** For the following ten-unit example allocate the credit to the original invoice and use capture into driver clearing with actual cash received. Trace the receivable, card clearing, driver balance and independent bank deposit separately.
 
 1. Dispatch and invoice ten at €20. Record one undelivered and one returned after delivery as distinct events. Restore two good units once to their actual locations. Net delivered and retained is eight. Credit €40 once against the €200 invoice.
-2. Collect €120 cash and €40 card. Fail the credit after successful collection. The interim €40 due and pending credit must remain visible. Retry only the failed child. The customer is settled. A bank deposit of €118 leaves €2 with the driver for investigation. Keep the route incomplete until resolved under authority. Never create a compensating customer payment. Reconcile card clearing separately.
+2. Collect €120 cash and €40 card. Fail the credit after successful collection. The interim €40 due and pending credit must remain visible. Retry only the failed child. The customer is settled. Test two independent handovers on fresh copies of the example. Neither changes the customer balance. Reconcile bank deposits and card clearing separately.
+   - **Cash still with driver.** Collect the €120 in two genuine captures. Confirm €118 before the final €2 capture arrives. Leave the unhanded €2 in driver clearing and block closure until it is handed over. Never split a confirmed capture retrospectively.
+   - **Cash count variance (D03).** Record one cash capture of €120. The cashier counts €118 and documents the reason. Confirm the whole capture, transferring €120 from driver clearing to the session. The driver balance is zero. Show a €2 shortage and block closure above the fixture's zero tolerance until independently approved. Finance records any necessary correction separately. Do not book a second customer receipt. A mismatch between ledger and custody always blocks closure.
 3. Issue ten returnables at €3 cost and €5 refundable charge. Receive four in good condition under a stock-return policy. Restore €12 of cost, leave six in custody and show €20 eligible for credit against €50 charged. After issuing that credit €30 of charges remain on the six units. A paid charge still requires a separate refund or allocation. Test loss, damage and an excessive return. No automatic cash movement.
+
+**Closure and correction.** Register returned documents independently. Verify the two returned goods at the warehouse. Test redelivery without billing again where permitted, a planned pickup against the second of two identical item rows, and damaged goods held pending review. Require evidence for each physical item and each deposit or refund. A wrong invoice, an unresolved clearing mismatch, missing sync, a draft handover or a failed posting must show its own blocker. Two cashiers cannot accept one collection twice. Test an authorised bounded exception and a refused self-approval. Only an expressly permitted missing-sync exception may cover that sync discrepancy. It cannot cover a failed posting.
+
+In the first handover case, transfer the remaining €2 from driver clearing once on actual receipt. In the count variance case, verify the approved exception and its exact scope. Confirm documents, goods, money and technical checks under the route lock. Seal one Feedback snapshot. Replay close, restore a backup, then deliver a late event. Require review, an independent approval into an open session where applicable, a linked adjustment in an authorised period and an unchanged original closure. Reconcile REP18 and REP19 to GL, stock, customer, driver and cashier totals. Test a legacy Completed run with missing proof of reconciliation. It stays historical or under review with no fabricated closure or postings.
 
 <a id="q14"></a>
 
@@ -267,6 +283,8 @@ Keep the [P1–P10 pilot](../team/TEAM_1_0_SCOPE_AND_PILOT.md) and four weeks in
 Record multiple roles and devices, timed reconnection and stock convergence, revocation, lock/reopen denial, recovery and alerts. Reconcile normal trade, contribution, inventory close, tax, allocations and selected route, returnable and rebate cases with the accountant. Obtain dated written pilot approval. Unresolved posting, privacy, history or recovery blockers and missing real-user evidence prevent acceptance.
 
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Include the desktop journeys within the existing four weeks. Observe order entry, lookup beyond 200, Excel hand-off, month-end comparison, multi-window recovery and printing. Record errors, timings, assistance, operator and accountant decisions and signed-build retest evidence.
+
+**Transport pilot.** Include [Q13](#q13) within P1–P10 and the same four weeks through month-end. Observe a real route from sales lines to closure, warehouse scans, driver disconnection and handover. Use controlled exercises for failures and denied actions outside live postings. Sign off on the exact pair with the warehouse, route supervisor, cashier and accountant.
 
 <a id="q19"></a>
 

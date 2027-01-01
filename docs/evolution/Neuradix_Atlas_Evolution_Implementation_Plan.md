@@ -119,13 +119,15 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.5](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.6](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and
 **M4 Team 1.0**; dedicated Solo work is deferred.
 
 Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) with the [existing task register](phase-0/TEAM_ACCEPTANCE_BASELINE.md). Begin with M3-T23/T07 for permission-controlled document inquiry, then the paired purchase and sale chains, valuation and reporting, distribution and release gates. Bounded W09 conversion applies even without production. Separate P3 product evidence from optional POS deployment. Only actual execution can promote a task. Q19 remains a later Solo gate.
+
+**Distribution implementation.** Follow [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) under M3-T25. Bind T09/T16 source quantities to runs, stops and load lines, then pick, verify, generate, dispatch, capture and reconcile with T10/T12/T13/T17/T26. Reuse posting authority and exact allocation history. Preserve direct sale and existing route evidence on upgrade. M4 uses the same Q13 flow through a signed month-end pilot. No AX load hierarchy, extra milestone or hosted job.
 
 Map the included trading/finance/stock core first, then distribution returns,
 returnables/deposits, delivery reconciliation/driver collections and rebates.

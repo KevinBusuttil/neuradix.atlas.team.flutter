@@ -1,10 +1,10 @@
 # Neuradix Atlas — User Functional Specification and Screens
 
-**Edition 1.3 · 1 January 2027 · Team first · Revolut Business-inspired visual direction**
+**Edition 1.4 · 1 January 2027 · Team first · Revolut Business-inspired visual direction**
 
-This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.5, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.6, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
-It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.3 retains a Revolut Business-inspired, modern and visually engaging interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.4 retains a Revolut Business-inspired, modern and visually engaging interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
 
 ## 1. Product scope and decisions
 
@@ -13,7 +13,7 @@ Atlas is a business ERP with two complete Flutter applications. Each application
 | Scope | User expectation | Delivery rule |
 | --- | --- | --- |
 | Common Team core | Setup, permissions, CRM, sales, purchasing, receipts/deliveries/returns, money, stock, costing, GL, reports, imports and operations | Implement and qualify inside M3; stabilise and pilot in M4 |
-| Priority commercial workflows | Load planning and reconciliation, driver collections, returnables, rebates and bounded stock conversion | Reuse common posting commands; qualify each selected mode |
+| Priority commercial workflows | Insight Transport Process and Routes, driver collections, returnables, rebates and bounded stock conversion | Exercise the distribution profile in M3/M4. Retain direct sales and common financial commands. |
 | Selected common modules | Budgets, assets, manufacturing, subcontracting, quality, projects/services, support/maintenance and POS | Declare activation and evidence in the candidate profile; preserve existing working capability |
 | Solo | Guided business-owner workflows, local/offline use and accountant handover | Preserve requirements and shared regressions; dedicated interface delivery follows Team |
 | Deferred | Country packs, national submissions/certification, native payroll, specialist AX branches and advanced process/lean/project accounting | No enabled action may imply these are supported |
@@ -31,6 +31,9 @@ Common AX output is retained for qualified source/event/profile combinations: ex
 | Sales operator | Sales tasks and customers | Quotes, orders, fulfilment status, invoices within policy | Credit overrides, exceptional discounts and financial adjustment approval |
 | Purchasing operator | Requests, orders and supplier exceptions | RFQs, purchase orders, receipt/bill matching | Supplier bank changes and payment approval |
 | Warehouse operator | Work to receive, pick, deliver or count | Scan, record actual goods, assign tracking and report differences | Cost visibility, stock write-off approval and finance posting policy |
+| Transport planner and dispatcher | Delivery → Load Planning Hub | Plan runs, allocate sales lines, resolve readiness and confirm checked departure | Posting requires document rights. Warehouse shortages and financial exceptions need separate approval. |
+| Picker, checker and loader | Picking Hub or handheld tasks → Verify Loading | Claim, scan, record actuals, identify the correct truck | A supervisor approves shortages. |
+| Returns receiver and cashier | Delivery → Route Reconciliation Hub | Verify goods and empties or register documents and count handovers according to role | Separate approval of exceptions, finance adjustments and route closure |
 | Driver | Assigned route and stops | Delivery evidence, return quantities and collected tender evidence | Global customer accounts, unrelated routes and unrestricted credits |
 | Manager/approver | Approvals and operational exceptions | Authorise within limits and review team work | Cannot approve own work where segregation requires another person |
 | Finance/cost accountant | Period tasks and reconciliation | Bills, receipts, settlements, bank matching, journals, cost review and reports | Activation, close and write-off approvals according to limits |
@@ -92,6 +95,21 @@ Use [DT01–DT14](DESKTOP_WORKFLOWS.md) across the applicable Team screens. [Vie
 | Recover my place | Reattach a window, unplug a display or return after an interruption. Find unsaved work and pending actions safely. Another company or user must never inherit my data. |
 
 Use the same business rules on desktop, tablet and phone. A compact desktop window should provide a way to maximise the grid before offering a card layout. Touch-first and handheld workflows keep large targets, focused tasks and explicit status. The dashboard retains the original Atlas visual direction.
+
+<a id="transport-workspace"></a>
+
+### 3.3 Transport operations in Atlas Team
+
+Use the [Insight Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md). **One Transport Route represents one run.** A Transport Plan groups the day's runs by operating scope. Use a second route for a second trip by the same vehicle. Direct sales, internal warehouse tasks and deliveries outside the route process remain available. No separate AX warehouse load or work screen is required.
+
+| Where I work | What I can do |
+| --- | --- |
+| [Load Planning Hub](#scr-d01) | Filter unallocated sales lines beside the selected run. Enter cases and loose units, split quantities across runs, group stops by address, attach pickups and see the next action, responsible role and all blockers. Compare a proposed plan before applying or continue manually. |
+| [Picking Hub](#scr-w04) and [Verify Loading](#scr-w05) | Release remaining work, scan actual stock, get approval for a shortage and verify the vehicle. Generate authorised documents, print the current manifest and confirm departure separately. |
+| [Driver route and stop](#scr-d02) | Record quantities, signature, photo, returnables and split tenders with an offline queue. Declare the vehicle back. A finished last stop leaves reconciliation open. |
+| [Route Reconciliation Hub](#scr-d03) | Follow the same run through returned documents, warehouse counts, [empties](#scr-d04), cash and cheque handover, posting and sync. Inspect each difference and its owner. A supervisor closes the returned route once all controls pass. Late evidence goes to review. |
+
+Keep both hubs reachable from Delivery with the selected company, date, run and tab restored after drill-through. Support the [desktop split view](DESKTOP_WORKFLOWS.md#dt09), adjustable columns and keyboard scanning. Use a focused handheld screen for picking and driving. Use role-specific actions. A locked cashier, credit or cost field must stay protected in linked panes, lists, print and offline copies.
 
 ## 4. Common records, dates and calculations
 
@@ -159,7 +177,7 @@ Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is
 | J09 Period review: finance permissions and declared report cutoffs | F01 → M03/S08/P05/W13/F05 → F04/F08 → F07. Reconcile, adjust, issue reports and lock | Stock close, fiscal lock and year-end are distinct; unresolved differences block the relevant approval. A15/A27/A29/A30/A31 |
 | J10 Solo accountant handover: ordinary owner data recorded | L02 → L08, with L03–L07 for missing work. Choose period, resolve missing receipts, preview and save/share pack | Offline export works; disclosed exceptions remain visible; owner needs no finance vocabulary. A31/A39 |
 | J11 Take on existing business: approved opening/history scope and mappings | A04 → F03/W10/M02 → F08/A07. Preview, import resumably, reconcile and approve handover | History plus opening cannot double count; pending goods, credits and money remain actionable; no automatic historical sends. A36/A43 |
-| J12 Delivery reconciliation: assigned approved load and dispatch facts | D01/W05 → D02 → D03/D04 → W06/S07/M01/M02. Capture delivery/returns/collections and review generated operations | Child failures, shortages and unmatched tenders stay visible and block completion; cleared driver money is not automatically bank settlement. A26/A28/A41 |
+| J12 Transport Process and Routes | S04/S06 → D01 → W03/W04/W05 → D02 → D03/D04 → W06/S07/M01/M02. Allocate, release, verify, dispatch, declare return and reconcile | Child failures and unresolved goods, custody or technical differences block closure. Acknowledging a handover cannot duplicate settlement. [Q13](WORKED_ACCEPTANCE_CASES.md#q13) · A26/A28/A41 |
 | J13 Rebate settlement: enabled agreement version and selected posting mode | R01 → R02 → R03 → S07 or P05 → M02/M01. Calculate eligible sales, exclusions and accrual, approve and settle | Amendments/reversals preserve entitlement and tax basis; a rebate does not imply a goods return. A26/A42 |
 
 Optional subcontract, asset, project and POS workflows use the same source, permission, recovery and report contracts. Their detailed paths and acceptance conditions are in O01–O12; enabling a menu is not qualification.
@@ -240,7 +258,7 @@ All reports state business/book, filters, effective period, recorded cutoff or r
 | REP16 Purchase/landed cost analysis | Ordered/received/billed quantities, price differences and allocated/unallocated charges | P05/P06/W12 → receipt, bill and cost source |
 | REP17 Close comparison | Before/delta/after, previous close and cancellation/restart | W13 → atomic batches and source consumption |
 | REP18 Returns and returnables | Physical returns, credits, refunds and container obligations separately | W06/D04 → original goods/charge/payment sources |
-| REP19 Delivery and collections | Planned/dispatched/delivered/returned, tenders, clearing and unresolved differences | D01/D03 → stop, evidence and child operation |
+| REP19 Routes and collections | Demand, allocations, picked and loaded quantities, manifest, outcomes, registered documents, returns, cashier, clearing, blockers, exceptions and late adjustments | D01/D03 → stop, release, movement, Feedback, session, child operation and voucher. Reconcile with REP18. |
 | REP20 Rebates | Eligible sales, exclusions, calculated/accrued/credited/payable/paid amounts | R02/R03 → agreement version and contributing sales lines |
 | REP21 Production and WIP | Planned/actual materials, time, outputs, scrap and cost/variance | O04–O06/F08 → work order, reservations and cost allocations |
 | REP22 Assets | Acquisition, depreciation, net book value and disposal by book | O02/F08 → asset schedule and vouchers |
@@ -311,7 +329,7 @@ M3 includes keyboard-only order and purchase entry, two-user access checks, full
 
 ## 13. Evidence, limitations and document map
 
-This edition applies [product specification 1.5](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
+This edition applies [product specification 1.6](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The screen crosswalk retains every source object. Blanket Order has moved to common commercial agreements. See [Q01](WORKED_ACCEPTANCE_CASES.md#q01) for the refined primary workflows. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -375,9 +393,9 @@ Screen IDs carry the SCR- prefix in references; requirement IDs carry REQ-. Core
 | [SCR-W11](#scr-w11) | Stock ledger | Team / Core | REQ-F14, REQ-F15, REQ-F23 |
 | [SCR-W12](#scr-w12) | Movement cost and landed-cost history | Team / Core | REQ-F15, REQ-F23 |
 | [SCR-W13](#scr-w13) | Cost close, adjustments and write-downs | Team / Core | REQ-F15, REQ-F23 |
-| [SCR-D01](#scr-d01) | Delivery and load planning | Team / Priority | REQ-F05, REQ-F14, REQ-F28 |
+| [SCR-D01](#scr-d01) | Load Planning Hub | Team / Priority | REQ-F05, REQ-F14, REQ-F28 |
 | [SCR-D02](#scr-d02) | Driver route and stop | Team / Priority | REQ-F09, REQ-F14, REQ-F28 |
-| [SCR-D03](#scr-d03) | Load reconciliation and collections | Team / Priority | REQ-F09, REQ-F14, REQ-F28 |
+| [SCR-D03](#scr-d03) | Route Reconciliation Hub | Team / Priority | REQ-F09, REQ-F14, REQ-F28 |
 | [SCR-D04](#scr-d04) | Returnable containers and charges | Team / Priority | REQ-F14, REQ-F15, REQ-F28 |
 | [SCR-R01](#scr-r01) | Rebate agreement and eligibility | Team / Priority | REQ-F23, REQ-F28 |
 | [SCR-R02](#scr-r02) | Rebate calculation and accrual review | Team / Priority | REQ-F23, REQ-F28 |
@@ -693,13 +711,15 @@ Control partial fulfilment, repeated items and positive sale/negative return lin
 
 **Linked workspace** · [Sales order and stock availability](screens/desktop/README.md#split). [Follow the selected line, pin the item or recover a draft](DESKTOP_WORKFLOWS.md#dt09).
 
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#planning)
+
 **Users:** Sales; Warehouse; Manager.
 
 **Fields:** *Customer [lookup]; *Order/date [identity]; Currency/payment terms [defaults]; *Signed quantity/UOM [line]; *Item/service [line]; Price/discount/tax [line]; Delivery/return warehouse [conditional]; Original return source [conditional]; Delivery schedule [dates]; Goods/billing/money progress [read-only].
 
-**Actions:** Save; Confirm; Reserve; Release to warehouse; Receive return; Create invoice/credit; Cancel remainder.
+**Actions:** Save; Confirm; Reserve; Release to warehouse; Receive return; Create invoice/credit; Cancel remainder; Allocate eligible lines to a Transport Route.
 
-**Rules:** Keep +10 and -2 as separate lines and physical operations; Expected returns cannot provide available stock; Cancellation only closes unperformed portions; Blanket releases, drop shipment and intercompany flows require activated policies; Mixed billing follows one configured invoice/credit representation; A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity.
+**Rules:** Keep +10 and -2 as separate lines and physical operations; Expected returns cannot provide available stock; Cancellation only closes unperformed portions; Blanket releases, drop shipment and intercompany flows require activated policies; Mixed billing follows one configured invoice/credit representation; A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity; Show remaining demand after all active allocations and holds; Direct delivery cannot consume quantities already committed to another route.
 
 **States:** Draft; Confirmed; On hold; Part fulfilled; Part billed; Completed; Remainder cancelled.
 
@@ -707,9 +727,9 @@ Control partial fulfilment, repeated items and positive sale/negative return lin
 
 **Acceptance:** Same-item +10 and −2 net to +8. The separate +3 and −3 exchange at equal prices nets to zero. Both retain independent delivery and return tasks and costs (J02/J04/A07).
 
-**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-W06](#scr-w06), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02).
+**Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-W06](#scr-w06), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02), [SCR-D01](#scr-d01).
 
 <a id="scr-s05"></a>
 
@@ -749,13 +769,15 @@ Review credit exposure and convert eligible delivery portions into invoices with
 
 ![Proposed screen S06: Credit control and fulfilment/billing queue](screens/wireframes/S06.svg)
 
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#planning)
+
 **Users:** Sales manager; Finance; Sales.
 
 **Fields:** Customer/date/status [filters]; Credit limit/exposure [read-only]; Due/overdue/ordered/delivered [separate measures]; Ready lines [selection]; Billing quantity [decimal]; Hold reason [text]; Override [permission]; Consolidation basis [choice].
 
-**Actions:** Review hold; Approve release; Open order; Select delivery portions; Preview invoice; Create invoice; Send reminder.
+**Actions:** Review hold; Approve release; Open order; Select delivery portions; Preview invoice; Create invoice; Send reminder; Open readiness for the selected route.
 
-**Rules:** Exposure components and treatment of unbilled deliveries are profile-defined; Revalidate available-to-bill quantity at commit; Consolidation preserves every original line; Credit release is not stock allocation; Reminders show selected recipients and content; When billing already exposed goods replace the corresponding unbilled exposure without counting it twice.
+**Rules:** Exposure components and treatment of unbilled deliveries are profile-defined; Revalidate available-to-bill quantity at commit; Consolidation preserves every original line; Credit release is not stock allocation; Reminders show selected recipients and content; When billing already exposed goods replace the corresponding unbilled exposure without counting it twice; Refresh route readiness after a credit decision; Recheck each eligible billing share before generation.
 
 **States:** Ready; Credit hold; Awaiting goods; Part billed; Exception; Cleared.
 
@@ -763,9 +785,9 @@ Review credit exposure and convert eligible delivery portions into invoices with
 
 **Acceptance:** Two users cannot bill the same remaining delivery portion twice, even with separate requests (A05/A09/A34).
 
-**Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
+**Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F05, REQ-F06, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W05](#scr-w05), [SCR-S07](#scr-s07), [SCR-S08](#scr-s08).
+**Requirements:** REQ-F05, REQ-F06, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W05](#scr-w05), [SCR-S07](#scr-s07), [SCR-S08](#scr-s08), [SCR-D01](#scr-d01).
 
 <a id="scr-s07"></a>
 
@@ -1173,13 +1195,15 @@ See truthful on-hand, eligible, reserved and expected quantities and reserve the
 
 **Linked workspace** · [Sales order and stock availability](screens/desktop/README.md#split). [Follow the selected line, pin the item or recover a draft](DESKTOP_WORKFLOWS.md#dt09).
 
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#warehouse)
+
 **Users:** Sales; Warehouse; Production.
 
 **Fields:** *Item/UOM [lookup]; Warehouse/dimensions [filters]; As-of/current basis [choice]; On hand/eligible/reserved [read-only]; Expected supply/returns [separate]; Source demand [lookup]; *Reserve quantity [decimal]; Reservation priority [policy].
 
-**Actions:** Check availability; Reserve; Release reservation; Reassign with authority; Open supply/demand.
+**Actions:** Check availability; Reserve; Release reservation; Reassign with authority; Open supply/demand; Inspect route allocations and pick limits.
 
-**Rules:** Expected returns and orders do not count as available on hand; Reservations are atomic against the selected policy; Work-order ownership is preserved even in shared warehouses; Negative stock limits are profile-specific, not a global screen toggle.
+**Rules:** Expected returns and orders do not count as available on hand; Reservations are atomic against the selected policy; Work-order ownership is preserved even in shared warehouses; Negative stock limits are profile-specific, not a global screen toggle; Demand available to plan and physical stock available to pick remain distinct.
 
 **States:** Available; Part available; Reserved; Shortage; Awaiting supply; Stale view.
 
@@ -1187,9 +1211,9 @@ See truthful on-hand, eligible, reserved and expected quantities and reserve the
 
 **Acceptance:** Concurrent reservations cannot allocate the same last units under a no-negative profile (A09/A20/A22).
 
-**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F14, REQ-F05, REQ-F07. **Related screens:** [SCR-S04](#scr-s04), [SCR-W04](#scr-w04), [SCR-O05](#scr-o05), [SCR-O06](#scr-o06).
+**Requirements:** REQ-F14, REQ-F05, REQ-F07. **Related screens:** [SCR-S04](#scr-s04), [SCR-W04](#scr-w04), [SCR-O05](#scr-o05), [SCR-O06](#scr-o06), [SCR-D01](#scr-d01).
 
 <a id="scr-w04"></a>
 
@@ -1201,21 +1225,23 @@ Execute scan-friendly warehouse work with source and destination traceability.
 
 ![Proposed screen W04: Picking, putaway and warehouse tasks](screens/wireframes/W04.svg)
 
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#warehouse)
+
 **Users:** Warehouse operator; Warehouse manager.
 
-**Fields:** *Task/source [lookup]; *Item/barcode [scan]; *Quantity/UOM [decimal]; From/to location [dimensions]; Batch/serial/status [conditional]; Tote/container [optional]; Exception/reason [conditional]; Remaining work [read-only].
+**Fields:** *Task/source [lookup]; *Item/barcode [scan]; *Quantity/UOM [decimal]; From/to location [dimensions]; Batch/serial/status [conditional]; Tote/container [optional]; Exception/reason [conditional]; Remaining work [read-only]; Transport Route, load line and release [where routed]; Case factor, loose count and short reason [actuals].
 
-**Actions:** Start; Scan; Confirm pick/putaway; Split task; Report shortage; Reassign; Complete.
+**Actions:** Start; Scan; Confirm pick/putaway; Split task; Report shortage; Reassign; Complete; Claim Pick List; Print remaining work; Request or approve a short pick within authority.
 
-**Rules:** Ordinary picking changes task/location/availability, not automatic COGS; Internal issue/receipt legs retain one work identity; Scans validate item and destination before confirmation; Partial tasks remain visible; Retry does not repeat a move.
+**Rules:** Ordinary picking changes task/location/availability, not automatic COGS; Internal issue/receipt legs retain one work identity; Scans validate item and destination before confirmation; Partial tasks remain visible; Retry does not repeat a move; Support Picking Hub and handheld scans; Release only the delta; Identify actual lots and serials; Supervisor approval returns the shortage to open demand once; Never release more than the remaining order share.
 
-**States:** Ready; Assigned; In progress; Part done; Exception; Completed; Reversed.
+**States:** Ready; Assigned; In progress; Part done; Exception; Completed; Reversed; Short pending approval.
 
 **Effects:** Operational location/status events; valuation only where a distinct qualified economic event applies.
 
 **Acceptance:** A pick and subsequent delivery produce one economic stock issue while internal work remains traceable (A11/A19/A34).
 
-**Worked checks** · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
+**Worked checks** · [Q12](WORKED_ACCEPTANCE_CASES.md#q12) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
 **Requirements:** REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W05](#scr-w05), [SCR-D01](#scr-d01).
 
@@ -1229,21 +1255,23 @@ Confirm actual outbound goods, including partial deliveries and direct sales.
 
 ![Proposed screen W05: Delivery and dispatch](screens/wireframes/W05.svg)
 
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#warehouse)
+
 **Users:** Warehouse; Dispatch; Sales.
 
-**Fields:** *Customer/source lines [lookup]; *Goods date [date]; *Quantity/UOM [line]; Warehouse/batch/serial [dimensions]; Picked quantities [read-only]; Delivery address [snapshot]; Carrier/load [optional]; Proof/reference [attachment].
+**Fields:** *Customer/source lines [lookup]; *Goods date [date]; *Quantity/UOM [line]; Warehouse/batch/serial [dimensions]; Picked quantities [read-only]; Delivery address [snapshot]; Carrier and Transport Route [where routed]; Proof/reference [attachment]; Verified vehicle, load scan and manifest revision [route].
 
-**Actions:** Select eligible lines; Confirm dispatch; Print delivery note; Assign load; Invoice delivered portion; Request reversal; View transactions.
+**Actions:** Select eligible lines; Confirm dispatch; Print delivery note; Open Transport Route; Invoice delivered portion; Request reversal; View transactions; Verify vehicle and load; Generate authorised documents; Print manifest.
 
-**Rules:** Revalidate remaining quantity and stock at commit; Dispatch and invoice dates remain distinct; Direct invoice may combine goods and billing through the same rules; Cost visibility is role-based; A printed note alone is not a second dispatch; Expose the original movement and the precise delivered share billed by each invoice.
+**Rules:** Revalidate remaining quantity and stock at commit; Dispatch and invoice dates remain distinct; Direct invoice may combine goods and billing through the same rules; Cost visibility is role-based; A printed note alone is not a second dispatch; Expose the original movement and the precise delivered share billed by each invoice; For routed deliveries the dispatcher confirms departure after verified loading and documents; Reject wrong truck, excess, duplicate scan and open amendment; Direct delivery remains available outside allocated work.
 
 **States:** Draft; Ready; Dispatched; Part delivered; Proof pending; Complete; Correction required.
 
-**Effects:** Actual issue and configured inventory/interim accounting; invoicing remains separately linked.
+**Effects:** One actual issue and applicable interim accounting under the selected goods policy. Invoice, departure and proof cannot repeat the movement.
 
 **Acceptance:** Partial dispatch followed by invoice changes physical stock only once (J02/A04/A05).
 
-**Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
+**Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
 **Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-S06](#scr-s06), [SCR-S07](#scr-s07), [SCR-D01](#scr-d01), [SCR-W11](#scr-w11), [SCR-C04](#scr-c04).
 
@@ -1257,13 +1285,15 @@ Coordinate goods, credit and cash independently for customer and supplier return
 
 ![Proposed screen W06: Returns, exchanges and disposition](screens/wireframes/W06.svg)
 
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#reconcile)
+
 **Users:** Sales; Purchasing; Warehouse; Finance.
 
-**Fields:** *Party/direction [choice]; Original movement [lookup or permitted exception]; Original invoice [independent lookup]; *Return quantity/UOM [decimal]; *Reason/disposition [choice]; Warehouse/batch/serial [conditional]; Credit requested [money]; Refund requested [separate]; Remaining rights [read-only].
+**Fields:** *Party/direction [choice]; Original movement [lookup or permitted exception]; Original invoice [independent lookup]; *Return quantity/UOM [decimal]; *Reason/disposition [choice]; Warehouse/batch/serial [conditional]; Credit requested [money]; Refund requested [separate]; Remaining rights [read-only]; Transport Route, stop, planned collection and original row [where applicable].
 
-**Actions:** Authorise return; Receive/dispatch goods; Inspect; Issue/request credit; Allocate credit; Refund; Open dependent history; View transactions.
+**Actions:** Authorise return; Receive/dispatch goods; Inspect; Issue/request credit; Allocate credit; Refund; Open dependent history; View transactions; Verify warehouse receipt against driver evidence.
 
-**Rules:** Separate returnable quantity, creditable amount and refundable balance limits; Damaged goods do not become saleable automatically; Price-only credit creates no stock; Source-linked return cost is distinct from credit price; Unreferenced returns require permitted valuation/tax basis; Return against the exact eligible original movement and allocation. Reject ambiguity even for the same item and warehouse.
+**Rules:** Separate returnable quantity, creditable amount and refundable balance limits; Damaged goods do not become saleable automatically; Price-only credit creates no stock; Source-linked return cost is distinct from credit price; Unreferenced returns require permitted valuation/tax basis; Return against the exact eligible original movement and allocation. Reject ambiguity even for the same item and warehouse; Separate undelivered goods, subsequent returns, redelivery and unlinked quarantine; Container custody remains separate from customer credit.
 
 **States:** Requested; Authorised; Goods pending; Goods received/sent; Credit pending; Credit available; Refund pending; Complete.
 
@@ -1271,9 +1301,9 @@ Coordinate goods, credit and cash independently for customer and supplier return
 
 **Acceptance:** A 40 credit and 16 stock return value remain distinct; concurrent returns/credits/refunds cannot exceed their own limits (J04/J05/A08–A10).
 
-**Worked checks** · [Q05](WORKED_ACCEPTANCE_CASES.md#q05)
+**Worked checks** · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F06, REQ-F08, REQ-F14, REQ-F15, REQ-F28. **Related screens:** [SCR-S07](#scr-s07), [SCR-P06](#scr-p06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-W10](#scr-w10), [SCR-W12](#scr-w12), [SCR-C04](#scr-c04).
+**Requirements:** REQ-F06, REQ-F08, REQ-F14, REQ-F15, REQ-F28. **Related screens:** [SCR-S07](#scr-s07), [SCR-P06](#scr-p06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-W10](#scr-w10), [SCR-W12](#scr-w12), [SCR-C04](#scr-c04), [SCR-D03](#scr-d03).
 
 <a id="scr-w07"></a>
 
@@ -1477,31 +1507,33 @@ Preview and post remaining cost allocations or approved valuation changes with b
 
 <a id="scr-d01"></a>
 
-### SCR-D01 — Delivery and load planning
+### SCR-D01 — Load Planning Hub
 
 **Team · Distribution · Priority · Proposed design**
 
-Prepare feasible loads and trips from ready orders/deliveries and identify missing prerequisites.
+Create a Transport Plan and allocate outstanding sales order quantities to vehicle runs before picking and dispatch.
 
-![Proposed screen D01: Delivery and load planning](screens/wireframes/D01.svg)
+![Proposed screen D01: Load Planning Hub](screens/wireframes/D01.svg)
 
-**Users:** Dispatcher; Warehouse manager.
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#planning)
 
-**Fields:** *Date/route [schedule]; Vehicle/crew [lookup]; Ready orders/deliveries [selection]; Address/time window [details]; Capacity [limits]; Credit/pick readiness [read-only]; Returnables [expected]; Planning notes [text].
+**Users:** Transport planner; Dispatcher; Warehouse manager.
 
-**Actions:** Select work; Group stops; Assign crew/vehicle; Review readiness; Release load; Print manifest; Replan unperformed work.
+**Fields:** *Company, operating date and warehouse [scope]; Transport Route and run label [identity]; Vehicle, driver and helpers [resources]; Order row, ship-to and visit [source]; Demand, allocations, available stock and pack conversion [quantity]; Stop sequence and time window [schedule]; Capacity and weight [limits]; Credit, readiness and owner [stage]; Expected containers and planned collections [links]; Planning notes and optional proposal [review].
 
-**Rules:** Credit, address, stock, pick, vehicle and crew blockers remain visible; Suggested routing is reviewable and does not post; Released work cannot be silently assigned twice; Map/optimisation integrations are optional adapters, not posting dependencies.
+**Actions:** New route; Allocate or split lines; Assign vehicle and crew; Attach collection; Check readiness; Review and apply optional AI Plan; Release for picking; Open picking; Verify loading; Request amendment; Generate documents; Print manifest; Confirm dispatch; Open reconciliation; Cancel with reason.
 
-**States:** Draft; Missing prerequisites; Ready; Released; In progress; Reconciliation pending; Complete.
+**Rules:** One route per vehicle run, with distinct stops by address or visit; Prevent overlapping bookings and double allocation across runs; Expose unknown capacity and itemised credit, address, crew, unit, stock and pick blockers; Recheck eligibility for each stage; Manual planning remains available; Applying a proposal only changes the plan; Release additions once and preserve existing picks; Only verified and documented runs may depart.
 
-**Effects:** Planning and assignment; actual goods, invoices and money use their owning commands.
+**States:** Planning; Released; Picking; Picked; Loading; Loaded; Dispatched; Returned; Closed; Cancelled.
 
-**Acceptance:** A load with unresolved credit or unavailable stock cannot be released by an unauthorised dispatcher (A35/A41).
+**Effects:** Route allocations and pick work have no automatic economic posting. Use linked goods and billing commands exactly once.
+
+**Acceptance:** Split an order across two runs, race the final allocation and approve a short pick. Reject stale, blocked and duplicate release. Verify vehicle, manifest and documents before departure (Q13/A35/A41).
 
 **Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F05, REQ-F14, REQ-F28. **Related screens:** [SCR-S06](#scr-s06), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-D02](#scr-d02), [SCR-D03](#scr-d03).
+**Requirements:** REQ-F05, REQ-F14, REQ-F28. **Related screens:** [SCR-S04](#scr-s04), [SCR-S06](#scr-s06), [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-D02](#scr-d02), [SCR-D03](#scr-d03).
 
 <a id="scr-d02"></a>
 
@@ -1513,51 +1545,55 @@ Record delivery outcomes, returns, returnables, proof and tenders at a stop with
 
 ![Proposed screen D02: Driver route and stop](screens/wireframes/D02.svg)
 
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#driver)
+
 **Users:** Driver; Route supervisor.
 
-**Fields:** *Assigned stop [lookup]; Delivered/undelivered quantities [lines]; Return reason/quantity [conditional]; Containers in/out [lines]; Money collected/method [decimal]; Signature/photo [optional evidence]; Timestamp [read-only]; Connection/server status [read-only].
+**Fields:** *Assigned stop [lookup]; Delivered/undelivered quantities [lines]; Return reason/quantity [conditional]; Containers in/out [lines]; Money collected/method [decimal]; Signature/photo [optional evidence]; Timestamp [read-only]; Connection/server status [read-only]; Assignment revision, event identity and outbox state [sync]; Planned pickups and empties [quantity].
 
-**Actions:** Start stop; Scan; Record outcome; Add return; Record tender; Capture proof; Submit; Resume pending capture.
+**Actions:** Start stop; Scan; Record outcome; Add return; Record tender; Capture proof; Submit; Resume pending capture; Declare vehicle return; Review pending or rejected events.
 
-**Rules:** Only assigned stops and permitted contact data are shown; Offline capture is pending evidence, never server-confirmed stock/payment/settlement; Goods, returnables and tenders remain gross facts; Duplicate submission uses original operation identity; Driver cannot silently write off differences; Reassignment removes protected route access and requires offline submissions to be checked again.
+**Rules:** Only assigned stops and permitted contact data are shown; Offline capture is pending evidence, never server-confirmed stock/payment/settlement; Goods, returnables and tenders remain gross facts; Duplicate submission uses original operation identity; Driver cannot silently write off differences; Reassignment removes protected route access and requires offline submissions to be checked again; The dispatcher controls departure; A terminal stop never closes the route; Offline captures retain stable IDs; Late or reassigned events need review.
 
-**States:** Assigned; Arrived; Captured locally; Awaiting server; Confirmed; Exception; Reconciliation pending.
+**States:** Assigned; Arrived; Captured locally; Awaiting server; Confirmed; Exception; Reconciliation pending; Return declared; Needs review.
 
 **Effects:** Server-authorised child operations after validation; local evidence does not grant financial authority.
 
-**Acceptance:** A reconnect after repeated submission produces one confirmed outcome and makes any rejected portion visible (A34/A38/A41).
+**Acceptance:** Reconnect after a lost reply. Verify one confirmed result, rejected portions and controlled reassignment. Resolve the last stop and declare return separately without closing the route (A34/A38/A41).
 
 **Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F09, REQ-F14, REQ-F28. **Related screens:** [SCR-D01](#scr-d01), [SCR-D03](#scr-d03), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01).
+**Requirements:** REQ-F09, REQ-F14, REQ-F28. **Related screens:** [SCR-D01](#scr-d01), [SCR-D03](#scr-d03), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01), [SCR-D04](#scr-d04).
 
 <a id="scr-d03"></a>
 
-### SCR-D03 — Load reconciliation and collections
+### SCR-D03 — Route Reconciliation Hub
 
 **Team · Distribution · Priority · Proposed design**
 
-Reconcile delivered/returned goods, credits, collected tenders, driver clearing and bank deposit.
+Review one Transport Route Feedback record and close the returned route only when all four checks pass.
 
-![Proposed screen D03: Load reconciliation and collections](screens/wireframes/D03.svg)
+![Proposed screen D03: Route Reconciliation Hub](screens/wireframes/D03.svg)
 
-**Users:** Route supervisor; Finance; Approver.
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#reconcile)
 
-**Fields:** *Load/route [lookup]; Expected/actual goods [gross lines]; Returns/credits [linked]; Returnables/charges [separate]; Cash/cheque/card tenders [totals]; Driver clearing [balance]; Child posting states [read-only]; *Difference reason [conditional].
+**Users:** Returns receiver; Cashier; Route supervisor; Finance; Approver.
 
-**Actions:** Review stop; Generate allowed credit/payment; Match allocations; Resolve discrepancy; Submit cash deposit; Retry failed child; Complete reconciliation.
+**Fields:** *Transport Route and Feedback [identity]; Expected and registered documents [manifest]; Dispatched, delivered, returned and verified goods [gross]; Returnables, credits and deposits [links]; Cash, cheque instruments, card and bank [tenders]; Session, counted amounts and driver clearing [custody]; Outbox and child status [sync]; Variance, reason and exception authority [decision].
 
-**Rules:** Every generated child has stable identity and exact source lines; Collected cash is distinct from bank settlement; A partially failed load remains incomplete with successful children retained; Completion blocks unexplained differences; No fictitious settlement clears an exception; A cash deposit shortfall stays in driver clearing and never creates another customer receipt.
+**Actions:** Register document; Verify goods and empties; Review stop and source allocations; Post authorised returns and credits; Capture or allocate receipt; Open cashier session; Count and confirm handover; Print receipt or session reading; Review failed children and retry; Decide scoped exception; Close returned route; Review late adjustment.
 
-**States:** Open; Awaiting outcomes; Review; Posting children; Exceptions; Reconciled; Closed.
+**Rules:** Keep registration, goods, money and technical checks distinct; A cashier handles only an authorised open session; Each child has source identity and retry status; No second customer receipt on custody transfer or bank deposit; A failed posting or unmatched clearing cannot be waived; Exceptions require another approver and explicit acceptance; Late changes leave sealed Feedback immutable.
 
-**Effects:** Orchestrates canonical return/credit/payment/allocation operations and clearing; no second posting engine.
+**States:** Not started; Awaiting registration; Registration complete; Ready to close; Closed.
 
-**Acceptance:** A failed credit with a successful collection can be resumed without duplicating money or hiding the failed credit (J12/A41).
+**Effects:** Reconcile authorised goods, credit, payment and settlement results. Preserve child progress, exceptions and closure snapshot.
+
+**Acceptance:** Keep a failed credit visible after collection, retry only the credit and leave the customer settled during a driver shortfall. Deny early closure and self-approval. Apply a late receipt separately (J12/Q13/A41).
 
 **Worked checks** · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F09, REQ-F14, REQ-F28. **Related screens:** [SCR-D02](#scr-d02), [SCR-D04](#scr-d04), [SCR-S07](#scr-s07), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-M04](#scr-m04).
+**Requirements:** REQ-F09, REQ-F14, REQ-F28. **Related screens:** [SCR-D01](#scr-d01), [SCR-D02](#scr-d02), [SCR-D04](#scr-d04), [SCR-W06](#scr-w06), [SCR-S07](#scr-s07), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-M04](#scr-m04), [SCR-C04](#scr-c04).
 
 <a id="scr-d04"></a>
 
@@ -1569,13 +1605,15 @@ Track containers with customers and explain related refundable charges independe
 
 ![Proposed screen D04: Returnable containers and charges](screens/wireframes/D04.svg)
 
-**Users:** Sales; Warehouse; Finance.
+**Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#reconcile)
 
-**Fields:** *Customer/item [lookup]; Container type/UOM [lookup]; Delivered/returned/lost [quantities]; Custody balance [read-only]; Charge/credit balance [money]; Valuation model [permission]; Source documents [links]; Loss/replacement reason [conditional].
+**Users:** Sales; Warehouse; Finance; Returns receiver.
 
-**Actions:** Issue container; Receive container; Review balance; Create linked charge/credit; Record approved loss; Open statement.
+**Fields:** *Customer/item [lookup]; Container type/UOM [lookup]; Delivered/returned/lost [quantities]; Custody balance [read-only]; Charge/credit balance [money]; Valuation model [permission]; Source documents [links]; Loss/replacement reason [conditional]; Route, stop, declared quantities and verified receipt [custody].
 
-**Rules:** Container quantity, commercial charge and monetary advance are distinct; Value derives from the item model, not the word deposit; Charge price is not the container cost; Returns cannot exceed applicable custody/credit limits without authorised exception; Distinguish good stock, custody, credit eligibility, charge balance and actual refund.
+**Actions:** Issue container; Receive container; Review balance; Create linked charge/credit; Record approved loss; Open statement; Verify route empties.
+
+**Rules:** Container quantity, commercial charge and monetary advance are distinct; Value derives from the item model, not the word deposit; Charge price is not the container cost; Returns cannot exceed applicable custody/credit limits without authorised exception; Distinguish good stock, custody, credit eligibility, charge balance and actual refund; Count empties independently of invoices and tenders; Container custody, goods returns and refundable charges retain separate event IDs.
 
 **States:** With customer; Part returned; Charge outstanding; Credit available; Lost/damaged; Settled.
 
@@ -2743,7 +2781,7 @@ All 28 published requirement families remain visible. These are normative target
 | REQ-F11 | **General ledger:** journals, templates, recurring/accrual/deferral entries, source vouchers, dimensions, allocations, exchange revaluation, write-offs, period locks and year-end; optional books/layers and group reporting. | Balanced entries with exact source links; versioned account resolution and financial reporting; no unexplained plug entries. | SCR-C04, SCR-F01, SCR-F02, SCR-F03, SCR-F04, SCR-F06, SCR-F07, SCR-F08 |
 | REQ-F12 | **Budgets and commitments:** cost-centre/project/dimension budgets, revisions, multi-period distribution, purchase commitments, warning/stop policies and variance reporting. | Request, order and actual expenditure are not double-counted. Commitment accounting is kept separate from ordinary actual GL unless the configured AX policy explicitly posts it. | SCR-F08, SCR-O01 |
 | REQ-F13 | **Items and storage:** stock/service/asset flags, variants, groups, brands, barcodes, UOMs, suppliers, prices, lead times, warehouse hierarchy, enabled inventory dimensions and item/warehouse account mappings. | Tracking dimensions and financial cost-pool dimensions are distinct and immutable for posted facts. | SCR-W01, SCR-W02, SCR-W10, SCR-L06, SCR-L09 |
-| REQ-F14 | **Warehouse operations:** availability, reservations, picking, putaway, receipts, deliveries, transfers/in-transit, shipment/trip work, returns, counts, quarantine, serials, batches, expiry and traceability. | Quantities move only on actual applicable events; reservations and expected returns do not create stock; batch/serial selection remains auditable. | SCR-C04, SCR-S04, SCR-S06, SCR-S07, SCR-P04, SCR-P06, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-F08, SCR-O04, SCR-O05, SCR-O07, SCR-O08, SCR-L02, SCR-L03, SCR-L06, SCR-L07 |
+| REQ-F14 | **Warehouse operations.** Availability, reservations, picking, putaway, receipts, direct and routed deliveries, transfers and transit, returns, counts, quarantine, serials, batches, expiry and traceability. | Release routed picks by order line and run. Verify actual vehicle and quantities. A reservation, pick, loading scan or expected return cannot create an economic stock movement. Preserve lot and serial history. | SCR-C04, SCR-S04, SCR-S06, SCR-S07, SCR-P04, SCR-P06, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-F08, SCR-O04, SCR-O05, SCR-O07, SCR-O08, SCR-L02, SCR-L03, SCR-L06, SCR-L07 |
 | REQ-F15 | **Inventory costing:** provisional receipts, invoice price adjustments, freight/duty/landed costs, original-source return costs, supported valuation methods, production costs, write-downs, recalculation/closing and stock-to-GL reconciliation. | Immutable original values plus dated adjustments; fully consumed items and zero-quantity adjustments are supported; no repeated allocation. | SCR-P05, SCR-P06, SCR-W01, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W11, SCR-W12, SCR-W13, SCR-D04, SCR-F03, SCR-F08, SCR-O05, SCR-O07, SCR-L06 |
 | REQ-F16 | **Manufacturing — optional common module:** BOMs, versions, routings, operations, workstations, planning/MRP/MPS, work orders, material reservation/transfer/consumption, job cards, time, semi-finished/finished outputs, scrap, rework and cost analysis. Specialist process/lean variants are deferred. | Input/output quantities and costs retain lineage; staged production and WIP reconcile; completion does not duplicate earlier material consumption. | SCR-W09, SCR-F08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-A08 |
 | REQ-F17 | **Subcontracting:** outbound processing, supplier-held materials, service costs, partial orders/receipts, unused material returns and inward subcontracting using customer-owned materials. | Ownership differs from custody: customer-owned materials are tracked without becoming the company's inventory asset; consumption, service billing and returns reconcile. | SCR-F08, SCR-O07, SCR-A08 |
@@ -2757,7 +2795,7 @@ All 28 published requirement families remain visible. These are normative target
 | REQ-F25 | **Migration and continuity:** opening-only and full-history imports, reusable AX/ERPNext adapters, masters, documents, stock/cost layers, GL, tax, open balances and settlements. | IDs and dates are preserved through mappings; imported outstanding work can continue; historical ledger and opening entries are never counted twice. | SCR-C04, SCR-A04, SCR-A05, SCR-A06, SCR-L08 |
 | REQ-F26 | **Operations:** backups, restore, upgrades, health/queue visibility, diagnostics, support exports, retention and measured performance. | A tested restore reproduces documents, stock/cost history, vouchers, pending work and report results, with integrations paused until explicitly resumed. | SCR-C06, SCR-A01, SCR-A05, SCR-A06, SCR-A07, SCR-L10 |
 | REQ-F27 | **HR/payroll and adjacent apps:** preserve employee references and controlled journal import from external payroll/expense systems. Native payroll, lending, education, healthcare and country-specific engines are deferred; other integrations require explicit selection. | Imported financial batches reconcile through supported journal commands. An import does not claim that Atlas implements the source application or its specialist posting lifecycle. | SCR-A04, SCR-A08 |
-| REQ-F28 | **Distribution and commercial modules:** prioritise reusable delivery reconciliation, driver collections, returns/deposits and commercial rebates. Select actual posting modes from reference configuration and voucher evidence. Assess specialised loan/facility and marine-insurance programmes separately. | Reuse qualified invoice/return/payment/settlement commands; preserve source-line, load/agreement and voucher links. Each enabled variation needs a fixture; a helper/report or historical import is not a live posting capability. | SCR-W06, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-R01, SCR-R02, SCR-R03, SCR-A08 |
+| REQ-F28 | **Distribution and commercial modules.** Apply Insight route planning, dispatch, driver collections, route reconciliation, returns, deposits and commercial rebates. Qualify posting profiles from configuration and vouchers. Assess specialist loan, facility and marine insurance programmes separately. | Use the route and exact source rows for goods, invoice, credit, tender, allocation and voucher links. Preserve agreement lineage. Verify each enabled mode. A transfer of custody or completed stop cannot settle an invoice or close a route. | SCR-W06, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-R01, SCR-R02, SCR-R03, SCR-A08 |
 
 ## 17. Acceptance coverage
 
@@ -2805,7 +2843,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 | A38 | Team candidate passes integrated backend, multi-user/device and selected native-platform checks; no local authority fallback. Capture role-specific keyboard, handheld, scaled-text and reconnection outcomes on the selected builds. | SCR-A01, SCR-A05, SCR-C01, SCR-C02, SCR-D02, SCR-O06, SCR-O11 |
 | A39 | Supported Solo operations and accountant export run offline; representative non-finance owners complete ordinary journeys without finance assistance. Include unaided blank setup, trading, stock count and offline accountant handover independently of backup. | SCR-L01, SCR-L02, SCR-L03, SCR-L04, SCR-L05, SCR-L06, SCR-L07, SCR-L08, SCR-L09, SCR-L10 |
 | A40 | Performance and bulk processing meet measured, agreed workload budgets; failed large jobs resume with accurate progress. Agree numeric latency, throughput, close and recovery thresholds before testing and record actual results. | SCR-A04, SCR-A05, SCR-A06, SCR-A07, SCR-C03, SCR-F08, SCR-O04 |
-| A41 | Delivery reconciliation retains gross goods/return/credit/tender/clearing effects, source-line links and retry-safe child progress; unresolved differences block completion without fabricated settlement. | SCR-D01, SCR-D02, SCR-D03, SCR-D04 |
+| A41 | A Transport Route controls planning, release, checked loading, dispatch and return. Closure requires reconciled documents, goods, money and sync, signed exceptions where permitted, exact source lines and retry-safe child postings. Preserve gross effects and prohibit fabricated settlement. | SCR-W04, SCR-W05, SCR-D01, SCR-D02, SCR-D03, SCR-D04 |
 | A42 | Selected rebate modes preserve eligible sales, exclusions, agreement version, accrual/credit/payable/payment links and correction history; retries and changes cannot double-consume entitlement. | SCR-R01, SCR-R02, SCR-R03 |
 | A43 | Two independent synthetic company profiles with different identities/accounts and a fresh book use the same build and domain commands; no customer-specific branch, label, seeded account or fixed migration date is required. | SCR-A04, SCR-A08, SCR-F03 |
 
@@ -2813,7 +2851,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 
 - [Visual and interaction design](VISUAL_DESIGN_SYSTEM.md)
 - [Design tokens](screens/DESIGN_TOKENS.json)
-- [Published specification v1.5](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Published specification v1.6](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)

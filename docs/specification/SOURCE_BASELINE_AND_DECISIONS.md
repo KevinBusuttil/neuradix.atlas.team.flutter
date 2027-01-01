@@ -1,6 +1,6 @@
 # Neuradix Atlas — Source Evidence and Scope Decisions
 
-31 December 2026 · Companion to functional/technical specification version 1.3
+1 January 2027 · Companion to functional/technical specification version 1.6
 
 ## 1. Scope decisions incorporated
 
@@ -8,7 +8,8 @@
 - Retain the common ERPNext business capabilities and agreed detailed stock history; do not implement every AX enum member.
 - Defer country-specific implementations and unrelated specialist AX lifecycles.
 - Use trading/distribution reference requirements to prioritise reusable stock, finance and commercial workflows. Product identifiers, labels, schemas and fixtures remain customer-neutral.
-- Prioritise reference return/load reconciliation, driver collections, deposits and rebates as reusable modules; confirm selected modes from setup/voucher evidence. Loan/facility and insurance-document programmes need a separate business-need assessment.
+- Adopt [Insight Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md#decision) for BP06. Transport Route controls the run, with Route Feedback for reconciliation. The original AX observations below describe historical source evidence only. Preserve their applicable accounting and valuation controls. Exclude an AX warehouse load or work hierarchy from operational design.
+- Keep driver collections, returns, deposits and rebates reusable. Confirm the selected financial modes using setup and vouchers. Assess loan, facility and insurance programmes separately.
 - This publication updates product requirements and plans. It does not implement these capabilities, qualify AX output, complete runtime/pilot acceptance or run hosted CI.
 
 ## 2. Source provenance and limitations

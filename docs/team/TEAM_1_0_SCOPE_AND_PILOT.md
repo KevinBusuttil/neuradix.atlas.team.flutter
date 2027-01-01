@@ -6,7 +6,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 31 December 2026:** the product owner's requested
-[specification v1.5](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.6](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -57,7 +57,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.5 are implementation gaps to
+The common capabilities required by specification v1.6 are implementation gaps to
 resolve inside M3/M4, even when listed above. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
@@ -132,8 +132,12 @@ with date, users, devices and outcome.
 
 [Q17 and Q18](../specification/WORKED_ACCEPTANCE_CASES.md#q17) specify workloads, checkpoints and evidence. Use the same signed candidate throughout or record changed revisions and repeat affected checks. Retain the four-week pilot through month-end and independent accountant reconciliation.
 
+**Transport acceptance within P1–P10.** Use the [Insight route workflow](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) and [Q13](../specification/WORKED_ACCEPTANCE_CASES.md#q13) on the signed distribution reference profile. Across the existing four-week pilot through month-end, observe order-line planning, readiness, incremental picks, vehicle verification, generated documents, departure, assigned driver capture, declared return and supervisor closure. Retain the independent direct-delivery path. If the live site does not use a mode, qualify that mode in an appropriate controlled environment and label the evidence accurately.
+
+Reconcile the manifest, returned documents, goods by lot and location, containers, driver clearing, cashier sessions, allocations, bank and stock/GL reports. Record the four closure checks, signatories, exact pair and unresolved items. Use a controlled copy for wrong-vehicle scans, conflicting allocation, lost replies, late sync, restore and role revocation. No transaction may be fabricated to clear a variance.
+
 **Additional profile scenarios.** For enabled distribution/commercial modes,
-record J12/A41 delivery reconciliation (undelivered/returned goods, returnables,
+record J12/A41 route reconciliation (undelivered/returned goods, returnables,
 driver tenders, clearing, credits and exceptions), J13/A42 rebates
 (eligibility/exclusions, accrual/credit/selected payable route and settlement),
 and A13–A16 cost close with stock/GL before/after reconciliation. Include partial,

@@ -6,7 +6,7 @@ Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
-| [Product specification](../specification/README.md) | Version 1.5 · functional/technical requirements, business priorities and source/acceptance registers |
+| [Product specification](../specification/README.md) | Version 1.6 · functional/technical requirements, business priorities and source/acceptance registers |
 | [Team delivery priority](../team/TEAM_FIRST_DELIVERY_PLAN.md) | Active Team RC/GA order, deferred Solo work and next bounded increment |
 | [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Revision 0.10: integrated applications, edition responsibilities, Solo's non-finance audience and the wider financial/Rust target |
 | [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.8: M0 consolidation, P0–P7 sequence and owner/accountant acceptance |

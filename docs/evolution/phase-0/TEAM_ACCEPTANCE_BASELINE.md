@@ -25,11 +25,29 @@ administrative metadata. At publication, native milestone records are not create
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
 
+<a id="transport-evidence"></a>
+
+## Specification 1.6 · Transport Process and Routes
+
+[Decision and workflow](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md) · [Screen edition 1.4](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#route-contract) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+
+The Insight operating model governs outbound distribution. One **Transport Route** controls each vehicle run. No AX load or work hierarchy is part of this workflow. Preserve independent direct delivery, warehouse controls, approved accounting and cost history. Native Flutter and the Rust Team authority remain the targets. Keep 36 M3 tasks and 11 M4 tasks. This change adds pending requirements to existing work and closes no issue.
+
+| Work | Existing ownership and required outcome |
+| --- | --- |
+| M3 scope and authority | T04–T08 establish the distribution profile, authenticated assignments, exact grants, replay and posting policies. Use generic examples. |
+| M3 planning and warehouse | T25 with T09/T10/T16/T17 delivers D01 with S04/S06 and W03–W05. Prove order-row allocation, readiness, incremental picks, authorised shortages, truck and document checks and one economic issue. |
+| M3 driver and reconciliation | T25 owns D02 and D03 with T12/T13 and T26 for D04. Keep last stop, declared return and authorised closure distinct. Verify Documents, Goods, Money and Technical before sealing Route Feedback. |
+| M3 inquiry and qualification | T23/T24/T28/T29 link the two hubs and reports. T31–T36 cover optional integrations, history, upgrades, capacity, current pairing, real users and devices. |
+| M4 signed acceptance | T02–T06 exercise providers, recovery and access. T07 runs the four-week pilot through month-end. T08–T11 require retested fixes, upgrade, support and sign-off on the same pair. |
+
+Record run and revision, profile, source line IDs, expected and actual stock, custody, receivable, bank and GL totals, roles, devices, commands, findings and exact version pair. Keep private operational evidence outside product repositories. Use the existing P1–P10 and [minimal CI policy](../../CI_POLICY.md). No additional milestone, new issue, automatic workflow or per-route hosted run.
+
 <a id="desktop-evidence"></a>
 
 ## Specification 1.5 · Team desktop acceptance
 
-[Product contract 1.5](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.3](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
+[Product contract 1.6](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.4](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
 
 Keep native Flutter, the Rust authority and Team first. Keep **36 M3 tasks and 11 M4 tasks**. The three closed tasks retain their original scope. The 44 open tasks carry specific additional desktop checks below. E08 records design review only. All previous acceptance checks, dependency gates and historical test limits continue to apply.
 
@@ -45,7 +63,7 @@ Attach observed results at the relevant task with its DT IDs, worked case, scree
 
 ## Specification 1.4 · scope and acceptance
 
-[Product contract](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) · [Screen edition 1.3](../../specification/USER_FUNCTIONAL_SPECIFICATION.md) · [Worked checks](../../specification/WORKED_ACCEPTANCE_CASES.md)
+[Product contract](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) · [Screen edition 1.4](../../specification/USER_FUNCTIONAL_SPECIFICATION.md) · [Worked checks](../../specification/WORKED_ACCEPTANCE_CASES.md)
 
 The 1 January review changes acceptance requirements. **No new runtime pass or task closure.** The 47 tasks below retain their implementation status. Each open issue carries its specific new checks and direct links. Completed tasks keep their original boundary. Q01–Q18 refine Team acceptance. [Q19](../../specification/WORKED_ACCEPTANCE_CASES.md#q19) preserves later Solo A39.
 
@@ -63,7 +81,7 @@ The 1 January review changes acceptance requirements. **No new runtime pass or t
 | --- | --- | --- |
 | Trading, finance and stock | Required common scope. Bounded W09 required even with production off. | Actual command pairs and postings under the declared tax, valuation, summarisation and physical GL settings. Q03–Q12. |
 | Posting profile | 41 reviewed output classifications and seven aggregate-only. No approved Atlas comparison established by this review. | Approved inputs and exact sides, signed values, currencies and source shares for every applicable event. |
-| Distribution and optional modules | Preserve priority routes. Individual enabled modes and exclusions await candidate declaration. | Q13–Q15 and relevant module cases. Declare POS deployment and P3 environment separately. |
+| Distribution and optional modules | Use Insight Transport Process and Routes in the distribution profile. Declare remaining modes and exclusions. | Q13–Q15 and relevant module cases. Declare POS deployment and P3 environment separately. |
 | Take-on | Opening and history are distinct product requirements. Per-source offering and limits await selection. | Q16 for every advertised route including resumed operations, continuation and reconciliation. |
 | Release | No new device, signed build, performance or pilot result. | Numeric workload and recovery budgets, exact pair, P1–P10, four-week pilot through month-end and acceptance. |
 
@@ -108,7 +126,7 @@ foundation code, but the revised common ERP/AX/stock requirements remain incompl
 3. **M3-T20/T21/T22**: complete cost methods, original/adjusted cost history and
    closing/reversal with before/delta/after and exact GL links; finish T23/T24
    adjustment drill-through and report reconciliation on that basis.
-4. **M3-T25/T26/T27**: finish the selected delivery/collection, returnable and
+4. **M3-T25/T26/T27**: deliver the Insight route process, returnables and
    rebate paths alongside the remaining setup, screen, migration and quality gates.
 5. **M3-T35/T36**: qualify the exact candidate and real users/devices, then accept
    Team RC. M4 handles real-business pilot findings and commercial readiness.
@@ -145,6 +163,10 @@ For this revision, local checks cover matching Team/Solo copies, CSV and screen 
 
 The desktop revision checks screen and task references, the paired issue text, five proposed views, example arithmetic and documentation scope. The illustrations use synthetic records. **No runtime, performance, native-window, printer, authorisation, hosted CI or pilot pass is added.** Preserve E01–E07 within their recorded limits.
 
+**E09 · Transport process review and documentation only.** Reviewed Insight 46f0e5d, Team 4d029e2, Solo 6b9cdf2 and backend 8f35c64. The client pin remains unchanged. The current Team delivery module groups Delivery Notes into stops. Driver capture can mark Completed when all stops resolve. The technician dispatch board serves a different workflow. These components do not establish order-line planning, warehouse verification or supervisor closure.
+
+[Reference scope and provenance](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#decision) and [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) define the pending checks. Local documentation checks cover links, screen and case references, task/issue agreement, quantity and money examples, mirrored documents and CI triggers. **No new runtime, source-parity, deployment, device, CI or pilot result.** Preserve E01–E08 under their recorded limits.
+
 Historical passed/skipped counts are not added to current test counts. The 13
 companion tests overlap edition coverage and are not 13 new independent features.
 No percentage of the functional specification is inferred from test counts.
@@ -177,7 +199,7 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T22 #24](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/24) | [Implement cost close/recalculation, before/after values and reversal](#task-m3-t22) | **Outstanding** | E05 |
 | [M3-T23 #25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/25) | [Add document View transactions and correct dashboard ledger navigation](#task-m3-t23) | **Partial** | E01, E02, E05 |
 | [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26) | [Complete reconciled reports, templates, contribution and exports](#task-m3-t24) | **Partial** | E01, E02, E05 |
-| [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27) | [Complete load planning, delivery reconciliation and driver collections](#task-m3-t25) | **Partial** | E01, E05 |
+| [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27) | [Implement Transport Process and Routes from planning through reconciliation](#task-m3-t25) | **Partial** | E01, E05 |
 | [M3-T26 #28](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/28) | [Implement returnable containers and separate commercial deposits](#task-m3-t26) | **Outstanding** | E05 |
 | [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) | [Implement rebate eligibility, accrual, customer deduction and payable settlement](#task-m3-t27) | **Outstanding** | E05 |
 | [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30) | [Complete metadata, approvals, attachments, printing and work inbox](#task-m3-t28) | **Partial** | E01, E05 |
@@ -366,6 +388,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Select the Insight Transport Process and Routes for the Team distribution reference profile. Record accounts, stock issue and receipt policy, handling of shortages, tender types, tolerances, periods, warehouse and crew scope. Qualify an unallocated direct sale too. Any planning optimisation remains optional.
+
+[Decision](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#decision) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** A01-A03/A43 coverage and independent fixture review; source-output review must remain distinct from Atlas execution and acceptance.
@@ -406,6 +434,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Switch user or business with a dirty tab and detached inquiry. Resolve the draft safely, clear prior titles, queries and preferences, reauthorise restored context and prove layout isolation.
 
 **Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Bind crew and device to their authorised business and assignments. Test a new driver, a second company, device replacement and revoked access. Preserve review of queued evidence without exposing another driver's stops.
+
+[Driver](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#driver) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -451,6 +485,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Bind allocation, scan, document, mobile event, capture, handover and close IDs to exact intent and current grants. Race two writers, drop replies and restart mid-run. Require one confirmed effect per child and reject a reused ID with different content.
+
+[Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E02, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current real backend/PostgreSQL E2E and interruption/concurrency cases; local UI guard tests alone are insufficient.
@@ -494,6 +534,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Revoke finance access while two windows are open. Check server responses, sync, cached rows, saved filters, labels, totals, clipboard, contextual commands, restored tabs, print and export with a restricted operator and finance user. Restrict a warehouse and credit view. Check linked panels, totals and shortage messages for leakage.
 
 **Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [DT13](../../specification/DESKTOP_WORKFLOWS.md#dt13) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Enforce planner, picker, loader, dispatcher, driver, receiver, cashier and supervisor grants in the Rust authority. Test restricted credit, customer and cost data, crew reassignment, denied offline replay, self-approval and a revoked device.
+
+[Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E02, E03, E04, E05; use the ledger above for revision and execution limits.
 
@@ -539,6 +585,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Approve distinct expected entries for delivery-note and enabled invoice stock policies, returns, clearing, handover, card settlement and authorised variances. Compare original and reversing vouchers. A route state change has no independent accounting effect.
+
+[Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent expected debit/credit distributions and subledger/stock/tax outcomes for each selected profile; passing old fixture counts is not AX parity.
@@ -582,6 +634,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Expose remaining order demand by stable line after all routes, holds and fulfilled shares. Split a repeated item across two runs, separate two addresses and block the last-piece race. Recheck credit and prevent direct delivery from consuming committed route quantities.
+
+[Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current order/pricing and credit-control scenarios, partials and mixed exchanges; exact source-line identity survives every conversion.
@@ -623,6 +681,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Keep order, delivery, invoice and payment open. Use keyboard-only conversion and drill-through, preserving unsaved lines and position. Match Q03 with no repeat goods or posting on navigation.
 
 **Desktop checks** · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Generate route documents from verified load lines with exact sales, pick and tracking links. Block early departure. Fail one stop and resume only its missing documents. Prove one stock issue under each enabled policy and preserve ordinary partial and direct sales.
+
+[Warehouse](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#warehouse) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -709,6 +773,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Separate undelivered, later returned, planned pickup, damaged, quarantine and redelivery outcomes. Verify the original issue, warehouse, lot, invoice row and pricing share. Require one goods return and one permitted credit. Redelivery of an existing billed share cannot bill again.
+
+[Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Original-source return fixtures, partial/over-return rejection, credit without goods and goods without refund; compare each ledger independently.
@@ -750,6 +820,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Allocate from the keyboard with a filtered invoice list open. Keep selected versus total amounts separate, preserve pending work and verify the allocation, undo and bank effect in linked tabs.
 
 **Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Record partial and multi-invoice tenders, credit use, driver clearing, cheque maturity, handover and cashier session under the chosen policy. Test duplicate cashier claims, late receipts and variance investigation. Transfer the exact captured total on confirmation. Distinguish an unhanded receipt, a counted variance and a ledger mismatch. Reconcile card and bank independently without a second receipt.
+
+[Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -880,6 +956,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Link Picking Hub and handheld work to the route release. Claim lists, scan cases, loose units, locations, lots and serials, approve actual shortages and return only the remainder to planning. Reject a wrong vehicle, wrong route, duplicate document, excess loading or stale pick.
+
+[Warehouse](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#warehouse) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Quantity/UOM/dimension/ownership fixtures, concurrent availability and blocked-stock selection, including traceability from source line to movement.
@@ -921,6 +1003,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Freeze source keys, inspect separate goods and billing progress and select the original movement in a split pane. Restore filters, row and position after a tab round trip including repeated items.
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Maintain the chain from original order row through allocated, released, picked, short, loaded, dispatched, billed and returned quantities. Reconcile exact movement and GL shares. Warehouse checks and arrival status cannot create a second economic issue.
+
+[Records](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#records) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -1172,6 +1260,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Drill from a route, stop, load line or Feedback record to authorised picks, delivery, invoice, stock movements, container records, receipts, cashier transfer, adjustments and GL. Restore the selected run and original source when returning. Never infer links from an item or stop sequence alone.
+
+[Records](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#records) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Post and reverse complete sale/purchase/payment chains against the pinned backend; each view matches source-derived reports and respects restricted fields/company scope.
@@ -1216,6 +1310,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Reconcile REP18 and REP19 from demand through released, picked, loaded and returned goods, documents, containers, cashier sessions, driver clearing and approved exceptions. Match full outputs to inventory, receipts, credits, bank and GL at one cutoff.
+
+[Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent expected period/currency totals and source allocations, export comparisons, role-restricted reports and cost-close before/after snapshots.
@@ -1232,23 +1332,23 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t25"></a>
 
 <details>
-<summary><strong>M3-T25 — Partial: Complete load planning, delivery reconciliation and driver collections</strong></summary>
+<summary><strong>M3-T25 — Partial: Implement Transport Process and Routes from planning through reconciliation</strong></summary>
 
-**Issue:** [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27). **Owner area:** Flutter + backend distribution. **Dependencies:** M3-T10 M3-T12 M3-T13 M3-T17.
+**Issue:** [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27). **Owner area:** Flutter + backend distribution. **Dependencies:** M3-T06 M3-T07 M3-T09 M3-T10 M3-T12 M3-T13 M3-T16 M3-T17.
 
-**Requirements:** F05, F09, F14, F28. **Acceptance:** A08, A09, A26, A28, A34, A41. **Screens:** SCR-D01, SCR-D02, SCR-D03.
+**Requirements:** F05, F09, F14, F28. **Acceptance:** A08, A09, A26, A28, A34, A41. **Screens:** SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-W03, SCR-W04, SCR-W05.
 
-**What exists:** Delivery routes, dispatch/driver screens and proof-of-delivery components exist. The complete load-to-return/credit/tender/clearing reconciliation is not accepted.
+**What exists:** Delivery Route groups Delivery Notes and tracks driver stops and proof. Resolving all stops can set Completed. The technician dispatch board covers service jobs. See E09 for the gap to the Insight process. Warehouse release, checked dispatch, Route Feedback, cashier and supervisor closure require implementation and qualification.
 
 **Remaining work / completion conditions:**
 
-- [ ] Connect order readiness/picking, route/load planning, driver stops, delivered/undelivered quantities and proof of delivery.
+- [ ] Connect sales-line readiness, route planning, picking, loading and driver stops to delivered and undelivered quantities and proof of delivery.
 - [ ] Generate linked goods returns, credits, tenders, driver clearing and allocations using ordinary authoritative commands.
-- [ ] Track durable child progress/retry and unresolved discrepancies; load completion must not fabricate settlement or conceal failed child operations.
+- [ ] Track child results, retries and discrepancies. Block route closure on failed or unresolved effects. Never manufacture a settlement.
 
 **Specification 1.4 · awaiting verification**
 
-- [ ] Dispatch ten, record one undelivered and one returned, credit €40 and collect €120 cash plus €40 card. Fail and retry the credit only. Keep the €2 deposit shortfall in driver clearing and the customer at zero. Test reassignment.
+- [ ] Dispatch ten, record one undelivered and one returned, credit €40 and collect €120 cash plus €40 card. Fail and retry the credit only. Keep €2 still held by the driver in clearing and the customer at zero. Separately test a confirmed €120 handover with €118 counted and a recorded €2 variance. Test reassignment.
 
 **Worked checks** · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
 
@@ -1258,9 +1358,21 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Implement the Insight Transport Process and Routes in native Flutter with the Rust Team authority. One Transport Route controls each vehicle run. No parallel AX load, wave or warehouse work hierarchy. Retain normal direct sales.
+- [ ] Deliver D01 Load Planning Hub with daily plans, multiple runs, vehicle and crew conflicts, stop visits by ship-to, partial line allocation, cases and loose units, planned pickups, full readiness and role-specific next steps. Keep manual planning. If AI Plan is enabled, review the proposal and reject stale or duplicate application.
+- [ ] Link W03–W05 to incremental Pick Lists, approved shortages, verified vehicle loading and controlled amendments. Generate linked documents once, preserve successful stops after partial failure, print the manifest and confirm dispatch under server checks.
+- [ ] Deliver D02 assigned route and stop capture, proof, partial and refused delivery, planned and unplanned returns, containers and tenders. Replay the durable outbox safely after a lost reply. Reassignment requires review. A terminal stop cannot declare vehicle return or close the route.
+- [ ] Deliver D03 Route Reconciliation Hub with one Transport Route Feedback record, document registration, goods and empties counts, cashier handover, credits, clearing, child status and technical review. Link D04 container work to the same run. Preserve already successful postings.
+- [ ] Require Returned, fresh closure checks under lock and explicit independent approval for permitted exceptions. Block failed posts and unmatched clearing. Seal one immutable snapshot. Record late evidence and adjustments separately. Preserve prior route and proof history on upgrade.
+- [ ] Run all Q13 examples on the pinned pair. Include two competing allocations, a short pick, a wrong truck, corrections, offline recovery, two cashiers, a late event and a direct-delivery regression. Record each expected and actual stock, party, custody and GL outcome with the owning tasks.
+
+[Decision](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#decision) · [Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Warehouse](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#warehouse) · [Driver](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#driver) · [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
-**Verification to close:** J12/A41 fixtures with partial deliveries, damaged/undelivered goods, existing credits, split collections and retries; all gross effects reconcile.
+**Verification to close:** J12/A41 and Q13 from planning through closure on the exact candidate. Include partial deliveries, damaged and undelivered goods, existing credits, split collections, retries and reconciliation of gross effects. Preserve prior driver proof and event history without inferring closure.
 
 **Source/test references inspected (presence is not a new test result):**
 
@@ -1286,7 +1398,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Track containers issued/returned/lost by source/customer/location separately from refundable charges and cash advances.
 - [ ] Qualify bounded standard-cost and variance treatment, partial returns, damaged/lost containers and corrections.
-- [ ] Reconcile quantity/cost, refundable charges, tax, payment and driver-load history without treating every deposit item as zero-cost stock.
+- [ ] Reconcile quantity/cost, refundable charges, tax, payment and route and custody history without treating every deposit item as zero-cost stock.
 
 **Specification 1.4 · awaiting verification**
 
@@ -1300,9 +1412,15 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Link D04 to Transport Route Feedback. Count deliveries, declared empties and warehouse receipts independently, including a collection without an invoice or payment. Trace the ten issued and four returned in Q13. Reconcile custody, valuation, charge, credit and refund without offsetting cash.
+
+[Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
-**Verification to close:** Independent returnable fixtures through sale/delivery/return/credit/payment and load reconciliation; no current executed result recorded.
+**Verification to close:** Independent returnable fixtures through sale/delivery/return/credit/payment and route reconciliation; no current executed result recorded.
 
 **Source/test references inspected (presence is not a new test result):**
 
@@ -1381,6 +1499,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [DT13](../../specification/DESKTOP_WORKFLOWS.md#dt13) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Provide controlled pick sheets, outstanding work, collection notes, route manifest, original invoice pack, cashier receipts and closure record. Preserve permissions, issued basis and revision on reprint. Printing and scanning a returned document cannot post money or close a route.
+
+[Warehouse](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#warehouse) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Metadata/customisation upgrade, role-specific approvals, attachment and bulk retry tests; print/export output agrees with source documents.
@@ -1424,6 +1548,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Keep linked documents open and restore the exact context on return. Move an inquiry to a second physical display, unplug it and recover on the main display with the same authority, draft and operation identity.
 
 **Desktop checks** · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Implement the two Flutter hubs inside Delivery. Show filtered Sales Lines alongside route, readiness, stop and crew detail. Link the returned-route list to Documents, Goods, Money and Technical checks. Restore focus, vehicle and run after drill-through. Retain handheld picker and driver tasks.
+
+[Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -1514,6 +1644,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Keep manual route planning independent of external maps, optimisation and AI. Where enabled, require explicit proposal review, scoped input, apply-once identity, stale rejection and manual fallback. An adapter failure cannot release, post or dispatch work.
+
+[Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E02, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Negative local-authority checks plus end-to-end recurring, channel, manufacturing, depreciation and other enabled automation; timeout replay produces one effect.
@@ -1558,6 +1694,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Retain original route evidence and any imported load references as historical links. Map open quantities, document origins and cashier custody by stable identity. Quarantine ambiguous rows. Never recreate stock, receipts or closure from a legacy status.
+
+[Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Two synthetic imported profiles plus fresh book, interrupted import/resume, post-take-on business continuation and accountant reconciliation.
@@ -1599,6 +1741,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Restore an authorised draft and an unknown outcome after restart and upgrade. Revalidate layout keys, move lost windows onto the main screen and verify no stale disclosure or repeated posting. Recover a locally saved offline sales draft without implying a reservation or implicit submission.
 
 **Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Upgrade existing Delivery Route stops, status events and proofs with stable links. Preserve historical Completed records without awarding reconciliation. Reopen pending scans and driver evidence safely after restore. Reconcile unknown effects before any retry.
+
+[Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1643,6 +1791,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Measure filtered sales demand, grouped readiness, route detail, scan response and reconciliation with declared line and stop volumes. Include repeated items, simultaneous releases and an offline backlog. Record agreed budgets and results against the actual native candidate.
+
+[Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Installable exact-SHA native artifacts and physical device measurements; use local builds first and one selected candidate build round.
@@ -1686,6 +1840,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Qualify Q13 end to end on the exact client, backend and declared pin. Include restricted and concurrent users, incremental release, denied dispatch, lost replies, verified closure, late adjustments, restore and direct delivery. Reconcile all source shares and financial effects independently.
+
+[Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E02, E03, E04; current full run NOT EXECUTED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current complete candidate evidence, not an old green job or test-file inventory; no required acceptance gate is waived for CI cost.
@@ -1727,6 +1887,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Observe two real users on two devices. Complete order entry and finance review by keyboard, follow a source onto another display, unplug it, recover focus and reconcile authorised output. Retain the independent handheld checks. Have the operator find a local shortage beside the order without losing entry focus.
 
 **Desktop checks** · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Demonstrate the two Flutter hubs and handhelds with real authorised users on at least two devices. Observe a stock shortage, loading, driver disconnection and recovery, returns, cash handover and controlled closure. Record the exact pair and unresolved issues.
+
+[Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** No real-device RC acceptance recorded; use the ledger above for revision and execution limits.
 
@@ -1808,6 +1974,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Reconcile route card receipts and provider settlement separately from driver cash on the signed build. Repeat a provider notification after a lost reply. Verify one customer credit, correct clearing and no change to physical cash due.
+
+[Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E04, E05; provider end-to-end NOT VERIFIED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Provider sandbox/live-approved test evidence for success, duplicate/reordered callbacks, refund, fees and payout-to-bank matching.
@@ -1848,6 +2020,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] For selected connectors, verify status, current access and recovery in concurrent operations views. Reject stale actions and keep secrets out of previews, window titles and clipboard.
 
 **Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] For enabled planning integrations verify failure, stale results, repeated response, privacy, monitoring and manual fallback on the signed candidate. Keep external optimisation independent of posting and route closure.
+
+[Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E01, E04, E05; use the ledger above for revision and execution limits.
 
@@ -1891,6 +2069,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Monitor pending driver sync, rejected scans, failed child operations, stalled handovers and review queues. On rollback recover operation status without republishing a manifest, resending a payment or closing a route twice.
+
+[Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E03, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Deployment/rollback rehearsal, forced outage/stale-backup alerts, readiness/log redaction and measured operational limits.
@@ -1931,6 +2115,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Include a signed desktop reconnect after the timed restore. Verify a missing display, preserved operation identity, safe history checks and no silent repost or replay from a restored tab.
 
 **Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Restore a run with open picks, completed document children, an uncertain capture and a pending handover. Recover a sealed route and a late event separately. Reconcile allocations, proof, stock and money before allowing retries. Record recovery time.
+
+[Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E03, E04; production drill NOT RECORDED; use the ledger above for revision and execution limits.
 
@@ -1973,6 +2163,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [DT13](../../specification/DESKTOP_WORKFLOWS.md#dt13) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Verify crew reassignment, lost device, protected proof and addresses, cashier separation and denial of self-approved variances on the signed pair. Check server responses, offline records, print and report exports as well as both hubs.
+
+[Driver](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#driver) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current negative-test results and reviewed findings for actual release SHAs and selected endpoints; historical checks are not a full release assessment.
@@ -2001,7 +2197,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Approve the private deployment/take-on plan separately from product acceptance; use the standard commercial build and the qualified scope.
 - [ ] Run P1–P10 with multiple roles and devices. Include concurrency, the declared P3 environment, revocation/replacement, restore, alerts, journals/expenses/deposits and period lock.
-- [ ] Reconcile ordinary trading plus enabled delivery collections, returns/returnables, rebates, contribution and stock close through month-end; obtain written acceptance.
+- [ ] Reconcile ordinary trading plus Transport Route collections, returns/returnables, rebates, contribution and stock close through month-end; obtain written acceptance.
 
 **Specification 1.4 · awaiting verification**
 
@@ -2016,6 +2212,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Record one complete keyboard-only entry and a two-display inquiry during real work. Compare the signed candidate with independent source, stock, journal and output totals at month-end.
 
 **Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] During the existing four-week pilot through month-end, observe a real distribution run across planner, warehouse, driver, returns receiver, cashier and supervisor. Cover split demand, picking, vehicle checks, dispatch, proof, declared return and signed closure. Use a controlled copy for failure cases.
+- [ ] Obtain accountant reconciliation of the manifest, physical movements, credits, empties, handovers, remaining driver balance, card settlement and GL. Trace one controlled late correction without changing original Feedback. Retain P1–P10, the other commercial cases and the direct sale.
+
+[Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** Pilot NOT STARTED in available records; use the ledger above for revision and execution limits.
 
@@ -2056,6 +2259,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Trace each transport pilot defect to its run, role, device, operation and Q13 step. Reproduce with synthetic data. Retest the affected permissions, child effects and reconciliation after fixes on the release pair.
+
+[Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** No pilot defect/retest evidence yet; use the ledger above for revision and execution limits.
 
 **Verification to close:** Issue-to-fix-to-regression-to-pilot retest links; final accounting and recovery reconciliation remains valid for the release.
@@ -2095,6 +2304,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Exercise fresh install, signed upgrade and rollback on each claimed desktop OS. Include private layout migration, dirty tabs, mixed-DPI window restoration and accessibility. Confirm native extension support and licence obligations.
 
 **Desktop checks** · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Verify signed desktop and handheld upgrades with open work, pending evidence and legacy Completed routes. Check old-client behaviour, rollback and outbox recovery without fabricating closure or posting again.
+
+[Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -2137,6 +2352,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Transport 1.6 · awaiting verification**
+
+- [ ] Publish role-specific guidance for Load Planning Hub, Picking Hub, Verify Loading, driver capture, Route Reconciliation Hub, cash sessions, safe retry, exceptions and late events. Explain direct delivery, supported policies, offline limits and support escalation.
+
+[Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
 **Actual evidence:** E05; commercial approval NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Review guidance against the final executable and pilot experience; commercial/owner decisions require recorded approval, not automated tests.
@@ -2177,6 +2398,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Require the signed release pair, mapped DT01–DT14 evidence, resolved desktop blockers and real month-end reconciliation. Preserve P1–P10, recovery, security and final product approval.
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Transport 1.6 · awaiting verification**
+
+- [ ] Require the approved Insight route workflow on the signed distribution pair, Q13 and A41 evidence, successful restore, month-end reconciliation, resolved blockers and operator, supervisor and accountant approval. Keep the existing P1–P10, release and product-owner gates.
+
+[Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
 **Actual evidence:** Final GA acceptance NOT RECORDED; use the ledger above for revision and execution limits.
 
@@ -2233,9 +2460,9 @@ All 72 Team screen families have owning tasks. These links do not mark a whole s
 | SCR-W11 | Stock ledger | [M3-T17](#task-m3-t17), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23) | Core |
 | SCR-W12 | Movement cost and landed-cost history | [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23) | Core |
 | SCR-W13 | Cost close, adjustments and write-downs | [M3-T22](#task-m3-t22) | Core |
-| SCR-D01 | Delivery and load planning | [M3-T25](#task-m3-t25) | Priority |
+| SCR-D01 | Load Planning Hub | [M3-T25](#task-m3-t25) | Priority |
 | SCR-D02 | Driver route and stop | [M3-T25](#task-m3-t25) | Priority |
-| SCR-D03 | Load reconciliation and collections | [M3-T25](#task-m3-t25) | Priority |
+| SCR-D03 | Route Reconciliation Hub | [M3-T25](#task-m3-t25) | Priority |
 | SCR-D04 | Returnable containers and charges | [M3-T26](#task-m3-t26) | Priority |
 | SCR-R01 | Rebate agreement and eligibility | [M3-T27](#task-m3-t27) | Priority |
 | SCR-R02 | Rebate calculation and accrual review | [M3-T27](#task-m3-t27) | Priority |
