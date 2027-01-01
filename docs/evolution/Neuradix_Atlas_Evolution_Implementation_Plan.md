@@ -119,13 +119,15 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.8](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.9](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and
 **M4 Team 1.0**; dedicated Solo work is deferred.
 
 Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) with the [existing task register](phase-0/TEAM_ACCEPTANCE_BASELINE.md). Begin with M3-T23/T07 for permission-controlled document inquiry, then the paired purchase and sale chains, valuation and reporting, distribution and release gates. Bounded W09 conversion applies even without production. Separate P3 product evidence from optional POS deployment. Only actual execution can promote a task. Q19 remains a later Solo gate.
+
+**Mandatory financial completeness.** Follow [the M3 finance sequence](../team/TEAM_FIRST_DELIVERY_PLAN.md#finance-delivery) and [the binding decision](../specification/CORE_FINANCE.md#gates). Establish exact monetary values and payment revalidation alongside source inquiry, qualify operational postings and dated subledgers, then prove issued financial statements, reversal, recovery, fiscal and group close. Require both M3-T35 and T36 before accepting the RC. Use the existing M4-T01–T11 work for signed service qualification, independent four-week month-end reconciliation and release. A missing M3 finance result blocks approval. Keep the two manual validation rounds.
 
 **Multi-company implementation.** Apply [J14 and REP29](../specification/MULTI_COMPANY.md) throughout M3. Start with scoped grants, keys, local stores and upgrade safety alongside the exact-source inquiry. Add shared identities, local extensions, concurrent workspaces, linked trading and company-specific stock, credit and rebate effects. Reconcile company books and issue the translated, eliminated group statements before RC acceptance. Use the existing M3-T35/T36 and M4-T07–T11 gates for the [worked examples](../specification/MULTI_COMPANY.md#examples), pilot and release. A one-company deployment retains its simple setup. Keep any company count, local names and policies in configuration. No new milestone, edition or CI jobs.
 

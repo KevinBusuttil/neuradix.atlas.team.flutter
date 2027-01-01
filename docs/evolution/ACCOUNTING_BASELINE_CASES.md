@@ -6,6 +6,8 @@ These requirements were already present in the repository's architecture revisio
 
 Read the [architecture](BTL_Rust_ERP_Architecture_v0_1.md), [implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) and [Phase 0 prompt](CLAUDE_CODE_PHASE_0.md) together. Architecture sections 2.1–2.2 govern user-facing wording and simple actions; sections 6.2–6.3 govern returns/mixed orders, and section 7.2 governs visible closing entries. Internal physical/financial terms below describe domain facts, not choices users must learn to operate the application.
 
+**Team qualification · 1 January 2027.** Preserve ACC-01–ACC-09 alongside [FC01–FC40](../specification/finance/FINANCE_ACCEPTANCE.csv). [The worked month](../specification/WORKED_ACCEPTANCE_CASES.md#finance-month) joins the stages under one explicit example policy. Execute the inputs on the actual Team candidate. Preserve the original separate policy, physical, valuation and correction cases. The [financial completeness decision](../specification/CORE_FINANCE.md#gates) is mandatory for M3.
+
 ## Baseline case catalogue
 
 Use synthetic books with invented business identifiers. Do not copy client ledgers, vouchers or the private migration conversation into the repositories. Monetary examples below are controlled fixtures, not a claim that source-company transactions were independently verified.

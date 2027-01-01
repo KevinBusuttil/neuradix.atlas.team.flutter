@@ -25,6 +25,12 @@ the same transaction as the postings. Draft ids are device-scoped in Team
 (`SINV-.2026.-3FA2C1-0001`, `lib/team/team_naming.dart`), so two devices
 never create the same draft.
 
+## M3 finance obligations · specification 1.9
+
+The C5 matrix below describes the earlier authority baseline. [The financial contract](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#finance-authority) requires the same server boundary for every supported financial effect, including recurring jobs, imported adjustments, allocations, bank legs, accruals, valuations, tax, year-end and group entries. Preserve the existing offline till exception. An existing command or historical check cannot certify these extensions.
+
+In particular, serialising writes does not establish that a balance read before the lock was checked again under that lock. Prove ordinary sales and purchase settlement through [FC04](../specification/WORKED_ACCEPTANCE_CASES.md#q08), including simultaneous keys, cancellation and rollback. Qualify protected control accounts and server-eligible party adjustments instead of treating any journal reference as a settleable item. Keep the [M3 finance decision](../specification/CORE_FINANCE.md#gates) pending until the current pair passes.
+
 ## Matrix
 
 "Server" means `POST /companies/{id}/commands/submit-document` or

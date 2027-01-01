@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.6",
+  "edition": "1.7",
   "date": "2027-01-01",
-  "baseline": "Product specification 1.8. Multi-company core, native Flutter desktop, Customer Rebates, free-text billing and Transport Process and Routes. Implementation acceptance pending.",
+  "baseline": "Product specification 1.9. Mandatory M3 financial completeness, multi-company core, native Flutter desktop, Customer Rebates, free-text billing and Transport Process and Routes. Implementation acceptance pending.",
   "screen_count": 82,
   "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -246,7 +246,8 @@
         "Source line and attributed share [filter/detail]",
         "This document or Related documents [choice]",
         "Effective date and freshness [read-only]",
-        "Company, pair, share and counterpart state [linked history]"
+        "Company, pair, share and counterpart state [linked history]",
+        "Direct voucher, related operations, signed source shares, reversal and report checkpoint"
       ],
       "actions": [
         "Open source",
@@ -260,7 +261,9 @@
         "Switch scope",
         "Open exact voucher or movement",
         "Open authorised counterpart",
-        "Inspect outstanding leg"
+        "Inspect outstanding leg",
+        "Compare direct and related effects",
+        "Trace original share"
       ],
       "rules": [
         "Posted fields are immutable",
@@ -272,7 +275,8 @@
         "Only display permitted amounts and totals",
         "Payments alone create no goods event",
         "A linked document grants no access by itself",
-        "Show pending outcomes and authorised resolution without repeating a posting"
+        "Show pending outcomes and authorised resolution without repeating a posting",
+        "Preserve the originating book, row and scope on every link"
       ],
       "states": [
         "Draft",
@@ -287,9 +291,10 @@
         "Waiting for confirmation",
         "Restricted",
         "Historical detail unavailable",
-        "Last confirmed offline"
+        "Last confirmed offline",
+        "Restricted source"
       ],
-      "acceptance": "Trace partial delivery, invoice and payment lines without duplicate stock or hidden cost leakage. Preserve filters on return (A05/A15/A27/A31/A35).",
+      "acceptance": "Trace partial delivery, invoice and payment lines without duplicate stock or hidden cost leakage. Preserve filters on return (A05/A15/A27/A31/A35). A pure match links both items and adds no direct journal or stock movement.",
       "pattern": "record",
       "scope": "Core",
       "edition": "Team",
@@ -316,7 +321,13 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_example": "desktop/README.md#windows",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "finance_contract": "../CORE_FINANCE.md#reports",
+      "finance_checks": [
+        "FC03",
+        "FC29",
+        "FC31"
+      ]
     },
     {
       "id": "C05",
@@ -341,7 +352,8 @@
         "Exception [read-only]",
         "*Decision reason [conditional]",
         "Delegation [permission]",
-        "Company, delegated scope and affected revision [decision]"
+        "Company, delegated scope and affected revision [decision]",
+        "Protected action, approval band, prior revision and delegated authority expiry"
       ],
       "actions": [
         "Open request",
@@ -350,7 +362,9 @@
         "Request changes",
         "Reassign",
         "Acknowledge alert",
-        "Review paired exception or group adjustment"
+        "Review paired exception or group adjustment",
+        "Compare approved facts",
+        "Request renewed approval"
       ],
       "rules": [
         "Approval is bound to the reviewed revision",
@@ -360,7 +374,8 @@
         "Rejection retains the draft and reason",
         "Invalidate protected approval on amount, allocation, payee, bank, currency or rule change",
         "Recheck authority at approval",
-        "A group role cannot confer local finance rights"
+        "A group role cannot confer local finance rights",
+        "Recheck segregation and current grants after any material change"
       ],
       "states": [
         "Open",
@@ -368,9 +383,10 @@
         "Approved",
         "Rejected",
         "Returned",
-        "Superseded"
+        "Superseded",
+        "Approval stale"
       ],
-      "acceptance": "Changing a supplier amount after approval requires fresh approval where policy says so (A32/A33/A35).",
+      "acceptance": "Changing a supplier amount after approval requires fresh approval where policy says so (A32/A33/A35). A preparer cannot self-approve a protected posting or reopen with lock rights alone.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -386,7 +402,13 @@
         "Q10"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#authority"
+      "company_contract": "../MULTI_COMPANY.md#authority",
+      "finance_contract": "../CORE_FINANCE.md#posting",
+      "finance_checks": [
+        "FC03",
+        "FC05",
+        "FC28"
+      ]
     },
     {
       "id": "C06",
@@ -411,7 +433,8 @@
         "Operation/reference [read-only]",
         "Last confirmed state [read-only]",
         "Issued PDF, source and digest [version]",
-        "Legal issuer, company and book or reporting scope [output]"
+        "Legal issuer, company and book or reporting scope [output]",
+        "Recipient, statement version, cutoff, issue record and delivery outcome"
       ],
       "actions": [
         "Upload",
@@ -425,7 +448,9 @@
         "Check operation status",
         "Retrieve original",
         "Print marked copy",
-        "Check output ownership"
+        "Check output ownership",
+        "Inspect delivery status",
+        "Reproduce issued copy"
       ],
       "rules": [
         "Sending is an explicit action with recipients visible",
@@ -436,7 +461,8 @@
         "Check operation before retry and reject changed intent under the same key",
         "Preserve issued data and layout across customer edits",
         "Identify imported copies separately",
-        "Bind layout, addresses, files, previews and original delivery to the issuing scope"
+        "Bind layout, addresses, files, previews and original delivery to the issuing scope",
+        "Reconcile an unknown outcome before sending again"
       ],
       "states": [
         "Queued",
@@ -444,9 +470,10 @@
         "Confirmed",
         "Failed",
         "Outcome unknown",
-        "Retry available"
+        "Retry available",
+        "Confirmation pending"
       ],
-      "acceptance": "A lost reply recovers the first result. Reusing the key for €81 after €80 reports a conflict. Retain the original number and draft changes for review (A33/A34/A37).",
+      "acceptance": "A lost reply recovers the first result. Reusing the key for €81 after €80 reports a conflict. Retain the original number and draft changes for review (A33/A34/A37). A retry after lost acknowledgement delivers the approved version at most once without reposting.",
       "pattern": "record",
       "scope": "Core",
       "edition": "Team",
@@ -466,7 +493,12 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents",
-      "company_contract": "../MULTI_COMPANY.md#workspace"
+      "company_contract": "../MULTI_COMPANY.md#workspace",
+      "finance_contract": "../CORE_FINANCE.md#reference",
+      "finance_checks": [
+        "FC03",
+        "FC40"
+      ]
     },
     {
       "id": "S01",
@@ -968,7 +1000,8 @@
         "Rate, discount, tax code and inclusive flag [per line]",
         "Receivable, due date, external reference and original row [links]",
         "Unapplied credit and live outstanding [balance]",
-        "Issuing company, supplier bill share and pair [intercompany]"
+        "Issuing company, supplier bill share and pair [intercompany]",
+        "Source invoice row, undelivered or unbilled share, creditable tax and original value"
       ],
       "actions": [
         "Save draft",
@@ -985,7 +1018,9 @@
         "Request small-balance write-off",
         "View owned voucher",
         "Retrieve issued PDF",
-        "Inspect linked bill and correction"
+        "Inspect linked bill and correction",
+        "Compare credit basis",
+        "Trace settlement"
       ],
       "rules": [
         "Already delivered goods are not issued again",
@@ -1000,7 +1035,8 @@
         "An original reference alone does not settle a credit",
         "Resolve downstream links before cancellation",
         "Validate tax, periods and numbering in the issuer",
-        "Keep free-text and goods evidence separate"
+        "Keep free-text and goods evidence separate",
+        "Keep price-only and item-free credits separate from physical returns"
       ],
       "states": [
         "Draft",
@@ -1013,9 +1049,10 @@
         "Reversed",
         "Unallocated credit",
         "Written off",
-        "Amended"
+        "Amended",
+        "Over-credit blocked"
       ],
-      "acceptance": "Verify direct and staged billing without repeat stock. Post a €168 free-text invoice. Apply €59 credit and €100 receipt for €9 due. Undo only the receipt allocation and verify €109 due plus €100 unapplied (Q03/Q05/A26).",
+      "acceptance": "Verify direct and staged billing without repeat stock. Post a €168 free-text invoice. Apply €59 credit and €100 receipt for €9 due. Undo only the receipt allocation and verify €109 due plus €100 unapplied (Q03/Q05/A26). A 59 credit against the Q03 free-text invoice reverses 50 income and 9 tax with no stock movement.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -1040,7 +1077,13 @@
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_example": "desktop/README.md#windows",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "finance_contract": "../CORE_FINANCE.md#trading",
+      "finance_checks": [
+        "FC09",
+        "FC10",
+        "FC12"
+      ]
     },
     {
       "id": "S08",
@@ -1065,7 +1108,8 @@
         "Terms/instalments [schedule]",
         "Reminder history [read-only]",
         "Disputed amounts [reason]",
-        "Free-text balances and unused credit [account]"
+        "Free-text balances and unused credit [account]",
+        "Service interval, rate revision, billing date, dispute, unused credit and reminder status"
       ],
       "actions": [
         "Open statement",
@@ -1074,14 +1118,17 @@
         "Generate due recurring draft",
         "Pause schedule",
         "Export statement",
-        "View original and credit allocations"
+        "View original and credit allocations",
+        "Review proration",
+        "Recheck reminder"
       ],
       "rules": [
         "Historical outstanding reverses the effect of settlements after the cutoff",
         "Recurring jobs use period/source identity to avoid duplicates",
         "Disputes do not silently change the ledger",
         "Reminder and billing recipients are explicit",
-        "Explain any difference between invoice due and net customer position"
+        "Explain any difference between invoice due and net customer position",
+        "Recheck current eligibility at delivery without rewriting the issued statement"
       ],
       "states": [
         "Current",
@@ -1090,9 +1137,10 @@
         "Credit available",
         "Schedule active",
         "Paused",
-        "Generation failed"
+        "Generation failed",
+        "Reminder suppressed"
       ],
-      "acceptance": "An invoice paid after the selected date still appears outstanding at that date and a repeated recurring run creates no second invoice (A27/A34).",
+      "acceptance": "An invoice paid after the selected date still appears outstanding at that date and a repeated recurring run creates no second invoice (A27/A34). Billing 10 days of a 30-day cycle at 90 produces exactly one 30 charge even after interruption.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1110,7 +1158,14 @@
         "Q15"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing",
+      "finance_contract": "../CORE_FINANCE.md#reference",
+      "finance_checks": [
+        "FC15",
+        "FC19",
+        "FC38",
+        "FC40"
+      ]
     },
     {
       "id": "P01",
@@ -1424,7 +1479,8 @@
         "Differences [read-only]",
         "Supplier rule and attachment duplicate [capture]",
         "Beneficiary and source VAT [rebate payable]",
-        "Partner invoice, matched share and discrepancy [intercompany]"
+        "Partner invoice, matched share and discrepancy [intercompany]",
+        "Original receipt share, bill reference, settled amount, supplier statement balance and difference"
       ],
       "actions": [
         "Capture bill",
@@ -1438,7 +1494,9 @@
         "Route capture for review",
         "Inspect origin of payable",
         "Match approved counterpart",
-        "Resume a blocked bill"
+        "Resume a blocked bill",
+        "Trace original accrual",
+        "Compare supplier statement"
       ],
       "rules": [
         "Supplier/reference duplicate checks allow explicit reviewed exceptions",
@@ -1451,7 +1509,8 @@
         "Human approval before posting",
         "Do not duplicate a supplier obligation on retry",
         "Preserve local invoice numbering, tax, locks and AP",
-        "Show a blocked counterpart without repeating the sale"
+        "Show a blocked counterpart without repeating the sale",
+        "Unpaid approved expenses create a settleable item with one owner"
       ],
       "states": [
         "Draft",
@@ -1461,9 +1520,10 @@
         "Posted",
         "Part paid",
         "Paid",
-        "Reversed"
+        "Reversed",
+        "Unmatched supplier item"
       ],
-      "acceptance": "A bill spanning two receipts clears only matched accrual and explains any price and charge differences (J03/A05/A06).",
+      "acceptance": "A bill spanning two receipts clears only matched accrual and explains any price and charge differences (J03/A05/A06). A 480 bill clears 400 original receipt accrual and adds 80 to value under the agreed policy.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1487,7 +1547,14 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#controls",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "finance_contract": "../CORE_FINANCE.md#trading",
+      "finance_checks": [
+        "FC11",
+        "FC14",
+        "FC15",
+        "FC25"
+      ]
     },
     {
       "id": "P06",
@@ -1513,7 +1580,8 @@
         "Cost-source amount [conditional]",
         "Receipt allocation basis [quantity/value/weight/manual]",
         "Already allocated [read-only]",
-        "Original paired share, remaining amount and quantity [correction]"
+        "Original paired share, remaining amount and quantity [correction]",
+        "Source cost share, prior credited amount, recoverable tax and separate refund"
       ],
       "actions": [
         "Dispatch return",
@@ -1523,7 +1591,9 @@
         "Preview differences",
         "Post authorised action",
         "View transactions",
-        "Reconcile linked return and commercial credit"
+        "Reconcile linked return and commercial credit",
+        "Show unallocated credit",
+        "Trace return cost"
       ],
       "rules": [
         "Return carrying value can differ from supplier credit",
@@ -1531,7 +1601,8 @@
         "Fully sold stock can receive later cost in COGS",
         "Supplier credit does not imply goods returned or cash refunded",
         "Manual allocations must conserve the source total",
-        "Check outstanding goods and money independently in both companies"
+        "Check outstanding goods and money independently in both companies",
+        "A supplier credit does not imply a cash refund or a physical return"
       ],
       "states": [
         "Draft",
@@ -1539,9 +1610,10 @@
         "Awaiting credit",
         "Credit available",
         "Cost partly allocated",
-        "Complete"
+        "Complete",
+        "Refund remains open"
       ],
-      "acceptance": "A restocking fee is explained separately and a repeated freight allocation adds no second cost (J05/J07/A12/A27).",
+      "acceptance": "A restocking fee is explained separately and a repeated freight allocation adds no second cost (J05/J07/A12/A27). Reversing a credit restores the eligible source share once and keeps the bank unchanged.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1559,7 +1631,13 @@
         "Q05"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "finance_contract": "../CORE_FINANCE.md#trading",
+      "finance_checks": [
+        "FC11",
+        "FC12",
+        "FC16"
+      ]
     },
     {
       "id": "M01",
@@ -1585,7 +1663,8 @@
         "Allocations [optional]",
         "Fees/discounts [conditional]",
         "Available credit [read-only]",
-        "Free-text open item and owned voucher [payment target]"
+        "Free-text open item and owned voucher [payment target]",
+        "Party type, cash leg, original obligation, applicable credit, method and amount available"
       ],
       "actions": [
         "Record receipt",
@@ -1595,7 +1674,9 @@
         "Preview",
         "Print acknowledgement",
         "View transactions",
-        "Refresh amount due"
+        "Refresh amount due",
+        "Check settlement eligibility",
+        "Inspect pending result"
       ],
       "rules": [
         "Money movement and allocation are separate",
@@ -1604,7 +1685,8 @@
         "A credit note alone is not a bank payment",
         "Split tenders sum to the confirmed amount",
         "A receipt and a later bank match cannot create a second collection",
-        "Reject a second receipt against a settled balance"
+        "Reject a second receipt against a settled balance",
+        "A combined payment and allocation is atomic and only server-supported targets may be selected"
       ],
       "states": [
         "Draft",
@@ -1613,9 +1695,10 @@
         "Unapplied",
         "Part allocated",
         "Allocated",
-        "Reversed"
+        "Reversed",
+        "Payment outcome unknown"
       ],
-      "acceptance": "Two concurrent refunds cannot consume the same available credit; retries create one money event (A08/A09/A27).",
+      "acceptance": "Two concurrent refunds cannot consume the same available credit; retries create one money event (A08/A09/A27). A failed combined request creates no orphan receipt. Previously received cash remains available after a failed match.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -1633,7 +1716,16 @@
         "Q03"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing",
+      "finance_contract": "../CORE_FINANCE.md#items",
+      "finance_checks": [
+        "FC04",
+        "FC14",
+        "FC16",
+        "FC17",
+        "FC22",
+        "FC23"
+      ]
     },
     {
       "id": "M02",
@@ -1659,7 +1751,8 @@
         "Remaining/unapplied [read-only]",
         "Reason [conditional]",
         "Credit reason and allocated amount [separate]",
-        "Partner receipt, payment and unmatched amount [reconciliation]"
+        "Partner receipt, payment and unmatched amount [reconciliation]",
+        "Instalment, due date, signed match, amount still applied, unused cash, hold, effective date and recorded sequence"
       ],
       "actions": [
         "Suggest matches",
@@ -1670,7 +1763,9 @@
         "Open statement",
         "Undo allocation without reversing cash",
         "Inspect rebate statement link",
-        "Match reciprocal open items"
+        "Match reciprocal open items",
+        "Undo part of match",
+        "Inspect historical balance"
       ],
       "rules": [
         "Remaining balance is rechecked at commit",
@@ -1681,16 +1776,18 @@
         "Include only allocations and reversals effective at the selected cutoff, with separate unapplied amounts",
         "Match free-text open items directly",
         "Adoption of an issued rebate credit and allocation of customer AR are distinct",
-        "Cross-company matching never creates cash or transfers a settlement to another book"
+        "Cross-company matching never creates cash or transfers a settlement to another book",
+        "Undo cannot exceed its live share or move cash. Separate amounts open from amounts due net of credits"
       ],
       "states": [
         "Unallocated",
         "Part allocated",
         "Settled",
         "Undo pending",
-        "Reversed allocation"
+        "Reversed allocation",
+        "Residual changed"
       ],
-      "acceptance": "Historical outstanding is correct before and after a dated allocation and its later reversal (A27/A31).",
+      "acceptance": "Historical outstanding is correct before and after a dated allocation and its later reversal (A27/A31). Apply 60 to 100 and undo 20. Show 60 open, 20 unused and 40 net for both sales and purchases.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1710,7 +1807,18 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "finance_contract": "../CORE_FINANCE.md#items",
+      "finance_checks": [
+        "FC04",
+        "FC14",
+        "FC15",
+        "FC16",
+        "FC17",
+        "FC18",
+        "FC19",
+        "FC36"
+      ]
     },
     {
       "id": "M03",
@@ -1734,7 +1842,8 @@
         "Match amounts [decimal]",
         "Fee/adjustment [conditional]",
         "Reconciliation difference [read-only]",
-        "Worksheet transfer ID [where selected]"
+        "Worksheet transfer ID [where selected]",
+        "Book cash leg, statement version, source identity, bank date, split amount and uncleared item"
       ],
       "actions": [
         "Import",
@@ -1744,7 +1853,9 @@
         "Create missing receipt/payment",
         "Reconcile",
         "Undo match",
-        "Match posted transfer"
+        "Match posted transfer",
+        "Group and split matches",
+        "Reopen reconciliation"
       ],
       "rules": [
         "Import identity prevents duplicate statements/lines",
@@ -1752,7 +1863,8 @@
         "Rule suggestions need review under policy",
         "Reconciliation preserves statement provenance and cutoff",
         "Difference cannot be hidden with an unexplained balancing line",
-        "Matching an existing worksheet entry must never post it again"
+        "Matching an existing worksheet entry must never post it again",
+        "Include every qualifying cash GL leg and never post twice from a bank import"
       ],
       "states": [
         "Imported",
@@ -1760,9 +1872,10 @@
         "Suggested",
         "Part matched",
         "Reconciled",
-        "Exception"
+        "Exception",
+        "Unexplained difference"
       ],
-      "acceptance": "Reimporting the same statement and matching a posted receipt leaves cash and GL unchanged (A28/A31).",
+      "acceptance": "Reimporting the same statement and matching a posted receipt leaves cash and GL unchanged (A28/A31). A statement of 1,075 less a pending 100 payment agrees with 975 in the book after duplicate import.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1779,7 +1892,14 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance",
+      "finance_contract": "../CORE_FINANCE.md#bank",
+      "finance_checks": [
+        "FC20",
+        "FC21",
+        "FC22",
+        "FC23"
+      ]
     },
     {
       "id": "M04",
@@ -1804,7 +1924,8 @@
         "Approval [status]",
         "Instrument/reference [conditional]",
         "Guarantee issuer, beneficiary and reference [conditional]",
-        "Amount, currency, dates, reminder and release evidence [conditional]"
+        "Amount, currency, dates, reminder and release evidence [conditional]",
+        "Approved beneficiary version, instrument, transfer in transit, financing liability and external status"
       ],
       "actions": [
         "Propose payments",
@@ -1817,7 +1938,9 @@
         "Cancel unexecuted instruction",
         "Register guarantee",
         "Review expiry",
-        "Release guarantee"
+        "Release guarantee",
+        "Reconcile unknown result",
+        "Trace instrument replacement"
       ],
       "rules": [
         "A payment instruction/file is not confirmation of bank execution",
@@ -1825,7 +1948,8 @@
         "Deposit clears the selected cash/driver balance without recollecting it",
         "Cross-company central settlement and specialist negotiable instruments are deferred",
         "Guarantee reference is unique in the business",
-        "Tracking and authorised release have no cash or journal effect"
+        "Tracking and authorised release have no cash or journal effect",
+        "Sending, printing and expiry cannot alone create money. A beneficiary change requires renewed approval"
       ],
       "states": [
         "Proposed",
@@ -1838,9 +1962,10 @@
         "Active guarantee",
         "Expiring guarantee",
         "Expired guarantee",
-        "Released guarantee"
+        "Released guarantee",
+        "Uncertain instruction"
       ],
-      "acceptance": "A failed/retried batch and a later bank import reconcile to one payment per intended instruction (A28/A34).",
+      "acceptance": "A failed/retried batch and a later bank import reconcile to one payment per intended instruction (A28/A34). A duplicate 80 assignment fails. Separate 80 repayment and 2 fee from the original invoice collection.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1856,7 +1981,16 @@
         "Q01",
         "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "finance_contract": "../CORE_FINANCE.md#bank",
+      "finance_checks": [
+        "FC16",
+        "FC17",
+        "FC21",
+        "FC22",
+        "FC37",
+        "FC40"
+      ]
     },
     {
       "id": "W01",
@@ -2764,7 +2898,8 @@
         "Policy/input revisions [read-only]",
         "Before/delta/after [table]",
         "Posting batch [read-only]",
-        "*Reason/approval [conditional]"
+        "*Reason/approval [conditional]",
+        "Pending value-only batches, before and after values, control variance and dependent periods"
       ],
       "actions": [
         "Preview",
@@ -2774,7 +2909,9 @@
         "Check progress",
         "Compare run",
         "Reverse with dependencies",
-        "Issue reconciliation"
+        "Issue reconciliation",
+        "Trace valuation difference",
+        "Review close dependencies"
       ],
       "rules": [
         "Do not reallocate already consumed cost sources",
@@ -2783,7 +2920,8 @@
         "Standard-cost change and rounding roles stay distinct pending exact mapping",
         "Reversal adds dated entries",
         "Write-down/limited reversal tracks allowance and later disposal",
-        "Reconcile every consumed cost across runs and recovery. No partial batch balance may be presented as confirmed"
+        "Reconcile every consumed cost across runs and recovery. No partial batch balance may be presented as confirmed",
+        "Open cost exceptions prevent financial issue under the selected close policy"
       ],
       "states": [
         "Draft",
@@ -2794,9 +2932,10 @@
         "Posting",
         "Complete",
         "Partial/recoverable",
-        "Reversed"
+        "Reversed",
+        "Dependent close blocked"
       ],
-      "acceptance": "Stock 116 becomes 136 and COGS 84 becomes 104; a second new charge yields 146/114, while replay adds zero (J07/A12–A18).",
+      "acceptance": "Stock 116 becomes 136 and COGS 84 becomes 104; a second new charge yields 146/114, while replay adds zero (J07/A12–A18). The Q06 replay stays at 136 and only a genuinely new eligible charge takes stock to 146.",
       "pattern": "closing",
       "scope": "Core",
       "edition": "Team",
@@ -2812,7 +2951,12 @@
         "Q06"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "desktop_example": "desktop/README.md#stock"
+      "desktop_example": "desktop/README.md#stock",
+      "finance_contract": "../CORE_FINANCE.md#close",
+      "finance_checks": [
+        "FC12",
+        "FC28"
+      ]
     },
     {
       "id": "D01",
@@ -3020,7 +3164,8 @@
         "Cash, cheque instruments, card and bank [tenders]",
         "Session, counted amounts and driver clearing [custody]",
         "Outbox and child status [sync]",
-        "Variance, reason and exception authority [decision]"
+        "Variance, reason and exception authority [decision]",
+        "Unremitted funds, tender clearing, cashier handover and bank deposit"
       ],
       "actions": [
         "Register document",
@@ -3034,7 +3179,9 @@
         "Review failed children and retry",
         "Decide scoped exception",
         "Close returned route",
-        "Review late adjustment"
+        "Review late adjustment",
+        "Trace custody to bank",
+        "Inspect unsettled amount"
       ],
       "rules": [
         "Keep registration, goods, money and technical checks distinct",
@@ -3043,16 +3190,18 @@
         "No second customer receipt on custody transfer or bank deposit",
         "A failed posting or unmatched clearing cannot be waived",
         "Exceptions require another approver and explicit acceptance",
-        "Late changes leave sealed Feedback immutable"
+        "Late changes leave sealed Feedback immutable",
+        "A handover cannot be another customer receipt"
       ],
       "states": [
         "Not started",
         "Awaiting registration",
         "Registration complete",
         "Ready to close",
-        "Closed"
+        "Closed",
+        "Cash in custody"
       ],
-      "acceptance": "Keep a failed credit visible after collection, retry only the credit and leave the customer settled during a driver shortfall. Deny early closure and self-approval. Apply a late receipt separately (J12/Q13/A41).",
+      "acceptance": "Keep a failed credit visible after collection, retry only the credit and leave the customer settled during a driver shortfall. Deny early closure and self-approval. Apply a late receipt separately (J12/Q13/A41). Trace cash 40 and card 60 from the original collection into separate clearing accounts.",
       "pattern": "workbench",
       "scope": "Priority",
       "edition": "Team",
@@ -3073,7 +3222,12 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#reconcile"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#reconcile",
+      "finance_contract": "../CORE_FINANCE.md#bank",
+      "finance_checks": [
+        "FC13",
+        "FC22"
+      ]
     },
     {
       "id": "D04",
@@ -3368,7 +3522,8 @@
         "Source VAT evidence [per claim]",
         "Turnover cap and remaining action [policy]",
         "Completed, excluded and failed groups [progress]",
-        "Owning company, share, prior settlement and blocked corrections [run]"
+        "Owning company, share, prior settlement and blocked corrections [run]",
+        "Approved claim share, existing credit, accrued liability, tax basis and remaining entitlement"
       ],
       "actions": [
         "Preview route",
@@ -3385,7 +3540,9 @@
         "Confirm run",
         "Resume incomplete groups",
         "Review carry, forfeit or cancel",
-        "Reconcile company allocations"
+        "Reconcile company allocations",
+        "Reconcile accrual",
+        "Inspect original settlement"
       ],
       "rules": [
         "Consume each entitlement once across both routes",
@@ -3401,7 +3558,8 @@
         "A zero cap pays nothing",
         "Finish payments before disposing of any remainder",
         "A credit cannot consume a claim in a different legal company",
-        "Resume only unprocessed shares"
+        "Resume only unprocessed shares",
+        "The same claim share can settle by credit or payable only once"
       ],
       "states": [
         "Approved entitlement",
@@ -3416,9 +3574,10 @@
         "Run incomplete",
         "Carried",
         "Forfeited",
-        "Cancelled"
+        "Cancelled",
+        "Settlement share consumed"
       ],
-      "acceptance": "Match €40 once against €100. Allow only €60 more across both routes. Confirm the €32.30 mixed-rate payable and resume an interrupted run without repeated payment (A26/A27/A42).",
+      "acceptance": "Match €40 once against €100. Allow only €60 more across both routes. Confirm the €32.30 mixed-rate payable and resume an interrupted run without repeated payment (A26/A27/A42). The example accrual of 9 reduces revenue once. Settlement consumes the liability without reducing revenue again.",
       "pattern": "workbench",
       "scope": "Priority",
       "edition": "Team",
@@ -3440,7 +3599,12 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#settlement",
-      "company_contract": "../MULTI_COMPANY.md#commercial"
+      "company_contract": "../MULTI_COMPANY.md#commercial",
+      "finance_contract": "../CORE_FINANCE.md#trading",
+      "finance_checks": [
+        "FC13",
+        "FC31"
+      ]
     },
     {
       "id": "F01",
@@ -3463,7 +3627,8 @@
         "Pending close/approval [tasks]",
         "Report version [read-only]",
         "Owner/due date [work items]",
-        "Local close, open intercompany exceptions and group checkpoints [period]"
+        "Local close, open intercompany exceptions and group checkpoints [period]",
+        "Effective and recorded cutoffs, control totals, unreconciled amounts and reviewer"
       ],
       "actions": [
         "Open exception",
@@ -3473,23 +3638,27 @@
         "Review close",
         "Lock authorised period",
         "Prepare group close",
-        "Review outstanding pairs"
+        "Review outstanding pairs",
+        "Inspect signed differences",
+        "Refresh the close checklist"
       ],
       "rules": [
         "Every indicator states cutoff and currency",
         "Different books or companies are not silently mixed",
         "A green checklist is based on current revisions",
         "Read-only CFO access does not imply posting rights",
-        "A complete group close requires independent local controls and authorised issue"
+        "A complete group close requires independent local controls and authorised issue",
+        "Show missing and excess amounts separately even if their net is zero"
       ],
       "states": [
         "Open period",
         "Review",
         "Exceptions",
         "Ready for approval",
-        "Locked"
+        "Locked",
+        "Review out of date"
       ],
-      "acceptance": "Stock and AR/AP differences drill to their contributing records and reappear if later eligible postings change the basis (A31/A32).",
+      "acceptance": "Stock and AR/AP differences drill to their contributing records and reappear if later eligible postings change the basis (A31/A32). A missing 7 and an unrelated extra 7 block issue until both have a traceable resolution.",
       "pattern": "dashboard",
       "scope": "Core",
       "edition": "Team",
@@ -3507,7 +3676,15 @@
         "Q18"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#reports"
+      "company_contract": "../MULTI_COMPANY.md#reports",
+      "finance_contract": "../CORE_FINANCE.md#close",
+      "finance_checks": [
+        "FC20",
+        "FC28",
+        "FC30",
+        "FC31",
+        "FC35"
+      ]
     },
     {
       "id": "F02",
@@ -3531,7 +3708,8 @@
         "Posting restrictions [rules]",
         "Book/currencies [configuration]",
         "Reporting mapping [relation]",
-        "Chart template, legal book and group account and dimension mappings [versions]"
+        "Chart template, legal book and group account and dimension mappings [versions]",
+        "Dated account alias, control role, permitted dimensions, currency scale and effective book"
       ],
       "actions": [
         "Create",
@@ -3540,7 +3718,9 @@
         "Restrict posting",
         "Retire unused code",
         "View usage",
-        "Map local accounts to group roles"
+        "Map local accounts to group roles",
+        "Compare mappings",
+        "Preview an alias"
       ],
       "rules": [
         "Referenced accounts/dimensions cannot be deleted from history",
@@ -3548,15 +3728,17 @@
         "Different books retain separate policy",
         "Chart changes do not rewrite previous vouchers",
         "Generic tax and country compliance are distinct",
-        "A template cannot pool accounts or rewrite historical journals"
+        "A template cannot pool accounts or rewrite historical journals",
+        "Reject group accounts, incompatible merges and unapproved direct postings to controls"
       ],
       "states": [
         "Draft",
         "Active",
         "Restricted",
-        "Retired"
+        "Retired",
+        "Invalid combination"
       ],
-      "acceptance": "An invalid dimension combination fails before any source effects commit, with the missing setup identified (A32/A33).",
+      "acceptance": "An invalid dimension combination fails before any source effects commit, with the missing setup identified (A32/A33). A dated change leaves original vouchers and their historical classifications available.",
       "pattern": "form",
       "scope": "Core",
       "edition": "Team",
@@ -3574,7 +3756,14 @@
         "Q15"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#masters"
+      "company_contract": "../MULTI_COMPANY.md#masters",
+      "finance_contract": "../CORE_FINANCE.md#posting",
+      "finance_checks": [
+        "FC01",
+        "FC02",
+        "FC06",
+        "FC36"
+      ]
     },
     {
       "id": "F03",
@@ -3600,7 +3789,8 @@
         "Physical/financial options [policy]",
         "Valuation/rounding [policy]",
         "Tax/recognition [policy]",
-        "Example input [synthetic fixture]"
+        "Example input [synthetic fixture]",
+        "Approved intent, source revisions, rounding basis, exact signed allocations and residual recipient"
       ],
       "actions": [
         "Create version",
@@ -3608,7 +3798,9 @@
         "Preview event",
         "Compare expected lines",
         "Approve activation",
-        "View historic resolution"
+        "View historic resolution",
+        "Explain amount",
+        "Refresh stale preview"
       ],
       "rules": [
         "Unknown event or missing account blocks posting rather than using suspense silently",
@@ -3616,7 +3808,8 @@
         "Previews bind to input/profile revisions",
         "Old postings retain their resolution snapshot",
         "Role 225 is not automatically converted to 210",
-        "Preserve source sign, debit or credit side and correction flag independently in every applicable currency"
+        "Preserve source sign, debit or credit side and correction flag independently in every applicable currency",
+        "Revalidate every winning rule and grant at commit"
       ],
       "states": [
         "Draft",
@@ -3624,9 +3817,10 @@
         "Previewed",
         "Approved",
         "Effective",
-        "Superseded"
+        "Superseded",
+        "Approval invalidated"
       ],
-      "acceptance": "The same economic inputs reproduce approved accounts, dimensions, signs, currencies and source allocations for the selected profile (A02/A32/A33).",
+      "acceptance": "The same economic inputs reproduce approved accounts, dimensions, signs, currencies and source allocations for the selected profile (A02/A32/A33). Reordered lines retain the 3.33, 3.33 and 3.34 split. Changing an approved 80 to 81 under the same key is rejected.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -3643,7 +3837,14 @@
         "Q08",
         "Q09"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "finance_contract": "../CORE_FINANCE.md#posting",
+      "finance_checks": [
+        "FC02",
+        "FC03",
+        "FC05",
+        "FC06"
+      ]
     },
     {
       "id": "F04",
@@ -3669,7 +3870,8 @@
         "Allocation basis [conditional]",
         "Reversal date/reason [conditional]",
         "Bank transfer CSV, source reference, VAT and dimensions [optional worksheet]",
-        "Reporting layer, member vouchers and elimination ID [restricted]"
+        "Reporting layer, member vouchers and elimination ID [restricted]",
+        "Schedule, service period, distribution basis, source control, reversal and remaining share"
       ],
       "actions": [
         "Save journal",
@@ -3685,7 +3887,9 @@
         "Approve valid rows",
         "Open voucher or reversal",
         "Review group adjustment",
-        "Reverse with reason"
+        "Reverse with reason",
+        "Preview release",
+        "Trace reversal"
       ],
       "rules": [
         "Balanced journals and open-period rules apply",
@@ -3695,7 +3899,8 @@
         "Consolidated GL lines retain exact source allocations",
         "Recurring/reversal identity prevents duplicate runs",
         "Block duplicate transfers across files and bank matching",
-        "A group journal cannot change a local voucher or open item"
+        "A group journal cannot change a local voucher or open item",
+        "Post each occurrence once through Team and preserve every original share"
       ],
       "states": [
         "Draft",
@@ -3704,9 +3909,10 @@
         "Posted",
         "Part reversed",
         "Reversed",
-        "Source-linked read-only"
+        "Source-linked read-only",
+        "Blocked dependency"
       ],
-      "acceptance": "A consolidated voucher drills to every contributing source amount and reversal preserves original signs and history (A03/A30/A31/A34).",
+      "acceptance": "A consolidated voucher drills to every contributing source amount and reversal preserves original signs and history (A03/A30/A31/A34). An accrual of 30 reversed before a 34 bill leaves the second period with 4 expense. Trace the two entries independently.",
       "pattern": "ledger",
       "scope": "Core",
       "edition": "Team",
@@ -3727,7 +3933,16 @@
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_example": "desktop/README.md#ledger",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance",
-      "company_contract": "../MULTI_COMPANY.md#reports"
+      "company_contract": "../MULTI_COMPANY.md#reports",
+      "finance_contract": "../CORE_FINANCE.md#journals",
+      "finance_checks": [
+        "FC06",
+        "FC07",
+        "FC08",
+        "FC35",
+        "FC36",
+        "FC37"
+      ]
     },
     {
       "id": "F05",
@@ -3752,7 +3967,8 @@
         "Withholding [optional qualified mode]",
         "Source correction basis [policy]",
         "Period/book [report scope]",
-        "Company, direction, group, code and effective dates [selected approval]"
+        "Company, direction, group, code and effective dates [selected approval]",
+        "Net basis, recovery percentage, tax point, recognition, withholding and remittance reference"
       ],
       "actions": [
         "Configure version",
@@ -3762,7 +3978,9 @@
         "Reconcile GL",
         "Post permitted adjustment",
         "Approve classification",
-        "Inspect source VAT row"
+        "Inspect source VAT row",
+        "Explain recovery",
+        "Reconcile return"
       ],
       "rules": [
         "Rounding and inclusive price basis are explicit",
@@ -3771,16 +3989,18 @@
         "Country returns, fiscal certification and national e-invoicing are deferred",
         "No compliance claim is implied by a generic report",
         "Material changes revoke approval",
-        "Explicit zero and missing VAT are distinct"
+        "Explicit zero and missing VAT are distinct",
+        "Retain original credit shares and distinguish explicit zero from missing evidence"
       ],
       "states": [
         "Draft setup",
         "Validated",
         "Active",
         "Period exceptions",
-        "Reconciled"
+        "Reconciled",
+        "Unrecognised tax"
       ],
-      "acceptance": "Invoice and credit tax bases/amounts reconcile by code and account without duplicate recognition (A29/A31).",
+      "acceptance": "Invoice and credit tax bases/amounts reconcile by code and account without duplicate recognition (A29/A31). On 100 plus 20 tax with 60% recovery, show 12 recoverable, 108 cost and 120 payable.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -3799,7 +4019,12 @@
         "Q15"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance",
+      "finance_contract": "../CORE_FINANCE.md#tax",
+      "finance_checks": [
+        "FC24",
+        "FC25"
+      ]
     },
     {
       "id": "F06",
@@ -3823,7 +4048,8 @@
         "Previous valuation [read-only]",
         "Proposed gain/loss [read-only]",
         "Reversal policy [choice]",
-        "Reporting currency, rate type, date and direction [translation]"
+        "Reporting currency, rate type, date and direction [translation]",
+        "Pair direction, expiry, carrying value, face amount, valuation release, realised result and fee"
       ],
       "actions": [
         "Maintain rate",
@@ -3832,7 +4058,9 @@
         "Approve/post",
         "Reverse where required",
         "Open realised FX",
-        "Inspect translation difference"
+        "Inspect translation difference",
+        "Explain conversion",
+        "Trace revaluation release"
       ],
       "rules": [
         "Transaction, accounting and reporting currency are separate",
@@ -3840,7 +4068,8 @@
         "Duplicate valuation is prevented by source/cutoff identity",
         "A foreign-currency invoice alone is not evidence that FX gain/loss is qualified",
         "Separate realised gain and prior revaluation. Retain rate date and frozen document rate",
-        "Reject absent or conflicting rates and preserve issued rate snapshots"
+        "Reject absent or conflicting rates and preserve issued rate snapshots",
+        "A missing, expired or inverted rate blocks posting"
       ],
       "states": [
         "Missing rate",
@@ -3848,9 +4077,10 @@
         "Previewed",
         "Approved",
         "Posted",
-        "Reversed"
+        "Reversed",
+        "Rate unavailable"
       ],
-      "acceptance": "A later payment and prior revaluation reconcile without recognising the same FX difference twice (A20/A27/A30).",
+      "acceptance": "A later payment and prior revaluation reconcile without recognising the same FX difference twice (A20/A27/A30). A USD 40 settlement after revaluation leaves USD 60 carried at EUR 55.20. Show bank fees separately.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -3867,7 +4097,12 @@
         "Q15"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#reports"
+      "company_contract": "../MULTI_COMPANY.md#reports",
+      "finance_contract": "../CORE_FINANCE.md#fx",
+      "finance_checks": [
+        "FC26",
+        "FC40"
+      ]
     },
     {
       "id": "F07",
@@ -3890,7 +4125,8 @@
         "Report snapshot [reference]",
         "Lock/reopen reason [conditional]",
         "Effective transfer date [conditional]",
-        "Company locks, group cutoff and outstanding exceptions [close]"
+        "Company locks, group cutoff and outstanding exceptions [close]",
+        "Last lock, signed report version, fiscal transfer ID, prior issue, affected dependencies and reason"
       ],
       "actions": [
         "Review checklist",
@@ -3900,7 +4136,9 @@
         "Preview year-end transfer",
         "Post transfer",
         "Review opening",
-        "Check group readiness"
+        "Check group readiness",
+        "Compare close versions",
+        "Reconcile carry-forward"
       ],
       "rules": [
         "Inventory close, fiscal lock and year-end transfer are distinct",
@@ -3910,7 +4148,8 @@
         "Unfinished work remains visible",
         "Reopen requires an explicit grant separate from locking, an expected prior lock and a recorded reason",
         "One company lock leaves unrelated books unchanged",
-        "An incomplete partner transaction stays visible"
+        "An incomplete partner transaction stays visible",
+        "Require independent authority for protected changes and preserve each issued version"
       ],
       "states": [
         "Open",
@@ -3919,9 +4158,10 @@
         "Locked",
         "Reopen requested",
         "Reopened",
-        "Year transfer posted"
+        "Year transfer posted",
+        "Reclose required"
       ],
-      "acceptance": "A prior issued report is reproducible after an authorised backdated correction and year-end does not duplicate opening balances (J09/A15/A30/A36).",
+      "acceptance": "A prior issued report is reproducible after an authorised backdated correction and year-end does not duplicate opening balances (J09/A15/A30/A36). A prior 96 transfer and an approved later expense of 6 leave 90 cumulative after reclose with a single opening.",
       "pattern": "wizard",
       "scope": "Core",
       "edition": "Team",
@@ -3941,7 +4181,14 @@
         "Q18"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#reports"
+      "company_contract": "../MULTI_COMPANY.md#reports",
+      "finance_contract": "../CORE_FINANCE.md#close",
+      "finance_checks": [
+        "FC05",
+        "FC28",
+        "FC30",
+        "FC31"
+      ]
     },
     {
       "id": "F08",
@@ -3985,7 +4232,8 @@
         "Working capital mapping and cost basis [conditional]",
         "Agreement, statement, claim, hold and consumption [rebates]",
         "Source row, original cost and dated adjustment [history]",
-        "Company, reporting group, member columns, mappings, FX, eliminations and issue version [REP29]"
+        "Company, reporting group, member columns, mappings, FX, eliminations and issue version [REP29]",
+        "As issued or revised, recorded-through checkpoint, functional currency, gross open, unused cash and net"
       ],
       "actions": [
         "Run",
@@ -4003,7 +4251,9 @@
         "Run consolidated statements",
         "Reconcile internal balances",
         "Trace unrealised margin",
-        "Submit group version for approval"
+        "Submit group version for approval",
+        "Reproduce previous issue",
+        "Compare report versions"
       ],
       "rules": [
         "Report headers declare basis and exclusions",
@@ -4017,7 +4267,8 @@
         "Distinguish imported as-of cost from booked and latest cost",
         "Separate combined from consolidated results",
         "A restricted subset cannot be issued as a full group",
-        "Preserve standalone trial balances"
+        "Preserve standalone trial balances",
+        "Full authorised totals must reconcile before paging and export"
       ],
       "states": [
         "Parameters",
@@ -4025,9 +4276,10 @@
         "Complete",
         "Partial/incomplete basis",
         "Saved snapshot",
-        "Failed/resumable"
+        "Failed/resumable",
+        "Snapshot superseded"
       ],
-      "acceptance": "GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40). Reconcile REP29 to €540 group profit and €240 closing inventory with no change to member books (J14/Q15).",
+      "acceptance": "GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40). Reconcile REP29 to €540 group profit and €240 closing inventory with no change to member books (J14/Q15). February settlement clears current AR while the issued January report retains 151. USD 100 at 0.90 plus EUR 50 shows EUR 140.",
       "pattern": "report",
       "scope": "Core",
       "edition": "Team",
@@ -4056,7 +4308,17 @@
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_example": "desktop/README.md#ledger",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance",
-      "company_contract": "../MULTI_COMPANY.md#reports"
+      "company_contract": "../MULTI_COMPANY.md#reports",
+      "finance_contract": "../CORE_FINANCE.md#reports",
+      "finance_checks": [
+        "FC15",
+        "FC19",
+        "FC29",
+        "FC30",
+        "FC31",
+        "FC39",
+        "FC40"
+      ]
     },
     {
       "id": "O01",
@@ -4080,7 +4342,8 @@
         "Warning/stop thresholds [decimal]",
         "Commitments [read-only]",
         "Actuals/variance [read-only]",
-        "Revision reason [text]"
+        "Revision reason [text]",
+        "Commitment released, remaining commitment and actual cost"
       ],
       "actions": [
         "Create",
@@ -4088,22 +4351,26 @@
         "Submit/approve",
         "Revise",
         "Review commitment",
-        "Explain variance"
+        "Explain variance",
+        "Trace replacement",
+        "Compare plan to actual"
       ],
       "rules": [
         "Request, order and actual expenditure are not summed twice",
         "Warning versus stop policy is explicit",
         "Budget revision retains previous version",
-        "Public-sector encumbrance engines remain deferred"
+        "Public-sector encumbrance engines remain deferred",
+        "Prevent duplicate consumption across commitment and expense"
       ],
       "states": [
         "Draft",
         "Approved",
         "Active",
         "Revised",
-        "Closed"
+        "Closed",
+        "Unresolved allocation"
       ],
-      "acceptance": "Receiving/invoicing a committed order replaces the correct commitment measure rather than adding duplicate expenditure (A30).",
+      "acceptance": "Receiving/invoicing a committed order replaces the correct commitment measure rather than adding duplicate expenditure (A30). When active, billing 40 of a 100 commitment leaves 60 committed and 40 actual.",
       "pattern": "workbench",
       "scope": "Selected",
       "edition": "Team",
@@ -4114,7 +4381,11 @@
       ],
       "effects": "Budget/commitment records; actual GL only under explicitly activated supported policy.",
       "design_status": "Proposed functional design; implementation acceptance pending",
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "finance_contract": "../CORE_FINANCE.md#gates",
+      "finance_checks": [
+        "FC32"
+      ]
     },
     {
       "id": "O02",
@@ -4138,7 +4409,8 @@
         "Custodian/location [lookup]",
         "Depreciation schedule [read-only]",
         "Impairment/revaluation [permission]",
-        "Disposal proceeds/date [conditional]"
+        "Disposal proceeds/date [conditional]",
+        "Book, opening value, transfer share, depreciation, disposal and gain or loss"
       ],
       "actions": [
         "Create from purchase",
@@ -4147,14 +4419,17 @@
         "Preview depreciation run",
         "Post adjustment",
         "Sell/scrap",
-        "Open book history"
+        "Open book history",
+        "Trace scheduled posting",
+        "Reconcile closing value"
       ],
       "rules": [
         "Purchasing/inventory acquisition is capitalised once",
         "Book schedules and accumulated depreciation reconcile independently",
         "Custody movement is not a second acquisition",
         "Disposal accounts for carrying value and gain/loss",
-        "Country-specific depreciation variants are deferred"
+        "Country-specific depreciation variants are deferred",
+        "Each occurrence posts once for the enabled book"
       ],
       "states": [
         "CWIP",
@@ -4162,9 +4437,10 @@
         "In service",
         "Held",
         "Fully depreciated",
-        "Disposed"
+        "Disposed",
+        "Book difference"
       ],
-      "acceptance": "Acquisition, depreciation and disposal tie to GL by book without capitalising the same invoice twice (A24/A31).",
+      "acceptance": "Acquisition, depreciation and disposal tie to GL by book without capitalising the same invoice twice (A24/A31). Tie each selected book to acquisition, depreciation, disposal and closing GL controls.",
       "pattern": "record",
       "scope": "Selected",
       "edition": "Team",
@@ -4176,7 +4452,11 @@
       ],
       "effects": "Qualified asset/book acquisition, depreciation, adjustment and disposal events.",
       "design_status": "Proposed functional design; implementation acceptance pending",
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "finance_contract": "../CORE_FINANCE.md#gates",
+      "finance_checks": [
+        "FC32"
+      ]
     },
     {
       "id": "O03",
@@ -5040,7 +5320,8 @@
         "External payroll journal [optional batch]",
         "Exceptions/control totals [read-only]",
         "Import destination, live mode, owner dates and cutoff [rebates]",
-        "Tenant, company code, name, colour, hierarchy, dates and reporting currency [organisation]"
+        "Tenant, company code, name, colour, hierarchy, dates and reporting currency [organisation]",
+        "Historic paid amount, remaining item, source key, original due date and control comparison"
       ],
       "actions": [
         "Configure business",
@@ -5055,7 +5336,9 @@
         "Verify unpaid opening obligations",
         "Create group or single company",
         "Map shared masters",
-        "Migrate a verified local book"
+        "Migrate a verified local book",
+        "Compare opening with history",
+        "Review duplicates"
       ],
       "rules": [
         "Opening and history overlap cannot be counted twice",
@@ -5067,7 +5350,8 @@
         "Reimport preserves source identity",
         "Distinguish reference history from collectible or payable amounts",
         "Reject group cycles, duplicate members and ambiguous legacy records",
-        "Never infer a tenant from email"
+        "Never infer a tenant from email",
+        "Disallow overlapping opening and history effects"
       ],
       "states": [
         "Setup",
@@ -5077,9 +5361,10 @@
         "Importing",
         "Partial/resumable",
         "Reconciled",
-        "Approved"
+        "Approved",
+        "Opening discrepancy"
       ],
-      "acceptance": "Reimport adds no duplicates and an imported part-received order can continue correctly (J11/A36/A43).",
+      "acceptance": "Reimport adds no duplicates and an imported part-received order can continue correctly (J11/A36/A43). A migrated 100 obligation with 70 already paid opens at 30 without another invoice or delivery.",
       "pattern": "wizard",
       "scope": "Core",
       "edition": "Team",
@@ -5100,7 +5385,12 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#migration",
-      "company_contract": "../MULTI_COMPANY.md#migration"
+      "company_contract": "../MULTI_COMPANY.md#migration",
+      "finance_contract": "../CORE_FINANCE.md#close",
+      "finance_checks": [
+        "FC27",
+        "FC36"
+      ]
     },
     {
       "id": "A05",
@@ -5205,7 +5495,8 @@
         "Checkpoint/report controls [read-only]",
         "Upgrade package/version [reference]",
         "Approval/reason [conditional]",
-        "Company database, outbox, attachment manifest and group checkpoint [restore]"
+        "Company database, outbox, attachment manifest and group checkpoint [restore]",
+        "Original value, conversion difference, checkpoint and unreconciled external operations"
       ],
       "actions": [
         "Back up",
@@ -5215,7 +5506,9 @@
         "Upgrade preview",
         "Resume approved service",
         "Export recovery evidence",
-        "Reconcile restored group"
+        "Reconcile restored group",
+        "Preview conversion",
+        "Compare restored controls"
       ],
       "rules": [
         "Restore preserves IDs, allocations, outstanding work and report versions",
@@ -5223,7 +5516,8 @@
         "Destructive replacement needs explicit authority",
         "Recovery and timing targets are measured, not implied by a green job",
         "Existing supported books remain readable",
-        "Pause linked work after asymmetric restore until child results and source checkpoints reconcile"
+        "Pause linked work after asymmetric restore until child results and source checkpoints reconcile",
+        "Quarantine uncertain differences before switching readers or resuming delivery"
       ],
       "states": [
         "Ready",
@@ -5233,9 +5527,10 @@
         "Validation",
         "Upgrade blocked",
         "Recovered",
-        "Failed/resumable"
+        "Failed/resumable",
+        "Reconciliation required"
       ],
-      "acceptance": "A restored copy reproduces document, stock, GL and pending-operation controls before it serves live users (A37/A40).",
+      "acceptance": "A restored copy reproduces document, stock, GL and pending-operation controls before it serves live users (A37/A40). Interruption and restore preserve original values, pending operations and issued cutoffs.",
       "pattern": "wizard",
       "scope": "Core",
       "edition": "Team",
@@ -5252,7 +5547,14 @@
         "Q17"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#migration"
+      "company_contract": "../MULTI_COMPANY.md#migration",
+      "finance_contract": "../CORE_FINANCE.md#posting",
+      "finance_checks": [
+        "FC02",
+        "FC27",
+        "FC33",
+        "FC35"
+      ]
     },
     {
       "id": "A07",
@@ -5276,7 +5578,8 @@
         "Queue/performance [measures]",
         "Reconciliation checks [read-only]",
         "Diagnostic selection [redacted]",
-        "Support access expiry [permission]"
+        "Support access expiry [permission]",
+        "First affected sequence, source IDs, missing and extra values, repair checkpoint and exception owner"
       ],
       "actions": [
         "Search audit",
@@ -5284,23 +5587,27 @@
         "Open source",
         "Run permitted health check",
         "Export redacted diagnostics",
-        "Revoke support access"
+        "Revoke support access",
+        "Isolate differing range",
+        "Compare rebuilt projection"
       ],
       "rules": [
         "Audit is append-only and permission filtered",
         "Diagnostic exports omit secrets and unrelated businesses",
         "Health checks do not silently repair financial data",
         "Performance targets reference representative workloads",
-        "Unknown outcome is investigated before retry"
+        "Unknown outcome is investigated before retry",
+        "Repair projections from immutable facts without deleting entries or repeating external effects"
       ],
       "states": [
         "Healthy",
         "Warning",
         "Blocking issue",
         "Investigating",
-        "Resolved with evidence"
+        "Resolved with evidence",
+        "Shadow comparison failed"
       ],
-      "acceptance": "An auditor explains who changed a posting profile and which later documents used it without modifying any voucher (A32/A35/A40).",
+      "acceptance": "An auditor explains who changed a posting profile and which later documents used it without modifying any voucher (A32/A35/A40). Two rebuilds reproduce identical controls and generate zero new accounting documents.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -5315,7 +5622,13 @@
       "worked_cases": [
         "Q17"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "finance_contract": "../CORE_FINANCE.md#retained",
+      "finance_checks": [
+        "FC29",
+        "FC33",
+        "FC35"
+      ]
     },
     {
       "id": "A08",
@@ -6045,6 +6358,29 @@
     "applies": "All Team workspaces, including any activated optional module",
     "journey": "J14",
     "report": "REP29",
+    "acceptance": "Pending"
+  },
+  "finance_contract": {
+    "source": "../CORE_FINANCE.md",
+    "edition": "Team",
+    "scope": "Mandatory M3 financial completeness",
+    "journey": "J09",
+    "related_journeys": [
+      "J01",
+      "J02",
+      "J03",
+      "J04",
+      "J05",
+      "J06",
+      "J07",
+      "J11",
+      "J12",
+      "J13",
+      "J14"
+    ],
+    "procedures": "../finance/FINANCE_ACCEPTANCE.csv",
+    "reference_outcomes": "../finance/FINANCE_COVERAGE.csv",
+    "decision": "../CORE_FINANCE.md#gates",
     "acceptance": "Pending"
   }
 }

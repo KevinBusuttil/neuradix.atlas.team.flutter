@@ -1,6 +1,6 @@
 # Atlas Team · Multi-company operations and group reporting
 
-**Product specification 1.8 · 1 January 2027 · Required Team core · Implementation and acceptance pending**
+**Product specification 1.9 · 1 January 2027 · Required Team core · Implementation and acceptance pending**
 
 [Functional and technical specification](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#company-contract) · [Flutter workspaces](USER_FUNCTIONAL_SPECIFICATION.md#company-workspace) · [Worked checks](#examples) · [Evidence and task owners](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#company-evidence)
 

@@ -6,7 +6,8 @@ Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
-| [Product specification](../specification/README.md) | Version 1.8 · functional/technical requirements, business priorities and source/acceptance registers |
+| [Product specification](../specification/README.md) | Version 1.9 · functional/technical requirements, business priorities and source/acceptance registers |
+| [Financial completeness](../specification/CORE_FINANCE.md#gates) | Mandatory M3 working books, [40 finance checks](../specification/finance/README.md) and independent M4 close |
 | [Multi-company core](../specification/MULTI_COMPANY.md) | Company workspaces, shared masters, intercompany trade, consolidation and proof inside M3 and M4 |
 | [Customer Rebates and Insight business workflows](../specification/INSIGHT_BUSINESS_WORKFLOWS.md) | Primary commercial workflow, free-text billing and profile-dependent controls in existing M3/M4 tasks |
 | [Team delivery priority](../team/TEAM_FIRST_DELIVERY_PLAN.md) | Active Team RC/GA order, deferred Solo work and next bounded increment |

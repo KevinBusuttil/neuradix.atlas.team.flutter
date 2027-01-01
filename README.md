@@ -27,6 +27,8 @@ performed by this repository consolidation.
 
 ## Product requirements and delivery
 
+**Financial completeness is mandatory for M3 Team RC.** The [financial contract](docs/specification/CORE_FINANCE.md#gates), [worked checks](docs/specification/finance/README.md) and [task evidence](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) require a reproducible financial close on the native Flutter and pinned Rust/PostgreSQL candidate. Sign-off remains pending. M4 includes independent member and group reconciliation during the existing pilot.
+
 The [functional and technical specification](docs/specification/README.md)
 defines the retained ERPNext 16 business features, common AX-compatible posting
 scope and detailed stock/cost history. [Business priorities](docs/specification/BUSINESS_WORKFLOW_PRIORITIES.csv)

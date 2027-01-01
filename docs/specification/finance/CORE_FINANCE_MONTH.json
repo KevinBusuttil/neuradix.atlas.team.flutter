@@ -1,0 +1,868 @@
+{
+  "name": "Atlas Team core finance month",
+  "schema": 1,
+  "status": "Synthetic expected results. No Atlas run implied.",
+  "policy": {
+    "company": "A",
+    "book": "Primary",
+    "currency": "EUR",
+    "rate": "1.00000000",
+    "mode": "FIFO. Provisional physical posting. Capitalise the matched price difference. Deliver to an interim asset until invoiced. Credit without goods. No backdating. No amounts outside these facts.",
+    "tax": "T10 is a synthetic exclusive 10% with fully recoverable purchase tax. Output less input transfers to TaxDue. No other tax effects.",
+    "rounding": "Half up at two decimals per line. All other amounts and quantities are exact.",
+    "conventions": "Input amounts are positive magnitudes. GL rows are [role,side,amount]. Stock is [quantity change,value change]. Party items are [key,party,signed amount], positive for obligations in the relevant ledger. Allocations are [debit or bill key,credit or payment key,amount], negative on undo. Tax rows are [direction,net,tax]. Absent effects mean none. Evaluate in array order. No hidden defaults."
+  },
+  "events": [
+    {
+      "id": "OPEN",
+      "date": "2026-01-01",
+      "action": "Approved opening",
+      "input": {
+        "bank": "1000.00",
+        "item": "X",
+        "units": "20",
+        "cost": "10.00",
+        "ar": "120.00",
+        "ap": "80.00",
+        "equity": "1240.00",
+        "customer": "C1",
+        "supplier": "S1",
+        "ar_due": "2026-01-03",
+        "ap_due": "2026-01-12"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Bank",
+            "Dr",
+            "1000.00"
+          ],
+          [
+            "Inventory",
+            "Dr",
+            "200.00"
+          ],
+          [
+            "AR",
+            "Dr",
+            "120.00"
+          ],
+          [
+            "AP",
+            "Cr",
+            "80.00"
+          ],
+          [
+            "Equity",
+            "Cr",
+            "1240.00"
+          ]
+        ],
+        "stock": [
+          "20",
+          "200.00"
+        ],
+        "items": [
+          [
+            "AR0",
+            "C1",
+            "120.00"
+          ],
+          [
+            "AP0",
+            "S1",
+            "80.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PRE",
+      "date": "2026-01-02",
+      "action": "Pay annual cover",
+      "input": {
+        "months": 12,
+        "net": "120.00",
+        "tax": "EXEMPT",
+        "from_period": "2026-01"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Prepaid",
+            "Dr",
+            "120.00"
+          ],
+          [
+            "Bank",
+            "Cr",
+            "120.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "GR",
+      "date": "2026-01-03",
+      "action": "Accept goods",
+      "input": {
+        "item": "X",
+        "units": "10",
+        "unit_cost": "12.00",
+        "supplier": "S1",
+        "line": "GR/1"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Inventory",
+            "Dr",
+            "120.00"
+          ],
+          [
+            "GRNI",
+            "Cr",
+            "120.00"
+          ]
+        ],
+        "stock": [
+          "10",
+          "120.00"
+        ]
+      }
+    },
+    {
+      "id": "PI",
+      "date": "2026-01-04",
+      "action": "Match part of receipt",
+      "input": {
+        "receipt": "GR/1",
+        "units": "6",
+        "unit_price": "14.00",
+        "supplier": "S1",
+        "ref": "BILL-1",
+        "tax": "T10",
+        "due": "2026-02-04"
+      },
+      "expected": {
+        "gl": [
+          [
+            "GRNI",
+            "Dr",
+            "72.00"
+          ],
+          [
+            "Inventory",
+            "Dr",
+            "12.00"
+          ],
+          [
+            "InputVAT",
+            "Dr",
+            "8.40"
+          ],
+          [
+            "AP",
+            "Cr",
+            "92.40"
+          ]
+        ],
+        "stock": [
+          "0",
+          "12.00"
+        ],
+        "items": [
+          [
+            "PI",
+            "S1",
+            "92.40"
+          ]
+        ],
+        "tax": [
+          "Input",
+          "84.00",
+          "8.40"
+        ]
+      }
+    },
+    {
+      "id": "DN",
+      "date": "2026-01-06",
+      "action": "Dispatch goods",
+      "input": {
+        "item": "X",
+        "units": "8",
+        "customer": "C1",
+        "line": "DN/1"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Delivered",
+            "Dr",
+            "80.00"
+          ],
+          [
+            "Inventory",
+            "Cr",
+            "80.00"
+          ]
+        ],
+        "stock": [
+          "-8",
+          "-80.00"
+        ]
+      }
+    },
+    {
+      "id": "SI",
+      "date": "2026-01-07",
+      "action": "Bill part of dispatch",
+      "input": {
+        "dispatch": "DN/1",
+        "units": "6",
+        "unit_price": "30.00",
+        "customer": "C1",
+        "due": "2026-01-21",
+        "tax": "T10"
+      },
+      "expected": {
+        "gl": [
+          [
+            "AR",
+            "Dr",
+            "198.00"
+          ],
+          [
+            "Sales",
+            "Cr",
+            "180.00"
+          ],
+          [
+            "OutputVAT",
+            "Cr",
+            "18.00"
+          ],
+          [
+            "CostOfSales",
+            "Dr",
+            "60.00"
+          ],
+          [
+            "Delivered",
+            "Cr",
+            "60.00"
+          ]
+        ],
+        "items": [
+          [
+            "SI",
+            "C1",
+            "198.00"
+          ]
+        ],
+        "tax": [
+          "Output",
+          "180.00",
+          "18.00"
+        ]
+      }
+    },
+    {
+      "id": "FT",
+      "date": "2026-01-08",
+      "action": "Free-text fee",
+      "input": {
+        "description": "Service",
+        "customer": "C1",
+        "account": "Fees",
+        "net": "50.00",
+        "tax": "T10",
+        "due": "2026-02-07"
+      },
+      "expected": {
+        "gl": [
+          [
+            "AR",
+            "Dr",
+            "55.00"
+          ],
+          [
+            "Fees",
+            "Cr",
+            "50.00"
+          ],
+          [
+            "OutputVAT",
+            "Cr",
+            "5.00"
+          ]
+        ],
+        "items": [
+          [
+            "FT",
+            "C1",
+            "55.00"
+          ]
+        ],
+        "tax": [
+          "Output",
+          "50.00",
+          "5.00"
+        ]
+      }
+    },
+    {
+      "id": "CN",
+      "date": "2026-01-09",
+      "action": "Price credit without goods",
+      "input": {
+        "source": "SI",
+        "net_credit": "20.00",
+        "customer": "C1",
+        "tax": "T10"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Allowances",
+            "Dr",
+            "20.00"
+          ],
+          [
+            "OutputVAT",
+            "Dr",
+            "2.00"
+          ],
+          [
+            "AR",
+            "Cr",
+            "22.00"
+          ]
+        ],
+        "items": [
+          [
+            "CN",
+            "C1",
+            "-22.00"
+          ]
+        ],
+        "tax": [
+          "Output",
+          "-20.00",
+          "-2.00"
+        ]
+      }
+    },
+    {
+      "id": "MATCH-CN",
+      "date": "2026-01-10",
+      "action": "Allocate credit",
+      "input": {
+        "pairs": [
+          [
+            "SI",
+            "CN",
+            "22.00"
+          ]
+        ]
+      },
+      "expected": {
+        "gl": [],
+        "allocations": [
+          [
+            "SI",
+            "CN",
+            "22.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "RC",
+      "date": "2026-01-11",
+      "action": "Customer receipt",
+      "input": {
+        "customer": "C1",
+        "amount": "200.00",
+        "bank": "Bank",
+        "reference": "R1"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Bank",
+            "Dr",
+            "200.00"
+          ],
+          [
+            "AR",
+            "Cr",
+            "200.00"
+          ]
+        ],
+        "items": [
+          [
+            "RC",
+            "C1",
+            "-200.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "MATCH-RC",
+      "date": "2026-01-11",
+      "action": "Allocate receipt",
+      "input": {
+        "pairs": [
+          [
+            "AR0",
+            "RC",
+            "120.00"
+          ],
+          [
+            "SI",
+            "RC",
+            "80.00"
+          ]
+        ]
+      },
+      "expected": {
+        "gl": [],
+        "allocations": [
+          [
+            "AR0",
+            "RC",
+            "120.00"
+          ],
+          [
+            "SI",
+            "RC",
+            "80.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PAY",
+      "date": "2026-01-13",
+      "action": "Supplier payment",
+      "input": {
+        "supplier": "S1",
+        "amount": "100.00",
+        "bank": "Bank",
+        "reference": "P1"
+      },
+      "expected": {
+        "gl": [
+          [
+            "AP",
+            "Dr",
+            "100.00"
+          ],
+          [
+            "Bank",
+            "Cr",
+            "100.00"
+          ]
+        ],
+        "items": [
+          [
+            "PAY",
+            "S1",
+            "-100.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "MATCH-PAY",
+      "date": "2026-01-13",
+      "action": "Allocate payment",
+      "input": {
+        "pairs": [
+          [
+            "AP0",
+            "PAY",
+            "80.00"
+          ],
+          [
+            "PI",
+            "PAY",
+            "20.00"
+          ]
+        ]
+      },
+      "expected": {
+        "gl": [],
+        "allocations": [
+          [
+            "AP0",
+            "PAY",
+            "80.00"
+          ],
+          [
+            "PI",
+            "PAY",
+            "20.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "UNDO",
+      "date": "2026-01-15",
+      "action": "Undo part of allocation",
+      "input": {
+        "source": "MATCH-RC",
+        "target": "SI",
+        "credit": "RC",
+        "amount": "20.00",
+        "reason": "Remittance correction"
+      },
+      "expected": {
+        "gl": [],
+        "allocations": [
+          [
+            "SI",
+            "RC",
+            "-20.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "CHG",
+      "date": "2026-01-29",
+      "action": "Book statement fee once",
+      "input": {
+        "bank": "Bank",
+        "statement_line": "L3",
+        "amount": "5.00",
+        "tax": "EXEMPT"
+      },
+      "expected": {
+        "gl": [
+          [
+            "BankFees",
+            "Dr",
+            "5.00"
+          ],
+          [
+            "Bank",
+            "Cr",
+            "5.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ACCR",
+      "date": "2026-01-31",
+      "action": "Accrue service",
+      "input": {
+        "estimate": "30.00",
+        "reverse_on": "2026-02-01",
+        "source": "Service-A"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Utilities",
+            "Dr",
+            "30.00"
+          ],
+          [
+            "Accrual",
+            "Cr",
+            "30.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "REL",
+      "date": "2026-01-31",
+      "action": "Recognise one month",
+      "input": {
+        "source": "PRE",
+        "period": "2026-01",
+        "month_index": 1
+      },
+      "expected": {
+        "gl": [
+          [
+            "Insurance",
+            "Dr",
+            "10.00"
+          ],
+          [
+            "Prepaid",
+            "Cr",
+            "10.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "REB",
+      "date": "2026-01-31",
+      "action": "Accrue approved Customer Rebate",
+      "input": {
+        "eligible_source": "SI",
+        "eligible_units": "6",
+        "per_unit": "1.50",
+        "credit_policy": "Price-only credit returns no units under this quantity agreement",
+        "tax": "No tax at accrual",
+        "agreement": "A1"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Rebates",
+            "Dr",
+            "9.00"
+          ],
+          [
+            "RebateDue",
+            "Cr",
+            "9.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "VAT",
+      "date": "2026-01-31",
+      "action": "Approve net tax settlement",
+      "input": {
+        "period": "2026-01",
+        "codes": [
+          "T10"
+        ],
+        "tax_events": [
+          "PI",
+          "SI",
+          "FT",
+          "CN"
+        ]
+      },
+      "expected": {
+        "gl": [
+          [
+            "OutputVAT",
+            "Dr",
+            "21.00"
+          ],
+          [
+            "InputVAT",
+            "Cr",
+            "8.40"
+          ],
+          [
+            "TaxDue",
+            "Cr",
+            "12.60"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "RV",
+      "date": "2026-02-01",
+      "action": "Reverse accrual",
+      "input": {
+        "source": "ACCR"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Accrual",
+            "Dr",
+            "30.00"
+          ],
+          [
+            "Utilities",
+            "Cr",
+            "30.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "LATE",
+      "date": "2026-02-02",
+      "action": "Receive remaining net",
+      "input": {
+        "customer": "C1",
+        "amount": "151.00",
+        "reference": "R2",
+        "bank": "Bank"
+      },
+      "expected": {
+        "gl": [
+          [
+            "Bank",
+            "Dr",
+            "151.00"
+          ],
+          [
+            "AR",
+            "Cr",
+            "151.00"
+          ]
+        ],
+        "items": [
+          [
+            "LATE",
+            "C1",
+            "-151.00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "FINAL",
+      "date": "2026-02-02",
+      "action": "Reapply and settle",
+      "input": {
+        "pairs": [
+          [
+            "SI",
+            "RC",
+            "20.00"
+          ],
+          [
+            "SI",
+            "LATE",
+            "96.00"
+          ],
+          [
+            "FT",
+            "LATE",
+            "55.00"
+          ]
+        ]
+      },
+      "expected": {
+        "gl": [],
+        "allocations": [
+          [
+            "SI",
+            "RC",
+            "20.00"
+          ],
+          [
+            "SI",
+            "LATE",
+            "96.00"
+          ],
+          [
+            "FT",
+            "LATE",
+            "55.00"
+          ]
+        ]
+      }
+    }
+  ],
+  "january": {
+    "through": "2026-01-31",
+    "open_items": {
+      "SI": "116.00",
+      "FT": "55.00",
+      "RC": "-20.00",
+      "PI": "72.40"
+    },
+    "stock": [
+      "22",
+      "252.00"
+    ],
+    "unbilled_receipt": [
+      "4",
+      "48.00"
+    ],
+    "unbilled_delivery": [
+      "2",
+      "20.00"
+    ],
+    "bank_statement": {
+      "opening": "1000.00",
+      "lines": [
+        [
+          "L1",
+          "PRE",
+          "-120.00"
+        ],
+        [
+          "L2",
+          "RC",
+          "200.00"
+        ],
+        [
+          "L3",
+          "CHG",
+          "-5.00"
+        ]
+      ],
+      "closing": "1075.00",
+      "uncleared": [
+        [
+          "PAY",
+          "-100.00"
+        ]
+      ],
+      "adjusted": "975.00"
+    },
+    "trial_balance_debit_positive": {
+      "Bank": "975.00",
+      "AR": "151.00",
+      "Inventory": "252.00",
+      "Delivered": "20.00",
+      "Prepaid": "110.00",
+      "GRNI": "-48.00",
+      "AP": "-72.40",
+      "Accrual": "-30.00",
+      "TaxDue": "-12.60",
+      "RebateDue": "-9.00",
+      "Equity": "-1240.00",
+      "Sales": "-180.00",
+      "Fees": "-50.00",
+      "Allowances": "20.00",
+      "Rebates": "9.00",
+      "CostOfSales": "60.00",
+      "Utilities": "30.00",
+      "Insurance": "10.00",
+      "BankFees": "5.00",
+      "InputVAT": "0.00",
+      "OutputVAT": "0.00"
+    },
+    "controls": {
+      "receivable_gross": "171.00",
+      "unapplied_receipt": "20.00",
+      "receivable_net": "151.00",
+      "payable": "72.40",
+      "net_tax": "12.60",
+      "net_revenue": "201.00",
+      "expenses": "105.00",
+      "profit": "96.00",
+      "assets": "1508.00",
+      "liabilities": "172.00",
+      "equity_including_result": "1336.00",
+      "net_bank_change": "-25.00",
+      "closing_trial_balance_each_side": "1642.00",
+      "gross_journal_each_side_including_opening": "2442.40"
+    }
+  },
+  "february": {
+    "through": "2026-02-02",
+    "bank": "1126.00",
+    "ar": "0.00",
+    "ap": "72.40",
+    "open_items": {
+      "PI": "72.40"
+    },
+    "january_as_issued_receivable": "151.00"
+  }
+}

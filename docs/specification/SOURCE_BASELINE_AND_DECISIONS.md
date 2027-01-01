@@ -1,6 +1,6 @@
 # Neuradix Atlas — Source Evidence and Scope Decisions
 
-1 January 2027 · Companion to functional/technical specification version 1.8
+1 January 2027 · Companion to functional/technical specification version 1.9
 
 ## 1. Scope decisions incorporated
 
@@ -11,6 +11,14 @@
 - Adopt [Insight Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md#decision) for BP06. Transport Route controls the run, with Route Feedback for reconciliation. The original AX observations below describe historical source evidence only. Preserve their applicable accounting and valuation controls. Exclude an AX warehouse load or work hierarchy from operational design.
 - Keep driver collections, returns, deposits and rebates reusable. Confirm the selected financial modes using setup and vouchers. Assess loan, facility and insurance programmes separately.
 - This publication updates product requirements and plans. It does not implement these capabilities, qualify AX output, complete runtime/pilot acceptance or run hosted CI.
+
+<a id="finance-sources"></a>
+
+### Financial completeness decision · 1 January 2027
+
+[Specification 1.9](CORE_FINANCE.md#review) records the source evidence at Team 8d75a5d and backend b9527ff against pin 3cf978c. The posting registry, finance routes and earlier fixtures establish a working foundation. Risks remain around permissive conversion and binary floats, replay intent, the difference between supported settlement targets, ageing from a current balance and inconsistent currency bases. Ordinary payment revalidation under the commit lock needs a controlled race test. Source review alone does not demonstrate a race occurred.
+
+The [reference crosswalk](finance/FINANCE_COVERAGE.csv) retains 84 document and 52 report outcomes from the included Accounts and four setup references. Each has an observable result. Preserve the original 475-row inventory and the 41 output-reviewed and seven aggregate-only posting-profile dispositions. [M3 approval](CORE_FINANCE.md#gates) requires actual financial completeness. The local example and its negative tests establish arithmetic expectations only. M4 independently rechecks real operation.
 
 <a id="company-sources"></a>
 

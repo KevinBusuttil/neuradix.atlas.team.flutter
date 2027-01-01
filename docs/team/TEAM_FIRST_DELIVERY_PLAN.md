@@ -10,8 +10,8 @@ security review, device test or commercial gate complete.
 
 | Active milestone | Implementation scope | Exit evidence |
 | --- | --- | --- |
-| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: single-company and group setup, shared masters, linked trade, consolidated statements, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance |
-| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user, three-company month-end pilot evidence |
+| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: single-company and group setup, shared masters, linked trade, consolidated statements, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance. [Financial completeness](#finance-delivery) must pass before RC approval. |
+| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user, three-company month-end pilot evidence. Require independent accountant approval of member and group reconciliations. |
 | **Deferred — Solo M1/M2** | Dedicated Solo features, owner UX, observations, pilot and release | Resume when reprioritised; preserve its independent/offline and non-finance-user requirements |
 
 There are **two active delivery milestones**. Baseline capture, P0–P7 work
@@ -39,7 +39,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.8](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.9](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -61,7 +61,7 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 | Throughout — Multi-company core | One sign-in, simultaneous authorised books, shared and private data, automatic counterpart documents, group credit and rebates, local period controls, consolidated reporting and eliminations | J14 · REP29 · G14/G16 · Q01–Q18 · [Worked examples](../specification/MULTI_COMPANY.md#examples) |
 | Throughout — Adoption and operations | Reusable opening/history take-on, pending transaction continuity, upgrade/restore, performance, diagnostics, attachments and support; use independent synthetic profiles | F25/F26; J11; A36–A40/A43; existing migration/recovery/release gates |
 
-**M3 exit:** the included common core and selected distribution/commercial
+**M3 exit.** Financial completeness is mandatory. The included common core and selected distribution/commercial
 workflows have implementation and execution evidence for the declared profile.
 Optional modes are explicitly selected or deferred, not silently counted as
 complete. No unresolved blocking posting, stock, settlement, data-loss or
@@ -123,6 +123,19 @@ navigation now use the new visual system in Flutter. The
 records the implemented subset, local checks and remaining screen/release gates.
 This is work inside M3; it does not complete SCR-C02, M3 or the live pilot.
 
+<a id="finance-delivery"></a>
+
+### Financial completeness before M3 sign-off
+
+Follow [specification 1.9](../specification/CORE_FINANCE.md#gates) and [the finance checks](../specification/finance/README.md) inside the current work order. Retain native Flutter and the Rust/PostgreSQL Team authority. Keep one task register and the existing manual CI policy.
+
+1. With T23/T07 and T05, have T04 freeze independent expectations. Start T06/T08 on exact values, approval binding, duplicate intent and rechecks under lock. Pair T13 with the two-writer test at once.
+2. Run the existing purchase and sale chains through actual GL, stock, tax, settlement and bank. Add the common recurring and correction paths, free-text billing, Customer Rebates, Transport Process and Routes, returnables and all applicable configured posting modes.
+3. Prove historical statements, tax, unrealised and realised FX, member close and group reporting. Run [the 22 events](../specification/WORKED_ACCEPTANCE_CASES.md#finance-month), a fiscal copy through reclose, independent profiles, migration, restored pending work and the J14 group case.
+4. T35 records results for every required finance outcome including the M3 portion of each controlled integration. T36 requires independent Finance review and two actual users on two devices. Keep M3 open until both decisions pass for one candidate with a matching backend pin and no unresolved mandatory financial difference. Unsupported or untested core functionality blocks the RC.
+
+M4 verifies service operation, deployment and recovery on the commercial pair. FC34 requires an independent accountant to reconcile each member and the group during the existing four-week pilot through month-end. Requalify affected M3 controls after any regression. Keep the two [coordination issues](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) and all prior release checks.
+
 ### Multi-company operations inside M3 and M4
 
 **M3.** Ship [multi-company core](../specification/MULTI_COMPANY.md) in the same native Flutter build for a single company and a group. Keep T23 and T07 as the first inquiry and permission work. T04–T08 establish company keys, onboarding, isolated stores, grants, shared identities and policy resolution alongside that work. T09–T15 implement automatic intercompany pairs, independent local finance, FX, locks and the group journal. T16–T24 implement availability, title, cost, matching and REP29 statements with eliminations. T25–T31 preserve company ownership through routes, Customer Rebates, office work and integrations. T32–T36 prove transition, recovery, load, the exact backend pair and real-user acceptance. Keep group functions outside the optional module selector.
@@ -168,6 +181,7 @@ For each requirement or register row selected for M3, record:
 - owning client/backend command, schema/report, exact revision and matching pin;
 - approved AX source/configuration fixture where parity is claimed, independent
   expected values, actual result and relevant A/ACC/N/C acceptance IDs;
+- applicable finance check and reference IDs, expected and actual debit and credit distributions, reconciliations, checkpoints, difference, resolution, reviewer and date,
 - blocker classification, next bounded implementation step and release claim.
 
 The specification establishes targets; the baseline records actual task status and evidence. New capability starts unassessed until reviewed. Existing dated claims remain historical until reverified. Update the baseline and its task issues together. Baseline capture must not become an analysis-only stopping point for an authorised M3 implementation task.

@@ -6,7 +6,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 1 January 2027.** the product owner's requested
-[specification v1.8](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.9](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -57,8 +57,8 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.8 are implementation gaps to
-resolve inside M3/M4, even when listed above. Deferred country/specialist scope
+The common capabilities required by specification v1.9 are implementation gaps to
+resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
 
@@ -80,6 +80,7 @@ with exact execution evidence; do not infer availability from this dated table.
    check on it. Open until the backend PRs merge, the pin points at a
    merged commit, the job has passed on `main`, and production runs that
    backend release.*
+8. [Mandatory financial completeness](../specification/CORE_FINANCE.md#gates) is approved under M3-T35/T36 and remains valid on the release pair. Every mandatory financial difference and dependent retest is resolved. Require the signed FC34 member and group results.
 
 ## 4. Pilot plan (M4.6)
 
@@ -134,6 +135,17 @@ with date, users, devices and outcome.
 
 <a id="company-pilot"></a>
 
+**FC34 · Financial acceptance within P1–P10.** Retain [the M3 decisions](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) and the [operational checks](../specification/finance/FINANCE_ACCEPTANCE.csv). The independent accountant signs each company's closing schedules and the group bridge. Keep amounts and business identifiers private.
+
+| Scenarios | Additional financial evidence |
+| --- | --- |
+| P1–P3 | Demonstrate concurrent payment, stale approval and retry. Preserve offline till proof. Compare register, route cash, provider gross, fees and payout to the corresponding GL and bank legs. |
+| P4–P6, P8 | Revoke access to outstanding operations, reconcile after restore and resolve uncertain external deliveries. Demonstrate monitoring without issuing duplicate documents or payments. |
+| P7, P9 | Reconcile openings, signed movements, adjustments and balances by control and currency. Tie bank, AR/AP, stock, unbilled activity, tax, rebates, deposits, accruals, deferred items, FX, profit and cash flow to the same issued versions. |
+| P10 | Prove local locks, later postings and prior statement reproduction. Verify fiscal transfer and independently approved reclose on a controlled copy if the live month does not include year-end. Label rehearsals separately. |
+
+Do not replace a live close with the worked month. Record variances, reviewer, corrective entries and affected retests before release. Product, deployment and migration acceptance remain distinct.
+
 **Multi-company acceptance within P1–P10.** Use the [group contract](../specification/MULTI_COMPANY.md#qualification) with M4-T07 over these same four weeks through month-end. Three companies make the pilot reproducible. The product supports variable membership. Keep the company map, live balances and evidence private.
 
 | Existing checks | Required evidence |
@@ -176,4 +188,4 @@ off. No test in this repository counts as pilot evidence.
 
 **Exit.** Team 1.0 GA when the M4 release gate in
 `docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md` §15 is met, and every item
-in section 3 is closed or explicitly accepted by Kevin.
+in section 3 is closed or explicitly accepted by Kevin. Required financial completeness, independent pilot reconciliation and unresolved financial differences cannot be waived through this exception process.

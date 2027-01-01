@@ -15,6 +15,7 @@ dashboard and acceptance of the full commercial application are distinct results
 - [M3 Team RC coordination and checklist](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1)
 - [M4 Team 1.0 coordination and checklist](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2)
 - [M3 task register](#m3-task-register) · [M4 task register](#m4-task-register)
+- [Mandatory M3 financial completeness](#finance-evidence) · [40 checks](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [136 reference outcomes](../../specification/finance/FINANCE_COVERAGE.csv)
 - [Actual evidence ledger](#evidence-ledger) · [Screen ownership](#screen-ownership)
 
 The 47 execution issues are centralised in the Team app repository, including
@@ -25,11 +26,33 @@ administrative metadata. At publication, native milestone records are not create
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
 
+<a id="finance-evidence"></a>
+
+## Specification 1.9 · Mandatory M3 financial completeness
+
+**Decision pending. M3 cannot close without a complete, reconciled financial period and the separate fiscal, recovery and group checks.** Use [the binding rule](../../specification/CORE_FINANCE.md#gates), [native Flutter workflows](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#finance-workflows), [technical controls](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#finance-authority) and [test procedure](../../specification/finance/README.md). Every open task below carries its own additional checks. This register and the linked issues remain the status record.
+
+| Existing tasks | Decision and evidence required | Finance result |
+| --- | --- | --- |
+| M3-T04–T08 | Declare the two profiles, fresh book, unrelated tenant, group and all applicable outcomes. Implement exact amounts, grants, authoritative replay and concurrent consumption controls. | Pending |
+| M3-T09–T15 | Reconcile pricing, receipts, partial billing, service and free-text documents, credits, cash, allocations, bank, tax and FX. Support journals, accruals, deferrals, opening, year-end and authorised correction. | Pending |
+| M3-T16–T24 | Preserve inventory ownership and cost history, reconcile value to GL, inspect original and related vouchers and reproduce issued member and consolidated statements. | Pending |
+| M3-T25–T31 | Trace driver and cashier custody, returnables, Customer Rebates, approval and statement output, native Flutter finance tasks, selected modules and generated events. | Pending |
+| M3-T32–T34 | Qualify historical balances, pending work, exact-value upgrade, backup, restored checkpoints, projection repair and complete authorised results at scale. | Pending |
+| [M3-T35](#task-m3-t35) | Record every M3 obligation in FC01–FC33 and FC35–FC40 on the actual client, matching pin and PostgreSQL. Reconcile [FC31](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month) event by event. Scope and recovery decisions apply even where a module or live service is inactive. | **Blocked pending candidate evidence** |
+| [M3-T36](#task-m3-t36) | Require T35 and an independent reviewer on the same pair. Two users on two devices demonstrate protected actions, balances, versioned close, reopen and reclose. Both approvals are prerequisites for RC. | **Blocked pending human evidence** |
+| M4-T01–T06 | Reconfirm approved M3 evidence and prove provider, email, scheduler, access, monitoring, production recovery and restart on the release configuration. | Pending |
+| M4-T07–T11 | FC34 requires the existing four-week three-company pilot through month-end, independent accountant sign-off, corrected discrepancies, requalification, signed packages, support and final acceptance. | Pending |
+
+Keep the scope and evidence for each mandatory outcome, including negative cases. A missing, unsupported, failed, stale or unexplained result blocks its gate. An approved optional exclusion must identify the decision, reason and preserved data. It cannot remove core finance. M4 cannot absorb unimplemented M3 requirements. Requalify affected M3 controls if the candidate changes.
+
+For each result record the FC identifier, mapped references, command, authorised user role, client and server commits, pin, schema, policy, fixture, environment, operation, effective and recorded cutoffs, independent expectation, actual result, difference and resolution, evidence link, reviewer and date. Distinguish application execution, controlled external inputs, live operation and arithmetic-only checks. Keep deployment evidence private. [E12](#finance-review) documents the review only.
+
 <a id="company-evidence"></a>
 
 ## Specification 1.8 · Multi-company core
 
-[Operating requirements](../../specification/MULTI_COMPANY.md) · [Screen edition 1.6](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#company-contract) · [Worked examples](../../specification/MULTI_COMPANY.md#examples) · [Reconciliation](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Pilot](../../team/TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot)
+[Operating requirements](../../specification/MULTI_COMPANY.md) · [Screen edition 1.7](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#company-contract) · [Worked examples](../../specification/MULTI_COMPANY.md#examples) · [Reconciliation](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Pilot](../../team/TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot)
 
 One native Flutter build serves a single company and groups of varying sizes. Multi-company operation, automated intercompany trade, consolidation and eliminations are required for Team. Local deployment choices govern sharing and roles. A one-company deployment retains its simple setup. Keep membership, numbering, company codes, industry rules, mappings and integrations configurable. Use synthetic examples in the product.
 
@@ -49,7 +72,7 @@ All new checks are pending. Keep the 47 execution tasks, prior status evidence a
 
 ## Specification 1.7 · Customer Rebates and Insight business workflows
 
-[Operating requirements](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md) · [Screen edition 1.6](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#commercial-contract) · [Free-text billing](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Customer Rebates](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
+[Operating requirements](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md) · [Screen edition 1.7](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#commercial-contract) · [Free-text billing](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Customer Rebates](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
 
 Customer Rebates is the primary workflow for the Team distribution profile. Keep one effective calculation owner per logical agreement across native and legacy terms. Earlier Trade Incentive Agreements retain their history and outstanding obligations. The second editor and specialist programmes depend on actual need. Price agreements, rebate benefits, free-text credits, physical returns and cash allocations are separate operations.
 
@@ -69,7 +92,7 @@ New checkboxes below are pending. Keep the 47 execution tasks, prior status evid
 
 ## Specification 1.6 · Transport Process and Routes
 
-[Decision and workflow](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md) · [Screen edition 1.6](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#route-contract) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+[Decision and workflow](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md) · [Screen edition 1.7](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#route-contract) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
 
 The Insight operating model governs outbound distribution. One **Transport Route** controls each vehicle run. No AX load or work hierarchy is part of this workflow. Preserve independent direct delivery, warehouse controls, approved accounting and cost history. Native Flutter and the Rust Team authority remain the targets. Keep 36 M3 tasks and 11 M4 tasks. This change adds pending requirements to existing work and closes no issue.
 
@@ -87,7 +110,7 @@ Record run and revision, profile, source line IDs, expected and actual stock, cu
 
 ## Specification 1.5 · Team desktop acceptance
 
-[Product contract 1.8](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.6](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
+[Product contract 1.9](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.7](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
 
 Keep native Flutter, the Rust authority and Team first. Keep **36 M3 tasks and 11 M4 tasks**. The three closed tasks retain their original scope. The 44 open tasks carry specific additional desktop checks below. E08 records design review only. All previous acceptance checks, dependency gates and historical test limits continue to apply.
 
@@ -103,7 +126,7 @@ Attach observed results at the relevant task with its DT IDs, worked case, scree
 
 ## Specification 1.4 · scope and acceptance
 
-[Product contract](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) · [Screen edition 1.6](../../specification/USER_FUNCTIONAL_SPECIFICATION.md) · [Worked checks](../../specification/WORKED_ACCEPTANCE_CASES.md)
+[Product contract](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) · [Screen edition 1.7](../../specification/USER_FUNCTIONAL_SPECIFICATION.md) · [Worked checks](../../specification/WORKED_ACCEPTANCE_CASES.md)
 
 The 1 January review changes acceptance requirements. **No new runtime pass or task closure.** The 47 tasks below retain their implementation status. Each open issue carries its specific new checks and direct links. Completed tasks keep their original boundary. Q01–Q18 refine Team acceptance. [Q19](../../specification/WORKED_ACCEPTANCE_CASES.md#q19) preserves later Solo A39.
 
@@ -160,7 +183,7 @@ foundation code, but the revised common ERP/AX/stock requirements remain incompl
 1. **M3-T23**: correct the dashboard ledger entry point and deliver a secure,
    exact-source View transactions flow for existing posted documents. Coordinate
    M3-T07 permission fixes and M3-T05 company context, store and identity work.
-   Scope source inquiry before expanding it across companies.
+   Scope source inquiry before expanding it across companies. Establish exact decimal conversion, preview binding and under-lock checks with T06/T08 alongside this work.
 2. **M3-T08/T10/T11/T12/T13/T17**: complete one purchase/receipt/invoice/payment
    and sale/delivery/invoice/collection/return chain against the actual backend,
    then run both legs as a linked intercompany pair. Extend selected common profiles.
@@ -169,8 +192,9 @@ foundation code, but the revised common ERP/AX/stock requirements remain incompl
    adjustment drill-through, T15 group journals and T24 consolidated reporting.
 4. **M3-T25/T26/T27**: deliver the Insight route process, returnables and
    Customer Rebates alongside the remaining setup, screen, migration and quality gates.
-5. **M3-T35/T36**: qualify the exact candidate and real users/devices, then accept
-   Team RC. M4 handles real-business pilot findings and commercial readiness.
+5. **M3-T35/T36** require [financial completeness](#finance-evidence) and all existing
+   RC conditions on the exact candidate. Keep M3 open until both decisions pass.
+   M4 handles live operation, pilot findings and commercial readiness.
 
 This ordering does not waive other enabled M3 tasks or require a new broad source
 extract before useful implementation. Collect missing source facts per case.
@@ -216,6 +240,12 @@ The desktop revision checks screen and task references, the paired issue text, f
 
 [Source notes](../../specification/SOURCE_BASELINE_AND_DECISIONS.md#company-sources) and [worked expectations](../../specification/MULTI_COMPANY.md#examples) define the pending work. Local documentation checks cover task ownership, paired texts, screen mappings, worked arithmetic, links, shared documents and CI triggers. This record adds no application, device, migration, hosted validation or pilot pass. Preserve E01–E10 and their limits.
 
+<a id="finance-review"></a>
+
+**E12 · 1 January 2027 · Finance specification and fixture validation only.** Reviewed [Team 8d75a5d](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/commit/8d75a5d842a42701323459d2a5d9ca4eab198b1d), [backend b9527ff](https://github.com/KevinBusuttil/neuradix-atlas-team-backend/commit/b9527ff1a9acbae18f702f17ed754b3dcdadbd80), client pin 3cf978c79817a7bef9656e2a89565bcf322dc8fa and shared documentation baseline Solo ccdff72. [Source findings](../../specification/CORE_FINANCE.md#review) include numeric conversion and ageing risks, client/server settlement eligibility and a required concurrency test. These revisions identify the review inputs.
+
+Local Python 3 checks from the repository root used the [synthetic data](../../specification/finance/CORE_FINANCE_MONTH.json). `python3 -B docs/specification/finance/verify.py` reconciled the 22 expected events, including January AR 151, AP 72.40, bank 975, profit 96 and closing trial balance 1,642 each side. `python3 -B docs/specification/finance/negative.py` rejected 14 altered examples. These are checks on the expected results only. The new finance requirements, 40 procedures and 136 mapped reference outcomes have no candidate, PostgreSQL, device, migration or pilot pass from this publication. Preserve E01–E11 and all prior status counts.
+
 Historical passed/skipped counts are not added to current test counts. The 13
 companion tests overlap edition coverage and are not 13 new independent features.
 No percentage of the functional specification is inferred from test counts.
@@ -227,7 +257,7 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T01 #3](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/3) | [Integrate Core/Hub into complete Team and Solo apps](#task-m3-t01) | **Completed** | E01, E02 |
 | [M3-T02 #4](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/4) | [Implement the first Team dashboard and responsive navigation slice](#task-m3-t02) | **Completed** | E02 |
 | [M3-T03 #5](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/5) | [Keep two milestones and manual candidate CI](#task-m3-t03) | **Completed** | E06 |
-| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze the declared candidate profile and reconcile all requirement evidence](#task-m3-t04) | **Partial** | E05 |
+| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze candidate scope and require evidence of financial completeness](#task-m3-t04) | **Partial** | E05 |
 | [M3-T05 #7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/7) | [Complete multi-company setup, membership, switching and device onboarding](#task-m3-t05) | **Partial** | E01, E03, E04 |
 | [M3-T06 #8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8) | [Qualify sync, concurrency, numbering and replay-safe posting](#task-m3-t06) | **Partial** | E02, E03, E04 |
 | [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9) | [Enforce permissions throughout UI, reports, exports and server commands](#task-m3-t07) | **Partial** | E02, E03, E04, E05 |
@@ -236,9 +266,9 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T10 #12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12) | [Complete sales delivery, free-text invoices and credits, service and recurring billing](#task-m3-t10) | **Partial** | E01, E03, E04 |
 | [M3-T11 #13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/13) | [Complete procurement, intercompany orders, receipts and supplier-invoice matching](#task-m3-t11) | **Partial** | E01, E03, E04 |
 | [M3-T12 #14](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/14) | [Complete independent goods returns, credits, refunds and exchanges](#task-m3-t12) | **Partial** | E01, E03, E04 |
-| [M3-T13 #15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15) | [Complete payments, allocations, advances and bank reconciliation](#task-m3-t13) | **Partial** | E01, E03, E04 |
+| [M3-T13 #15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15) | [Complete dated AR/AP, payment allocation, advances, cash and bank reconciliation](#task-m3-t13) | **Partial** | E01, E03, E04 |
 | [M3-T14 #16](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/16) | [Qualify generic tax, charges and signed corrections](#task-m3-t14) | **Partial** | E01, E03, E04 |
-| [M3-T15 #17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/17) | [Complete GL journals, FX, period controls, year-end and group eliminations](#task-m3-t15) | **Partial** | E01, E03, E04 |
+| [M3-T15 #17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/17) | [Complete GL, accruals, FX, fiscal close, controlled reopening and group eliminations](#task-m3-t15) | **Partial** | E01, E03, E04 |
 | [M3-T16 #18](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/18) | [Complete item, warehouse, reservation and traceability operations](#task-m3-t16) | **Partial** | E01, E03, E04 |
 | [M3-T17 #19](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/19) | [Complete detailed stock transactions and independent goods/billing progress](#task-m3-t17) | **Partial** | E01, E05 |
 | [M3-T18 #20](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/20) | [Qualify counts, transfers, transit and interunit stock accounting](#task-m3-t18) | **Partial** | E01, E03 |
@@ -247,7 +277,7 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T21 #23](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/23) | [Complete landed costs, invoice price adjustments and cost allocation history](#task-m3-t21) | **Partial** | E01, E05 |
 | [M3-T22 #24](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/24) | [Implement cost close/recalculation, before/after values and reversal](#task-m3-t22) | **Outstanding** | E05 |
 | [M3-T23 #25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/25) | [Add document View transactions and correct dashboard ledger navigation](#task-m3-t23) | **Partial** | E01, E02, E05 |
-| [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26) | [Complete reconciled reports, group consolidation, templates, contribution and exports](#task-m3-t24) | **Partial** | E01, E02, E05 |
+| [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26) | [Reconcile historical and current finance reports, consolidation, contribution and exports](#task-m3-t24) | **Partial** | E01, E02, E05 |
 | [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27) | [Implement Transport Process and Routes from planning through reconciliation](#task-m3-t25) | **Partial** | E01, E05 |
 | [M3-T26 #28](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/28) | [Implement returnable containers and separate commercial deposits](#task-m3-t26) | **Outstanding** | E05 |
 | [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) | [Implement Customer Rebates from agreement through Finance review and settlement](#task-m3-t27) | **Outstanding** | E05 |
@@ -258,8 +288,8 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T32 #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34) | [Complete supported opening/history migration and continuity of pending work](#task-m3-t32) | **Partial** | E01, E04 |
 | [M3-T33 #35](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/35) | [Qualify data preservation, upgrade, backup and recovery on the current candidate](#task-m3-t33) | **Partial** | E01, E03, E04 |
 | [M3-T34 #36](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/36) | [Measure performance and produce installable native RC packages](#task-m3-t34) | **Partial** | E01, E05 |
-| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Run the complete current client/backend candidate qualification](#task-m3-t35) | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
-| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Complete real two-user/two-device RC acceptance and sign-off](#task-m3-t36) | **Outstanding** | No real-device RC acceptance recorded |
+| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Prove mandatory financial completeness and full client/backend RC qualification](#task-m3-t35) | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
+| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Require financial sign-off and real two-user/two-device RC acceptance](#task-m3-t36) | **Outstanding** | No real-device RC acceptance recorded |
 
 ## M4 task register
 
@@ -271,11 +301,11 @@ No percentage of the functional specification is inferred from test counts.
 | [M4-T04 #42](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/42) | [Prove production deployment, monitoring, alerting and rollback](#task-m4-t04) | **Partial** | E03, E04, E05 |
 | [M4-T05 #43](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/43) | [Complete production-backup restore drills and recovery objectives](#task-m4-t05) | **Partial** | E03, E04; production drill NOT RECORDED |
 | [M4-T06 #44](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/44) | [Complete security and privacy acceptance for the commercial profile](#task-m4-t06) | **Partial** | E01, E03, E04 |
-| [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45) | [Run the three-company business pilot and reconcile local and group month-end](#task-m4-t07) | **Outstanding** | Pilot NOT STARTED in available records |
+| [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45) | [Run the three-company pilot and obtain independent local and group month-end sign-off](#task-m4-t07) | **Outstanding** | Pilot NOT STARTED in available records |
 | [M4-T08 #46](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/46) | [Resolve pilot findings and requalify changed candidates](#task-m4-t08) | **Outstanding** | No pilot defect/retest evidence yet |
 | [M4-T09 #47](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/47) | [Prepare signed native releases, distribution and upgrade support](#task-m4-t09) | **Partial** | E01, E02, E05 |
 | [M4-T10 #48](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/48) | [Complete commercial scope, user guidance and support readiness](#task-m4-t10) | **Partial** | E05; commercial approval NOT RECORDED |
-| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Complete final candidate validation and Team 1.0 release sign-off](#task-m4-t11) | **Outstanding** | Final GA acceptance NOT RECORDED |
+| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Verify financial sign-off, final candidate validation and Team 1.0 release approval](#task-m4-t11) | **Outstanding** | Final GA acceptance NOT RECORDED |
 
 ## Updating and closing tasks
 
@@ -410,7 +440,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t04"></a>
 
 <details>
-<summary><strong>M3-T04 — Partial: Freeze the declared candidate profile and reconcile all requirement evidence</strong></summary>
+<summary><strong>M3-T04 — Partial: Freeze candidate scope and require evidence of financial completeness</strong></summary>
 
 **Issue:** [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6). **Owner area:** Product scope + Flutter + backend. **Dependencies:** None.
 
@@ -456,6 +486,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Retain the two independent synthetic profiles and fresh book. Add a three-company group and an unrelated tenant. Vary company count, codes, roles, currencies and order direction. Record independent expectations for company results and eliminations. Keep deployment details private.
 
 [Company model](../../specification/MULTI_COMPANY.md#scope) · [Worked examples](../../specification/MULTI_COMPANY.md#examples) · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Publish the finance scope and evidence plan before testing. Assign all 136 reference outcomes to named workflows, policies and reviewers. Preserve mandatory single-company and group cases and both rebate routes. Record enabled options and the authority for exclusions. Missing implementation cannot justify an exclusion.
+- [ ] Freeze client, pin, schema, books, rates and independent expected entries. Keep M3 blocked until [#37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) and [#38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) have accepted the same candidate. Reserve FC34 for M4.
+
+[Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC01, FC27, FC31, FC32](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month) · [136 reference outcomes](../../specification/finance/FINANCE_COVERAGE.csv)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -517,6 +554,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Upgrade an existing private book and its device safely. Bind the store by verified server, tenant and company. Preserve identifiers, roles, drafts and pending work. Quarantine ambiguous ownership and rehearse interruption and rollback.
 
 [Company model](../../specification/MULTI_COMPANY.md#scope) · [Company workspaces](../../specification/MULTI_COMPANY.md#workspace) · [Migration and recovery](../../specification/MULTI_COMPANY.md#migration) · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Set up a fresh book and two independent profiles. Preserve account, category, control, period, number series, bank and dimension identities through switching and import. Reject cycles, overlapping dates and disabled leaves.
+- [ ] Test identical local codes and a shared party in different companies. Deny cross-book netting, invalid control aliases and postings after revocation. Prove a one-company installation still works.
+
+[Posting and authority](../../specification/CORE_FINANCE.md#posting) · [FC01, FC05, FC27, FC36](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -581,6 +625,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Server and client controls](../../specification/MULTI_COMPANY.md#authority) · [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Replace permissive floating-point posting with checked decimal input, exact storage and deterministic rounding through recovery. Bind replay to approved intent. A retry of 80 returns the first result and a changed 81 conflicts.
+- [ ] Synchronise two independent payments of 70 against the same 100 before commit on PostgreSQL. Re-read the live item under lock. One applies, 30 remains. Repeat on AP and against cancellation. Capture command, voucher, allocation, numbering and restart evidence.
+
+[Posting and authority](../../specification/CORE_FINANCE.md#posting) · [FC02–FC04, FC35](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E02, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current real backend/PostgreSQL E2E and interruption/concurrency cases; local UI guard tests alone are insufficient.
@@ -643,6 +694,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Test unequal rights, revoked membership, wrong links, delayed results, device lock and restored windows. Remove affected previews, suggestions, downloads and subscriptions. Suppress restricted names, costs and inferred totals. Prove unaffected companies continue.
 
 [Server and client controls](../../specification/MULTI_COMPANY.md#authority) · [Company workspaces](../../specification/MULTI_COMPANY.md#workspace) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Enforce separate grants for prepare, approve, post, settle, write off, release a hold, export, lock and reopen at the server. Administration and approval of one's own protected action are insufficient.
+- [ ] Revoke access after preview and before commit. Try an old approval after a bank, amount or policy change. Check the original business, current grant and no financial effect or disclosure.
+
+[Posting and authority](../../specification/CORE_FINANCE.md#posting) · [FC04, FC05, FC28, FC33](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E02, E03, E04, E05; use the ledger above for revision and execution limits.
 
@@ -707,6 +765,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Version directional relationships, counterparties, reciprocal accounts, prices, unit mappings, approval limits, transfer of title and dates. Require separate authority for automatically posting the receiving side. Prove identical codes do not merge two companies.
 
 [Shared records](../../specification/MULTI_COMPANY.md#masters) · [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Preview the exact profile revision, role, signed side, account, dimensions, line shares and transaction, base and reporting values. Reject invalid decimal text, unknown, group and protected accounts, tied rules and stale previews before numbering.
+- [ ] Demonstrate 10 split as 3.33, 3.33 and 3.34 after reordering. Reverse original shares. Match each active profile to approved source vouchers including the aggregate-only gaps. A balanced total alone cannot pass.
+
+[Posting and authority](../../specification/CORE_FINANCE.md#posting) · [FC01–FC03, FC06, FC36](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -773,6 +838,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Shared records](../../specification/MULTI_COMPANY.md#masters) · [Commercial controls](../../specification/MULTI_COMPANY.md#commercial) · [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Retain pricing precedence, sequential discounts, promotion and coupon evidence, apportioned freight and the credit decision. Discounts of 10% then 5% on 100 give 85.50. Surface the difference against 85.00.
+- [ ] Test disputed instalments, hold release and settlement after notice preparation. Suppress stale notices and keep selected commissions separate from Customer Rebates.
+
+[Billing and output](../../specification/CORE_FINANCE.md#reference) · [FC19, FC39](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current order/pricing and credit-control scenarios, partials and mixed exchanges; exact source-line identity survives every conversion.
@@ -836,6 +908,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Commercial controls](../../specification/MULTI_COMPANY.md#commercial) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Distinguish delivery, invoice and collection. Bill six of eight delivered units once and preserve the interim 20. Run the independent Q03 free-text example including its 168 invoice, 59 credit, receipt and undo. Require line accounts and tax with no goods effect.
+- [ ] For subscriptions bill 10 of 30 days at a cycle price of 90 once for 30. Replay, cancel, credit approved unused service and reconcile earned and deferred amounts separately.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC09, FC10, FC14, FC38](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Source -> delivery -> invoice -> collection across period boundaries, plus mixed lines, retry and service-only paths.
@@ -891,6 +970,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Generate the linked supplier invoice from authorised billing shares. Match purchase order, goods and billing independently. Exercise price, currency, tax and lock differences, controlled approval and retry without double stock or payables.
 
 [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Trace order, service acceptance or receipt, bill, expense and open payable. Bill 40 of 100 received at 10 for 12 each. Relieve 400, capitalise 80 under Q04 and leave 600 accrued. Protect supplier references across imports and concurrent submissions.
+- [ ] Test approved early billing, partial and duplicate lines, unpaid supplier expenses, late credits and different company policies. Match each reciprocal item and preserve unsettled differences for consolidation.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC09, FC11, FC14, FC30](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -953,6 +1039,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Preserve separate quantities for physical return, original cost, price credit, settlement and refund. Restore the second repeated line at its original 12. Verify price-only credits have no stock effect.
+- [ ] Return 20 from a receipt of 120 against 100 once. Exercise discounts, write-off limits, cancellation and partial undo on separate copies. Check source tax, cash, inventory, entitlement and remaining item after each step.
+
+[Receivables and payables](../../specification/CORE_FINANCE.md#items) · [FC10, FC12, FC16, FC18](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Original-source return fixtures, partial/over-return rejection, credit without goods and goods without refund; compare each ledger independently.
@@ -968,7 +1061,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t13"></a>
 
 <details>
-<summary><strong>M3-T13 — Partial: Complete payments, allocations, advances and bank reconciliation</strong></summary>
+<summary><strong>M3-T13 — Partial: Complete dated AR/AP, payment allocation, advances, cash and bank reconciliation</strong></summary>
 
 **Issue:** [M3-T13 #15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15). **Owner area:** Flutter + backend. **Dependencies:** M3-T08.
 
@@ -1013,6 +1106,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Link buyer payment and seller receipt references. Keep bank, allocation, advances, exchange differences and clearing company-owned. Exercise partial and unmatched settlement. Evidence on one side cannot mark cash received by the other.
 
 [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Align Flutter settlement choices and server eligibility for invoices, credits, approved party openings and adjustments, unpaid expenses and advances. Preserve dated allocations and partial undo, instant cash, unapplied amounts and historic AR/AP separately. Prove the two-payment race with [#8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8).
+- [ ] Match individual and grouped bank legs including fees, provider clearing, own transfers, cheques, dishonour and driver cash. Validate mandates and beneficiary changes. Reconcile 1075 less 100 to 975, and 100 gross less fee 3 to payout 97, with no second collection.
+- [ ] Qualify refunds, discounts, write-offs, disputes, dunning, supplier differences, currency changes and the approved 80 borrowing against a 100 invoice. Keep external provider delivery evidence with [#40](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/40).
+
+[Receivables and payables](../../specification/CORE_FINANCE.md#items) · [FC04, FC10, FC14–FC23, FC26, FC37, FC40](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1071,6 +1172,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Qualify tax determination, compounding order, inclusive and exclusive pricing, apportionment, exemptions and original credit shares. Recover 12 of 20 input tax on 100 and post 108 cost against AP 120. Verify the 0.03 versus 0.02 rounding policies.
+- [ ] Prove half payment and undo release and restore 10 deferred tax once. Reconcile invoice versus payment timing, a 90 payment and 10 withheld and remitted, return version and late correction. No duplicate recognition.
+
+[Tax and withholding](../../specification/CORE_FINANCE.md#tax) · [FC24, FC25, FC39](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent source/tax/voucher fixtures at event and period cutoffs; no jurisdictional compliance claim from generic calculation tests.
@@ -1087,7 +1195,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t15"></a>
 
 <details>
-<summary><strong>M3-T15 — Partial: Complete GL journals, FX, period controls, year-end and group eliminations</strong></summary>
+<summary><strong>M3-T15 — Partial: Complete GL, accruals, FX, fiscal close, controlled reopening and group eliminations</strong></summary>
 
 **Issue:** [M3-T15 #17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/17). **Owner area:** Backend + Flutter finance. **Dependencies:** M3-T08 M3-T13.
 
@@ -1127,6 +1235,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Prove the €1,000 reciprocal balance, €160 unrealised margin, €540 consolidated gross profit and €1,340 assets. Verify translation from 140 to 145 creates a new version while retaining the first.
 
 [Consolidation](../../specification/MULTI_COMPANY.md#reports) · [Worked examples](../../specification/MULTI_COMPANY.md#examples) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Control manual and generated journals, aliases, allowed AR/AP offsets, recurring entries, distributions, accrual reversal and prepayment release. Reconcile the 30 accrual then 34 bill and the first 10 of 120 deferred. Guard control accounts, immutable originals and approvals.
+- [ ] Prove FX gains of 5 cumulatively or 55.20 carrying value after partial settlement on a separate copy. Isolate financing principal and fees. Reconcile local books before group translation and eliminations.
+- [ ] Issue and lock a complete period. Run year-end once, reject stale writes, independently approve reopening, recognise a further 6 expense and reclose. Preserve the 96 original and 90 revised transfer, one carry-forward and both statement versions.
+
+[Opening and close](../../specification/CORE_FINANCE.md#close) · [FC05–FC08, FC26, FC28, FC30, FC36, FC37, FC40](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1189,6 +1305,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Shared records](../../specification/MULTI_COMPANY.md#masters) · [Commercial controls](../../specification/MULTI_COMPANY.md#commercial) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Freeze item, unit conversion, warehouse, owner, quantity and source-row identity at reservation and release. A reservation alone creates no journal.
+- [ ] Use repeated item rows and changed master data to prove delivery, return and later valuation trace to the original row in the correct company.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC09, FC12](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Quantity/UOM/dimension/ownership fixtures, concurrent availability and blocked-stock selection, including traceability from source line to movement.
@@ -1249,6 +1372,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Reconcile quantity and value against GL separately for physical, billed and unbilled portions. FC09 leaves 22 units worth 252, receipt accrual 48 and delivered goods 20.
+- [ ] Test direct, staged and permitted invoice-first operations, duplicate bill and return. Trace each remaining share and blocked overconsumption in both directions.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC09, FC11, FC12](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Repeated-item partials, many-receipt allocations and the 100-at-10/40-at-12 recognition fixture; no duplicated quantity/value or overwritten originals.
@@ -1303,6 +1433,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Reconcile counts, transit, transfer, receipt and shortage to the correct company and economic owner at both cutoffs. A count from 100 to 98 at 10 produces a 20 shortage once.
+- [ ] Check in-transit clearing and cancelled or partial receipt. Separate an internal transfer from a sale to another company, including stock and elimination evidence.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC09, FC12, FC30](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E03; use the ledger above for revision and execution limits.
 
 **Verification to close:** 100-to-98 count at cost 10, concurrent movement, transfer/transit cancellation and interunit stock-to-GL tie-outs.
@@ -1356,6 +1493,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Shared records](../../specification/MULTI_COMPANY.md#masters) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Reconcile bounded conversion inputs, eligible charges, output, waste and variance to stock and GL on the same batch. Prove one reversal and one retry without doubled cost.
+- [ ] Keep basic conversion available with production disabled. When production is selected, reconcile work in progress and finished output separately.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC09, FC12, FC32](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Synthetic conversion/reversal with source-cost, stock/GL and replay comparisons against current backend authority.
@@ -1408,6 +1552,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Keep independent seller issue and buyer receipt valuation methods and negative-stock rules. Trace transfer cost, invoiced price, title and FX to each receiving layer. Group stock totals cannot override local limits.
 
 [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Reconcile the FIFO test month and each supported method to original source costs, dated revisions, negative-stock decisions and reversals. Restore repeated lines at their own cost.
+- [ ] Test a late price change after partial sale. Attribute the change to stock, cost of sales or approved variance exactly once.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC09, FC12](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E03, E05; use the ledger above for revision and execution limits.
 
@@ -1463,6 +1614,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Consolidation](../../specification/MULTI_COMPANY.md#reports) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Use original receipt shares when posting a price difference. In the 480 bill case release only 400 and retain the 80 increase separately. Check sold, unsold and zero-on-hand shares.
+- [ ] Allocate landed costs by stable source amounts with one final residual. Reverse or reapply the approved amount once and trace to the bill without another supplier liability.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC11, FC12](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Late-charge fixtures after partial sale/all goods sold, replay adds zero, stock/COGS/GL agree with independent expected allocations.
@@ -1516,6 +1674,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Close and reverse each company's cost run independently. Invalidate affected draft consolidations and supersede issued adjustments under approval. Trace revised unsold margin and release exactly once on resale without rewriting local valuations.
 
 [Consolidation](../../specification/MULTI_COMPANY.md#reports) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Post the Q06 value-only close and retain original, change and resulting values. Verify 116 to 136, a repeat still 136, then a different cost to 146. No extra quantity or duplicate AP.
+- [ ] Qualify restart, reversal and reclose with locks and dependent reports. Block financial close for an unfinished required cost batch or unexplained stock-to-GL difference.
+
+[Opening and close](../../specification/CORE_FINANCE.md#close) · [FC12, FC28](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -1577,6 +1742,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Company workspaces](../../specification/MULTI_COMPANY.md#workspace) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Open the exact source voucher and related effects separately for all 22 events. Trace signed distributions, quantity and value, party, tax, allocations, bank and reversal through both directions. Pure matching adds no second GL.
+- [ ] Inspect equal and opposite faults, later pages and denied data. Preserve checkpoint and scope through navigation, export and return to the original Flutter tab.
+
+[Reporting](../../specification/CORE_FINANCE.md#reports) · [FC29, FC31, FC35](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month)
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Post and reverse complete sale/purchase/payment chains against the pinned backend; each view matches source-derived reports and respects restricted fields/company scope.
@@ -1593,7 +1765,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t24"></a>
 
 <details>
-<summary><strong>M3-T24 — Partial: Complete reconciled reports, group consolidation, templates, contribution and exports</strong></summary>
+<summary><strong>M3-T24 — Partial: Reconcile historical and current finance reports, consolidation, contribution and exports</strong></summary>
 
 **Issue:** [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26). **Owner area:** Flutter + backend reporting. **Dependencies:** M3-T07 M3-T13 M3-T15 M3-T22 M3-T23.
 
@@ -1641,6 +1813,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Reproduce the three-company proof through the source vouchers. Show €900 external sales, €360 cost of sales, €240 stock and €540 gross profit. Reissue without duplicates and prove the €160 subsequent release.
 
 [Consolidation](../../specification/MULTI_COMPANY.md#reports) · [Worked examples](../../specification/MULTI_COMPANY.md#examples) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Rebuild AR and AP at both effective and recorded cutoffs. Exclude future invoices, replay partial undo and keep issued January AR 151 after February clears. Reconcile base-currency GL, trial balance, result, balance sheet, cash and tax through full export.
+- [ ] Reconcile all applicable report outcomes in the 52-row report subset, including zero denominators, service lines, credit timing and original versus revised versions. Find both offsetting 7 faults. Tie local reports and group-only eliminations to source without changing member books.
+
+[Reporting](../../specification/CORE_FINANCE.md#reports) · [FC15, FC19, FC28–FC31, FC35, FC37, FC39, FC40](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month) · [136 reference outcomes](../../specification/finance/FINANCE_COVERAGE.csv)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -1709,6 +1888,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Commercial controls](../../specification/MULTI_COMPANY.md#commercial) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Trace money received at a stop to driver clearing, handover, cashier count and bank deposit. A 40 cash and 60 card split clears separately. Prove no second receipt on retry.
+- [ ] Reconcile pending custody, shortage, undelivered goods, credit and customer open items independently at cutoff. Route closure cannot hide a financial exception.
+
+[Cash and bank](../../specification/CORE_FINANCE.md#bank) · [FC13, FC22](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** J12/A41 and Q13 from planning through closure on the exact candidate. Include partial deliveries, damaged and undelivered goods, existing credits, split collections, retries and reconciliation of gross effects. Preserve prior driver proof and event history without inferring closure.
@@ -1768,6 +1954,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Preserve company-specific container ownership, custody, deposit, refund and loss balances. Reject a return against a different issuer with the same local reference. Trace approved changes of ownership through the linked operation.
 
 [Commercial controls](../../specification/MULTI_COMPANY.md#commercial) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Prove separate histories for container movement, refundable commercial liability and customer cash advance. A return, forfeiture or refund consumes only its own live share.
+- [ ] At month-end tie physical custody and deposits to independent controls. Reconcile the 50 advance, 30 applied and 20 refund without duplicating a return.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC13, FC17](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -1829,6 +2022,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Commercial controls](../../specification/MULTI_COMPANY.md#commercial) · [Worked examples](../../specification/MULTI_COMPANY.md#examples) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Preserve Customer Rebates as primary. Trace earned, held, approved, accrued, settled, paid and corrected shares by original eligibility and company. Exercise both credit and payable settlement, legacy ownership, original tax and a previously issued credit.
+- [ ] Accrue 9 in the worked month and deduct once from revenue. Reconcile the liability and contribution on replay, reversal, return and subsequent settlement. No double claims or duplicate cost.
+
+[Trade and inventory](../../specification/CORE_FINANCE.md#trading) · [FC13, FC31](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** J13/A42 independent source/calculation/voucher/settlement fixtures for both selected outcomes; a reviewed payable voucher alone does not pass.
@@ -1887,6 +2087,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Bind approvals, attachments, inbox actions, print, original copies and exports to issuer and book. Show legal identity, numbers and local templates. Reject stale access or an approval made invalid by a scope or version change.
 
 [Company workspaces](../../specification/MULTI_COMPANY.md#workspace) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Invalidate approvals on material changes, retain the approved revision and enforce field-level access through print, attachment, background job and retry.
+- [ ] Prove reprints, guarantee expiry and authorised statement regeneration do not post money. Keep the original issue, recipient authority, copy, void and replacement references.
+
+[Posting and authority](../../specification/CORE_FINANCE.md#posting) · [FC03, FC05, FC40](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -1951,6 +2158,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Company workspaces](../../specification/MULTI_COMPANY.md#workspace) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Deliver the F01–F08 and M01–M04 controls in native Flutter. Show active book, cutoff, currency, open and unused amounts, denied state, reason, next action, pending outcome and direct drill-through.
+- [ ] Use simultaneous operator and accountant workspaces. Confirm eligible targets agree with the server, stale edits do not post, history survives company switching and full output matches the checkpoint.
+
+[Receivables and payables](../../specification/CORE_FINANCE.md#items) · [FC04, FC14, FC15, FC29, FC31](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month)
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Production widget/integration checks plus human/device evidence per enabled screen; synthetic render snapshots alone do not accept usability.
@@ -2007,6 +2221,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Keep company groups, shared records, linked trade, consolidated statements and eliminations in Team core outside optional selectors. Scope enabled modules to the correct owner. Verify independent offline till identities, receipt series and recovery under the existing P3 rule.
 
 [Company model](../../specification/MULTI_COMPANY.md#scope) · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Record each enabled module and its accounting proof or approved exclusion. For enabled budgets a 100 commitment invoiced for 40 becomes 60 committed and 40 actual. Reconcile selected asset books to depreciation, disposal and closing value.
+- [ ] Verify project, WIP, POS, cash-up, commission and other activated effects. Preserve P3 and mandatory basic conversion. Core finance, group reporting and required commercial paths cannot be deselected.
+
+[Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC32](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -2069,6 +2290,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Bind external credentials, source identities, jobs, files, webhooks and generated transactions to explicit authorised companies. Reject mismatches and replay safely across identical local codes. Route cross-company effects through the typed coordinator.
 
 [Server and client controls](../../specification/MULTI_COMPANY.md#authority) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Use the same Team authority for journals, subscriptions, schedules, payment files, bank feeds and provider events. Keep occurrence keys, external identity, approved revision and restart checkpoints. Never infer successful payment from sending a file.
+- [ ] Force lost replies, interrupted releases, duplicate callbacks and stale statement recipients under controlled adapters. Reconcile each external effect before retrying. Signed operational proof follows in M4.
+
+[Journals and schedules](../../specification/CORE_FINANCE.md#journals) · [FC07, FC08, FC20, FC21, FC23, FC38, FC40](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E02, E04, E05; use the ledger above for revision and execution limits.
 
@@ -2133,6 +2361,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Migration and recovery](../../specification/MULTI_COMPANY.md#migration) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Reconcile openings, part-paid history, original dates, dimensions, allocations, unused cash, stock layers, bank timing, tax, aliases and pending operations by company. Preserve a 100 obligation with 70 already paid as 30 once.
+- [ ] Re-import, stop and resume. Reject unexplained plugs, double-counted opening plus history and duplicate delivery. Reproduce earlier issued statements before accepting take-on.
+
+[Opening and close](../../specification/CORE_FINANCE.md#close) · [FC27, FC36](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Two synthetic imported profiles plus fresh book, interrupted import/resume, post-take-on business continuation and accountant reconciliation.
@@ -2193,6 +2428,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Restore one company behind its partner. Pause affected work and reconcile durable receipts and issued documents before recovery. Invalidate stale group outputs and prove no duplicate cash, stock or partner effects.
 
 [Migration and recovery](../../specification/MULTI_COMPANY.md#migration) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Rehearse exact-value migration, comparison, quarantine, rollback and restore on copies. Reconcile every historical difference by source, side, period, currency and affected control.
+- [ ] Inject a missing 7 and an unrelated extra 7 into a derived test projection. Isolate both, rebuild from a fixed checkpoint twice and prove unchanged official vouchers, payment instructions and pending work.
+
+[Ledger controls](../../specification/CORE_FINANCE.md#retained) · [FC02, FC27, FC33, FC35](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -2255,6 +2497,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Server and client controls](../../specification/MULTI_COMPANY.md#authority) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Measure close, reversal, historical ageing, GL inquiry, consolidation and full-result output against declared budgets on installable Flutter candidates. Include results beyond the first 200 rows.
+- [ ] Compare screen, PDF, print and exported values under concurrent change. Retain one authorised snapshot including totals, identifiers and exact amounts across paging and restart.
+
+[Reporting](../../specification/CORE_FINANCE.md#reports) · [FC29, FC31](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Installable exact-SHA native artifacts and physical device measurements; use local builds first and one selected candidate build round.
@@ -2271,7 +2520,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t35"></a>
 
 <details>
-<summary><strong>M3-T35 — Outstanding: Run the complete current client/backend candidate qualification</strong></summary>
+<summary><strong>M3-T35 — Outstanding: Prove mandatory financial completeness and full client/backend RC qualification</strong></summary>
 
 **Issue:** [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37). **Owner area:** Flutter + backend / validation. **Dependencies:** All enabled M3 implementation tasks.
 
@@ -2317,6 +2566,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Qualification](../../specification/MULTI_COMPANY.md#qualification) · [Worked examples](../../specification/MULTI_COMPANY.md#examples) · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Own the mandatory M3 technical decision for every required finance outcome. Trace all 40 checks by stage and all 136 references to results or a permitted scope decision. Record the Flutter and Rust commit IDs, matching backend pin, PostgreSQL version, protocol, schema, independent expectations and actual output.
+- [ ] Run the 22 input events through the application on a clean book and second profile. Reconcile each step, both cutoffs, every control, the separate group case and fiscal reopen. Run concurrency, migration, restore and corruption checks. A fixture-only pass is insufficient.
+- [ ] Block RC on a missing, failed, stale, unsupported or unexplained mandatory result. Supply the reconciled evidence to [#38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38). Keep every pre-existing candidate check.
+
+[Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC31, FC33, FC35](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month) · [136 reference outcomes](../../specification/finance/FINANCE_COVERAGE.csv)
+
 **Actual evidence:** E01, E02, E03, E04; current full run NOT EXECUTED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current complete candidate evidence, not an old green job or test-file inventory; no required acceptance gate is waived for CI cost.
@@ -2333,7 +2590,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t36"></a>
 
 <details>
-<summary><strong>M3-T36 — Outstanding: Complete real two-user/two-device RC acceptance and sign-off</strong></summary>
+<summary><strong>M3-T36 — Outstanding: Require financial sign-off and real two-user/two-device RC acceptance</strong></summary>
 
 **Issue:** [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38). **Owner area:** Product acceptance + Flutter + backend. **Dependencies:** M3-T35 M3-T34.
 
@@ -2376,6 +2633,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Run real two-user, two-device acceptance with different company grants. Exercise simultaneous windows, a pending reply during switching, revocation, partner recovery and restricted drill-through. Obtain independent checks of each local result and the consolidated pack.
 
 [Qualification](../../specification/MULTI_COMPANY.md#qualification) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
+
+**M3 financial completeness · 1.9 · pending**
+
+- [ ] Require the accepted [#37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) evidence on the same build. Two real users on two devices must demonstrate separated grants, a competing payment, authorised correction and a reproducible member and group close. Record independent Finance review and device evidence.
+- [ ] Verify January profit 96, AR 151, AP 72.40 and bank 975, then February AR zero with January preserved. Require the authorised 96 to 90 fiscal reclose on a copy. Keep [#1](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) open for any mandatory gap. M4 cannot absorb unfinished core finance.
+
+[Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC04, FC15, FC28, FC30, FC31](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month) · [136 reference outcomes](../../specification/finance/FINANCE_COVERAGE.csv)
 
 **Actual evidence:** No real-device RC acceptance recorded; use the ledger above for revision and execution limits.
 
@@ -2428,6 +2692,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Send only the authorised issuer's original using its legal identity, sender policy, recipients and attachment scope. Revalidate delayed work after a switch or revocation. Prove retries and status remain company-specific.
 
 [Company workspaces](../../specification/MULTI_COMPANY.md#workspace) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
+**M4 finance verification · 1.9 · pending**
+
+- [ ] On the signed build, prove that statement reminders and payment communications respect the issuing company, recipient, version, grants and cutoff. Payment after preparation suppresses a stale notice.
+- [ ] Lose the send acknowledgement. Reconcile the provider outcome before retry, with one authorised delivery, one audit record per attempt and no extra financial event.
+
+[Billing and output](../../specification/CORE_FINANCE.md#reference) · [FC40](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -2487,6 +2758,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Intercompany operations](../../specification/MULTI_COMPANY.md#trade) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Carry forward the M3 controlled accounting proof. With the configured provider reconcile 100 received, fee 3 and payout 97 through the bank without a duplicate receipt. Exercise duplicate, delayed and out-of-order notifications.
+- [ ] Trace refunds, reserves, chargebacks and payout timing across close to the originating share. No unexplained provider balance or second customer collection.
+
+[Cash and bank](../../specification/CORE_FINANCE.md#bank) · [FC23](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E04, E05; provider end-to-end NOT VERIFIED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Provider sandbox/live-approved test evidence for success, duplicate/reordered callbacks, refund, fees and payout-to-bank matching.
@@ -2545,6 +2823,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Bind portals and scheduled jobs to explicit company or approved group assignments. Recheck access, policy and effective membership at execution and retrieval. Reconcile failures and retries without duplicate counterpart or group effects.
 
 [Server and client controls](../../specification/MULTI_COMPANY.md#authority) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Run signed scheduled postings, subscription cycles, statement generation and selected connectors through outage and restart. Reconcile due, skipped, failed and committed occurrences and the corresponding external effects.
+- [ ] Recheck recipient access and policy expiry after restart. A lost acknowledgement must not duplicate an invoice, release, payment or send.
+
+[Billing and output](../../specification/CORE_FINANCE.md#reference) · [FC33, FC38, FC40](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E01, E04, E05; use the ledger above for revision and execution limits.
 
@@ -2606,6 +2891,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Server and client controls](../../specification/MULTI_COMPANY.md#authority) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Demonstrate monitoring and rollback for blocked account resolution, unmatched cash, stalled close, missing rates, job backlog and indeterminate external outcomes per company.
+- [ ] Trace each alert to its checkpoint and owner. Reconcile controlled rollback and resume before permitting more writes or external delivery.
+
+[Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC33](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E03, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Deployment/rollback rehearsal, forced outage/stale-backup alerts, readiness/log redaction and measured operational limits.
@@ -2664,6 +2956,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Perform restore drills for one company, a complete group and different checkpoints. Reconcile source vouchers, partner receipts, files, queues and approved group journals. Record measured recovery and the decision to resume each scope.
 
 [Migration and recovery](../../specification/MULTI_COMPANY.md#migration) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Restore a production-shaped backup to isolation with partially settled items, outstanding bank instructions and unequal company checkpoints. Measure recovery against the approved objectives.
+- [ ] Reconcile GL, open shares, valuations, tax, reconciliation versions, files and issued reports before restart. Confirm no duplicate bank action or lost pending work.
+
+[Opening and close](../../specification/CORE_FINANCE.md#close) · [FC27, FC33, FC35](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
 **Actual evidence:** E03, E04; production drill NOT RECORDED; use the ledger above for revision and execution limits.
 
@@ -2724,6 +3023,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Server and client controls](../../specification/MULTI_COMPANY.md#authority) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Revoke one assignment while a signed approval, print, scheduled report and payment are pending. Prove separation of duties and denial across screens, server, files, audit, exports and caches.
+- [ ] Verify recovery and support access do not expose another company or allow an unauthorised reopen, approval, adjustment or send.
+
+[Posting and authority](../../specification/CORE_FINANCE.md#posting) · [FC05, FC29, FC33](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current negative-test results and reviewed findings for actual release SHAs and selected endpoints; historical checks are not a full release assessment.
@@ -2740,7 +3046,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m4-t07"></a>
 
 <details>
-<summary><strong>M4-T07 — Outstanding: Run the three-company business pilot and reconcile local and group month-end</strong></summary>
+<summary><strong>M4-T07 — Outstanding: Run the three-company pilot and obtain independent local and group month-end sign-off</strong></summary>
 
 **Issue:** [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45). **Owner area:** Product owner + pilot users + implementation team. **Dependencies:** M3-T36 M4-T04 M4-T05 M4-T06; enabled integrations qualified.
 
@@ -2788,6 +3094,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Obtain independent reconciliation of each company's books, cash, tax, stock, contribution and rebate shares. Match trade, transit and settlements. Approve translated statements, eliminations and unsold margin release. Keep unresolved material differences open.
 
 [Qualification](../../specification/MULTI_COMPANY.md#qualification) · [Consolidation](../../specification/MULTI_COMPANY.md#reports) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
+
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Run P1–P10 over the existing four weeks through a live month-end in three companies. Obtain independent accountant sign-off for each member and group using actual books, control accounts, custody, rebates, inventory, tax, FX and bank statements.
+- [ ] Reconcile opening to closing and all group eliminations. Repeat the historical cutoff after subsequent cash. Rehearse year-end and disruptive recovery on controlled copies if needed. Label live and simulated results separately and route discrepancies to [#46](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/46).
+
+[Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC13, FC20, FC28, FC30, FC31, FC34](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month) · [136 reference outcomes](../../specification/finance/FINANCE_COVERAGE.csv)
 
 **Actual evidence:** Pilot NOT STARTED in available records; use the ledger above for revision and execution limits.
 
@@ -2846,6 +3159,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Qualification](../../specification/MULTI_COMPANY.md#qualification) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Record each financial variance against source, period, amount, owner and build. Preserve the failed comparison. Correct underlying facts through authorised linked events only.
+- [ ] Invalidate affected results and rerun their dependent reports, upgrade, member and group checks on the replacement candidate. Obtain reviewer acceptance before resolving the finding.
+
+[Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC34](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** No pilot defect/retest evidence yet; use the ledger above for revision and execution limits.
 
 **Verification to close:** Issue-to-fix-to-regression-to-pilot retest links; final accounting and recovery reconciliation remains valid for the release.
@@ -2903,6 +3223,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Qualify signed upgrades and rollback with existing single-company and multi-company stores, supported backend versions, credentials, drafts, outstanding pairs and report history. Block writes when a required scope cannot be carried.
 
 [Migration and recovery](../../specification/MULTI_COMPANY.md#migration) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Qualify signed packages, distribution, upgrade and rollback on each claimed target. Preserve exact values, historical open items, pending commands and issued statements.
+- [ ] Compare before and after vouchers and controls on the final pair, including interrupted upgrade and restoration. Record platform, revisions and policy versions.
+
+[Opening and close](../../specification/CORE_FINANCE.md#close) · [FC27, FC31, FC33, FC34](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [FC31 worked month](../../specification/WORKED_ACCEPTANCE_CASES.md#finance-month)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -2963,6 +3290,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Company model](../../specification/MULTI_COMPANY.md#scope) · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#company-workspace)
 
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Document the actual supported finance workflows, roles, accountant close and reopen, exceptions, statement reproduction, recovery and private support evidence. Verify user guidance against the signed build.
+- [ ] Disclose conditional modules and jurisdiction limits. A disabled feature, pilot result or generic tax fixture cannot establish statutory certification or customer cutover approval.
+
+[Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC32, FC34](../../specification/finance/FINANCE_ACCEPTANCE.csv)
+
 **Actual evidence:** E05; commercial approval NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Review guidance against the final executable and pilot experience; commercial/owner decisions require recorded approval, not automated tests.
@@ -2978,7 +3312,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m4-t11"></a>
 
 <details>
-<summary><strong>M4-T11 — Outstanding: Complete final candidate validation and Team 1.0 release sign-off</strong></summary>
+<summary><strong>M4-T11 — Outstanding: Verify financial sign-off, final candidate validation and Team 1.0 release approval</strong></summary>
 
 **Issue:** [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49). **Owner area:** Product owner + Flutter + backend release. **Dependencies:** All enabled M4 tasks; accepted M3.
 
@@ -3021,6 +3355,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Require independent signed three-company month-end and group reconciliation, closed material findings and verified single-company continuity on the release pair. Preserve the two milestones, manual CI budget and separate site cutover decision.
 
 [Qualification](../../specification/MULTI_COMPANY.md#qualification) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
+**M4 finance verification · 1.9 · pending**
+
+- [ ] Require the signed M3 financial completion record, M4 operational proofs, independent member and group sign-off, resolved pilot discrepancies and current release pairing. Check prior evidence remains applicable after every change.
+- [ ] Withhold Team 1.0 approval for any missing required evidence or unexplained difference. Keep the pilot, commercial release and each private migration or cutover decision separate.
+
+[Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC34](../../specification/finance/FINANCE_ACCEPTANCE.csv) · [136 reference outcomes](../../specification/finance/FINANCE_COVERAGE.csv)
 
 **Actual evidence:** Final GA acceptance NOT RECORDED; use the ledger above for revision and execution limits.
 

@@ -1,10 +1,14 @@
 # Atlas product specification
 
-**Version 1.8 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+**Version 1.9 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+
+**M3 requires financial completeness before RC approval.** Run the full finance workflow on the paired native Flutter client and Rust/PostgreSQL server. The [decision rule](CORE_FINANCE.md#gates) distinguishes implementation, current candidate results and M4 pilot evidence. Financial sign-off remains open.
 
 | Document | Purpose |
 | --- | --- |
-| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.6 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.7 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [Core finance](CORE_FINANCE.md) | Binding posting, settlement, tax, currency, finance reports, repair and financial close requirements. [Finance screens](USER_FUNCTIONAL_SPECIFICATION.md#finance-workflows) |
+| [Finance acceptance](finance/README.md) | [40 checks](finance/FINANCE_ACCEPTANCE.csv), [136 outcomes](finance/FINANCE_COVERAGE.csv), [worked month](finance/CORE_FINANCE_MONTH.json) and [task ownership](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) |
 | [Multi-company operations and group reporting](MULTI_COMPANY.md) | Required Team core. Company switching, simultaneous native workspaces, isolated books, shared masters, paired trade, consolidated statements and eliminations. [Acceptance examples](MULTI_COMPANY.md#examples) |
 | [Customer Rebates and Insight business workflows](INSIGHT_BUSINESS_WORKFLOWS.md) | Primary CRA workflow, compatible history, Finance review and settlement, free-text billing, pricing, credit, inventory and selected controls. [Existing tasks](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#insight-evidence) |
 | [Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md) | Insight operating model for BP06. Transport Plan, route, warehouse verification, driver evidence, cashier and supervisor closure in M3/M4. |

@@ -1,12 +1,14 @@
 # Atlas Team · Worked acceptance cases
 
-**1 January 2027 · Product specification 1.8 · Screen edition 1.6**
+**1 January 2027 · Product specification 1.9 · Screen edition 1.7**
 
 These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
 
 **How to use these cases.** The rules about identity, conservation, authority, history and recovery apply to every supported path. Monetary examples use synthetic data, EUR and no tax unless specified. The stated policy is a test input. It cannot establish a customer's configuration or AX parity. Run a separately approved expectation for each enabled variation. Record differences explicitly. All new tests below await execution.
 
 [Scope](#q01) · [Navigation](#q02) · [Sales](#q03) · [Purchasing](#q04) · [Returns](#q05) · [Cost close](#q06) · [Vouchers](#q07) · [Commands](#q08) · [Decimals](#q09) · [Access](#q10) · [Commercial rules](#q11) · [Stock](#q12) · [Routes](#q13) · [Rebates](#q14) · [Reports](#q15) · [Imports](#q16) · [Operations](#q17) · [Pilot](#q18) · [Solo later](#q19)
+
+**Required for M3.** Use [the finance checks](finance/FINANCE_ACCEPTANCE.csv) with Q01–Q18. Run the [worked month](#finance-month) alongside the individual cases. Keep Q19 deferred and all current qualification requirements.
 
 <a id="q01"></a>
 
@@ -169,6 +171,8 @@ Use the [command contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#111-command
 
 **Failed counterpart.** After dispatch let the seller commit while the buyer period is locked. Lose the seller reply. Query status and show the outstanding leg. Reopen only under authority or correct in an approved period, then retry. Race duplicate messages, changed payload, an unrelated tenant carrying the same visible code and a fresh request ID for the same share. Require one financial effect per leg, no duplicate number and no premature completion. Test compensation and restart after asymmetric restore.
 
+**FC03–FC04.** Use a barrier immediately before the commit lock on a disposable PostgreSQL candidate. Start two independently keyed combined payments of 70 against the same 100. Exactly one commits with one allocation and 30 remaining. Inspect the losing request for a stale response and no number, cash, outbox or voucher. Repeat for suppliers, then for pre-existing receipts where the losing cash remains unused. Race payment against cancellation and verify the winning dependency blocks its incompatible counterpart.
+
 <a id="q09"></a>
 
 ## Q09 · Decimal boundaries and residuals
@@ -180,6 +184,8 @@ Use an explicit synthetic EUR policy with two money places, six quantity and pri
 - Allocate €10 equally across three stable line IDs. Under a last-line residual policy allocate €3.33, €3.33 and €3.34. Changing display sort must preserve the allocation. Reversals restore each amount.
 - At a synthetic 10% tax on three €0.05 lines, a per-line policy gives €0.03 and an invoice-level policy gives €0.02. Freeze the selected rule. A later policy change must not alter a posted invoice or its exact correction.
 - Compare decimal input, persisted values, API results and exported totals across Flutter, Rust and applicable local/import paths. Parse errors must never become zero.
+
+**FC02.** Migrate existing monetary, rate, quantity and settlement records in a controlled copy, retain original values and explain each difference by source, side and control. Reject ambiguous amounts and unsupported old writers before any official number. Interrupt, restore and resume. Match the same issued history with no new postings or deliveries.
 
 <a id="q10"></a>
 
@@ -327,6 +333,22 @@ Compare the [customer and supplier statements](MULTI_COMPANY.md#reports) at cons
 
 Verify duplicate group membership rejection, dates, currency, rate direction, mapping gaps, one missing leg and a subsequent restatement. Translate 100 at 0.90 plus 50 to 140. Preserve that approved result after a new rate changes the draft to 145. Re-run identical inputs without duplicate journals. Grant a restricted subset and confirm no full-group issue or back-calculation of hidden balances. Compare exports and permissions to the same snapshot.
 
+<a id="finance-month"></a>
+
+### FC31 · Execute one complete book before M3 sign-off
+
+Use the [22 ordered events](finance/CORE_FINANCE_MONTH.json), [posting explanations](CORE_FINANCE.md#month) and [run instructions](finance/README.md) as independent expectations. Start with a clean book, execute the inputs through Atlas and map each command to the resulting IDs. Inspect each transaction, distribution, stock value, tax, signed party item, allocation and reversal. No posting on a match alone.
+
+| Checkpoint | Required observations in the example EUR book |
+| --- | --- |
+| Receipt, bill, delivery and invoice | 22 units valued at 252. Unbilled receipts 48 and delivered goods awaiting billing 20. No duplicate goods or cost. |
+| January settlements | Gross customer items 171 less unapplied 20 give net AR 151. AP 72.40. Bank statement 1,075 less outstanding payment 100 agrees to book 975. |
+| January result | VAT payable 12.60, accrued rebate 9, revenue 201 and expenses 105. Profit 96. Closing trial balance 1,642 each side. Gross postings including opening 2,442.40 each side. Assets 1,508 equal liabilities 172 plus equity including profit 1,336. |
+| February | Reverse the 30 accrual once. Apply unused 20 and new receipt 151. AR zero, bank 1,126 and AP 72.40. Reissue January unchanged. Exclude all later-dated invoices and settlements. |
+| Independent variants | On a fiscal copy transfer 96 once, reject direct posting to a locked period, approve reopening and post an additional expense of 6. Reclose to a cumulative 90, preserving the original 96 version. Reconcile the new opening once. Run J14 separately. |
+
+Compare authorised outputs and restored books at both cutoffs. Do not mix the independent Q03, Q04, Q06, FX, fiscal or group variants into these fixed expected totals. The [mandatory decision](CORE_FINANCE.md#gates) also covers the other applicable finance checks.
+
 <a id="q16"></a>
 
 ## Q16 · Start trading after an import
@@ -359,6 +381,8 @@ Declare **per adapter** which routes are offered, supported history range, retai
 
 **Group operations.** Agree a local performance budget before measuring repeated warm company switches, cold bootstrap, simultaneous windows, stock comparison and REP29 at declared volumes. Verify no routine sign-in, redownload or restart on an authorised warm switch. Capture elapsed time, memory, queue age and recovery checkpoints. Replace a device and restore participants at different checkpoints. Reconcile each local store and pending pair before resuming.
 
+**FC33 and FC35.** On a controlled copy restore a checkpoint with unresolved operations. Introduce a missing 7 debit and an unrelated extra 7 in derived data only. Require two independently traceable discrepancies. Rebuild and compare twice. No second vouchers, bank messages, emails or stock effects. Reconcile before resuming. Repeat on production-shaped backups for M4.
+
 <a id="q18"></a>
 
 ## Q18 · Pilot and optional POS
@@ -376,6 +400,8 @@ Record multiple roles and devices, timed reconnection and stock convergence, rev
 **Insight business acceptance.** Include Q03, Q05 and Q11–Q16 under P1–P10 in the existing signed four-week pilot through month-end. Reconcile the free-text balance and Customer Rebates run with the accountant. Document the selected options and any controlled substitutes. For enabled POS compare the same published terms in grid, basket, checkout, offline receipt and return after a price change. Retain the original version on return. Run failure and recovery exercises on a controlled copy.
 
 **Required three-company pilot.** Follow [the group acceptance plan](../team/TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) within P1–P10. Require real roles and concurrent devices, independently reconciled local closes, paired trade, matched balances and a signed REP29 run on the same release through month-end. Deliberate failure exercises stay on controlled copies. Keep a fresh single-company regression. A rehearsal alone cannot close the pilot.
+
+**FC34.** The independent accountant reconciles all three member closes and the issued group result in the existing pilot. Document live outcomes and controlled year-end or recovery rehearsals separately. Require corrected and retested discrepancies and the final candidate decision in the [M4 evidence record](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence).
 
 <a id="q19"></a>
 

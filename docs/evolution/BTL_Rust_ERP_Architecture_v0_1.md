@@ -170,12 +170,14 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.8](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.9](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 defines the retained ERPNext 16 business outcomes, selected AX-compatible source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put
 trading, stock and finance first, followed by reusable returns, delivery
 reconciliation, driver collections, returnables/deposits and rebates. Full production, assets, POS, projects and budgets are selected modules.
+**Finance decision · 1 January 2027.** Honour [specification 1.9](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#finance-authority) across the same native Flutter clients and authoritative Team server. Exact values, signed distributions, effective and recorded dates, allocation and reversal histories and immutable issued outputs are required from ingestion through recovery. Revalidate each entitlement after locking. Rebuild projections from the original financial facts without producing new economic effects. Protect member books from group-only entries. Require [financial completeness](../specification/CORE_FINANCE.md#gates) before M3 approval, with proof on the actual pinned pair and independent M4 pilot evidence.
+
 **Multi-company decision · 1 January 2027.** The [Team group contract](../specification/MULTI_COMPANY.md#authority) applies to every deployment. Retain the single-company experience. One authenticated person can use several independently authorised companies at once. Bind Flutter windows, tabs, document leases, local stores, credentials, sync and queued work to their original context. Store a separate local database per company. The server validates current grants even after a context has been restored.
 
 Share versioned identities and policies through approved mappings with local overrides. Use a durable pair ID, transactional outbound events and unique receiving records to coordinate independently authorised company commits. Recover incomplete pairs without replaying successful effects. Keep physical receipt, legal title, billing and settlement distinct. Reconcile translated results with a versioned group journal and eliminations. Preserve original valuations and trial balances. [Upgrade checks](../specification/MULTI_COMPANY.md#migration) cover single-company provenance, mixed client versions and restore across different checkpoints.

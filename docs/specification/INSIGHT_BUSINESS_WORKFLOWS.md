@@ -1,6 +1,6 @@
 # Atlas Team · Customer Rebates and Insight business workflows
 
-**Product specification 1.8 · 1 January 2027 · Required behaviour and acceptance criteria**
+**Product specification 1.9 · 1 January 2027 · Required behaviour and acceptance criteria**
 
 [Functional and technical specification](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#commercial-contract) · [Flutter workspaces](USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace) · [Worked examples](WORKED_ACCEPTANCE_CASES.md#q14) · [Task ownership and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#insight-evidence)
 

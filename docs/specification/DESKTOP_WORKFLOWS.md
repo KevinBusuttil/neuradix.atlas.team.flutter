@@ -1,6 +1,6 @@
 # Atlas Team desktop workflows
 
-**Product specification 1.8 · Screen edition 1.6 · 1 January 2027 · Required, awaiting implementation and acceptance**
+**Product specification 1.9 · Screen edition 1.7 · 1 January 2027 · Required, awaiting implementation and acceptance**
 
 [Five proposed desktop views](screens/desktop/README.md) · [User specification](USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [Technical contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [Existing tasks and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#desktop-evidence)
 
