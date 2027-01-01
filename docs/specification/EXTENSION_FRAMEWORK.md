@@ -92,6 +92,8 @@ For the invoice example use a permitted non-stock line, no tax and no other hold
 | XF11 | Measure enabled and vanilla latency, bulk throughput, resource limits and restore time against numeric T04 budgets. Qualify the exact installable native package, backend pin and documented versions. Record XF01–XF11 together. | T04, T34, T35 |
 | XF12 | Two real users on two actual devices demonstrate the distinct workflows, denial, concurrent use, offline recovery and unchanged vanilla behaviour on the T35 pair. Obtain independent review and record the RC decision. | T36 |
 
+**Stock acceptance for XF06.** Under [SW08](WORKED_ACCEPTANCE_CASES.md#stock-run), denial or a failed hook preserves the reservation, stock, cost, GL, task and submit outcome. Compare enabled, unextended and excluded companies. Exercise the same controlled rule through native Flutter and the Rust authority, including changed intent and lost replies. No hook or optional installation may replace the [core stock and warehouse controls](CORE_STOCK_AND_WAREHOUSE.md#gates).
+
 <a id="decision"></a>
 
 ## Evidence and release decision

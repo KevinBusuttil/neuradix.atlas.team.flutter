@@ -6,6 +6,8 @@
 
 **Proposed Flutter screens** · [Load Planning Hub](screens/wireframes/D01.svg) · [Route Reconciliation Hub](screens/wireframes/D03.svg)
 
+**Mandatory stock acceptance.** Apply [SW14–SW18](stock/STOCK_ACCEPTANCE.csv) and [SW52](WORKED_ACCEPTANCE_CASES.md#stock-run). Reconcile released shares, approvals, verified vehicle, exact issue owner, held returns, custody and stock value. D03 closure requires independently verified evidence. Core routes remain usable without optional optimisation or carrier services.
+
 <a id="decision"></a>
 
 ## 1. Decision and scope

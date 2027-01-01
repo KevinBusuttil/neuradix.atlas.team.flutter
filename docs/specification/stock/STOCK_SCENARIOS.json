@@ -1,0 +1,810 @@
+{
+  "title": "Atlas Team • stock and warehouse acceptance inputs and expected observations",
+  "status": "Synthetic decimal examples. Application execution pending. Every section starts independently.",
+  "currency": "EUR",
+  "warehouse": {
+    "checks": [
+      "SW03",
+      "SW05",
+      "SW08",
+      "SW11",
+      "SW16",
+      "SW19",
+      "SW22",
+      "SW52"
+    ],
+    "policy": "One owner. Separate fixed receipt cost pools per lot solely in this example. First expiry first out. Owned on receipt. Held, dock, staged, loaded and in-transit units unavailable. The Delivery Note owns the issue. No tax. Dates use the local site calendar.",
+    "on": "2026-03-01",
+    "lots": {
+      "E": {
+        "unit_cost": "10.00",
+        "expiry": "2026-04-01"
+      },
+      "L": {
+        "unit_cost": "14.00",
+        "expiry": "2026-08-01"
+      }
+    },
+    "checkpoint_fields": [
+      "owned",
+      "free",
+      "hold",
+      "committed_including_picked",
+      "transit",
+      "value"
+    ],
+    "events": [
+      {
+        "id": "E01",
+        "action": "receive",
+        "input": {
+          "lot": "E",
+          "qty": "10"
+        },
+        "expected": {
+          "position": [
+            "10",
+            "0",
+            "0",
+            "0",
+            "0",
+            "100"
+          ],
+          "inventory_delta": "100"
+        }
+      },
+      {
+        "id": "E02",
+        "action": "receive",
+        "input": {
+          "lot": "L",
+          "qty": "10"
+        },
+        "expected": {
+          "position": [
+            "20",
+            "0",
+            "0",
+            "0",
+            "0",
+            "240"
+          ],
+          "inventory_delta": "140"
+        }
+      },
+      {
+        "id": "E03",
+        "action": "hold",
+        "input": {
+          "lot": "E",
+          "qty": "2"
+        },
+        "expected": {
+          "position": [
+            "20",
+            "0",
+            "2",
+            "0",
+            "0",
+            "240"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E04",
+        "action": "putaway",
+        "input": {
+          "lot": "E",
+          "qty": "8"
+        },
+        "expected": {
+          "position": [
+            "20",
+            "8",
+            "2",
+            "0",
+            "0",
+            "240"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E05",
+        "action": "putaway",
+        "input": {
+          "lot": "L",
+          "qty": "10"
+        },
+        "expected": {
+          "position": [
+            "20",
+            "18",
+            "2",
+            "0",
+            "0",
+            "240"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E06",
+        "action": "reserve",
+        "input": {
+          "qty": "12"
+        },
+        "expected": {
+          "position": [
+            "20",
+            "6",
+            "2",
+            "12",
+            "0",
+            "240"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E07",
+        "action": "pick",
+        "input": {
+          "qty": "10"
+        },
+        "expected": {
+          "position": [
+            "20",
+            "6",
+            "2",
+            "12",
+            "0",
+            "240"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E08",
+        "action": "release_short",
+        "input": {
+          "qty": "2",
+          "approval": "AP1"
+        },
+        "expected": {
+          "position": [
+            "20",
+            "8",
+            "2",
+            "10",
+            "0",
+            "240"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E09",
+        "action": "verify_truck",
+        "input": {
+          "qty": "10",
+          "truck": "V1"
+        },
+        "expected": {
+          "position": [
+            "20",
+            "8",
+            "2",
+            "10",
+            "0",
+            "240"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E10",
+        "action": "delivery_note",
+        "input": {
+          "qty": "10",
+          "truck": "V1"
+        },
+        "expected": {
+          "position": [
+            "10",
+            "8",
+            "2",
+            "0",
+            "0",
+            "132"
+          ],
+          "inventory_delta": "-108"
+        }
+      },
+      {
+        "id": "E11",
+        "action": "invoice",
+        "input": {
+          "qty": "10",
+          "source": "E10"
+        },
+        "expected": {
+          "position": [
+            "10",
+            "8",
+            "2",
+            "0",
+            "0",
+            "132"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E12",
+        "action": "return_hold",
+        "input": {
+          "lot": "L",
+          "qty": "2",
+          "source": "E10"
+        },
+        "expected": {
+          "position": [
+            "12",
+            "8",
+            "4",
+            "0",
+            "0",
+            "160"
+          ],
+          "inventory_delta": "28"
+        }
+      },
+      {
+        "id": "E13",
+        "action": "send",
+        "input": {
+          "lot": "L",
+          "qty": "4"
+        },
+        "expected": {
+          "position": [
+            "12",
+            "4",
+            "4",
+            "0",
+            "4",
+            "160"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E14",
+        "action": "receive_transfer",
+        "input": {
+          "lot": "L",
+          "qty": "3",
+          "source": "E13"
+        },
+        "expected": {
+          "position": [
+            "12",
+            "7",
+            "4",
+            "0",
+            "1",
+            "160"
+          ],
+          "inventory_delta": "0"
+        }
+      },
+      {
+        "id": "E15",
+        "action": "count_B",
+        "input": {
+          "lot": "L",
+          "observed": "2",
+          "approval": "AP2"
+        },
+        "expected": {
+          "position": [
+            "11",
+            "6",
+            "4",
+            "0",
+            "1",
+            "146"
+          ],
+          "inventory_delta": "-14"
+        }
+      }
+    ],
+    "end": {
+      "E/hold": "2",
+      "L/hold": "2",
+      "L/A": "4",
+      "L/B": "2",
+      "L/transit": "1"
+    }
+  },
+  "replay": {
+    "same_id_repeat": [
+      "E07",
+      "E10",
+      "E12",
+      "E14",
+      "E15"
+    ],
+    "changed_intent": "Reject without mutation"
+  },
+  "moving_count": {
+    "check": "SW23",
+    "snapshot": "100",
+    "through_count": "-5",
+    "observed": "93",
+    "after_count": "4",
+    "expected": {
+      "at_observation": "95",
+      "pre_commit": "99",
+      "delta": "-2",
+      "final": "97"
+    }
+  },
+  "route": {
+    "check": "SW14",
+    "order": "30",
+    "am": "24",
+    "pm": "6",
+    "cases": "1",
+    "pack": "12",
+    "loose": "6",
+    "expected": {
+      "loaded": "18",
+      "short": "6",
+      "replannable": "6"
+    }
+  },
+  "receipt": {
+    "check": "SW32",
+    "units": "100",
+    "cost": "10",
+    "billed": "40",
+    "bill_rate": "12",
+    "expected": {
+      "release": "400",
+      "increase": "80",
+      "payable": "480",
+      "inventory": "1080",
+      "grni": "600"
+    }
+  },
+  "delivery": {
+    "check": "SW33",
+    "opening": "10",
+    "cost": "10",
+    "sent": "6",
+    "billed": "4",
+    "price": "20",
+    "cash": "50",
+    "expected": {
+      "inventory": "40",
+      "open_units": "2",
+      "interim": "20",
+      "cost_of_sales": "40",
+      "receivable": "30"
+    }
+  },
+  "return": {
+    "check": "SW27",
+    "issues": [
+      {
+        "line": "A",
+        "item": "X",
+        "location": "MAIN",
+        "cost": "8"
+      },
+      {
+        "line": "B",
+        "item": "X",
+        "location": "MAIN",
+        "cost": "12"
+      }
+    ],
+    "target": "B",
+    "expected": "12"
+  },
+  "depletion": {
+    "check": "SW31",
+    "layers": [
+      [
+        "1",
+        "10"
+      ],
+      [
+        "2",
+        "11"
+      ]
+    ],
+    "expected": {
+      "issue": "32",
+      "premature_rounded_residual": "-0.01",
+      "remaining_value": "0"
+    }
+  },
+  "close": {
+    "check": "SW38 SW39",
+    "note": "Each freight source has a supplier bill posted once to pending allocation. The second adjustment is reversed to pending, with no reversal of its separate supplier bill. The old return is unrelated.",
+    "receipt": "20",
+    "rate": "10",
+    "sold": "10",
+    "old_return": "2",
+    "old_rate": "8",
+    "price": "20",
+    "sources": {
+      "F1": "40",
+      "F2": "20"
+    },
+    "fields": [
+      "quantity",
+      "inventory",
+      "cost_of_sales",
+      "net_sales",
+      "gross_profit"
+    ],
+    "before": [
+      "12",
+      "116",
+      "84",
+      "160",
+      "76"
+    ],
+    "runs": [
+      {
+        "run": "R1",
+        "source": "F1",
+        "action": "allocate",
+        "reverses": null,
+        "rows": [
+          {
+            "target": "new_receipt",
+            "qty": "0",
+            "movement_rate": null,
+            "value": "40",
+            "offset": "pending_freight"
+          },
+          {
+            "target": "new_issue",
+            "qty": "0",
+            "movement_rate": null,
+            "value": "-20",
+            "offset": "cost_of_sales"
+          }
+        ],
+        "after": [
+          "12",
+          "136",
+          "104",
+          "160",
+          "56"
+        ]
+      },
+      {
+        "run": "R2",
+        "source": "F1",
+        "action": "retry",
+        "reverses": null,
+        "rows": [],
+        "after": [
+          "12",
+          "136",
+          "104",
+          "160",
+          "56"
+        ]
+      },
+      {
+        "run": "R3",
+        "source": "F2",
+        "action": "allocate",
+        "reverses": null,
+        "rows": [
+          {
+            "target": "new_receipt",
+            "qty": "0",
+            "movement_rate": null,
+            "value": "20",
+            "offset": "pending_freight"
+          },
+          {
+            "target": "new_issue",
+            "qty": "0",
+            "movement_rate": null,
+            "value": "-10",
+            "offset": "cost_of_sales"
+          }
+        ],
+        "after": [
+          "12",
+          "146",
+          "114",
+          "160",
+          "46"
+        ]
+      },
+      {
+        "run": "R4",
+        "source": "F2",
+        "action": "reverse",
+        "reverses": "R3",
+        "rows": [
+          {
+            "target": "new_receipt",
+            "qty": "0",
+            "movement_rate": null,
+            "value": "-20",
+            "offset": "pending_freight"
+          },
+          {
+            "target": "new_issue",
+            "qty": "0",
+            "movement_rate": null,
+            "value": "10",
+            "offset": "cost_of_sales"
+          }
+        ],
+        "after": [
+          "12",
+          "136",
+          "104",
+          "160",
+          "56"
+        ]
+      }
+    ]
+  },
+  "finance": {
+    "check": "SW50 FC31",
+    "basis": "Events affecting inventory, GRNI, delivered and cost of sales in the existing finance month. Journal sides for these events are copied from CORE_FINANCE_MONTH.json. Other finance events are outside this subset.",
+    "events": [
+      {
+        "id": "OPEN",
+        "date": "2026-01-01",
+        "action": "Approved opening",
+        "input": {
+          "bank": "1000.00",
+          "item": "X",
+          "units": "20",
+          "cost": "10.00",
+          "ar": "120.00",
+          "ap": "80.00",
+          "equity": "1240.00",
+          "customer": "C1",
+          "supplier": "S1",
+          "ar_due": "2026-01-03",
+          "ap_due": "2026-01-12"
+        },
+        "expected": {
+          "gl": [
+            [
+              "Bank",
+              "Dr",
+              "1000.00"
+            ],
+            [
+              "Inventory",
+              "Dr",
+              "200.00"
+            ],
+            [
+              "AR",
+              "Dr",
+              "120.00"
+            ],
+            [
+              "AP",
+              "Cr",
+              "80.00"
+            ],
+            [
+              "Equity",
+              "Cr",
+              "1240.00"
+            ]
+          ],
+          "stock": [
+            "20",
+            "200.00"
+          ],
+          "items": [
+            [
+              "AR0",
+              "C1",
+              "120.00"
+            ],
+            [
+              "AP0",
+              "S1",
+              "80.00"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "GR",
+        "date": "2026-01-03",
+        "action": "Accept goods",
+        "input": {
+          "item": "X",
+          "units": "10",
+          "unit_cost": "12.00",
+          "supplier": "S1",
+          "line": "GR/1"
+        },
+        "expected": {
+          "gl": [
+            [
+              "Inventory",
+              "Dr",
+              "120.00"
+            ],
+            [
+              "GRNI",
+              "Cr",
+              "120.00"
+            ]
+          ],
+          "stock": [
+            "10",
+            "120.00"
+          ]
+        }
+      },
+      {
+        "id": "PI",
+        "date": "2026-01-04",
+        "action": "Match part of receipt",
+        "input": {
+          "receipt": "GR/1",
+          "units": "6",
+          "unit_price": "14.00",
+          "supplier": "S1",
+          "ref": "BILL-1",
+          "tax": "T10",
+          "due": "2026-02-04"
+        },
+        "expected": {
+          "gl": [
+            [
+              "GRNI",
+              "Dr",
+              "72.00"
+            ],
+            [
+              "Inventory",
+              "Dr",
+              "12.00"
+            ],
+            [
+              "InputVAT",
+              "Dr",
+              "8.40"
+            ],
+            [
+              "AP",
+              "Cr",
+              "92.40"
+            ]
+          ],
+          "stock": [
+            "0",
+            "12.00"
+          ],
+          "items": [
+            [
+              "PI",
+              "S1",
+              "92.40"
+            ]
+          ],
+          "tax": [
+            "Input",
+            "84.00",
+            "8.40"
+          ]
+        }
+      },
+      {
+        "id": "DN",
+        "date": "2026-01-06",
+        "action": "Dispatch goods",
+        "input": {
+          "item": "X",
+          "units": "8",
+          "customer": "C1",
+          "line": "DN/1"
+        },
+        "expected": {
+          "gl": [
+            [
+              "Delivered",
+              "Dr",
+              "80.00"
+            ],
+            [
+              "Inventory",
+              "Cr",
+              "80.00"
+            ]
+          ],
+          "stock": [
+            "-8",
+            "-80.00"
+          ]
+        }
+      },
+      {
+        "id": "SI",
+        "date": "2026-01-07",
+        "action": "Bill part of dispatch",
+        "input": {
+          "dispatch": "DN/1",
+          "units": "6",
+          "unit_price": "30.00",
+          "customer": "C1",
+          "due": "2026-01-21",
+          "tax": "T10"
+        },
+        "expected": {
+          "gl": [
+            [
+              "AR",
+              "Dr",
+              "198.00"
+            ],
+            [
+              "Sales",
+              "Cr",
+              "180.00"
+            ],
+            [
+              "OutputVAT",
+              "Cr",
+              "18.00"
+            ],
+            [
+              "CostOfSales",
+              "Dr",
+              "60.00"
+            ],
+            [
+              "Delivered",
+              "Cr",
+              "60.00"
+            ]
+          ],
+          "items": [
+            [
+              "SI",
+              "C1",
+              "198.00"
+            ]
+          ],
+          "tax": [
+            "Output",
+            "180.00",
+            "18.00"
+          ]
+        }
+      }
+    ],
+    "expected": {
+      "units": "22",
+      "inventory": "252",
+      "grni_credit": "48",
+      "delivered": "20",
+      "cost_of_sales": "60"
+    }
+  }
+}

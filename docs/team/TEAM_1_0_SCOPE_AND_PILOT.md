@@ -6,7 +6,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 1 January 2027.** The product owner's requested
-[specification v1.10](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.11](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -57,7 +57,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.10 are implementation gaps to
+The common capabilities required by specification v1.11 are implementation gaps to
 resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
@@ -82,6 +82,7 @@ with exact execution evidence; do not infer availability from this dated table.
    backend release.*
 8. [Mandatory financial completeness](../specification/CORE_FINANCE.md#gates) is approved under M3-T35/T36 and remains valid on the release pair. Every mandatory financial difference and dependent retest is resolved. Require the signed FC34 member and group results.
 9. [Mandatory Rust and Flutter framework](../specification/EXTENSION_FRAMEWORK.md#decision) passed M3-T35/T36. The signed release retains that evidence and passes the operational checks below.
+10. [Stock and warehouse completeness](../specification/CORE_STOCK_AND_WAREHOUSE.md#gates) passed M3-T35/T36 with SW46 and independent Warehouse and Finance decisions. The commercial pair must preserve that evidence and pass SW47–48.
 
 ## 4. Pilot plan (M4.6)
 
@@ -133,6 +134,19 @@ with date, users, devices and outcome.
 | P10 | Period close | The accountant locks the month on one device. A device that was offline then tries to post into it and is refused. Deny reopening for administration or lock rights alone. A separately authorised user reopens with expected lock and reason. Verify the audit trail |
 
 [Q17 and Q18](../specification/WORKED_ACCEPTANCE_CASES.md#q17) specify workloads, checkpoints and evidence. Use the same signed candidate throughout or record changed revisions and repeat affected checks. Retain the four-week pilot through month-end and independent accountant reconciliation.
+
+<a id="stock-pilot"></a>
+
+**SW47 · Warehouse and inventory evidence inside P1–P10.** Use the signed three-company build for four full weeks through a real month-end. Preserve P3 in the selected POS environment and the independent disconnected draft test when the deployment has no till. Observe ordinary use in the pilot. Use isolated copies for dangerous failures and deliberate discrepancies. Keep real observations and simulations separate.
+
+| Existing scenarios | Warehouse evidence |
+| --- | --- |
+| P1–P3 | Observe order-line allocation, two-user contention, scanning, short pick, actual vehicle check and one authorised issue. Compare an offline replay with committed stock and task state. Preserve issued till evidence separately. |
+| P4–P6, P8 | Inspect permissions, restores, driver reassignment, denied scans and service recovery. Prove pending work, serial custody, commitments and layer balances converge. Confirm alert ownership and that retries cannot duplicate a posting. |
+| P7, P9 | Obtain signed Warehouse reconciliations by owner and site. Include a physical count, lot trace, held goods, transfers and shortages, conversion, returnables, dispatch and Feedback. Finance independently verifies stock to GL, interim balances, later costs, return attribution and group elimination. |
+| P10 | Prove effective cutoffs, locks, close and issued balances. Rehearse linked reversal, reclose and recovery on controlled copies. Verify inventory and cost reports against the exact same checkpoint. |
+
+**SW48 · Release.** Preserve SW46, P1–P10, FC34, extension approvals and the signed scope. Inspect each changed service, mapping, client, server, package or policy for affected tests. Repeat those checks and renew the relevant approvals on the final pair. Block on unexplained differences, missing reviews, loss of trace, unsafe recovery or skipped mandatory evidence. Record installation, rollback, training and support ownership before M4-T11.
 
 <a id="company-pilot"></a>
 
@@ -191,4 +205,4 @@ off. No test in this repository counts as pilot evidence.
 
 **Exit.** Team 1.0 GA when the M4 release gate in
 `docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md` §15 is met, and every item
-in section 3 is closed or explicitly accepted by Kevin. Required Rust and Flutter extension acceptance, financial completeness, independent pilot reconciliation and unresolved financial differences cannot be waived through this exception process.
+in section 3 is closed or explicitly accepted by Kevin. Required Rust and Flutter extension acceptance, financial completeness, stock and warehouse completeness, independent pilot reconciliation and unresolved stock or financial differences cannot be waived through this exception process.

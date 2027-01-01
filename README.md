@@ -27,6 +27,8 @@ performed by this repository consolidation.
 
 ## Product requirements and delivery
 
+**Stock and warehouse completeness is mandatory for M3.** Follow [the stock contract](docs/specification/CORE_STOCK_AND_WAREHOUSE.md), [SW01–SW52](docs/specification/stock/README.md) and [the evidence record](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence). Require separate warehouse and finance sign-off on the same pinned candidate as the Rust and Flutter extension checks. Approval is pending.
+
 **Rust and Flutter extensions are mandatory for M3.** Follow the [application contract](docs/specification/EXTENSION_FRAMEWORK.md) and [M3/M4 evidence record](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#extension-evidence). Implementation and qualification remain open.
 
 **Financial completeness is mandatory for M3 Team RC.** The [financial contract](docs/specification/CORE_FINANCE.md#gates), [worked checks](docs/specification/finance/README.md) and [task evidence](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) require a reproducible financial close on the native Flutter and pinned Rust/PostgreSQL candidate. Sign-off remains pending. M4 includes independent member and group reconciliation during the existing pilot.

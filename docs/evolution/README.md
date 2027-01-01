@@ -6,7 +6,9 @@ Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
-| [Product specification](../specification/README.md) | Version 1.9 · functional/technical requirements, business priorities and source/acceptance registers |
+| [Product specification](../specification/README.md) | Version 1.11 · functional/technical requirements, business priorities and source/acceptance registers |
+| [Stock and warehouse completeness](../specification/CORE_STOCK_AND_WAREHOUSE.md#gates) | Mandatory M3 physical and financial stock, [52 checks](../specification/stock/README.md) and [stock evidence](phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence) |
+| [Application extension framework](../specification/EXTENSION_FRAMEWORK.md) | Mandatory M3 Rust and native Flutter extensions, including the independent lot inspection case |
 | [Financial completeness](../specification/CORE_FINANCE.md#gates) | Mandatory M3 working books, [40 finance checks](../specification/finance/README.md) and independent M4 close |
 | [Multi-company core](../specification/MULTI_COMPANY.md) | Company workspaces, shared masters, intercompany trade, consolidation and proof inside M3 and M4 |
 | [Customer Rebates and Insight business workflows](../specification/INSIGHT_BUSINESS_WORKFLOWS.md) | Primary commercial workflow, free-text billing and profile-dependent controls in existing M3/M4 tasks |

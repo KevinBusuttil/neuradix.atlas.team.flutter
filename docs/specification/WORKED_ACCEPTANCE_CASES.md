@@ -1,12 +1,14 @@
 # Atlas Team · Worked acceptance cases
 
-**1 January 2027 · Product specification 1.10 · Screen edition 1.8**
+**1 January 2027 · Product specification 1.11 · Screen edition 1.9**
 
 These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
 
 **How to use these cases.** The rules about identity, conservation, authority, history and recovery apply to every supported path. Monetary examples use synthetic data, EUR and no tax unless specified. The stated policy is a test input. It cannot establish a customer's configuration or AX parity. Run a separately approved expectation for each enabled variation. Record differences explicitly. All new tests below await execution.
 
 [Scope](#q01) · [Navigation](#q02) · [Sales](#q03) · [Purchasing](#q04) · [Returns](#q05) · [Cost close](#q06) · [Vouchers](#q07) · [Commands](#q08) · [Decimals](#q09) · [Access](#q10) · [Commercial rules](#q11) · [Stock](#q12) · [Routes](#q13) · [Rebates](#q14) · [Reports](#q15) · [Imports](#q16) · [Operations](#q17) · [Pilot](#q18) · [Solo later](#q19)
+
+**Stock evidence is mandatory for M3.** Follow the [procedure](stock/README.md) and [release decisions](CORE_STOCK_AND_WAREHOUSE.md#gates). Record the same candidate and independent inputs as Finance. Run Q03–Q06, Q08–Q10, Q12–Q13 and Q15–Q17 on the appropriate profiles, SW46 at the human decision and SW47–48 in M4. Keep SW49 conditional only for selected interfaces. Keep Q19 deferred.
 
 **Application checks for M3.** Run [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) alongside Q01–Q03, Q08, Q10, Q12 and Q16–Q17 on the same pair. Include the two independently installed packages and a clean book. Reconcile both the denied and accepted paths. Q18 uses the signed application inventory and rechecks changes during M4.
 
@@ -247,6 +249,16 @@ Run W09 with full manufacturing disabled. Consume two components at €6 each an
 
 **Availability by owner.** Compare A with 12 units less 4 reserved and B with 10 less 3. Show 8 and 7 free. The authorised aggregate is 15. Refuse a local reservation of 9 in A. Remove B access, repeat the search and export, then reconcile in-transit ownership. Distinguish an internal warehouse transfer from intercompany dispatch and receipt.
 
+<a id="stock-run"></a>
+
+### SW52 · From the dock to a signed count
+
+Run [15 ordered checkpoints](stock/STOCK_SCENARIOS.json) with [the declared two-lot policy](CORE_STOCK_AND_WAREHOUSE.md#sw-section-19). At every step compare physical positions, commitments, value, journal attribution and prior sequence. Start with ten early units at €10 and ten later units at €14. Hold two early units. Put away 18, reserve 12, pick ten, approve the short two, verify the truck and submit the single Delivery Note. The issue costs €108. Invoicing changes no quantity. Restore two late units worth €28 on hold. Send four late units, receive three and count two in the receiving bin. Approve a one-unit €14 loss there.
+
+Verify 11 owned at €146, six free, four held and one in transit. Identify each location and outstanding transfer. Resolve the transit discrepancy separately. Retry lost responses and reject changed intent. Never use a receiving-bin variance to clear missing transit. On another copy execute SW23 with moving counts. A snapshot of 100, issue of five, observation of 93 and later receipt of four give a variance of −2 and final 97.
+
+On a separate synthetic book prove SW08 and [XF06](EXTENSION_FRAMEWORK.md#acceptance). A failed inspection preserves the claim and all five units at €20. After approval, issue two to leave €12 and reverse to €20. Revoke authority during a pending scan and preserve the original evidence. Repeat the native hold without the application.
+
 <a id="q13"></a>
 
 ## Q13 · Plan, dispatch and reconcile a Transport Route
@@ -351,6 +363,8 @@ Use the [22 ordered events](finance/CORE_FINANCE_MONTH.json), [posting explanati
 
 Compare authorised outputs and restored books at both cutoffs. Do not mix the independent Q03, Q04, Q06, FX, fiscal or group variants into these fixed expected totals. The [mandatory decision](CORE_FINANCE.md#gates) also covers the other applicable finance checks.
 
+**SW50.** Match the [five inventory-related events](stock/STOCK_SCENARIOS.json) to the complete FC31 month at the same cutoff. After receiving ten at €12, billing six at €14 must clear €72 of GRNI and add €12 without another receipt. Reconcile final 22 units worth €252, GRNI €48, delivered asset €20 and cost of sales €60. Trace each amount to its actual voucher and source row. Q06 and SW52 use separate books.
+
 <a id="q16"></a>
 
 ## Q16 · Start trading after an import
@@ -404,6 +418,8 @@ Record multiple roles and devices, timed reconnection and stock convergence, rev
 **Required three-company pilot.** Follow [the group acceptance plan](../team/TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) within P1–P10. Require real roles and concurrent devices, independently reconciled local closes, paired trade, matched balances and a signed REP29 run on the same release through month-end. Deliberate failure exercises stay on controlled copies. Keep a fresh single-company regression. A rehearsal alone cannot close the pilot.
 
 **FC34.** The independent accountant reconciles all three member closes and the issued group result in the existing pilot. Document live outcomes and controlled year-end or recovery rehearsals separately. Require corrected and retested discrepancies and the final candidate decision in the [M4 evidence record](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence).
+
+**SW47 and SW48.** Follow the [stock and warehouse pilot](../team/TEAM_1_0_SCOPE_AND_PILOT.md#stock-pilot). Preserve the accepted M3 controls, P1–P10, FC34, three companies, operational extension evidence and a full four weeks through a real month-end. Requalify affected M3 or M4 decisions on changes before final approval.
 
 <a id="q19"></a>
 

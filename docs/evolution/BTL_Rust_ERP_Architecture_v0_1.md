@@ -170,7 +170,7 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.10](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.11](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 defines the retained ERPNext 16 business outcomes, selected AX-compatible source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put
@@ -294,6 +294,10 @@ A typed record and its JSON snapshot are not independent writable sources of tru
 Use tenant, company and book keys in commands and storage. Validate relationships at the database and service boundaries. Dated groups define explicit sharing and reporting rights. Only typed coordination records can link independent company operations. Keep local financial effects in their owning books and group adjustments in a separate reporting ledger. Database-per-tenant hosting remains an option. No immediate hosting migration is required.
 
 ### 6.1 Reusable stock relationships and migration compatibility
+
+**Required for Team M3.** Use the [stock command matrix](../specification/stock/STOCK_COMMANDS.md) and [logical records](../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-13). A position identifies owner, custody, leaf, status and tracking dimensions. Its balance is rebuilt from authorised events. A cost pool belongs to a book and may span positions. Preserve issuer and source portion through every layer. Separate quantity and amount, including zero-quantity adjustments with no movement rate. Store typed transition, claim, charge allocation, journal shares and reversal links under the existing transaction boundary. Never derive financial history from a cached quantity times a rounded rate.
+
+The Rust host enforces typed actions, rechecks contention and runs enabled package rules without granting them stock write authority. A Flutter client can queue controlled evidence. The server alone confirms stock effects. Preserve Solo offline operation. The [release decision](../specification/CORE_STOCK_AND_WAREHOUSE.md#gates) requires signed Warehouse and Finance evidence in addition to the extension contract.
 
 The logical model must distinguish a transaction origin, quantity/stage events, value entries, fulfilment/financial-recognition allocations, cost allocations, commitments and a related-operation identity. Reuse existing records where they already provide these responsibilities; this is not a requirement for seven new tables. One source line can have multiple receipt/delivery portions, dimensions, invoices and adjustments.
 

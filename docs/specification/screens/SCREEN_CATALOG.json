@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.7",
+  "edition": "1.9",
   "date": "2027-01-01",
-  "baseline": "Product specification 1.9. Mandatory M3 financial completeness, multi-company core, native Flutter desktop, Customer Rebates, free-text billing and Transport Process and Routes. Implementation acceptance pending.",
+  "baseline": "Product specification 1.11. Mandatory M3 stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
   "screen_count": 82,
   "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -727,7 +727,8 @@
         "Goods/billing/money progress [read-only]",
         "Inherited delivery and sales fields [override history]",
         "Published price version and line eligibility [terms]",
-        "Selling and buying company, partner rule, pair and remaining share [intercompany]"
+        "Selling and buying company, partner rule, pair and remaining share [intercompany]",
+        "Gross ordered, assigned, picked and open shares by immutable line ID"
       ],
       "actions": [
         "Save",
@@ -740,7 +741,8 @@
         "Allocate eligible lines to a Transport Route",
         "Inspect end discount and document layout",
         "Generate or view paired purchase order",
-        "Review partner status"
+        "Review partner status",
+        "Compare site promises and request a split with authority"
       ],
       "rules": [
         "Keep +10 and -2 as separate lines and physical operations",
@@ -754,7 +756,8 @@
         "Retain deliberate overrides and reporting dimensions",
         "Resolve conflicting order layouts before combined billing",
         "Generate once per approved source share",
-        "Link partial shipments, invoices and amendments without reciprocal loops"
+        "Link partial shipments, invoices and amendments without reciprocal loops",
+        "Never distribute prior fulfilment greedily across identical lines or consume another owner’s balance"
       ],
       "states": [
         "Draft",
@@ -763,9 +766,10 @@
         "Part fulfilled",
         "Part billed",
         "Completed",
-        "Remainder cancelled"
+        "Remainder cancelled",
+        "Short at selected site"
       ],
-      "acceptance": "Same-item +10 and −2 net to +8. The separate +3 and −3 exchange at equal prices nets to zero. Both retain independent delivery and return tasks and costs (J02/J04/A07).",
+      "acceptance": "Same-item +10 and −2 net to +8. The separate +3 and −3 exchange at equal prices nets to zero. Both retain independent delivery and return tasks and costs (J02/J04/A07). Deliver three from the second of two five-unit lines. Keep five and two open after row reordering.",
       "pattern": "mixed",
       "scope": "Core",
       "edition": "Team",
@@ -795,7 +799,14 @@
       "desktop_example": "desktop/README.md#orders",
       "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "stock_checks": [
+        "SW10",
+        "SW13",
+        "SW14",
+        "SW30"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-7"
     },
     {
       "id": "S05",
@@ -879,7 +890,12 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing",
-      "company_contract": "../MULTI_COMPANY.md#commercial"
+      "company_contract": "../MULTI_COMPANY.md#commercial",
+      "stock_checks": [
+        "SW02",
+        "SW03"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-5"
     },
     {
       "id": "S06",
@@ -1001,7 +1017,8 @@
         "Receivable, due date, external reference and original row [links]",
         "Unapplied credit and live outstanding [balance]",
         "Issuing company, supplier bill share and pair [intercompany]",
-        "Source invoice row, undelivered or unbilled share, creditable tax and original value"
+        "Source invoice row, undelivered or unbilled share, creditable tax and original value",
+        "Original delivery share and interim balance by line"
       ],
       "actions": [
         "Save draft",
@@ -1020,7 +1037,8 @@
         "Retrieve issued PDF",
         "Inspect linked bill and correction",
         "Compare credit basis",
-        "Trace settlement"
+        "Trace settlement",
+        "Inspect billed share and issue owner"
       ],
       "rules": [
         "Already delivered goods are not issued again",
@@ -1036,7 +1054,8 @@
         "Resolve downstream links before cancellation",
         "Validate tax, periods and numbering in the issuer",
         "Keep free-text and goods evidence separate",
-        "Keep price-only and item-free credits separate from physical returns"
+        "Keep price-only and item-free credits separate from physical returns",
+        "Already delivered goods are never issued a second time. Free-text credits have no stock effect"
       ],
       "states": [
         "Draft",
@@ -1050,9 +1069,10 @@
         "Unallocated credit",
         "Written off",
         "Amended",
-        "Over-credit blocked"
+        "Over-credit blocked",
+        "Awaiting remaining delivery"
       ],
-      "acceptance": "Verify direct and staged billing without repeat stock. Post a €168 free-text invoice. Apply €59 credit and €100 receipt for €9 due. Undo only the receipt allocation and verify €109 due plus €100 unapplied (Q03/Q05/A26). A 59 credit against the Q03 free-text invoice reverses 50 income and 9 tax with no stock movement.",
+      "acceptance": "Verify direct and staged billing without repeat stock. Post a €168 free-text invoice. Apply €59 credit and €100 receipt for €9 due. Undo only the receipt allocation and verify €109 due plus €100 unapplied (Q03/Q05/A26). A 59 credit against the Q03 free-text invoice reverses 50 income and 9 tax with no stock movement. Bill four of six delivered at €10 cost and leave €20 delivered unbilled.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -1083,7 +1103,13 @@
         "FC09",
         "FC10",
         "FC12"
-      ]
+      ],
+      "stock_checks": [
+        "SW16",
+        "SW28",
+        "SW33"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16"
     },
     {
       "id": "S08",
@@ -1300,7 +1326,13 @@
         "Q01",
         "Q04"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "stock_checks": [
+        "SW06",
+        "SW12",
+        "SW19"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-7"
     },
     {
       "id": "P03",
@@ -1376,7 +1408,13 @@
         "Q11"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "stock_checks": [
+        "SW06",
+        "SW13",
+        "SW32"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-6"
     },
     {
       "id": "P04",
@@ -1403,7 +1441,8 @@
         "Provisional unit cost [policy/default]",
         "Supplier reference [text]",
         "Inspection [conditional]",
-        "Partner dispatch, transit owner, lot and remaining quantity [receipt]"
+        "Partner dispatch, transit owner, lot and remaining quantity [receipt]",
+        "Supplier custody, acceptance split, title event and unresolved dock quantity"
       ],
       "actions": [
         "Scan/select",
@@ -1413,7 +1452,8 @@
         "Print receipt",
         "Open matching bill",
         "View transactions",
-        "Compare expected and received goods"
+        "Compare expected and received goods",
+        "Record accepted, held and rejected goods separately"
       ],
       "rules": [
         "Rejected goods remain physically traceable in an ineligible location/status",
@@ -1422,16 +1462,18 @@
         "Service acceptance creates no fictitious item stock",
         "Record the original provisional amount against each accepted receipt line independently of the bill",
         "Require physical receipt evidence",
-        "Track transit and shortages by paired line"
+        "Track transit and shortages by paired line",
+        "Unowned rejections create no acquisition. Block over-receipt without authorised tolerance"
       ],
       "states": [
         "Draft",
         "Needs inspection",
         "Part accepted",
         "Received",
-        "Reversal requested"
+        "Reversal requested",
+        "Awaiting handback"
       ],
-      "acceptance": "Receive 100 at provisional 10 and later bill 40 at 12: value becomes 1,080, not 1,480 (A06/A11).",
+      "acceptance": "Receive 100 at provisional 10 and later bill 40 at 12: value becomes 1,080, not 1,480 (A06/A11). Of 82 arriving on an order of 100, own 80, leave 20 open and track two supplier-owned rejects.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -1451,7 +1493,15 @@
         "Q12"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "stock_checks": [
+        "SW06",
+        "SW07",
+        "SW08",
+        "SW21",
+        "SW32"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-6"
     },
     {
       "id": "P05",
@@ -1480,7 +1530,8 @@
         "Supplier rule and attachment duplicate [capture]",
         "Beneficiary and source VAT [rebate payable]",
         "Partner invoice, matched share and discrepancy [intercompany]",
-        "Original receipt share, bill reference, settled amount, supplier statement balance and difference"
+        "Original receipt share, bill reference, settled amount, supplier statement balance and difference",
+        "Original unrelieved quantity and amount by receipt line"
       ],
       "actions": [
         "Capture bill",
@@ -1496,7 +1547,8 @@
         "Match approved counterpart",
         "Resume a blocked bill",
         "Trace original accrual",
-        "Compare supplier statement"
+        "Compare supplier statement",
+        "Explain the price difference and its destinations"
       ],
       "rules": [
         "Supplier/reference duplicate checks allow explicit reviewed exceptions",
@@ -1510,7 +1562,8 @@
         "Do not duplicate a supplier obligation on retry",
         "Preserve local invoice numbering, tax, locks and AP",
         "Show a blocked counterpart without repeating the sale",
-        "Unpaid approved expenses create a settleable item with one owner"
+        "Unpaid approved expenses create a settleable item with one owner",
+        "Release the attributable accrual and assign the final rounding balance once"
       ],
       "states": [
         "Draft",
@@ -1521,9 +1574,10 @@
         "Part paid",
         "Paid",
         "Reversed",
-        "Unmatched supplier item"
+        "Unmatched supplier item",
+        "Quantity mismatch"
       ],
-      "acceptance": "A bill spanning two receipts clears only matched accrual and explains any price and charge differences (J03/A05/A06). A 480 bill clears 400 original receipt accrual and adds 80 to value under the agreed policy.",
+      "acceptance": "A bill spanning two receipts clears only matched accrual and explains any price and charge differences (J03/A05/A06). A 480 bill clears 400 original receipt accrual and adds 80 to value under the agreed policy. A €480 bill on 40 of 100 at provisional €10 clears €400, increases value €80 and leaves €600 GRNI.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1554,7 +1608,13 @@
         "FC14",
         "FC15",
         "FC25"
-      ]
+      ],
+      "stock_checks": [
+        "SW32",
+        "SW33",
+        "SW50"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16"
     },
     {
       "id": "P06",
@@ -1581,7 +1641,8 @@
         "Receipt allocation basis [quantity/value/weight/manual]",
         "Already allocated [read-only]",
         "Original paired share, remaining amount and quantity [correction]",
-        "Source cost share, prior credited amount, recoverable tax and separate refund"
+        "Source cost share, prior credited amount, recoverable tax and separate refund",
+        "Return cost, supplier credit, carrier charge and consumed share"
       ],
       "actions": [
         "Dispatch return",
@@ -1593,7 +1654,8 @@
         "View transactions",
         "Reconcile linked return and commercial credit",
         "Show unallocated credit",
-        "Trace return cost"
+        "Trace return cost",
+        "Reconcile shipment value to supplier credit and variance"
       ],
       "rules": [
         "Return carrying value can differ from supplier credit",
@@ -1602,7 +1664,8 @@
         "Supplier credit does not imply goods returned or cash refunded",
         "Manual allocations must conserve the source total",
         "Check outstanding goods and money independently in both companies",
-        "A supplier credit does not imply a cash refund or a physical return"
+        "A supplier credit does not imply a cash refund or a physical return",
+        "Supplier handback of unowned rejects clears custody only"
       ],
       "states": [
         "Draft",
@@ -1611,9 +1674,10 @@
         "Credit available",
         "Cost partly allocated",
         "Complete",
-        "Refund remains open"
+        "Refund remains open",
+        "Credit difference open"
       ],
-      "acceptance": "A restocking fee is explained separately and a repeated freight allocation adds no second cost (J05/J07/A12/A27). Reversing a credit restores the eligible source share once and keeps the bank unchanged.",
+      "acceptance": "A restocking fee is explained separately and a repeated freight allocation adds no second cost (J05/J07/A12/A27). Reversing a credit restores the eligible source share once and keeps the bank unchanged. Two units costing €24 and a €22 supplier credit leave €2 in the configured variance account.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -1637,7 +1701,12 @@
         "FC11",
         "FC12",
         "FC16"
-      ]
+      ],
+      "stock_checks": [
+        "SW29",
+        "SW37"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16"
     },
     {
       "id": "M01",
@@ -1818,7 +1887,11 @@
         "FC18",
         "FC19",
         "FC36"
-      ]
+      ],
+      "stock_checks": [
+        "SW28"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
     },
     {
       "id": "M03",
@@ -2018,7 +2091,8 @@
         "Negative-stock policy [profile]",
         "Prices/suppliers [relations]",
         "Linked item defaults and charge eligibility [policy]",
-        "Shared product, barcode, unit and local overrides [identity]"
+        "Shared product, barcode, unit and local overrides [identity]",
+        "Pack barcode, exact base factor, effective variant, substitute consent and owner override"
       ],
       "actions": [
         "Create",
@@ -2029,7 +2103,8 @@
         "Deactivate",
         "Open transactions",
         "Inspect linked item suggestions",
-        "Compare group and local versions"
+        "Compare group and local versions",
+        "Test a pack scan and inspect the posted conversion"
       ],
       "rules": [
         "Posted UOM conversions and valuation scope remain historical facts",
@@ -2039,15 +2114,17 @@
         "Standard-cost returnables are not assumed to have zero value",
         "A linked template alone creates no charge or container custody",
         "Reject barcode collisions within scope",
-        "Preserve local lots, cost and tracking policy"
+        "Preserve local lots, cost and tracking policy",
+        "Ambiguous codes, unsupported precision and silent unit fallback block confirmation"
       ],
       "states": [
         "Draft",
         "Active",
         "Blocked for trade",
-        "Inactive"
+        "Inactive",
+        "Revision conflict"
       ],
-      "acceptance": "A service invoice creates no stock, and an item’s conversion change does not rewrite posted quantities (A11/A20/A32).",
+      "acceptance": "A service invoice creates no stock, and an item’s conversion change does not rewrite posted quantities (A11/A20/A32). Two cases of 12 at €120 each add 24 units at €10. Changing the factor preserves the posted quantity.",
       "pattern": "form",
       "scope": "Core",
       "edition": "Team",
@@ -2066,7 +2143,17 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing",
-      "company_contract": "../MULTI_COMPANY.md#masters"
+      "company_contract": "../MULTI_COMPANY.md#masters",
+      "stock_checks": [
+        "SW01",
+        "SW02",
+        "SW03",
+        "SW25",
+        "SW35",
+        "SW41",
+        "SW46"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-5"
     },
     {
       "id": "W02",
@@ -2091,28 +2178,32 @@
         "Ownership/custody [choice]",
         "Active dimensions [configuration]",
         "Financial dimensions/cost pool [finance]",
-        "Capacity/rules [optional]"
+        "Capacity/rules [optional]",
+        "Leaf location, owner, custodian, capacity, mixing rule and type"
       ],
       "actions": [
         "Create location",
         "Configure status",
         "Review account mapping",
         "Set warehouse defaults",
-        "Retire unused location"
+        "Retire unused location",
+        "Inspect capacity, live work and closure blockers"
       ],
       "rules": [
         "Custody does not imply ownership",
         "Quarantine status affects eligibility independently of quantity",
         "Referenced dimensions cannot be destructively removed",
-        "Internal bin moves do not automatically change ownership or create P&L"
+        "Internal bin moves do not automatically change ownership or create P&L",
+        "Only compatible active leaves can receive goods. One physical unit has one economic owner"
       ],
       "states": [
         "Draft",
         "Active",
         "Restricted",
-        "Retired"
+        "Retired",
+        "Capacity reserved"
       ],
-      "acceptance": "Moving goods to quarantine retains their quantity and trace while removing them from normal availability (A10/A19).",
+      "acceptance": "Moving goods to quarantine retains their quantity and trace while removing them from normal availability (A10/A19). Race two operators for the final slot. A stale allocation must replan or leave work on the dock.",
       "pattern": "form",
       "scope": "Core",
       "edition": "Team",
@@ -2127,7 +2218,15 @@
       "worked_cases": [
         "Q12"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "stock_checks": [
+        "SW01",
+        "SW04",
+        "SW07",
+        "SW34",
+        "SW51"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-5"
     },
     {
       "id": "W03",
@@ -2153,7 +2252,8 @@
         "Source demand [lookup]",
         "*Reserve quantity [decimal]",
         "Reservation priority [policy]",
-        "Owning company, authorised warehouse, comparable unit and freshness [comparison]"
+        "Owning company, authorised warehouse, comparable unit and freshness [comparison]",
+        "Physical, owned, held, staged, loaded, transit, free and projected amounts by horizon"
       ],
       "actions": [
         "Check availability",
@@ -2163,7 +2263,8 @@
         "Open supply/demand",
         "Inspect route allocations and pick limits",
         "Compare stock across companies",
-        "Request paired trade"
+        "Request paired trade",
+        "Explain promise date, replenish a pick face or request a transfer"
       ],
       "rules": [
         "Expected returns and orders do not count as available on hand",
@@ -2173,7 +2274,8 @@
         "Demand available to plan and physical stock available to pick remain distinct",
         "Group availability is read-only",
         "Reserve only in the owning company",
-        "Suppress restricted quantities and cost"
+        "Suppress restricted quantities and cost",
+        "Deduct each active claim once. Staged units cannot be freed by ordinary expiry"
       ],
       "states": [
         "Available",
@@ -2181,9 +2283,10 @@
         "Reserved",
         "Shortage",
         "Awaiting supply",
-        "Stale view"
+        "Stale view",
+        "Unstage required"
       ],
-      "acceptance": "Concurrent reservations cannot allocate the same last units under a no-negative profile (A09/A20/A22).",
+      "acceptance": "Concurrent reservations cannot allocate the same last units under a no-negative profile (A09/A20/A22). With six free plus four confirmed inbound and seven unreserved due, show projected three and suggest 12 once at target 15.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -2206,7 +2309,26 @@
       "desktop_split": "desktop/README.md#split",
       "desktop_example": "desktop/README.md#split",
       "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse",
-      "company_contract": "../MULTI_COMPANY.md#commercial"
+      "company_contract": "../MULTI_COMPANY.md#commercial",
+      "stock_checks": [
+        "SW02",
+        "SW04",
+        "SW05",
+        "SW10",
+        "SW11",
+        "SW12",
+        "SW13",
+        "SW14",
+        "SW19",
+        "SW26",
+        "SW34",
+        "SW42",
+        "SW44",
+        "SW45",
+        "SW51",
+        "SW52"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-7"
     },
     {
       "id": "W04",
@@ -2230,7 +2352,8 @@
         "Exception/reason [conditional]",
         "Remaining work [read-only]",
         "Transport Route, load line and release [where routed]",
-        "Case factor, loose count and short reason [actuals]"
+        "Case factor, loose count and short reason [actuals]",
+        "Release delta, zone, tote, bin priority, remaining capacity and scan ID"
       ],
       "actions": [
         "Start",
@@ -2242,7 +2365,8 @@
         "Complete",
         "Claim Pick List",
         "Print remaining work",
-        "Request or approve a short pick within authority"
+        "Request or approve a short pick within authority",
+        "Claim, split putaway, pick, unpick, replenish and record short work"
       ],
       "rules": [
         "Ordinary picking changes task/location/availability, not automatic COGS",
@@ -2254,7 +2378,8 @@
         "Release only the delta",
         "Identify actual lots and serials",
         "Supervisor approval returns the shortage to open demand once",
-        "Never release more than the remaining order share"
+        "Never release more than the remaining order share",
+        "Validate location, actual pack, lot, shelf life and outstanding quantity before confirming"
       ],
       "states": [
         "Ready",
@@ -2264,9 +2389,10 @@
         "Exception",
         "Completed",
         "Reversed",
-        "Short pending approval"
+        "Short pending approval",
+        "Replan remaining quantity"
       ],
-      "acceptance": "A pick and subsequent delivery produce one economic stock issue while internal work remains traceable (A11/A19/A34).",
+      "acceptance": "A pick and subsequent delivery produce one economic stock issue while internal work remains traceable (A11/A19/A34). Put away eight as five plus three. Pick six, issue four and account for the two committed units without another claim.",
       "pattern": "mobile",
       "scope": "Core",
       "edition": "Team",
@@ -2282,7 +2408,20 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse",
+      "stock_checks": [
+        "SW03",
+        "SW05",
+        "SW06",
+        "SW07",
+        "SW11",
+        "SW14",
+        "SW42",
+        "SW47",
+        "SW49",
+        "SW52"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-6"
     },
     {
       "id": "W05",
@@ -2308,7 +2447,8 @@
         "Carrier and Transport Route [where routed]",
         "Proof/reference [attachment]",
         "Verified vehicle, load scan and manifest revision [route]",
-        "Title rule, selling company, partner receipt and shipped share [dispatch]"
+        "Title rule, selling company, partner receipt and shipped share [dispatch]",
+        "Issue owner, package seal, route revision, vehicle and exact source portion"
       ],
       "actions": [
         "Select eligible lines",
@@ -2321,7 +2461,8 @@
         "Verify vehicle and load",
         "Generate authorised documents",
         "Print manifest",
-        "Trace expected receipt"
+        "Trace expected receipt",
+        "Verify cargo separately from documents and resume failed children"
       ],
       "rules": [
         "Revalidate remaining quantity and stock at commit",
@@ -2333,7 +2474,8 @@
         "For routed deliveries the dispatcher confirms departure after verified loading and documents",
         "Reject wrong truck, excess, duplicate scan and open amendment",
         "Direct delivery remains available outside allocated work",
-        "A delivery does not certify buyer acceptance or create a second economic issue"
+        "A delivery does not certify buyer acceptance or create a second economic issue",
+        "Direct delivery cannot consume routed units. Only the selected goods document issues stock"
       ],
       "states": [
         "Draft",
@@ -2342,9 +2484,10 @@
         "Part delivered",
         "Proof pending",
         "Complete",
-        "Correction required"
+        "Correction required",
+        "Loading invalidated"
       ],
-      "acceptance": "Partial dispatch followed by invoice changes physical stock only once (J02/A04/A05).",
+      "acceptance": "Partial dispatch followed by invoice changes physical stock only once (J02/A04/A05). From 24 planned pick 18, release the approved short six and issue only 18 despite billing and retry.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -2366,7 +2509,20 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "stock_checks": [
+        "SW13",
+        "SW15",
+        "SW16",
+        "SW17",
+        "SW30",
+        "SW33",
+        "SW34",
+        "SW41",
+        "SW50",
+        "SW52"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-8"
     },
     {
       "id": "W06",
@@ -2396,7 +2552,8 @@
         "Credit requested [money]",
         "Refund requested [separate]",
         "Remaining rights [read-only]",
-        "Transport Route, stop, planned collection and original row [where applicable]"
+        "Transport Route, stop, planned collection and original row [where applicable]",
+        "Exact issue, returnable share, attribution, disposition and separate credit right"
       ],
       "actions": [
         "Authorise return",
@@ -2407,7 +2564,8 @@
         "Refund",
         "Open dependent history",
         "View transactions",
-        "Verify warehouse receipt against driver evidence"
+        "Verify warehouse receipt against driver evidence",
+        "Select the original movement and inspect dependent credits and later costs"
       ],
       "rules": [
         "Separate returnable quantity, creditable amount and refundable balance limits",
@@ -2417,7 +2575,8 @@
         "Unreferenced returns require permitted valuation/tax basis",
         "Return against the exact eligible original movement and allocation. Reject ambiguity even for the same item and warehouse",
         "Separate undelivered goods, subsequent returns, redelivery and unlinked quarantine",
-        "Container custody remains separate from customer credit"
+        "Container custody remains separate from customer credit",
+        "Block conflicting return claims under lock. Held returns stay unavailable"
       ],
       "states": [
         "Requested",
@@ -2427,9 +2586,10 @@
         "Credit pending",
         "Credit available",
         "Refund pending",
-        "Complete"
+        "Complete",
+        "Unverified custody"
       ],
-      "acceptance": "A 40 credit and 16 stock return value remain distinct; concurrent returns/credits/refunds cannot exceed their own limits (J04/J05/A08–A10).",
+      "acceptance": "A 40 credit and 16 stock return value remain distinct; concurrent returns/credits/refunds cannot exceed their own limits (J04/J05/A08–A10). Select the second identical item row to restore €12 even if the first costs €8. A price-only credit moves no goods.",
       "pattern": "return",
       "scope": "Core",
       "edition": "Team",
@@ -2450,7 +2610,18 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#reconcile"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#reconcile",
+      "stock_checks": [
+        "SW08",
+        "SW17",
+        "SW18",
+        "SW27",
+        "SW28",
+        "SW29",
+        "SW30",
+        "SW44"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
     },
     {
       "id": "W07",
@@ -2474,7 +2645,8 @@
         "Ownership/interunit basis [profile]",
         "Reason/approval [conditional]",
         "Shipped/received/reversed [read-only]",
-        "Source and destination owner [transfer check]"
+        "Source and destination owner [transfer check]",
+        "Transfer legs, transit owner, original age, receiving difference and balancing segments"
       ],
       "actions": [
         "Move locally",
@@ -2484,7 +2656,8 @@
         "Report transit difference",
         "Reverse eligible portion",
         "View transactions",
-        "Route a change of legal owner to paired trade"
+        "Route a change of legal owner to paired trade",
+        "Receive a partial shipment and investigate loss or damage"
       ],
       "rules": [
         "Transfer shipment and receipt are separate where transit is enabled",
@@ -2492,7 +2665,8 @@
         "Same-account transfer does not invent an expense",
         "Interunit and ownership accounting follow profile",
         "Intercompany trade uses explicit linked commercial documents",
-        "An intra-company warehouse transfer cannot substitute for intercompany commercial documents"
+        "An intra-company warehouse transfer cannot substitute for intercompany commercial documents",
+        "Separate retained transit from an accepted shortage. Use paired trade for an ownership change across companies"
       ],
       "states": [
         "Draft",
@@ -2502,9 +2676,10 @@
         "In transit",
         "Received",
         "Difference",
-        "Reversed"
+        "Reversed",
+        "Awaiting transit investigation"
       ],
-      "acceptance": "A partial transit transfer reconciles source, transit and destination at each cutoff with no fictitious purchase (A19).",
+      "acceptance": "A partial transit transfer reconciles source, transit and destination at each cutoff with no fictitious purchase (A19). Ship six at €10, receive four and show two worth €20 in accountable transit until resolved.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -2523,7 +2698,16 @@
         "Q12"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "company_contract": "../MULTI_COMPANY.md#trade"
+      "company_contract": "../MULTI_COMPANY.md#trade",
+      "stock_checks": [
+        "SW12",
+        "SW19",
+        "SW20",
+        "SW21",
+        "SW24",
+        "SW25"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-10"
     },
     {
       "id": "W08",
@@ -2548,7 +2732,8 @@
         "Intervening movements [read-only]",
         "Difference/reason [line]",
         "Approval [status]",
-        "Count, valuation or opening purpose [classification]"
+        "Count, valuation or opening purpose [classification]",
+        "Roster revision, observation sequence, measured zero, late work and independent recount"
       ],
       "actions": [
         "Start count",
@@ -2559,7 +2744,8 @@
         "Review difference",
         "Post adjustment",
         "View transactions",
-        "Check imported origin"
+        "Check imported origin",
+        "Freeze scope or reconcile intervening moves and submit for approval"
       ],
       "rules": [
         "Blind count does not leak book quantity to counters",
@@ -2567,7 +2753,8 @@
         "Posting uses current eligible revisions",
         "Only differences affect quantity/value",
         "Cost of unaffected layers is preserved",
-        "Source classifications are protected"
+        "Source classifications are protected",
+        "A blank or invalid entry cannot default to the book quantity. Rebase uncertain timing"
       ],
       "states": [
         "Planned",
@@ -2576,9 +2763,10 @@
         "Review",
         "Approved",
         "Posted",
-        "Superseded"
+        "Superseded",
+        "Observation order uncertain"
       ],
-      "acceptance": "100 book units counted as 98 at cost 10 produce -2 quantity/-20 value and a 20 shortage (J06/A17).",
+      "acceptance": "100 book units counted as 98 at cost 10 produce -2 quantity/-20 value and a 20 shortage (J06/A17). For 100 less five issued, count 93 then receive four. Post −2 once to end with 97.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -2595,7 +2783,15 @@
         "Q12"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#inventory"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#inventory",
+      "stock_checks": [
+        "SW22",
+        "SW23",
+        "SW24",
+        "SW47",
+        "SW52"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-11"
     },
     {
       "id": "W09",
@@ -2621,7 +2817,8 @@
         "Yield/scrap [decimal]",
         "Effective date [date]",
         "Reversal source [conditional]",
-        "Duty addition, packaging, batches and carrying value [recipe]"
+        "Duty addition, packaging, batches and carrying value [recipe]",
+        "Recipe revision, actual trace, yield, scrap and remaining charge"
       ],
       "actions": [
         "Choose recipe",
@@ -2632,7 +2829,8 @@
         "Reverse eligible conversion",
         "View transactions",
         "Preview duty conversion",
-        "Preview hamper assembly"
+        "Preview hamper assembly",
+        "Preview input and output shares, trace ancestry and inspect reversal dependencies"
       ],
       "rules": [
         "No fictitious raw-material cost item is required for monetary charges",
@@ -2642,7 +2840,8 @@
         "Quantity and cost differences require reason",
         "Amendment invalidates preview",
         "Apply one charge only",
-        "Return to duty-free at carrying value without automatic duty recovery"
+        "Return to duty-free at carrying value without automatic duty recovery",
+        "W09 remains usable when full manufacturing is disabled. A virtual kit consumes parts only"
       ],
       "states": [
         "Draft",
@@ -2650,9 +2849,10 @@
         "Ready",
         "Confirmed",
         "Part reversed",
-        "Reversal blocked"
+        "Reversal blocked",
+        "Dependent issue blocks undo"
       ],
-      "acceptance": "With production off consume €12 components and €3 charges once into €15 output. Retry and reverse, blocking a blind reversal after sale (A11/A20/A34).",
+      "acceptance": "With production off consume €12 components and €3 charges once into €15 output. Retry and reverse, blocking a blind reversal after sale (A11/A20/A34). Convert €100 plus €12 once and convert back at €112 with no automatic duty recovery. A produced hamper carries €15.",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -2669,7 +2869,14 @@
         "Q12"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#inventory"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#inventory",
+      "stock_checks": [
+        "SW09",
+        "SW25",
+        "SW26",
+        "SW49"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-12"
     },
     {
       "id": "W10",
@@ -2693,7 +2900,8 @@
         "Source and downstream links [read-only]",
         "Inspection result [reference]",
         "*Disposition/reason [conditional]",
-        "Recall scope [selection]"
+        "Recall scope [selection]",
+        "Sample results, remaining shelf life, serial chain, recall case and unresolved units"
       ],
       "actions": [
         "Trace backward/forward",
@@ -2702,14 +2910,16 @@
         "Create inspection",
         "Move to quarantine",
         "Initiate recall",
-        "Propose disposal"
+        "Propose disposal",
+        "Trace in both directions, isolate a lot and review affected picks, stops and customers"
       ],
       "rules": [
         "A hold changes eligibility without deleting stock",
         "Disposal/write-down is separately authorised",
         "Serial quantities and uniqueness follow item policy",
         "Missing historical trace is marked unknown rather than invented",
-        "Return disposition is independent of credit issuance"
+        "Return disposition is independent of credit issuance",
+        "Native trace and holds persist independently of installed packages. One serial has one current owner and location"
       ],
       "states": [
         "Available",
@@ -2718,9 +2928,10 @@
         "Released",
         "Expired",
         "Recalled",
-        "Disposed"
+        "Disposed",
+        "Recall in progress"
       ],
-      "acceptance": "A returned quarantined batch remains visible but cannot satisfy an ordinary sales reservation (A10/A19).",
+      "acceptance": "A returned quarantined batch remains visible but cannot satisfy an ordinary sales reservation (A10/A19). Trace an input through conversion, transfer, dispatch and return. Reconcile XF06 refusal and the €20 to €12 to €20 sequence.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -2735,7 +2946,20 @@
       "worked_cases": [
         "Q12"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "stock_checks": [
+        "SW05",
+        "SW08",
+        "SW09",
+        "SW11",
+        "SW19",
+        "SW22",
+        "SW34",
+        "SW40",
+        "SW49",
+        "SW51"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-12"
     },
     {
       "id": "W11",
@@ -2761,7 +2985,8 @@
         "Running quantity/value [read-only]",
         "Cost/GL source [links]",
         "Movement-only filter [explicit exclusion]",
-        "Purpose, original voucher and reversed event [history]"
+        "Purpose, original voucher and reversed event [history]",
+        "Owner, purpose, sequence, signed value, recorded cutoff and report version"
       ],
       "actions": [
         "Filter",
@@ -2771,23 +2996,26 @@
         "Open GL allocation",
         "Compare close",
         "Export",
-        "Filter counts, valuation, opening, original cost, recalculation, close and reversal"
+        "Filter counts, valuation, opening, original cost, recalculation, close and reversal",
+        "Compare original, as-issued and latest values and drill to the first divergence"
       ],
       "rules": [
         "Zero-quantity adjustments are visible by default and have blank movement unit cost",
         "Orders/picks/payments without stock effects stay in related history",
         "Batch subtotals are not separately committed balances",
         "Never combine incompatible UOM/currencies into a unit cost",
-        "Show effective and execution dates separately"
+        "Show effective and execution dates separately",
+        "Include value-only entries. A movement-only filter must identify omitted amounts"
       ],
       "states": [
         "Loading",
         "Complete result",
         "Filter excludes adjustments",
         "Restricted cost",
-        "Historical detail unavailable"
+        "Historical detail unavailable",
+        "Rebuild required"
       ],
-      "acceptance": "The agreed five-row example shows quantity 12 and value 136 after the close, including both zero-quantity rows (A13–A15/A31).",
+      "acceptance": "The agreed five-row example shows quantity 12 and value 136 after the close, including both zero-quantity rows (A13–A15/A31). Reconcile 12 units at €136 and identify the exact €20 difference if an inconsistent report shows €156.",
       "pattern": "ledger",
       "scope": "Core",
       "edition": "Team",
@@ -2807,7 +3035,25 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_example": "desktop/README.md#stock",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#inventory"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#inventory",
+      "stock_checks": [
+        "SW23",
+        "SW24",
+        "SW25",
+        "SW31",
+        "SW36",
+        "SW38",
+        "SW39",
+        "SW41",
+        "SW42",
+        "SW43",
+        "SW44",
+        "SW45",
+        "SW48",
+        "SW50",
+        "SW51"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-18"
     },
     {
       "id": "W12",
@@ -2831,7 +3077,8 @@
         "Previous adjustments [dated list]",
         "Cost source [links]",
         "As-of/latest basis [choice]",
-        "Remaining/sold/returned attribution [read-only]"
+        "Remaining/sold/returned attribution [read-only]",
+        "Original layer age, remaining accrual, source charge, pool and attributed balance"
       ],
       "actions": [
         "Open receipt/issue allocation",
@@ -2839,7 +3086,8 @@
         "Trace charge",
         "View consumed entitlement",
         "Open close run",
-        "Export explanation"
+        "Export explanation",
+        "Inspect the cost waterfall by receipt, issue, bill, return and later changes"
       ],
       "rules": [
         "Zero cost and not-yet-financially-recognised are different states",
@@ -2847,7 +3095,8 @@
         "Late costs can reach COGS after all units sell",
         "Source-linked older returns do not inherit unrelated new-receipt freight",
         "Imported AX cost is labelled separately",
-        "Relieve original interim amounts by quantity and show separately allocated price changes and residuals"
+        "Relieve original interim amounts by quantity and show separately allocated price changes and residuals",
+        "Keep stock rotation distinct from financial valuation. Preserve the final exact residual"
       ],
       "states": [
         "Provisional",
@@ -2855,9 +3104,10 @@
         "Financial",
         "Adjusted",
         "Reversed adjustment",
-        "Incomplete legacy detail"
+        "Incomplete legacy detail",
+        "Cost allocation pending"
       ],
-      "acceptance": "Original +200/-100/+16 stays visible while attributed cost becomes +240/-120/+16 in the agreed example (A11–A15).",
+      "acceptance": "Original +200/-100/+16 stays visible while attributed cost becomes +240/-120/+16 in the agreed example (A11–A15). Issuing all three units costing €10, €11 and €11 removes exactly €32. Match the proper interim amount on partial billing.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -2875,7 +3125,26 @@
         "Q05",
         "Q06"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "stock_checks": [
+        "SW05",
+        "SW19",
+        "SW25",
+        "SW27",
+        "SW31",
+        "SW32",
+        "SW33",
+        "SW34",
+        "SW35",
+        "SW36",
+        "SW37",
+        "SW38",
+        "SW41",
+        "SW43",
+        "SW50",
+        "SW51"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-15"
     },
     {
       "id": "W13",
@@ -2899,7 +3168,8 @@
         "Before/delta/after [table]",
         "Posting batch [read-only]",
         "*Reason/approval [conditional]",
-        "Pending value-only batches, before and after values, control variance and dependent periods"
+        "Pending value-only batches, before and after values, control variance and dependent periods",
+        "Locked input revisions, remaining source, GL shares, prior run and reversal scope"
       ],
       "actions": [
         "Preview",
@@ -2911,7 +3181,8 @@
         "Reverse with dependencies",
         "Issue reconciliation",
         "Trace valuation difference",
-        "Review close dependencies"
+        "Review close dependencies",
+        "Preview, restart, inspect committed changes and reverse eligible allocations"
       ],
       "rules": [
         "Do not reallocate already consumed cost sources",
@@ -2921,7 +3192,8 @@
         "Reversal adds dated entries",
         "Write-down/limited reversal tracks allowance and later disposal",
         "Reconcile every consumed cost across runs and recovery. No partial batch balance may be presented as confirmed",
-        "Open cost exceptions prevent financial issue under the selected close policy"
+        "Open cost exceptions prevent financial issue under the selected close policy",
+        "Zero-quantity cost changes carry an amount and no movement rate. A second run cannot allocate the same source twice"
       ],
       "states": [
         "Draft",
@@ -2933,9 +3205,10 @@
         "Complete",
         "Partial/recoverable",
         "Reversed",
-        "Dependent close blocked"
+        "Dependent close blocked",
+        "Preview expired"
       ],
-      "acceptance": "Stock 116 becomes 136 and COGS 84 becomes 104; a second new charge yields 146/114, while replay adds zero (J07/A12–A18). The Q06 replay stays at 136 and only a genuinely new eligible charge takes stock to 146.",
+      "acceptance": "Stock 116 becomes 136 and COGS 84 becomes 104; a second new charge yields 146/114, while replay adds zero (J07/A12–A18). The Q06 replay stays at 136 and only a genuinely new eligible charge takes stock to 146. Reproduce €116 to €136, unchanged on retry, then €146 and reversal to €136. Old issued output remains reproducible.",
       "pattern": "closing",
       "scope": "Core",
       "edition": "Team",
@@ -2956,7 +3229,18 @@
       "finance_checks": [
         "FC12",
         "FC28"
-      ]
+      ],
+      "stock_checks": [
+        "SW24",
+        "SW36",
+        "SW38",
+        "SW39",
+        "SW40",
+        "SW45",
+        "SW46",
+        "SW48"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-17"
     },
     {
       "id": "D01",
@@ -2986,7 +3270,8 @@
         "Planning notes and optional proposal [review]",
         "Outstanding pickups by customer, address and visit [collection]",
         "Missing documents and responsible role [pack]",
-        "Operating company, crew and resource scope [route]"
+        "Operating company, crew and resource scope [route]",
+        "Open release delta, bay, cargo verification and package revision"
       ],
       "actions": [
         "New route",
@@ -3006,7 +3291,8 @@
         "Cancel with reason",
         "Create Collection Note",
         "Review route print pack",
-        "Review counterpart delivery status"
+        "Review counterpart delivery status",
+        "Revalidate readiness after amendment and resume missing documents"
       ],
       "rules": [
         "One route per vehicle run, with distinct stops by address or visit",
@@ -3020,7 +3306,8 @@
         "Reserve each pickup share once",
         "Show omissions and block missing mandatory documents",
         "Keep each route with one owner",
-        "Detect conflicting shared resource assignments without disclosing another route"
+        "Detect conflicting shared resource assignments without disclosing another route",
+        "A repeated release has no effect. Paperwork alone cannot prove loading"
       ],
       "states": [
         "Planning",
@@ -3032,9 +3319,10 @@
         "Dispatched",
         "Returned",
         "Closed",
-        "Cancelled"
+        "Cancelled",
+        "Awaiting re-verification"
       ],
-      "acceptance": "Split an order across two runs, race the final allocation and approve a short pick. Reject stale, blocked and duplicate release. Verify vehicle, manifest and documents before departure (Q13/A35/A41).",
+      "acceptance": "Split an order across two runs, race the final allocation and approve a short pick. Reject stale, blocked and duplicate release. Verify vehicle, manifest and documents before departure (Q13/A35/A41). Reject the wrong truck and an excess piece. Retain the successful stop across partial failure.",
       "pattern": "workbench",
       "scope": "Priority",
       "edition": "Team",
@@ -3056,7 +3344,15 @@
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning",
       "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents",
-      "company_contract": "../MULTI_COMPANY.md#commercial"
+      "company_contract": "../MULTI_COMPANY.md#commercial",
+      "stock_checks": [
+        "SW09",
+        "SW14",
+        "SW15",
+        "SW16",
+        "SW17"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-8"
     },
     {
       "id": "D02",
@@ -3082,7 +3378,8 @@
         "Timestamp [read-only]",
         "Connection/server status [read-only]",
         "Assignment revision, event identity and outbox state [sync]",
-        "Planned pickups and empties [quantity]"
+        "Planned pickups and empties [quantity]",
+        "Pending captures by assignment and declared return time"
       ],
       "actions": [
         "Start stop",
@@ -3094,7 +3391,8 @@
         "Submit",
         "Resume pending capture",
         "Declare vehicle return",
-        "Review pending or rejected events"
+        "Review pending or rejected events",
+        "Report undelivered, customer-returned and damaged goods separately"
       ],
       "rules": [
         "Only assigned stops and permitted contact data are shown",
@@ -3106,7 +3404,8 @@
         "The dispatcher controls departure",
         "A terminal stop never closes the route",
         "Offline captures retain stable IDs",
-        "Late or reassigned events need review"
+        "Late or reassigned events need review",
+        "No terminal stop changes disposition, confirms warehouse receipt or seals Feedback"
       ],
       "states": [
         "Assigned",
@@ -3117,9 +3416,10 @@
         "Exception",
         "Reconciliation pending",
         "Return declared",
-        "Needs review"
+        "Needs review",
+        "Reassignment review"
       ],
-      "acceptance": "Reconnect after a lost reply. Verify one confirmed result, rejected portions and controlled reassignment. Resolve the last stop and declare return separately without closing the route (A34/A38/A41).",
+      "acceptance": "Reconnect after a lost reply. Verify one confirmed result, rejected portions and controlled reassignment. Resolve the last stop and declare return separately without closing the route (A34/A38/A41). A failed final stop and repeated offline evidence leave closure for independent reconciliation.",
       "pattern": "mobile",
       "scope": "Priority",
       "edition": "Team",
@@ -3137,7 +3437,11 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#driver"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#driver",
+      "stock_checks": [
+        "SW17"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
     },
     {
       "id": "D03",
@@ -3165,7 +3469,8 @@
         "Session, counted amounts and driver clearing [custody]",
         "Outbox and child status [sync]",
         "Variance, reason and exception authority [decision]",
-        "Unremitted funds, tender clearing, cashier handover and bank deposit"
+        "Unremitted funds, tender clearing, cashier handover and bank deposit",
+        "Inbound custody, unresolved child postings, counts and handover attribution"
       ],
       "actions": [
         "Register document",
@@ -3181,7 +3486,8 @@
         "Close returned route",
         "Review late adjustment",
         "Trace custody to bank",
-        "Inspect unsettled amount"
+        "Inspect unsettled amount",
+        "Reconcile documents, physical returns, money and pending evidence before sealing"
       ],
       "rules": [
         "Keep registration, goods, money and technical checks distinct",
@@ -3191,7 +3497,8 @@
         "A failed posting or unmatched clearing cannot be waived",
         "Exceptions require another approver and explicit acceptance",
         "Late changes leave sealed Feedback immutable",
-        "A handover cannot be another customer receipt"
+        "A handover cannot be another customer receipt",
+        "A variance approval cannot hide a failed posting or a ledger discrepancy"
       ],
       "states": [
         "Not started",
@@ -3199,9 +3506,10 @@
         "Registration complete",
         "Ready to close",
         "Closed",
-        "Cash in custody"
+        "Cash in custody",
+        "Late evidence under review"
       ],
-      "acceptance": "Keep a failed credit visible after collection, retry only the credit and leave the customer settled during a driver shortfall. Deny early closure and self-approval. Apply a late receipt separately (J12/Q13/A41). Trace cash 40 and card 60 from the original collection into separate clearing accounts.",
+      "acceptance": "Keep a failed credit visible after collection, retry only the credit and leave the customer settled during a driver shortfall. Deny early closure and self-approval. Apply a late receipt separately (J12/Q13/A41). Trace cash 40 and card 60 from the original collection into separate clearing accounts. Distinguish €2 still with the driver from €2 missing at the cashier. Never post another receipt.",
       "pattern": "workbench",
       "scope": "Priority",
       "edition": "Team",
@@ -3227,7 +3535,14 @@
       "finance_checks": [
         "FC13",
         "FC22"
-      ]
+      ],
+      "stock_checks": [
+        "SW17",
+        "SW18",
+        "SW46",
+        "SW47"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
     },
     {
       "id": "D04",
@@ -3254,7 +3569,8 @@
         "Valuation model [permission]",
         "Source documents [links]",
         "Loss/replacement reason [conditional]",
-        "Route, stop, declared quantities and verified receipt [custody]"
+        "Route, stop, declared quantities and verified receipt [custody]",
+        "Owned quantity, customer custody, cost layer and charge remaining"
       ],
       "actions": [
         "Issue container",
@@ -3263,7 +3579,8 @@
         "Create linked charge/credit",
         "Record approved loss",
         "Open statement",
-        "Verify route empties"
+        "Verify route empties",
+        "Inspect the distinct credit, refund and stock histories"
       ],
       "rules": [
         "Container quantity, commercial charge and monetary advance are distinct",
@@ -3272,7 +3589,8 @@
         "Returns cannot exceed applicable custody/credit limits without authorised exception",
         "Distinguish good stock, custody, credit eligibility, charge balance and actual refund",
         "Count empties independently of invoices and tenders",
-        "Container custody, goods returns and refundable charges retain separate event IDs"
+        "Container custody, goods returns and refundable charges retain separate event IDs",
+        "No inferred recovery of cash or automatic credit from custody alone"
       ],
       "states": [
         "With customer",
@@ -3280,9 +3598,10 @@
         "Charge outstanding",
         "Credit available",
         "Lost/damaged",
-        "Settled"
+        "Settled",
+        "Loss awaiting approval"
       ],
-      "acceptance": "Returning a container can restore quantity while its charge credit and cash refund remain pending independently (A09/A26/A41).",
+      "acceptance": "Returning a container can restore quantity while its charge credit and cash refund remain pending independently (A09/A26/A41). Four of ten good returns restore €12 of cost under the stock-return policy. Six remain with €30 charge after credit.",
       "pattern": "workbench",
       "scope": "Priority",
       "edition": "Team",
@@ -3299,7 +3618,12 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#reconcile"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#reconcile",
+      "stock_checks": [
+        "SW18",
+        "SW35"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-9"
     },
     {
       "id": "R01",
@@ -3684,7 +4008,11 @@
         "FC30",
         "FC31",
         "FC35"
-      ]
+      ],
+      "stock_checks": [
+        "SW01"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-17"
     },
     {
       "id": "F02",
@@ -3942,7 +4270,14 @@
         "FC35",
         "FC36",
         "FC37"
-      ]
+      ],
+      "stock_checks": [
+        "SW20",
+        "SW33",
+        "SW39",
+        "SW50"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-16"
     },
     {
       "id": "F05",
@@ -4233,7 +4568,8 @@
         "Agreement, statement, claim, hold and consumption [rebates]",
         "Source row, original cost and dated adjustment [history]",
         "Company, reporting group, member columns, mappings, FX, eliminations and issue version [REP29]",
-        "As issued or revised, recorded-through checkpoint, functional currency, gross open, unused cash and net"
+        "As issued or revised, recorded-through checkpoint, functional currency, gross open, unused cash and net",
+        "Warehouse reconciliation, valuation basis, historical group and posting checkpoint"
       ],
       "actions": [
         "Run",
@@ -4253,7 +4589,8 @@
         "Trace unrealised margin",
         "Submit group version for approval",
         "Reproduce previous issue",
-        "Compare report versions"
+        "Compare report versions",
+        "Trace each unresolved stock difference to its GL line, source and cost version"
       ],
       "rules": [
         "Report headers declare basis and exclusions",
@@ -4268,7 +4605,8 @@
         "Separate combined from consolidated results",
         "A restricted subset cannot be issued as a full group",
         "Preserve standalone trial balances",
-        "Full authorised totals must reconcile before paging and export"
+        "Full authorised totals must reconcile before paging and export",
+        "Offsetting warehouse or account discrepancies cannot disappear in a total"
       ],
       "states": [
         "Parameters",
@@ -4277,9 +4615,10 @@
         "Partial/incomplete basis",
         "Saved snapshot",
         "Failed/resumable",
-        "Snapshot superseded"
+        "Snapshot superseded",
+        "Warehouse review required"
       ],
-      "acceptance": "GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40). Reconcile REP29 to €540 group profit and €240 closing inventory with no change to member books (J14/Q15). February settlement clears current AR while the issued January report retains 151. USD 100 at 0.90 plus EUR 50 shows EUR 140.",
+      "acceptance": "GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40). Reconcile REP29 to €540 group profit and €240 closing inventory with no change to member books (J14/Q15). February settlement clears current AR while the issued January report retains 151. USD 100 at 0.90 plus EUR 50 shows EUR 140. FC31 and SW50 show 22 units at €252, GRNI €48, delivered asset €20 and cost of sales €60.",
       "pattern": "report",
       "scope": "Core",
       "edition": "Team",
@@ -4318,7 +4657,15 @@
         "FC31",
         "FC39",
         "FC40"
-      ]
+      ],
+      "stock_checks": [
+        "SW21",
+        "SW41",
+        "SW46",
+        "SW47",
+        "SW48"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-18"
     },
     {
       "id": "O01",
@@ -5177,7 +5524,7 @@
         "System configurator",
         "Module owner"
       ],
-      "goal": "Adapt metadata, custom records and workflows without bypassing financial contracts.",
+      "goal": "Adapt metadata, custom records and workflows without bypassing financial contracts. Manage applications under separate installation and activation permissions.",
       "fields": [
         "*Entity/field/workflow [identity]",
         "Field type/required/default [definition]",
@@ -5195,7 +5542,8 @@
         "Preview by role",
         "Validate",
         "Publish version",
-        "Retire safely"
+        "Retire safely",
+        "Inspect package, preview grants and migrations, install, enable, upgrade, disable, recover and export with separate authorisation"
       ],
       "rules": [
         "Customisation cannot edit posted facts or call arbitrary posting effects",
@@ -5209,9 +5557,14 @@
         "Invalid",
         "Preview",
         "Published",
-        "Superseded"
+        "Superseded",
+        "Application staged",
+        "Application active",
+        "Application incompatible",
+        "Application recovery required",
+        "Application disabled"
       ],
-      "acceptance": "A required custom field behaves consistently on screen and import, and hiding a field cannot bypass authority (F02/A32/A35).",
+      "acceptance": "A required custom field behaves consistently on screen and import, and hiding a field cannot bypass authority (F02/A32/A35). Prove XF01–XF03, XF07 and XF10 with activated and excluded books.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -5227,7 +5580,8 @@
       "worked_cases": [
         "Q10"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "extension_contract": "../EXTENSION_FRAMEWORK.md#flutter"
     },
     {
       "id": "A03",
@@ -5293,7 +5647,11 @@
         "Q11"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents",
+      "stock_checks": [
+        "SW43"
+      ],
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-18"
     },
     {
       "id": "A04",
@@ -6381,6 +6739,40 @@
     "procedures": "../finance/FINANCE_ACCEPTANCE.csv",
     "reference_outcomes": "../finance/FINANCE_COVERAGE.csv",
     "decision": "../CORE_FINANCE.md#gates",
+    "acceptance": "Pending"
+  },
+  "stock_contract": {
+    "edition": "Team",
+    "source": "../CORE_STOCK_AND_WAREHOUSE.md",
+    "scope": "Mandatory M3 stock and warehouse completeness",
+    "commands": "../stock/STOCK_COMMANDS.md",
+    "procedures": "../stock/STOCK_ACCEPTANCE.csv",
+    "reference_outcomes": "../stock/STOCK_COVERAGE.csv",
+    "decision": "../CORE_STOCK_AND_WAREHOUSE.md#gates",
+    "worked": "../WORKED_ACCEPTANCE_CASES.md#stock-run",
+    "workstreams": "../stock/STOCK_WORKSTREAMS.csv",
+    "related_journeys": [
+      "J01",
+      "J02",
+      "J03",
+      "J04",
+      "J05",
+      "J06",
+      "J07",
+      "J09",
+      "J11",
+      "J12",
+      "J13",
+      "J14"
+    ],
+    "acceptance": "Pending"
+  },
+  "extension_contract": {
+    "source": "../EXTENSION_FRAMEWORK.md",
+    "decision": "../EXTENSION_FRAMEWORK.md#decision",
+    "checks": "../EXTENSION_FRAMEWORK.md#acceptance",
+    "stock": "XF06",
+    "scope": "Mandatory M3",
     "acceptance": "Pending"
   }
 }

@@ -4,6 +4,8 @@
 
 [What exists](#review) · [Posting rules](#posting) · [Journals](#journals) · [Trading](#trading) · [Open items](#items) · [Banking](#bank) · [Tax](#tax) · [Currency](#fx) · [Close](#close) · [Reporting](#reports) · [Worked month](#month) · [Acceptance](#gates) · [Ledger checks](#retained) · [Billing and analytics](#reference)
 
+**Joint inventory evidence.** The [stock decision](CORE_STOCK_AND_WAREHOUSE.md#gates) is also mandatory for M3. Keep the 40 FC procedures. Cross-check FC09, FC11–12 and FC27–31 against SW27–41, SW43 and SW50. Reconcile the entire FC31 month and its [five inventory events](WORKED_ACCEPTANCE_CASES.md#finance-month) on the same candidate. SW52, Q06 and the extension examples each use independent inputs. Warehouse verification and Finance approval remain separate.
+
 **Financial completeness is mandatory for M3 Team RC.** This contract extends the product and user specifications. [Section 12](#gates) determines when M3 may close. The [40 checks and worked month](finance/README.md) and [136 reference outcomes](finance/FINANCE_COVERAGE.csv) supply acceptance criteria for the existing tasks. Application results remain pending in the [Team evidence register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence).
 
 **Finding.** Atlas Team has an official posting engine. The available evidence does not establish that a financial close can be completed and reproduced. The largest risks are numeric precision, two people using the same open balance, reports changing after settlement, and different currency bases between reporting and closing. The following sections give developers the rules and independent expected results for the outstanding work.

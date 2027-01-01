@@ -29,11 +29,28 @@ Run A–E together from January. The lead coordinates integration and evidence f
 | 15 February | Connect receipt, bill, delivery, invoice and payment to stock, GL and tax. Test linked companies and a historical open invoice. Include real server refusal and retry behaviour in local tests. |
 | 28 February | Decide feasibility from a complete representative month on a populated book. Reconcile signed GL, tax, allocations, inventory close, individual cost changes and pending work. Test a subsequent period, backdated corrections, recovery and sustained throughput. Report gaps and time remaining. |
 | 15–19 March | Integrate Customer Rebates, returns, conversions, deposits, route and cashier reconciliation, selected integrations, consolidated reports and native workspaces. Reconcile a multi-period history through year-end. Finish the full enabled M3 scope and prepare the pinned candidate. |
-| 24–26 March | Target M3-T35 on 24 March and T36 on 26 March. Require [financial completeness](#finance-delivery), independent Finance review and two actual users on two devices. Keep M3 blocked on any missing mandatory result. Aim to finish M3 no later than 31 March. |
+| 24–26 March | Target M3-T35 on 24 March and T36 on 26 March. Require [stock and warehouse completeness](#stock-delivery), [financial completeness](#finance-delivery), [Rust and Flutter extensions](#extension-delivery), independent Warehouse and Finance review and two actual users on two devices. Keep M3 blocked on any missing mandatory result. Aim to finish M3 no later than 31 March. |
 | 29–31 March | Prepare M4-T01–T06 locally alongside M3. Accept the commercial pair only in dependency order after M3. Verify enabled services, deployment and rollback, then restore and security before pilot entry. Preparation cannot substitute for T04–T06 approval. |
-| 1–30 April | M4-T07 runs the [three-company pilot](TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) on the signed pair. Require four weeks of real use through an actual month-end, concurrent devices, P1–P10 and FC34. A presents member and group reconciliations for independent approval, B stock and close, C trade and rebates, D operations and devices, E import and recovery. If entry slips, retain the full pilot duration and month-end. |
+| 1–30 April | M4-T07 runs the [three-company pilot](TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) on the signed pair. Require four weeks of real use through an actual month-end, concurrent devices, P1–P10, FC34 and SW47. A presents member and group reconciliations for independent approval, B stock and close, C trade and rebates, D operations and devices, E import and recovery. If entry slips, retain the full pilot duration and month-end. |
 | 1–14 May | After pilot acceptance, resolve findings and requalify affected M3/M4 results by 7 May. Verify signed releases and upgrades by 11 May, support readiness by 13 May and final validation and approval by 14 May. Rehearse recovery and migration twice, including the final pair. |
 | 17 May | Target Team 1.0 availability after M4-T11. If evidence is incomplete, publish blockers, affected streams, owners and a revised forecast. Never infer authority to switch a live business from this date. |
+
+<a id="stock-delivery"></a>
+
+### Stock and warehouse completeness across A–E
+
+**M3 cannot close with unfinished stock or warehouse controls.** Use the [binding requirements](../specification/CORE_STOCK_AND_WAREHOUSE.md), [native journeys](../specification/USER_FUNCTIONAL_SPECIFICATION.md#stock-workflows), [technical contracts](../specification/stock/STOCK_COMMANDS.md) and [ownership map](../specification/stock/STOCK_WORKSTREAMS.csv). Keep the existing leads, dependencies and dates. The [evidence record](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence) is authoritative.
+
+| Joint review | Required demonstration |
+| --- | --- |
+| 15–31 January | A freezes the candidate controls. B and C deliver stable portions and opening cost layers through receipt and sale. D proves company-scoped drill-through and a refused competing reservation. E rehearses interruption and versioned recovery. |
+| 10–17 February | B proves FIFO, moving average, standard returnables, counts and transit. A and C reconcile interim relief, charges, source-cost returns and member books. D verifies warehouse exceptions. E compares independent source totals. |
+| 24–28 February | B demonstrates SW38–39 including interruption and reversal. A and E independently reconcile SW50 to FC31 and a representative populated month. Review the following period, residual claims and throughput. Record blockers and revise the forecast if necessary. |
+| 10–19 March | C and D demonstrate a complete Insight route and reconciliation with B. Include SW52, held goods, genealogy, conversion, deposits, returned stock, linked rebate effects and XF06. E restores the same sequence and checks pending actions. |
+| 24–31 March | T35 requires the [M3 procedures](../specification/stock/README.md) on 24 March. T36 completes SW46, XF12 and real two-device acceptance with independent Warehouse and Finance sign-off on 26 March. Target M3 by 31 March. |
+| April and May | T07 requires SW47 in the full M4 pilot. T08–T11 require SW48, renewed affected approvals, upgrade and support evidence. Keep 17 May 2027 as a conditional product target. |
+
+A owns member and group finance, B inventory and costing, C trading and rebates, D Flutter and distribution and E migration and reconciliation. Agree source IDs, protocol, decimal scale, position and cost keys before merging related changes. Each stream attaches results to its existing issues. No additional CI run is created by a review date.
 
 <a id="extension-delivery"></a>
 
@@ -64,8 +81,8 @@ Run A–E together from January. The lead coordinates integration and evidence f
 
 | Active milestone | Implementation scope | Exit evidence |
 | --- | --- | --- |
-| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: single-company and group setup, shared masters, linked trade, consolidated statements, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance. [Financial completeness](#finance-delivery) and the [extension framework](#extension-delivery) must pass before RC approval. |
-| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user, three-company month-end pilot evidence. Require independent accountant approval of member and group reconciliations and verified extension operation on the signed package set. |
+| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: single-company and group setup, shared masters, linked trade, consolidated statements, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance. [Stock and warehouse completeness](#stock-delivery), [financial completeness](#finance-delivery) and the [extension framework](#extension-delivery) must pass before RC approval. |
+| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user, three-company month-end pilot evidence. Require SW47 and SW48, Warehouse approval, independent accountant approval of member and group reconciliations and verified extension operation on the signed package set. |
 | **Deferred — Solo M1/M2** | Dedicated Solo features, owner UX, observations, pilot and release | Resume when reprioritised; preserve its independent/offline and non-finance-user requirements |
 
 There are **two active delivery milestones**. Baseline capture, P0–P7 work
@@ -93,7 +110,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.10](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.11](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -116,7 +133,7 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 | Throughout — Multi-company core | One sign-in, simultaneous authorised books, shared and private data, automatic counterpart documents, group credit and rebates, local period controls, consolidated reporting and eliminations | J14 · REP29 · G14/G16 · Q01–Q18 · [Worked examples](../specification/MULTI_COMPANY.md#examples) |
 | Throughout — Adoption and operations | Reusable opening/history take-on, pending transaction continuity, upgrade/restore, performance, diagnostics, attachments and support; use independent synthetic profiles | F25/F26; J11; A36–A40/A43; existing migration/recovery/release gates |
 
-**M3 exit.** Financial completeness and the Rust and Flutter framework are mandatory. The included common core and selected distribution/commercial
+**M3 exit.** Stock and warehouse completeness, financial completeness and the Rust and Flutter framework are mandatory. The included common core and selected distribution/commercial
 workflows have implementation and execution evidence for the declared profile.
 Optional modes are explicitly selected or deferred, not silently counted as
 complete. No unresolved blocking posting, stock, settlement, data-loss or
@@ -124,7 +141,7 @@ authority difference remains. Real two-user/two-device acceptance, selected
 native packages and current backend integration remain required. Do not mark an
 entire requirement family complete from one happy-path fixture.
 
-**M4 exit** requires qualification of the same commercial build and approved extensions through the live/parallel pilot,
+**M4 exit** requires [SW47 and SW48](TEAM_1_0_SCOPE_AND_PILOT.md#stock-pilot) and qualification of the same commercial build and approved extensions through the live/parallel pilot,
 period-end accountant reconciliation, migration, restore, monitoring, signing,
 release pairing, upgrade and support evidence. Reconcile delivery collections,
 returns/deposits, rebate results and contribution/stock reports for the enabled

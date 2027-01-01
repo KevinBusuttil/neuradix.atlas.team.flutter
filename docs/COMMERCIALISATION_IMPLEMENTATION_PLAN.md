@@ -20,8 +20,10 @@
 
 ---
 
-> **Current functional scope — 1 January 2027:** [specification v1.10](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common AX posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
+> **Current functional scope — 1 January 2027:** [specification v1.11](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common AX posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
 >
+> **Mandatory M3 stock and warehouse completeness.** Apply [the stock decision](specification/CORE_STOCK_AND_WAREHOUSE.md#gates) alongside finance and extensions. The [five workstreams](team/TEAM_FIRST_DELIVERY_PLAN.md#stock-delivery) retain the 31 March M3 target, full April pilot through month-end and 17 May 2027 readiness target subject to approval.
+
 > **Rust and Flutter application extensions are mandatory for M3.** The [contract](specification/EXTENSION_FRAMEWORK.md), [five leads](team/TEAM_FIRST_DELIVERY_PLAN.md#extension-delivery) and [existing decision record](evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#extension-evidence) apply to the same release as the financial checks. M4 qualifies signed deployment and operation.
 
 > **Financial completeness is mandatory for M3.** Apply [the decision rule](specification/CORE_FINANCE.md#gates) and [finance evidence requirements](evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) before RC approval. The existing M4 pilot verifies operation and independent reconciliation.
@@ -1052,7 +1054,8 @@ Retained authority gates:
 - [x] Tenant-isolation/security tests have no unresolved critical finding. *(all 25 company routes attacked)*
 - [ ] Two-user/two-device acceptance with forced concurrency and intermittent connectivity, run by real users on real devices. *(automated equivalent passes; the human run is still to do)*
 
-- [ ] Specification v1.10 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
+- [ ] Specification v1.11 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
+- [ ] M3-T35 and T36 prove [stock and warehouse completeness](specification/stock/README.md) on the same pair as finance and extensions. Require SW46, independent Warehouse and Finance approval and two real users on two devices.
 - [ ] Stock before/after closing, mixed returns, delivery/collection and selected rebate cases pass with exact source/GL links.
 - [ ] Independent synthetic companies with different identities/mappings use the same build; optional/deferred scope is explicit.
 
@@ -1204,6 +1207,8 @@ Force rather than avoid:
 ---
 
 ## 15. M4 release gate — Atlas Team 1.0
+
+- [ ] Preserve the accepted M3 stock and warehouse decision. Obtain [SW47 pilot and SW48 final evidence](team/TEAM_1_0_SCOPE_AND_PILOT.md#stock-pilot), signed warehouse and accountant reconciliations, recovery and renewed approvals after material changes. No waiver for unresolved mandatory differences.
 
 M4 follows Team RC, not Solo GA. Its production, native package, migration, support and pilot obligations remain required for the declared Team scope.
 
