@@ -6,6 +6,8 @@ A developer must be able to deliver a versioned private application on top of va
 
 This contract refines [F02, F03, F24–F26 and A32–A38, A40, A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#extension-authority). Use the [user workflows](USER_FUNCTIONAL_SPECIFICATION.md#extension-workflows), [five existing workstreams](../team/TEAM_FIRST_DELIVERY_PLAN.md#extension-delivery) and [existing task register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#extension-evidence). XF identifiers below describe checks within those tasks. All results remain pending.
 
+**Specification 1.12 adds mandatory [Atlas Studio](ATLAS_STUDIO.md) to M3.** The workspace is the supported native authoring, preview and release interface for this runtime. Implement both contracts. The [prototype and mockups](ATLAS_STUDIO.md#design) illustrate the expected experience. Preserve all XF, stock and finance decisions. Combine the [Studio checks](ATLAS_STUDIO.md#acceptance) with the same candidate evidence. The offline walkthrough does not exercise the host.
+
 <a id="boundary"></a>
 
 ## What travels with an application

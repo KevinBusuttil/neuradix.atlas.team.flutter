@@ -170,7 +170,7 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.11](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.12](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 defines the retained ERPNext 16 business outcomes, selected AX-compatible source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put
@@ -443,6 +443,8 @@ An accounting as-of report includes only events effective by its posting-date cu
 Closed-period rules continue to apply: later costs use the permitted current-period adjustment or explicit authorised reopening process. Reverse/correct a closing through dated linked value and GL entries, with dependency checks for subsequent issues, returns and costs. Preserve the original adjustment rows and run history. Reports apply the dated reversals; they must not remove an original row solely because its current status later becomes reversed. Retry/restart must not duplicate value or GL effects, and restore/import must retain the links and comparison basis. Use the same rules in the Solo local host and Team authority for their supported scope.
 
 ## 8. Metadata and developer experience
+
+**Atlas Studio · mandatory for Team M3.** Implement [the native authoring workspace](../specification/ATLAS_STUDIO.md#technical) on the existing metadata and extension boundary. Separate scope-aware draft editing, approved local editor and test tools, isolated previews and audited release operations. Keep registered executable logic outside metadata. Only the host can authorise official commands. Preserve client-neutral core and offline Solo operation.
 
 **Team M3 requirement · 1 January 2027.** Deliver the [bounded application framework](../specification/EXTENSION_FRAMEWORK.md) using the existing metadata model, scoped Rust host and registered Flutter packages. Require independent extensions of custom and standard DocTypes on a common release. Metadata-only changes need no build. Compiled native additions require compatible signed distribution. Rust rules return typed proposals to the host. The host alone validates effective grants and commits official effects. Preserve generic product identities, application isolation and offline Solo operation.
 

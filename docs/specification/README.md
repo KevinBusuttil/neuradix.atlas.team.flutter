@@ -1,6 +1,8 @@
 # Atlas product specification
 
-**Version 1.11 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+**Version 1.12 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+
+**[Atlas Studio](ATLAS_STUDIO.md) is mandatory for M3.** Deliver the native Flutter designer and the underlying Rust and Flutter framework on the same candidate. [Design references](ATLAS_STUDIO.md#design) include the offline walkthrough and both mockups. [Acceptance](ATLAS_STUDIO.md#decision) remains pending.
 
 **M3 requires [stock and warehouse completeness](CORE_STOCK_AND_WAREHOUSE.md#gates).** Qualify physical work and cost history through independent Warehouse and Finance review alongside the mandatory extension and finance contracts. [Evidence and owners](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence) remain open.
 
@@ -10,9 +12,10 @@
 
 | Document | Purpose |
 | --- | --- |
-| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.9 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.10 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
 | [Stock and warehouse management](CORE_STOCK_AND_WAREHOUSE.md) | [User workflows](USER_FUNCTIONAL_SPECIFICATION.md#stock-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#stock-authority), [command rules](stock/STOCK_COMMANDS.md) and [worked warehouse run](CORE_STOCK_AND_WAREHOUSE.md#sw-section-19) |
 | [Stock acceptance](stock/README.md) | [52 checks](stock/STOCK_ACCEPTANCE.csv), [97 stock and 18 related outcomes](stock/STOCK_COVERAGE.csv), [example inputs](stock/STOCK_SCENARIOS.json) and [five workstreams](stock/STOCK_WORKSTREAMS.csv) |
+| [Atlas Studio](ATLAS_STUDIO.md) | [Interactive prototype](studio/Atlas_Studio.html), [designer](studio/Atlas_Studio_Designer.png), [sales user](studio/Atlas_Sales_User.png), [15 checks](ATLAS_STUDIO.md#acceptance) and [ownership](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#studio-evidence) |
 | [Application extension framework](EXTENSION_FRAMEWORK.md) | [User workflows](USER_FUNCTIONAL_SPECIFICATION.md#extension-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#extension-authority), package lifecycle, Rust handlers, Flutter components and same-build acceptance |
 | [Core finance](CORE_FINANCE.md) | Binding posting, settlement, tax, currency, finance reports, repair and financial close requirements. [Finance screens](USER_FUNCTIONAL_SPECIFICATION.md#finance-workflows) |
 | [Finance acceptance](finance/README.md) | [40 checks](finance/FINANCE_ACCEPTANCE.csv), [136 outcomes](finance/FINANCE_COVERAGE.csv), [worked month](finance/CORE_FINANCE_MONTH.json) and [task ownership](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#finance-evidence) |

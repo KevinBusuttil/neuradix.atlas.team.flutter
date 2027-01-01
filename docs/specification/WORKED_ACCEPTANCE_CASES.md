@@ -1,6 +1,6 @@
 # Atlas Team · Worked acceptance cases
 
-**1 January 2027 · Product specification 1.11 · Screen edition 1.9**
+**1 January 2027 · Product specification 1.12 · Screen edition 1.10**
 
 These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
 
@@ -9,6 +9,8 @@ These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acc
 [Scope](#q01) · [Navigation](#q02) · [Sales](#q03) · [Purchasing](#q04) · [Returns](#q05) · [Cost close](#q06) · [Vouchers](#q07) · [Commands](#q08) · [Decimals](#q09) · [Access](#q10) · [Commercial rules](#q11) · [Stock](#q12) · [Routes](#q13) · [Rebates](#q14) · [Reports](#q15) · [Imports](#q16) · [Operations](#q17) · [Pilot](#q18) · [Solo later](#q19)
 
 **Stock evidence is mandatory for M3.** Follow the [procedure](stock/README.md) and [release decisions](CORE_STOCK_AND_WAREHOUSE.md#gates). Record the same candidate and independent inputs as Finance. Run Q03–Q06, Q08–Q10, Q12–Q13 and Q15–Q17 on the appropriate profiles, SW46 at the human decision and SW47–48 in M4. Keep SW49 conditional only for selected interfaces. Keep Q19 deferred.
+
+**Studio acceptance.** [STU01–STU12](ATLAS_STUDIO.md#acceptance) extend Q01–Q03, Q08, Q10, Q12 and Q16–Q17 on the same pair as XF01–XF12. Use the actual design workflow to produce the credit and inspection examples. Keep preview separate from the authoritative transactions. Q18 includes STU13–STU15, the signed configuration, P1–P10, FC34 and SW47–SW48.
 
 **Application checks for M3.** Run [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) alongside Q01–Q03, Q08, Q10, Q12 and Q16–Q17 on the same pair. Include the two independently installed packages and a clean book. Reconcile both the denied and accepted paths. Q18 uses the signed application inventory and rechecks changes during M4.
 

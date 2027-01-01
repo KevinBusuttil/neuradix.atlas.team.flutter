@@ -1,10 +1,12 @@
 # Neuradix Atlas — User Functional Specification and Screens
 
-**Edition 1.9 · 1 January 2027 · Team first · Revolut Business-inspired visual direction**
+**Edition 1.10 · 1 January 2027 · Team first · Revolut Business-inspired visual direction**
 
-This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.11, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.12, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
-It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.9 retains a Revolut Business-inspired, modern and visually engaging interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.10 retains a Revolut Business-inspired, modern and visually engaging interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+
+**[Atlas Studio](ATLAS_STUDIO.md) is mandatory for M3.** Deliver the native Flutter designer and the underlying Rust and Flutter framework on the same candidate. [Design references](ATLAS_STUDIO.md#design) include the offline walkthrough and both mockups. [Acceptance](ATLAS_STUDIO.md#decision) remains pending.
 
 **Stock and warehouse completeness is mandatory for M3.** A warehouse user must be able to account for every unit from receipt to final disposition, while an authorised Finance user can explain its value. Run [the operating journeys](#stock-workflows) and [SW01–SW52 by stage](stock/README.md) with the existing finance and extension checks. Approval is pending.
 
@@ -153,6 +155,21 @@ Use [multi-company operations](MULTI_COMPANY.md) from the existing Flutter works
 | Check another company's stock | [Compare permitted quantities](#scr-w03) by owner, unit and warehouse. Reserve locally or initiate linked trade. Review local and group [credit decisions](#scr-s06), [prices](#scr-s05) and [Customer Rebates](#scr-r01) with appropriate rights. |
 | Sell to or buy from a group member | Open a [sales order](#scr-s04) or [purchase order](#scr-p03). Follow the paired documents, delivered and received quantities, invoices, credits and open balances. A blocked counterpart shows the reason and next permitted action. |
 | Close and report | From [Finance](#scr-f01) reconcile each book and internal difference. Compare [group statements](#scr-f08) before and after translated values and approved eliminations. Follow an amount to its company voucher if permitted. |
+
+<a id="studio-workflows"></a>
+
+### Atlas Studio in Administration
+
+Open **Administration → Atlas Studio** or **Customise this form** from an authorised record. Keep a single [SCR-A02](#scr-a02) workspace. The [complete workflow](ATLAS_STUDIO.md#workspace) includes design, code navigation, access, testing and releases. Keep the active application, version, environment, organisation and book visible. Preserve a clear route back to unsaved work.
+
+| Person | Required outcome |
+| --- | --- |
+| Configurator | Find an object in its owning application. Add a linked DocType and child rows or extend a form. Reorder fields using drag-and-drop or keyboard, change properties, undo, save, reopen and compare the draft. Resolve conflicts explicitly. |
+| Developer | Inspect the binding to Rust or Flutter, find references, create a local handler, open the exact source in VS Code, run local checks and inspect scoped results. Preview permitted synthetic roles, phone and desktop and compare against vanilla. |
+| Administrator or support user | Review the change, impact, permissions and required release type. Distinguish metadata publication, a signed Rust package and a signed Flutter build. Activate or recover only with the appropriate grants. |
+| Operator or approver | Receive a normal invoice with the credit action or a stock movement with the inspection action. No Studio controls or role switching appear solely because an application is active. Preserve the draft on rejection. |
+
+Use [the designer and operator examples](ATLAS_STUDIO.md#design) with the [existing extension journeys](#extension-workflows). An earlier wireframe remains available for context. Follow the written contract where a prototype interaction is simulated.
 
 <a id="extension-workflows"></a>
 
@@ -418,8 +435,8 @@ The [Solo observation cards](../release/USABILITY_TEST_PROTOCOL.md) have distinc
 
 | Milestone | Work and evidence | Completion boundary |
 | --- | --- | --- |
-| M3 — Team Release Candidate | Baseline current app/backend; declare enabled profile; implement missing common and selected priority journeys; connect screens to authoritative commands/reports; qualify posting, stock, recovery, permissions, imports and selected native/device use | Exact candidate revisions, requirement/screen/fixture mapping, reconciled outputs and no blocking financial differences; no production authorisation. [Finance](CORE_FINANCE.md#gates), [stock and warehouse completeness](CORE_STOCK_AND_WAREHOUSE.md#gates) and [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) are mandatory under M3-T35 and T36 on one candidate. |
-| M4 — Team 1.0 | Resolve pilot findings; prove multi-user operation, period review, upgrade/restore/support and release pairing | Accepted product and pilot evidence; record customer migration and cutover acceptance separately. Verify SW47 and SW48, signed extensions, recovery, affected retests and independent warehouse and accountant reconciliation for each company and the group, with affected checks repeated after changes. |
+| M3 — Team Release Candidate | Baseline current app/backend; declare enabled profile; implement missing common and selected priority journeys; connect screens to authoritative commands/reports; qualify posting, stock, recovery, permissions, imports and selected native/device use | Exact candidate revisions, requirement/screen/fixture mapping, reconciled outputs and no blocking financial differences; no production authorisation. [Finance](CORE_FINANCE.md#gates), [stock and warehouse completeness](CORE_STOCK_AND_WAREHOUSE.md#gates), [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) and [Studio STU01–STU12](ATLAS_STUDIO.md#acceptance) are mandatory under M3-T35 and T36 on one candidate. |
+| M4 — Team 1.0 | Resolve pilot findings; prove multi-user operation, period review, upgrade/restore/support and release pairing | Accepted product and pilot evidence; record customer migration and cutover acceptance separately. Verify STU13–STU15, SW47 and SW48, signed extensions, recovery, affected retests and independent warehouse and accountant reconciliation for each company and the group, with affected checks repeated after changes. |
 
 There are no extra screen milestones. Work proceeds in these two milestones: common trading/stock/finance, then selected delivery/returns/collections/rebates, then required optional capability qualification and release readiness. Bounded stock conversion can use simple BOM definitions without activating the full production planning and WIP module. A screen marked Selected is available only when its module/mode is qualified; this does not remove a working existing capability or imported history.
 
@@ -428,6 +445,8 @@ For each enabled screen/journey, record the implementation revision, command/rep
 CI stays manual-only. Run focused local checks while working, and plan one coordinated hosted validation round for each milestone candidate. Additional runs need a changed candidate, failure or evidence unavailable locally. Do not add push/PR/scheduled workflows or duplicate hosted checks for individual screens. This documentation publication does not require hosted CI or change application behaviour.
 
 M3 includes keyboard-only order and purchase entry, two-user access checks, full-result search, spreadsheet transfer, tab recovery and native dual-display qualification. M4 uses the same desktop journeys in the signed upgrade and four-week pilot through month-end. Check outputs against independent totals. Keep desktop evidence in [the existing register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#desktop-evidence).
+
+**Studio acceptance.** M3-T35 requires STU01–STU11 and T36 requires STU12 on the approved native candidate. M4 qualifies actual operating rights, release safety, the existing pilot and retests under STU13–STU15. [Record results here](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#studio-evidence).
 
 **Stock acceptance.** M3-T35 requires executed [stock procedures](stock/README.md) on the paired build. T36 completes SW46 with two real users on two devices, independent Warehouse and Finance review and all existing native and human checks. Use SW47 and SW48 in the M4 pilot and final decision. [The existing register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence) holds actual evidence.
 
@@ -439,7 +458,7 @@ M3 includes keyboard-only order and purchase entry, two-user access checks, full
 
 ## 13. Evidence, limitations and document map
 
-This edition applies [product specification 1.11](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
+This edition applies [product specification 1.12](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The screen crosswalk retains every source object. Blanket Order has moved to common commercial agreements. See [Q01](WORKED_ACCEPTANCE_CASES.md#q01) for the refined primary workflows. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -531,7 +550,7 @@ Screen IDs carry the SCR- prefix in references; requirement IDs carry REQ-. Core
 | [SCR-O11](#scr-o11) | POS sale, return and tenders | Team / Selected | REQ-F21, REQ-F06, REQ-F09 |
 | [SCR-O12](#scr-o12) | POS shift and cash-up | Team / Selected | REQ-F21, REQ-F09, REQ-F23 |
 | [SCR-A01](#scr-a01) | Users, roles, devices and approvals | Team / Core | REQ-F03, REQ-F21, REQ-F26 |
-| [SCR-A02](#scr-a02) | Forms, fields and workflow designer | Team / Core | REQ-F02, REQ-F03 |
+| [SCR-A02](#scr-a02) | Atlas Studio — Forms, fields and workflow designer | Team / Core | REQ-F02, REQ-F03 |
 | [SCR-A03](#scr-a03) | Print formats, reports and workspace configuration | Team / Core | REQ-F02, REQ-F23 |
 | [SCR-A04](#scr-a04) | Business setup, opening and history import | Team / Core | REQ-F01, REQ-F25, REQ-F27 |
 | [SCR-A05](#scr-a05) | Integrations and durable job queues | Team / Core | REQ-F24, REQ-F25, REQ-F26 |
@@ -650,6 +669,8 @@ Find records quickly and manage consistent filtered lists across all enabled mod
 **Team · Workspace · Core · Proposed design**
 
 Understand a document and its related goods, billing, money and cost events.
+
+**Customise this form** opens [Atlas Studio](#studio-workflows) at the active field for authorised roles only. Return to this document with draft, scope and focus preserved. Ordinary operators see only the business form.
 
 ![Proposed screen C04: Document detail and linked history](screens/wireframes/C04.svg)
 
@@ -946,6 +967,8 @@ Review credit exposure and convert eligible delivery portions into invoices with
 **Team · Sales · Core · Proposed design**
 
 Issue invoices, cash sales and credits, including free-text billing with a separate income account and VAT choice on each line.
+
+**Studio example** · [Sales user with credit review](studio/Atlas_Sales_User.png). The linked decision appears within the authorised invoice. The developer controls stay in [Atlas Studio](#scr-a02).
 
 ![Proposed screen S07: Customer invoice, cash sale and credit](screens/wireframes/S07.svg)
 
@@ -1634,6 +1657,8 @@ Consume defined components to create output items, packs or returnable conversio
 **Team · Stock · Core · Proposed design**
 
 Trace lots/serials from origin to use and control expiry, quarantine, disposition and recalls.
+
+**Studio example** · [Lot inspection](ATLAS_STUDIO.md#acceptance) must respect standard quality holds, traceability, reservations and posted costs. A custom decision cannot release a separate warehouse hold.
 
 ![Proposed screen W10: Batch, serial, quality hold and traceability](screens/wireframes/W10.svg)
 
@@ -2613,15 +2638,19 @@ Grant scoped capabilities and revoke access without making system administration
 
 <a id="scr-a02"></a>
 
-### SCR-A02 — Forms, fields and workflow designer
+### SCR-A02 — Atlas Studio — Forms, fields and workflow designer
 
 **Team · Administration · Core · Proposed design**
 
-Adapt metadata, custom records and workflows without bypassing financial contracts. Manage [applications](#extension-workflows) under separate installation and activation permissions.
+Design private applications in the native workspace, extend standard DocTypes and manage releases under separate installation and activation permissions. Follow the [mandatory workflows](#studio-workflows) and [role boundaries](ATLAS_STUDIO.md#roles).
 
-![Proposed screen A02: Forms, fields and workflow designer](screens/wireframes/A02.svg)
+![Atlas Studio designer with a scoped invoice extension and field inspector](studio/Atlas_Studio_Designer.png)
 
-**Users:** System configurator; Module owner.
+[Interactive prototype](studio/Atlas_Studio.html) · [Sales user mockup](studio/Atlas_Sales_User.png) · [Walkthrough and limits](ATLAS_STUDIO.md#design) · [Earlier A02 wireframe](screens/wireframes/A02.svg)
+
+**Users** include the system configurator, module owner, application developer, application administrator and authorised support user. Each sees only permitted tools.
+
+**Workspace** · Application and environment selector, object explorer, responsive canvas, property inspector, Rust and Flutter source references, access, local tests and release diff. Use drag-and-drop and keyboard alternatives. Support undo, redo, conflict review and sandbox comparison with vanilla.
 
 **Fields:** *Entity/field/workflow [identity]; Field type/required/default [definition]; Layout/visibility [rules]; Validation [safe rule]; Role access [scope]; Transition/action [qualified]; Version/migration [read-only]; Preview sample [synthetic].
 
@@ -2629,11 +2658,11 @@ Adapt metadata, custom records and workflows without bypassing financial contrac
 
 **Rules:** Customisation cannot edit posted facts or call arbitrary posting effects; Required custom fields appear in import and screen validation; Renames preserve stored identity; Workflow permissions revalidate at commit; Metadata rollback requires compatible migration.
 
-**States** include draft, invalid, preview, published and superseded definitions. Show staged, active, incompatible, recovery required and disabled applications separately.
+**States** include draft, invalid, conflict, preview, ready for review, approval invalidated, published and superseded definitions. Show staged, active, incompatible, recovery required and disabled applications separately.
 
 **Effects:** Versioned presentation/data definitions; financial commands remain protected.
 
-**Acceptance:** A required custom field behaves consistently on screen and import, and hiding a field cannot bypass authority (F02/A32/A35). Prove [XF01–XF03, XF07 and XF10](EXTENSION_FRAMEWORK.md#acceptance) with activated and excluded books.
+**Acceptance:** A required custom field behaves consistently on screen and import, and hiding a field cannot bypass authority (F02/A32/A35). Prove [XF01–XF03, XF07 and XF10](EXTENSION_FRAMEWORK.md#acceptance) with activated and excluded books. Require [Studio acceptance](ATLAS_STUDIO.md#decision) on the actual native build, including the external editor handoff, isolated role preview and two-device evidence.
 
 **Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
 
@@ -3117,7 +3146,7 @@ All 28 published requirement families remain visible. These are normative target
 | Requirement | Capability | Principal condition | Proposed screens |
 | --- | --- | --- | --- |
 | REQ-F01 | **Business setup:** legal entities, fiscal years, charts, base/reporting currencies, branches, warehouses, numbering, addresses, contacts, bank accounts, opening balances and generic tax defaults. Support a fresh business and a business with history. Support one or many companies in a tenant, dated groups, independent books and chart templates. | Setup produces usable defaults; legal-entity data cannot mix; imported balances reconcile before normal use. Keep company identity, calendar, tax registration, numbering, bank, close and control balances independent. | SCR-C01, SCR-S01, SCR-P01, SCR-W02, SCR-F02, SCR-F03, SCR-A04, SCR-A08, SCR-L01, SCR-L09 |
-| REQ-F02 | **Metadata and customisation:** fields, custom entities, lists, forms, workflows, print formats, reports, imports, notifications and role workspaces. Preserve existing customer extensions and custom values. Deliver [Rust and Flutter applications](EXTENSION_FRAMEWORK.md) with custom DocTypes and scoped standard document extensions in M3. | Prove versioned migration, server enforcement and native Flutter behaviour. No customisation may bypass posting controls or change posted facts. | SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03 |
+| REQ-F02 | **Metadata and customisation:** fields, custom entities, lists, forms, workflows, print formats, reports, imports, notifications and role workspaces. Preserve existing customer extensions and custom values. Deliver [Atlas Studio](ATLAS_STUDIO.md) and [Rust and Flutter applications](EXTENSION_FRAMEWORK.md) with custom DocTypes and scoped standard document extensions in M3. | Prove versioned migration, server enforcement and native Flutter behaviour. No customisation may bypass posting controls or change posted facts. | SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03 |
 | REQ-F03 | **Users and governance:** role/company/record/field permissions, approval limits, segregation of duties, device membership, session revocation and audit. Discover authorised assignments after one sign-in. Bind roles, devices and credentials to each company. | Server or local authority validates permissions at commit; reports and exports enforce the same scope as screens. Preserve concurrent company workspaces. Revoke one assignment without granting access through another. | SCR-C01, SCR-C02, SCR-C03, SCR-C05, SCR-M04, SCR-A01, SCR-A02, SCR-A07, SCR-A08, SCR-L01, SCR-L10 |
 | REQ-F04 | **CRM:** leads, prospects, opportunities, quotations, campaigns, activities, appointments, contacts, pipeline, lost reasons and conversion history. | Conversion preserves party, quotation and source links; forecasting or a lead does not create financial entries. | SCR-S02, SCR-S03 |
 | REQ-F05 | **Sales:** quotations, orders, blanket arrangements, repeated items, alternatives, variants, price lists, promotions, discounts, charges, payment terms, credit limits and delivery schedules; optional drop shipment and mandatory intercompany trading in Team. Use a Trade Agreement Journal and matrix, line then eligible end discounts, delivery defaults and credit comparison. Resolve shared party, pricing versions, overrides and group exposure. | Partial delivery/billing works by stable line identity; commitments and actual movements remain distinct; mixed positive/negative order lines are supported. Publish a complete approved version. Preserve overrides, original discounts and one-use credit decisions through dispatch and billing. A sale can create the paired purchase order once. Check aggregate and local limits independently. | SCR-S01, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-W03, SCR-W05, SCR-D01, SCR-L03, SCR-L09 |
@@ -3203,7 +3232,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 - [Design tokens](screens/DESIGN_TOKENS.json)
 - [Binding stock and warehouse rules](CORE_STOCK_AND_WAREHOUSE.md) · [Checks and scope](stock/README.md) · [Command contracts](stock/STOCK_COMMANDS.md)
 
-- [Published specification v1.11](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Published specification v1.12](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)

@@ -6,7 +6,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 1 January 2027.** The product owner's requested
-[specification v1.11](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.12](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -57,7 +57,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.11 are implementation gaps to
+The common capabilities required by specification v1.12 are implementation gaps to
 resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
@@ -83,6 +83,7 @@ with exact execution evidence; do not infer availability from this dated table.
 8. [Mandatory financial completeness](../specification/CORE_FINANCE.md#gates) is approved under M3-T35/T36 and remains valid on the release pair. Every mandatory financial difference and dependent retest is resolved. Require the signed FC34 member and group results.
 9. [Mandatory Rust and Flutter framework](../specification/EXTENSION_FRAMEWORK.md#decision) passed M3-T35/T36. The signed release retains that evidence and passes the operational checks below.
 10. [Stock and warehouse completeness](../specification/CORE_STOCK_AND_WAREHOUSE.md#gates) passed M3-T35/T36 with SW46 and independent Warehouse and Finance decisions. The commercial pair must preserve that evidence and pass SW47–48.
+11. [Atlas Studio](../specification/ATLAS_STUDIO.md#decision) passed STU01–STU12 in M3. The signed release must preserve these controls and complete STU13–STU15.
 
 ## 4. Pilot plan (M4.6)
 
@@ -182,6 +183,8 @@ Use the agreed candidate profiles for pricing, credit, issued copies, pickups, c
 
 Reconcile the manifest, returned documents, goods by lot and location, containers, driver clearing, cashier sessions, allocations, bank and stock/GL reports. Record the four closure checks, signatories, exact pair and unresolved items. Use a controlled copy for wrong-vehicle scans, conflicting allocation, lost replies, late sync, restore and role revocation. No transaction may be fabricated to clear a variance.
 
+**Atlas Studio within P1–P10.** Before pilot entry, verify STU13 including production role restrictions, redacted support access, signed package compatibility, recovery and delivery suppression in test environments. For STU14 record the actual application inventory, affected operating roles and linked results in the same four-week three-company pilot through actual month-end. Ordinary operators must never see development tools. Keep synthetic authoring and disruptive tests on isolated copies. For STU15 reconcile findings, repeat affected checks, verify role-specific guidance, supported combinations and signed upgrades and record final approval. Preserve FC34, SW47 and SW48.
+
 **Application extensions within P1–P10.** Before entry, verify accepted M3 framework and finance evidence, the signed package inventory, scopes, compatibility, alerting, rollback, restore and revocation under M4-T01–T06. During the existing four-week pilot through actual month-end, record observed application workflows, denials, effect on each company's books and independent FC34 reconciliation. Explicitly record disabled applications. Use a controlled copy for synthetic cases, interruptions and upgrade failures. Keep observed use distinct from rehearsal. M4-T08–T11 require retested changes, supported versions and sign-off on the final pair.
 
 **Additional profile scenarios.** For enabled distribution/commercial modes,
@@ -205,4 +208,4 @@ off. No test in this repository counts as pilot evidence.
 
 **Exit.** Team 1.0 GA when the M4 release gate in
 `docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md` §15 is met, and every item
-in section 3 is closed or explicitly accepted by Kevin. Required Rust and Flutter extension acceptance, financial completeness, stock and warehouse completeness, independent pilot reconciliation and unresolved stock or financial differences cannot be waived through this exception process.
+in section 3 is closed or explicitly accepted by Kevin. Required Atlas Studio acceptance, Rust and Flutter extension acceptance, financial completeness, stock and warehouse completeness, independent pilot reconciliation and unresolved stock or financial differences cannot be waived through this exception process.

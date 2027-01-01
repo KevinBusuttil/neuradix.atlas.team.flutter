@@ -119,7 +119,7 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.11](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.12](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and
@@ -323,6 +323,8 @@ P2.6 owns the lineage/storage contract, P3.7 owns posting and costing, P4.8 owns
 ## 7. P4 — metadata authority and simple workflows
 
 **Work packages**
+
+**Team M3 includes [Atlas Studio](../specification/ATLAS_STUDIO.md).** Deliver SCR-A02 as part of P4.1 and P4.5 through the [existing five workstreams](../team/TEAM_FIRST_DELIVERY_PLAN.md#studio-delivery). M3 requires STU01–STU12 alongside the existing gates. M4 retains STU13–STU15 on the signed release. Keep all implementation and acceptance open until supported by evidence.
 
 **Required inside M3.** P4.1 and P4.5 include the [Rust and Flutter extension framework](../specification/EXTENSION_FRAMEWORK.md). Implement it across the [five leads](../team/TEAM_FIRST_DELIVERY_PLAN.md#extension-delivery) through the current tasks. Qualify typed hooks, compiled Flutter behaviour, metadata, scoped package activation, upgrade and recovery via XF01–XF12 on the same core release. M4 verifies the signed configuration in operation. This bounded requirement leaves the general plugin runtime and marketplace outside scope.
 

@@ -6,6 +6,8 @@ Atlas must have a **Revolut Business-inspired UI: modern, visually engaging and 
 
 This document supersedes the neutral visual styling of the edition 1.0 screen wireframes. The 82 screen-family functional contracts, selected scope and accounting rules remain unchanged. Revision 1.1 provides a new light design for every family and matching dark previews in the HTML catalogue. These are proposed visual designs, not screenshots of implemented Flutter screens.
 
+**Atlas Studio · SCR-A02.** Use the [designer, sales user view and offline walkthrough](ATLAS_STUDIO.md#design) as the current design direction for this workspace. Keep the desktop rail, resizable explorer and inspector, accessible equivalents to drag-and-drop and an unmistakable sandbox boundary. Restrict application controls to authorised users. The earlier A02 illustration is retained for context. Native implementation and human acceptance are pending.
+
 ## Visual language
 
 | Element | Required treatment | Purpose |

@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.9",
+  "edition": "1.10",
   "date": "2027-01-01",
-  "baseline": "Product specification 1.11. Mandatory M3 stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
+  "baseline": "Product specification 1.12. Mandatory M3 Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
   "screen_count": 82,
   "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -263,7 +263,8 @@
         "Open authorised counterpart",
         "Inspect outstanding leg",
         "Compare direct and related effects",
-        "Trace original share"
+        "Trace original share",
+        "Customise this form with an explicit design grant"
       ],
       "rules": [
         "Posted fields are immutable",
@@ -327,7 +328,8 @@
         "FC03",
         "FC29",
         "FC31"
-      ]
+      ],
+      "studio_contract": "../ATLAS_STUDIO.md#workspace"
     },
     {
       "id": "C05",
@@ -5514,7 +5516,7 @@
     },
     {
       "id": "A02",
-      "title": "Forms, fields and workflow designer",
+      "title": "Atlas Studio — Forms, fields and workflow designer",
       "module": "Administration",
       "requirements": [
         "F02",
@@ -5522,9 +5524,12 @@
       ],
       "roles": [
         "System configurator",
-        "Module owner"
+        "Module owner",
+        "Application developer",
+        "Application administrator",
+        "Support user"
       ],
-      "goal": "Adapt metadata, custom records and workflows without bypassing financial contracts. Manage applications under separate installation and activation permissions.",
+      "goal": "Design private applications in the native workspace, extend standard DocTypes and manage releases under separate installation and activation permissions.",
       "fields": [
         "*Entity/field/workflow [identity]",
         "Field type/required/default [definition]",
@@ -5533,7 +5538,12 @@
         "Role access [scope]",
         "Transition/action [qualified]",
         "Version/migration [read-only]",
-        "Preview sample [synthetic]"
+        "Preview sample [synthetic]",
+        "Application, tenant, book and environment",
+        "Owner, stable ID and revision",
+        "Draft diff and validation",
+        "Editor target, tests and scoped trace",
+        "Publication path and recovery point"
       ],
       "actions": [
         "Add field/entity",
@@ -5543,14 +5553,26 @@
         "Validate",
         "Publish version",
         "Retire safely",
-        "Inspect package, preview grants and migrations, install, enable, upgrade, disable, recover and export with separate authorisation"
+        "Inspect package, preview grants and migrations, install, enable, upgrade, disable, recover and export with separate authorisation",
+        "Customise this form",
+        "Search dependencies and references",
+        "Drag or reorder by keyboard",
+        "Undo, redo and resolve conflicts",
+        "Compare with vanilla",
+        "Open in VS Code",
+        "Scaffold a handler and run local tests",
+        "Review changes and prepare release"
       ],
       "rules": [
         "Customisation cannot edit posted facts or call arbitrary posting effects",
         "Required custom fields appear in import and screen validation",
         "Renames preserve stored identity",
         "Workflow permissions revalidate at commit",
-        "Metadata rollback requires compatible migration"
+        "Metadata rollback requires compatible migration",
+        "Operators cannot enter Studio",
+        "Sandbox roles cannot grant live access",
+        "Only trusted local workspaces may open source",
+        "New compiled Flutter components need a signed build"
       ],
       "states": [
         "Draft",
@@ -5562,9 +5584,13 @@
         "Application active",
         "Application incompatible",
         "Application recovery required",
-        "Application disabled"
+        "Application disabled",
+        "Conflict",
+        "Validation failed",
+        "Ready for review",
+        "Approval invalidated"
       ],
-      "acceptance": "A required custom field behaves consistently on screen and import, and hiding a field cannot bypass authority (F02/A32/A35). Prove XF01–XF03, XF07 and XF10 with activated and excluded books.",
+      "acceptance": "A required custom field behaves consistently on screen and import, and hiding a field cannot bypass authority (F02/A32/A35). Prove XF01–XF03, XF07 and XF10 with activated and excluded books. Require STU01–STU12 in M3 and STU13–STU15 in M4. Prototype results cannot qualify the native workspace.",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -5581,7 +5607,13 @@
         "Q10"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "extension_contract": "../EXTENSION_FRAMEWORK.md#flutter"
+      "extension_contract": "../EXTENSION_FRAMEWORK.md#flutter",
+      "studio_contract": "../ATLAS_STUDIO.md",
+      "design_references": [
+        "../studio/Atlas_Studio.html",
+        "../studio/Atlas_Studio_Designer.png",
+        "../studio/Atlas_Sales_User.png"
+      ]
     },
     {
       "id": "A03",
@@ -6773,6 +6805,14 @@
     "checks": "../EXTENSION_FRAMEWORK.md#acceptance",
     "stock": "XF06",
     "scope": "Mandatory M3",
+    "acceptance": "Pending"
+  },
+  "studio_contract": {
+    "source": "../ATLAS_STUDIO.md",
+    "screen": "SCR-A02",
+    "checks": "../ATLAS_STUDIO.md#acceptance",
+    "m3": "STU01–STU12",
+    "m4": "STU13–STU15",
     "acceptance": "Pending"
   }
 }

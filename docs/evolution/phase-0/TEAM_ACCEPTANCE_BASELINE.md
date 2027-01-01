@@ -17,6 +17,8 @@ dashboard and acceptance of the full commercial application are distinct results
 - [M3 Team RC coordination and checklist](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1)
 - [M4 Team 1.0 coordination and checklist](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2)
 - [M3 task register](#m3-task-register) · [M4 task register](#m4-task-register)
+- [Mandatory M3 Atlas Studio](#studio-evidence) · [Prototype and mockups](../../specification/ATLAS_STUDIO.md#design) · [STU01–STU15](../../specification/ATLAS_STUDIO.md#acceptance)
+
 - [Mandatory M3 stock and warehouse completeness](#stock-evidence) · [52 procedures](../../specification/stock/STOCK_ACCEPTANCE.csv) · [115 outcomes](../../specification/stock/STOCK_COVERAGE.csv)
 
 - [Mandatory M3 Rust and Flutter framework](#extension-evidence) · [Contract and worked cases](../../specification/EXTENSION_FRAMEWORK.md#acceptance)
@@ -31,6 +33,28 @@ the existing M3/M4 delivery milestones; GitHub's native Milestone field is separ
 administrative metadata. At publication, native milestone records are not created:
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
+
+<a id="studio-evidence"></a>
+
+## Specification 1.12 · Mandatory M3 Atlas Studio
+
+**Decision pending.** M3 requires the native SCR-A02 workspace and the Rust and Flutter extension framework alongside all financial, stock, warehouse and multi-company requirements. Existing implementation statuses and historical results retain their original scope. All Studio checks are open. Mockups, the offline demo and the presence of code cannot establish native acceptance.
+
+[Studio contract](../../specification/ATLAS_STUDIO.md) · [Prototype](../../specification/studio/Atlas_Studio.html) · [Designer](../../specification/studio/Atlas_Studio_Designer.png) · [Sales user](../../specification/studio/Atlas_Sales_User.png) · [Checks and decisions](../../specification/ATLAS_STUDIO.md#acceptance) · [Five workstreams](../../team/TEAM_FIRST_DELIVERY_PLAN.md#studio-delivery)
+
+| Existing tasks and lead | Delivery and decision | Evidence |
+| --- | --- | --- |
+| A · [M3-T04](#task-m3-t04) and T05–T08 | Freeze the shared contract by 15 January. Scope configuration, permissions, source and test references, draft conflicts, publication, authorisation and trace access. | Pending |
+| B · T16–T22 and T26 | Supply the signed stock expectations and inspection package. Prove refusal, issue, reversal, stock and GL under STU09, XF06 and SW08. | Pending |
+| C · T09–T12, T27 and T30 | Exercise the credit review package and vanilla comparison. Reconcile STU08 and XF05 without weakening common workflows. | Pending |
+| D · [M3-T28](#task-m3-t28) and [T29](#task-m3-t29) with T23, T25 and T34 | Deliver Studio by 15 March and native workflows by 17 March. Demonstrate the designer, trusted editor handoff, local test feedback, previews, release review and pinned candidate packaging by 19 March. | Pending |
+| E · T31–T33 | Registry and migration lifecycle, sandbox separation, controlled test runs, stable field IDs, interrupted upgrade and safe recovery. | Pending |
+| [M3-T35](#task-m3-t35) · 24 March | STU01–STU11 and all existing technical results on the actual native Flutter and matching Rust/PostgreSQL pair. Require controlled failures and signed asset versions. | **Blocked pending execution** |
+| [M3-T36](#task-m3-t36) · 26 March | Accepted T35 plus STU12, XF12 and SW46. Two actual users and devices, with separate Warehouse and Finance approvals. No exclusion or deferral. | **Blocked pending human evidence** |
+| M4-T01–T06 and [M4-T07](#task-m4-t07) | STU13 before pilot entry. STU14 in the same four-week three-company pilot through actual month-end. Preserve P1–P10, FC34 and SW47. | Pending |
+| M4-T08–T10 and [M4-T11](#task-m4-t11) | STU15 with SW48, signed upgrade, support, renewed affected approvals and final decision by 14 May for the conditional 17 May 2027 target. | Pending |
+
+Record actual commands, revisions, pin, application and schema versions, scopes, fixtures, devices, expected and observed results, evidence link, reviewer and date under each owning task. Keep controlled tests separate from live observations and private deployment records. Reuse shared evidence where expectations overlap. Follow the [decision rule](../../specification/ATLAS_STUDIO.md#decision) and the existing manual CI policy.
 
 <a id="stock-evidence"></a>
 
@@ -162,7 +186,7 @@ Record run and revision, profile, source line IDs, expected and actual stock, cu
 
 ## Specification 1.5 · Team desktop acceptance
 
-[Product contract 1.11](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.9](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
+[Product contract 1.12](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.10](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
 
 Keep native Flutter, the Rust authority and Team first. Keep **36 M3 tasks and 11 M4 tasks**. The three closed tasks retain their original scope. The 44 open tasks carry specific additional desktop checks below. E08 records design review only. All previous acceptance checks, dependency gates and historical test limits continue to apply.
 
@@ -234,7 +258,7 @@ foundation code, but the revised common ERP/AX/stock requirements remain incompl
 
 Run the five [workstreams](../../team/TEAM_FIRST_DELIVERY_PLAN.md#parallel-workstreams) concurrently. This order describes integration dependencies. The register gives the lead, contributors and targeted review for each issue. All dates are in 2027. A review records progress and blockers. Only the existing acceptance conditions can close a task. Baseline rows retain their original completion evidence.
 
-In parallel with the work below, A owns M3-T04 shared extension contracts, D coordinates T28 integration and E owns the registry and migration sequence. B and C deliver independent synthetic workflows. Use the [handoffs](../../team/TEAM_FIRST_DELIVERY_PLAN.md#extension-delivery) to avoid competing edits.
+In parallel with the work below, A owns M3-T04 shared extension contracts, D coordinates T28 Studio and extension integration and E owns the registry and migration sequence. B and C deliver independent synthetic workflows. Use the [handoffs](../../team/TEAM_FIRST_DELIVERY_PLAN.md#extension-delivery) to avoid competing edits.
 
 1. **M3-T23**: correct the dashboard ledger entry point and deliver a secure,
    exact-source View transactions flow for existing posted documents. Coordinate
@@ -248,7 +272,7 @@ In parallel with the work below, A owns M3-T04 shared extension contracts, D coo
    adjustment drill-through, T15 group journals and T24 consolidated reporting.
 4. **M3-T25/T26/T27**: deliver the Insight route process, returnables and
    Customer Rebates alongside the remaining setup, screen, migration and quality gates.
-5. **M3-T35/T36** require [stock and warehouse completeness](#stock-evidence), [extension acceptance](#extension-evidence), [financial completeness](#finance-evidence) and all existing
+5. **M3-T35/T36** require [Atlas Studio](#studio-evidence), [stock and warehouse completeness](#stock-evidence), [extension acceptance](#extension-evidence), [financial completeness](#finance-evidence) and all existing
    RC conditions on the exact candidate. Keep M3 open until every mandatory decision passes.
    M4 handles live operation, pilot findings and commercial readiness.
 
@@ -319,7 +343,7 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T01 #3](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/3) | [Integrate Core/Hub into complete Team and Solo apps](#task-m3-t01) | **D** | A, B, C, E | Baseline | **Completed** | E01, E02 |
 | [M3-T02 #4](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/4) | [Implement the first Team dashboard and responsive navigation slice](#task-m3-t02) | **D** | A, E | Baseline | **Completed** | E02 |
 | [M3-T03 #5](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/5) | [Keep two milestones and manual candidate CI](#task-m3-t03) | **E** | A, B, C, D | Baseline | **Completed** | E06 |
-| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze finance, stock and warehouse scope and the Rust and Flutter extension contract](#task-m3-t04) | **A** | B, C, D, E | 15 Jan | **Partial** | E05 |
+| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze finance, stock and warehouse scope and the Atlas Studio and extension contracts](#task-m3-t04) | **A** | B, C, D, E | 15 Jan | **Partial** | E05 |
 | [M3-T05 #7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/7) | [Complete multi-company setup, membership, switching and device onboarding](#task-m3-t05) | **A** | D, E | 22 Jan | **Partial** | E01, E03, E04 |
 | [M3-T06 #8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8) | [Qualify sync, concurrency, numbering and replay-safe posting](#task-m3-t06) | **A** | C, D, E | 27 Jan | **Partial** | E02, E03, E04 |
 | [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9) | [Enforce permissions throughout UI, reports, exports and server commands](#task-m3-t07) | **A** | C, D, E | 22 Jan | **Partial** | E02, E03, E04, E05 |
@@ -343,15 +367,15 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27) | [Implement Transport Process and Routes from planning through reconciliation](#task-m3-t25) | **D** | A, B, C | 10 Mar | **Partial** | E01, E05 |
 | [M3-T26 #28](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/28) | [Implement returnable containers and separate commercial deposits](#task-m3-t26) | **B** | A, C, D | 15 Mar | **Outstanding** | E05 |
 | [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) | [Implement Customer Rebates from agreement through Finance review and settlement](#task-m3-t27) | **C** | A, B, E | 15 Mar | **Outstanding** | E05 |
-| [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30) | [Deliver the Rust and Flutter extension framework, metadata, approvals, attachments, printing and work inbox](#task-m3-t28) | **D** | A, B, C, E | 15 Mar | **Partial** | E01, E05 |
-| [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31) | [Finish Team screens and multi-company Flutter workspaces for operators and accountants](#task-m3-t29) | **D** | A, B, C, E | 17 Mar | **Partial** | E01, E02, E05 |
+| [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30) | [Deliver Atlas Studio, Rust and Flutter extensions, metadata, approvals, attachments, printing and work inbox](#task-m3-t28) | **D** | A, B, C, E | 15 Mar | **Partial** | E01, E05 |
+| [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31) | [Finish native Atlas Studio and multi-company Flutter workspaces for operators and accountants](#task-m3-t29) | **D** | A, B, C, E | 17 Mar | **Partial** | E01, E02, E05 |
 | [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) | [Select and qualify optional ordinary modules without losing retained scope](#task-m3-t30) | **C** | A, B, D, E | 15 Mar | **Partial** | E01, E05 |
 | [M3-T31 #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33) | [Complete integration contracts and route generated transactions through Team authority](#task-m3-t31) | **E** | A, C, D | 15 Feb | **Partial** | E01, E02, E04, E05 |
 | [M3-T32 #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34) | [Complete supported opening/history migration and continuity of pending work](#task-m3-t32) | **E** | A, B, C, D | 28 Feb | **Partial** | E01, E04 |
 | [M3-T33 #35](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/35) | [Qualify data preservation, upgrade, backup and recovery on the current candidate](#task-m3-t33) | **E** | A, B, D | 15 Mar | **Partial** | E01, E03, E04 |
 | [M3-T34 #36](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/36) | [Measure performance and produce installable native RC packages](#task-m3-t34) | **D** | A, B, E | 19 Mar | **Partial** | E01, E05 |
-| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Prove finance, stock and warehouse completeness, Rust and Flutter extensions and full RC qualification](#task-m3-t35) | **A** | B, C, D, E | 24 Mar | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
-| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Require finance, warehouse and extension sign-off with two real users on two devices](#task-m3-t36) | **D** | A, B, C, E | 26 Mar | **Outstanding** | No real-device RC acceptance recorded |
+| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Qualify Atlas Studio, Rust and Flutter extensions, finance, stock and warehouse on the full RC](#task-m3-t35) | **A** | B, C, D, E | 24 Mar | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
+| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Require Atlas Studio, extension, finance and warehouse sign-off with two real users on two devices](#task-m3-t36) | **D** | A, B, C, E | 26 Mar | **Outstanding** | No real-device RC acceptance recorded |
 
 ## M4 task register
 
@@ -367,7 +391,7 @@ No percentage of the functional specification is inferred from test counts.
 | [M4-T08 #46](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/46) | [Resolve pilot findings and requalify changed candidates](#task-m4-t08) | **B** | A, C, D, E | 7 May | **Outstanding** | No pilot defect/retest evidence yet |
 | [M4-T09 #47](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/47) | [Prepare signed native releases, distribution and upgrade support](#task-m4-t09) | **D** | A, E | 11 May | **Partial** | E01, E02, E05 |
 | [M4-T10 #48](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/48) | [Complete commercial scope, user guidance and support readiness](#task-m4-t10) | **D** | A, C, E | 13 May | **Partial** | E05; commercial approval NOT RECORDED |
-| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Verify finance, warehouse and extension sign-off, final validation and Team 1.0 approval](#task-m4-t11) | **A** | B, C, D, E | 14 May | **Outstanding** | Final GA acceptance NOT RECORDED |
+| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Verify Atlas Studio, extension, finance and warehouse sign-off, final validation and Team 1.0 approval](#task-m4-t11) | **A** | B, C, D, E | 14 May | **Outstanding** | Final GA acceptance NOT RECORDED |
 
 ## Updating and closing tasks
 
@@ -502,7 +526,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t04"></a>
 
 <details>
-<summary><strong>M3-T04 — Partial: Freeze finance, stock and warehouse scope and the Rust and Flutter extension contract</strong></summary>
+<summary><strong>M3-T04 — Partial: Freeze finance, stock and warehouse scope and the Atlas Studio and extension contracts</strong></summary>
 
 **Issue:** [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6). **Owner area:** Product scope + Flutter + backend. **Dependencies:** None.
 
@@ -568,6 +592,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Freeze owner, custody, location, stock unit, costing, issue owner, interim accounts, negative policies and independent checkpoints for two synthetic profiles and a fresh book. Assign all 115 outcomes including individual evidence, declared options and reviewer. No core outcome may be deferred to the pilot.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-21) · [SW01, SW46](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [115 outcomes](../../specification/stock/STOCK_COVERAGE.csv)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Freeze Studio as mandatory SCR-A02 on 15 January with B–E. A owns the shared object, revision, role, diagnostic, editor and test contracts. Pin independent profiles, a group, an unrelated tenant and vanilla. Agree numeric load budgets, real-device and VS Code coverage. Keep the prototype separate from execution evidence.
+
+[STU01, STU02, STU11](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -648,6 +678,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Keep shared variant and barcode identities distinct from company stock, owner, warehouse permissions, price and cost. Prove 8 and 7 free are a permitted comparison of 15, with a reservation of nine refused in the first company. Repeat after role revocation and on a fresh book.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-5) · [SW01, SW04, SW10, SW21, SW43–44](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Resolve the selected application and owning book from trusted membership. Switch companies and windows mid-edit and revoke one membership. Clear inaccessible objects, references, drafts, traces and cached previews while preserving permitted work.
+
+[STU01, STU07](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -730,6 +766,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Bind the exact decimal input, command ID, actor, company, policy, line, position and revision. Lock claims, remaining rights and charge shares before committing events, GL, audit, projections and outbox together. Race different IDs for the same last units, retry after a lost reply and reject changed intent without mutation.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-14) · [SW03, SW05, SW11, SW17, SW23, SW31, SW34, SW39, SW44–45](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Exercise concurrent edits, publication and lost acknowledgements. Surface a stale draft conflict, preserve both revisions and recover the original authorised result without duplicate activation or posting. Link isolated test outcomes to their exact revision.
+
+[STU04, STU06](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E02, E03, E04; use the ledger above for revision and execution limits.
 
@@ -814,6 +856,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-14) · [SW04, SW22, SW24, SW42, SW44](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Separate design, local source, preview, publication, activation, recovery and business grants. Deny direct links, API calls, support traces and cached results after revocation. Test an operator, a configurator and a developer without installation authority.
+
+[STU01, STU02, STU04, STU06, STU07](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E02, E03, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Negative tests with distinct operational and finance users against the current backend, including hidden fields, exports, search and direct document links.
@@ -896,6 +944,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Freeze exact scale, supported valuation, rounding residual owner, financial dimensions, inventory, COGS, interim, variance and transit accounts. Compare physical posting on and off, invoice versus Delivery Note issue, negative policies, standard returnables and movements between balancing units. Missing or ambiguous rules block posting.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-15) · [SW01, SW20, SW24, SW32–35, SW50](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Compare Studio preview with the approved voucher policy for the same synthetic inputs. Verify previews consume no live numbers and produce no official effects. Reject a stale policy or changed approval at real submission.
+
+[STU07, STU08](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -981,6 +1035,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-7) · [SW02, SW12, SW14, SW26](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Supply the credit review package and linked approval to D. Create the overlay in Studio and prove the €100.00 and €100.01 boundaries, wrong-book and revoked approval and vanilla credit behaviour under XF05.
+
+[STU08](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current order/pricing and credit-control scenarios, partials and mixed exchanges; exact source-line identity survives every conversion.
@@ -1063,6 +1123,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-16) · [SW13, SW15–16, SW28, SW30, SW33](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Use Customise this form on an authorised invoice and return to the unsent draft. Verify an ordinary sales user sees the credit panel and no Studio controls. Refuse an unapproved direct API call and reconcile the single authorised posting.
+
+[STU08](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Source -> delivery -> invoice -> collection across period boundaries, plus mixed lines, retry and service-only paths.
@@ -1137,6 +1203,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Receive 80 owned and two supplier-owned rejects against 100 ordered. Show 20 open and block billing 90 before additional receipts at zero tolerance. Match partial bills to the correct receipt portions and resolve charge, transit, early bill and partner-title exceptions. Reconcile SW50 with FC31.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-6) · [SW06–07, SW12–13, SW21, SW29, SW32, SW37, SW50](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Reuse a scoped supplier reference in the design preview and import path. Deny unrelated book data on linked purchases. Verify preview does not accept a receipt, reserve a number or expose another company's package.
+
+[STU04, STU07](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1217,6 +1289,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Return the exact second €12 issue despite a first €8 line and different row order or destination. Lock cumulative rights against concurrent reuse. Keep holds, replacement, supplier return, price-only credit, cash and attributable later cost separate. Verify mixed +3 and −3 remain two tasks and €12 net cost.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-9) · [SW27–30](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Preview the extended credit or return with a restricted role. Keep original policy and linked approval visible only as authorised. Verify no real refund, reversal or stock return until the official command succeeds.
+
+[STU07, STU08](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1299,6 +1377,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-9) · [SW17–18, SW28](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Verify a Studio preview cannot allocate or release money or acquire payment rights. Confirm the approved credit example produces one correct receivable and an authorised settlement still uses the normal service.
+
+[STU07, STU08](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Payment, cancellation/unallocation, partial/overpayment, FX and import/retry fixtures against current Team authority.
@@ -1374,6 +1458,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Separate recoverable tax, nonrecoverable duty, freight, restocking fees and corrections. Match each charge to one owner and assign only approved cost to stock or consumed units. Replay and reverse a source-specific adjustment without repeating the payable, tax or physical movement.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-16) · [SW28, SW37](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Attempt a protected tax override in the designer and on the server. Refuse it and reconcile a permitted extended invoice and correction to approved tax inputs, including the no-tax credit fixture.
+
+[STU07, STU08](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1451,6 +1541,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Reconcile inventory, GRNI, delivered asset, interunit balances, transit and title at the same cutoff. Eliminate €20 unrealised profit on four owned units with €5 internal margin each in the example. Preserve both local books, closed periods and issued versions across recost, reopen and reversal.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-10) · [SW20–21, SW36, SW39, SW41](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Try to use preview, publish or activation rights to change a locked period, control balance or issued report. Confirm denial and unchanged issued books through a package upgrade.
+
+[STU07, STU10](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1533,6 +1629,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-5) · [SW01–15, SW19, SW25, SW42, SW51–52](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [115 outcomes](../../specification/stock/STOCK_COVERAGE.csv) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Own the lot inspection workflow and supply the scoped lot, hold, reservation and approval states to D. Verify the Studio extension respects ordinary item, warehouse and quality restrictions, including on an excluded book.
+
+[STU09](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Quantity/UOM/dimension/ownership fixtures, concurrent availability and blocked-stock selection, including traceability from source line to movement.
@@ -1613,6 +1715,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-13) · [SW11, SW13, SW16, SW19, SW23, SW27, SW29–30, SW32–33, SW43, SW50, SW52](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Run the Studio-authored inspection example with XF06 and SW08. Refusal preserves five units at €20 and the reservation. Issue two to leave three at €12. Reverse to five at €20. Reconcile linked GL effects of €8 in each direction.
+
+[STU09](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Repeated-item partials, many-receipt allocations and the 100-at-10/40-at-12 recognition fixture; no duplicated quantity/value or overwritten originals.
@@ -1687,6 +1795,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-11) · [SW07, SW12, SW19–24, SW40, SW43, SW51–52](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Preview transfer and receipt for separate book roles with the inspection overlay. Verify no live transit or reservation effect and no cross-book data leakage. Keep authoritative movement and retry outcomes reconciled.
+
+[STU07, STU09](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E03; use the ledger above for revision and execution limits.
 
 **Verification to close:** 100-to-98 count at cost 10, concurrent movement, transfer/transit cancellation and interunit stock-to-GL tie-outs.
@@ -1760,6 +1874,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-12) · [SW09, SW25–26, SW37](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Reuse the inspection fixture in conversion and reversal. Verify a preview leaves inputs unchanged. Refuse a held or mismatched component even after a UI rule changes. Preserve authorised genealogy and valuation.
+
+[STU09](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Synthetic conversion/reversal with source-cost, stock/GL and replay comparisons against current backend authority.
@@ -1832,6 +1952,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Enforce independent physical and financial negative rules, explicit deficit settlement and the issued offline POS exception. Verify exact original-line returns, effective-order backdating and preservation of issued balances. Reject silent method fallback.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-15) · [SW18, SW27, SW31, SW34–36, SW51](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Confirm a designer or preview user cannot override valuation method or negative-stock policy. Compare official layers for identical authorised inputs with and without the scoped overlay.
+
+[STU07, STU09](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E03, E05; use the ledger above for revision and execution limits.
 
@@ -1907,6 +2033,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-16) · [SW25, SW29, SW32, SW37–38, SW43, SW50](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Retain authorised custom receipt references in cost inquiry after a metadata upgrade. Verify preview produces no allocation and cannot change original landed costs or posted history.
+
+[STU09, STU10](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Late-charge fixtures after partial sale/all goods sold, replay adds zero, stock/COGS/GL agree with independent expected allocations.
@@ -1980,6 +2112,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Test a changed preview, open and closed periods, revaluation, capped impairment recovery, crash, restore, reversal dependencies and a no-change run. Recalculation and close must preserve separate lock and history semantics.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-17) · [SW31, SW36, SW38–40](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Reproduce the inspected movement, original values and GL links after an application change. Demonstrate that Studio cannot recalculate a signed close, bypass period controls or duplicate a reversal.
+
+[STU09, STU10](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -2059,6 +2197,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] From the exact source line open This document and Related documents separately. Preserve company, cutoff, selection and focus. Show both value-only freight rows together, cost history, reversal and source GL allocations. Withhold restricted costs and explain legitimate missing effects.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-18) · [SW38, SW41](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Implement the authorised Customise this form handoff from document context. Return to the same field, book, draft and selection. Operators retain business-only source and ledger inquiry. Check both example workflows.
+
+[STU01, STU08, STU09](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -2143,6 +2287,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Tie REP10–REP19 and contribution to open layers, authorised accounts, positions, custody, original, issued and latest bases. Inject a €20 discrepancy and two offsetting account errors. Identify the first differing event. Match FC31 to SW50 and reconcile group margin without rewriting members.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-18) · [SW21, SW33, SW36, SW38, SW40–41, SW50–51](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [115 outcomes](../../specification/stock/STOCK_COVERAGE.csv)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Compare the scoped credit and lot examples with authoritative report totals. Test restricted fields, exports and historical views. Preview-only activity must never appear in a live report or consolidation.
+
+[STU07, STU08, STU09](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -2231,6 +2381,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-8) · [SW05, SW09, SW14–18, SW42, SW52](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Review the inspection panel on desktop and handheld. Retain the selected lot and task after return or reconnection. Confirm driver and warehouse roles cannot enter Studio or override inspection and custody controls.
+
+[STU03, STU07, STU09](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** J12/A41 and Q13 from planning through closure on the exact candidate. Include partial deliveries, damaged and undelivered goods, existing credits, split collections, retries and reconciliation of gross effects. Preserve prior driver proof and event history without inferring closure.
@@ -2309,6 +2465,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] For ten returnables at €3 cost and €5 charge, four good returns restore €12 under the stock-return policy. Track six in custody and €30 remaining after a €20 credit. Verify standard variances, loss, damage, mixed pickup and excess refusal with no automatic cash refund.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-9) · [SW16–18, SW35](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Use the scoped tracking field during the returnable example. Compare operator and vanilla views. Confirm preview and role changes create no custody transfer, deposit or refund.
+
+[STU07, STU09](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -2389,6 +2551,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-18) · [SW28, SW30, SW41](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Preview a scoped commercial condition without changing the product rebate engine. Confirm no live claim, approval or settlement from preview. Retain historical terms and verify the vanilla comparison.
+
+[STU07, STU08](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** J13/A42 independent source/calculation/voucher/settlement fixtures for both selected outcomes; a reviewed payable voucher alone does not pass.
@@ -2403,7 +2571,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t28"></a>
 
 <details>
-<summary><strong>M3-T28 — Partial: Deliver the Rust and Flutter extension framework, metadata, approvals, attachments, printing and work inbox</strong></summary>
+<summary><strong>M3-T28 — Partial: Deliver Atlas Studio, Rust and Flutter extensions, metadata, approvals, attachments, printing and work inbox</strong></summary>
 
 **Issue:** [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30). **Owner area:** Flutter + backend. **Dependencies:** M3-T04 M3-T07 M3-T31.
 
@@ -2469,9 +2637,17 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-14) · [SW08, SW15, SW42, SW44, SW49](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] D leads the native Atlas Studio workspace within SCR-A02. Deliver Administration entry and Customise this form, application selection, searchable object and dependency explorer, protected core ownership, proper field inspector, custom and linked DocTypes, workflow editing, visual drag-and-drop and equivalent keyboard actions, undo, redo, conflict handling and draft comparison.
+- [ ] Integrate the Rust hook and Flutter component views, references, safe local scaffolding, real VS Code file and line handoff, local test results and traces, desktop and phone layouts, preview by synthetic role, vanilla comparison, separate publish and activation permissions, change and recovery review.
+- [ ] Use A’s contract and grants, B’s inspection and C’s credit workflows and E’s package lifecycle. Demonstrate the native implementation by 15 March and supply evidence to T35 and T36. The HTML and two PNGs are design references. Preserve metadata, approval, attachment, printing and inbox obligations.
+
+[STU01–STU10](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
-**Verification to close:** Metadata/customisation upgrade, role-specific approvals, attachment and bulk retry tests; print/export output agrees with source documents.
+**Verification to close:** Native Studio demonstrations with the required editor handoff and role separation. Metadata/customisation upgrade, role-specific approvals, attachment and bulk retry tests; print/export output agrees with source documents.
 
 **Source/test references inspected (presence is not a new test result):**
 
@@ -2485,11 +2661,11 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t29"></a>
 
 <details>
-<summary><strong>M3-T29 — Partial: Finish Team screens and multi-company Flutter workspaces for operators and accountants</strong></summary>
+<summary><strong>M3-T29 — Partial: Finish native Atlas Studio and multi-company Flutter workspaces for operators and accountants</strong></summary>
 
 **Issue:** [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31). **Owner area:** Flutter / Team UI. **Dependencies:** M3-T02; each owning business task below.
 
-**Requirements:** F02, F03, F13, F14, F15, F23, F26. **Acceptance:** A10, A17, A31, A34, A35, A38, A40, A41. **Screens:** SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-W12, SCR-W13.
+**Requirements:** F02, F03, F13, F14, F15, F23, F26. **Acceptance:** A10, A17, A31, A34, A35, A38, A40, A41. **Screens:** SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-W12, SCR-W13, SCR-A02.
 
 **What exists:** The first dashboard/nav slice uses the new design. The 72 Team screen families remain a design/functional target; existing generic screens are not completion of their revised contracts.
 
@@ -2550,6 +2726,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Deliver W01–W13 and the stock portions of P04–P06 and D01–D04 in native Flutter. Demonstrate split availability, keyboard entry, handheld scan focus, accessible states, blocked costs, detached ledger, pending offline work, interrupted printing and restart through SW52.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-14) · [SW03, SW10–11, SW15, SW22, SW34, SW42, SW52](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Qualify Studio navigation and the administrator, developer and configurator workspaces by 17 March. Check resizable panes, focus return, drag and keyboard parity, screen reader, 200% text, both themes, compact preview and editor fallback. Keep every developer control out of normal business roles.
+
+[STU01, STU03, STU05, STU07](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -2626,6 +2808,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Record each enabled production, quality, service, subcontracting and POS variation and evidence. Keep core trace, inspection holds, bounded W09, returnable costing, direct trading and independent stock controls mandatory with options off. Confirm the dedicated P3 proof remains required.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-12) · [SW01, SW08, SW26, SW35, SW49](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Studio is mandatory independent of optional module selection. Inspect dependencies, reject a missing module before activation and preserve historic records when disabling an approved application. Keep private implementations outside the product.
+
+[STU02, STU10](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -2709,6 +2897,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-14) · [SW09, SW44, SW49](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [Command rules](../../specification/stock/STOCK_COMMANDS.md)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Expose scoped manifest ownership, dependencies, source symbols and approved test identifiers. Coordinate trusted local tooling with D under A’s contract. Reject arbitrary commands, paths outside the package and untrusted targets. Show diagnostics without private source or credentials.
+- [ ] Provide the registry and package lifecycle behind Studio. Reject unsigned or incompatible changes before activation. Isolate synthetic tests and suppress real jobs, deliveries and production credentials.
+
+[STU02, STU05, STU06, STU10](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E02, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Negative local-authority checks plus end-to-end recurring, channel, manufacturing, depreciation and other enabled automation; timeout replay produces one effect.
@@ -2791,6 +2986,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-20) · [SW43](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Use Studio to publish a compatible field change. Verify normal form and import validation agree, approved historical values retain stable IDs, and retries preserve pending work without duplicate submissions or live notifications.
+
+[STU04, STU10](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Two synthetic imported profiles plus fresh book, interrupted import/resume, post-take-on business continuation and accountant reconciliation.
@@ -2870,6 +3071,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Restore and rebuild from the same authoritative sequence. Compare live serials, balances by position, layer priority, pending operations, used charge shares and immutable issued outputs. Interrupt an upgrade and stock close. Prove neither partial publication nor duplicate confirmation on reconnect.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-20) · [SW39, SW43, SW45, SW51](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Recover an interrupted Studio upgrade across two installed applications and vanilla. Restore a coherent active revision, draft, grants, application data and job checkpoint. Test disable and re-enable with permitted history intact and no external sends.
+
+[STU10](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -2951,6 +3158,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-14) · [SW45](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Qualify the installable native Studio package, supported desktop editor handoff and missing-editor fallback. Measure explorer, form, validation and preview workloads against T04 budgets. Pin the exact binaries, schema and signed applications. Keep tests local.
+
+[STU05, STU06, STU10, STU11](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Installable exact-SHA native artifacts and physical device measurements; use local builds first and one selected candidate build round.
@@ -2967,7 +3180,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t35"></a>
 
 <details>
-<summary><strong>M3-T35 — Outstanding: Prove finance, stock and warehouse completeness, Rust and Flutter extensions and full RC qualification</strong></summary>
+<summary><strong>M3-T35 — Outstanding: Qualify Atlas Studio, Rust and Flutter extensions, finance, stock and warehouse on the full RC</strong></summary>
 
 **Issue:** [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37). **Owner area:** Flutter + backend / validation. **Dependencies:** All enabled M3 implementation tasks.
 
@@ -3035,6 +3248,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-21) · [SW45–46, SW50, SW52](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [115 outcomes](../../specification/stock/STOCK_COVERAGE.csv) · [All stages](../../specification/stock/README.md)
 
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Block M3 until native Studio passes STU01–STU11 on the exact Flutter and pinned Rust/PostgreSQL pair. Require the T28 and T29 workspace, actual source handoff, test runner, permission denials, scoped examples, T33 recovery and T34 packaging. Record expected and actual effects, versions, devices and failures.
+- [ ] Retain financial completeness, stock and warehouse completeness and XF01–XF11. No optional-module decision, prototype, mockup or historical result can clear this gate. Supply the accepted candidate to T36.
+
+[STU01–STU11](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E01, E02, E03, E04; current full run NOT EXECUTED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current complete candidate evidence, not an old green job or test-file inventory; no required acceptance gate is waived for CI cost.
@@ -3051,7 +3271,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t36"></a>
 
 <details>
-<summary><strong>M3-T36 — Outstanding: Require finance, warehouse and extension sign-off with two real users on two devices</strong></summary>
+<summary><strong>M3-T36 — Outstanding: Require Atlas Studio, extension, finance and warehouse sign-off with two real users on two devices</strong></summary>
 
 **Issue:** [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38). **Owner area:** Product acceptance + Flutter + backend. **Dependencies:** M3-T35 M3-T34.
 
@@ -3113,6 +3333,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] After T35 complete SW46 and XF12 with two actual users on two devices. Observe competing claims, receipt to issue and return, count, interrupted scan, denied action and recovery. Obtain independent Warehouse and Finance approval on the same pair. Missing mandatory results block M3 and pilot entry.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-21) · [SW46, SW52](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [115 outcomes](../../specification/stock/STOCK_COVERAGE.csv) · [All stages](../../specification/stock/README.md)
+
+**Mandatory M3 Atlas Studio · 1.12 · pending**
+
+- [ ] Require accepted T35, including STU01–STU11. Demonstrate native Studio and role-limited forms with two real users on two devices. Observe denial, scope change, return to draft, reconnect, approval and untouched vanilla. Target 26 March on the same pair. Retain XF12, SW46 and independent Warehouse and Finance approvals.
+
+[STU12](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** No real-device RC acceptance recorded; use the ledger above for revision and execution limits.
 
@@ -3184,6 +3410,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Verify access to the correct authorised shipment and collection originals. Reprinting, retrying a failed send or replaying delivery status cannot issue stock, acknowledge receipt, release holds or close a route. Include delivery evidence in SW47.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-9) · [SW47](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Prove Studio previews and isolated tests cannot send live email. Verify approved release notifications use the correct issuer and recipient permissions. Reconcile retry and rolled-back operations.
+
+[STU13](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -3262,6 +3494,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-9) · [SW47](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Check that preview or package administration cannot create a payment or call a live provider. Replay a permitted signed event and reconcile one official result through the existing clearing controls.
+
+[STU13](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E04, E05; provider end-to-end NOT VERIFIED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Provider sandbox/live-approved test evidence for success, duplicate/reordered callbacks, refund, fees and payout-to-bank matching.
@@ -3339,6 +3577,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Exercise enabled production connections and SW49 across duplicate, out-of-order and revoked warehouse events. Confirm correctly scoped retries, no duplicate issue and a visible exception for an inactive integration or failed authorisation.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-14) · [SW47, SW49](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Verify sandbox isolation across connectors, scheduled jobs and portals. Revoke a grant, quarantine obsolete work, restart the approved configuration and demonstrate no duplicate external effects.
+
+[STU13](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E04, E05; use the ledger above for revision and execution limits.
 
@@ -3419,6 +3663,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-20) · [SW47](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Deploy the signed Studio and application configuration. Verify privileged entry, alerting, denied local execution, incompatible versions and rollback on a controlled copy. Keep the prior compatible scope recoverable.
+
+[STU13](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E03, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Deployment/rollback rehearsal, forced outage/stale-backup alerts, readiness/log redaction and measured operational limits.
@@ -3497,6 +3747,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-20) · [SW47](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Restore scoped drafts, published definitions, package versions, permissions, audit and pending jobs from backup. Confirm disabled external delivery, restored document links, control totals and measured recovery against the existing objectives.
+
+[STU13](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E03, E04; production drill NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Filed production-backup restore report and accountant comparison; a development seed restore is not this evidence.
@@ -3574,6 +3830,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Prove warehouse, site, company, book, extension and cost restrictions under revocation, offline replay, report drill, export, attachments and support access. Confirm no inference of restricted quantities, unit costs or margins.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-14) · [SW47](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Before pilot entry verify direct-link and server denial for operators, revoked authority, developer versus administrator separation, sandbox isolation, trusted local editor paths and redacted traces. Confirm signed packages and no cross-tenant source or metadata exposure.
+
+[STU13](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -3660,6 +3922,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-21) · [SW47–48](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [115 outcomes](../../specification/stock/STOCK_COVERAGE.csv) · [All stages](../../specification/stock/README.md)
 
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] During the existing signed four-week three-company pilot through actual month-end record the active application inventory, normal role-limited workflows and reconciled effects. Record any inactive application. Keep synthetic design and fault exercises separate from live observations. Retain P1–P10, FC34 and SW47.
+
+[STU14](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** Pilot NOT STARTED in available records; use the ledger above for revision and execution limits.
 
 **Verification to close:** Dated real-use log, exports/screenshots, accountant reconciliation, restore/alert evidence and customer sign-off; automated tests never count as pilot evidence.
@@ -3735,6 +4003,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Map each pilot defect to its affected stock commands, cost layers, screens, reports, policy versions and SW cases. Reopen invalidated M3 or pilot decisions. Reproduce the failure on a controlled copy, retest the changed pair and renew the relevant approvals.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-21) · [SW48](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Identify affected Studio, extension, finance and warehouse results for every code, role, configuration and package change. Re-run affected cases, retain earlier evidence, compare vanilla and both profiles, and require renewed approvals on the corrected pair.
+
+[STU15](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** No pilot defect/retest evidence yet; use the ledger above for revision and execution limits.
 
@@ -3812,6 +4086,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Install, upgrade and roll back signed native packages against the supported pin. Check warehouse drafts, queued scans, proofs, identity, decimal values and pending adjustments survive without a second goods or GL event.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-20) · [SW48](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
+
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Verify the signed Studio distribution and upgrade, compatible Rust package versions, registered native components and client restrictions. Confirm metadata-only publication needs no new binary and incompatible native changes cannot activate silently.
+
+[STU15](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -3891,6 +4171,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-21) · [SW48](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Deliver the developer and administrator guides, trusted VS Code setup and fallback, local test instructions, role-specific help, recovery and redacted support procedures. Confirm staff can complete normal workflows without access to Studio.
+
+[STU15](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
+
 **Actual evidence:** E05; commercial approval NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Review guidance against the final executable and pilot experience; commercial/owner decisions require recorded approval, not automated tests.
@@ -3906,7 +4192,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m4-t11"></a>
 
 <details>
-<summary><strong>M4-T11 — Outstanding: Verify finance, warehouse and extension sign-off, final validation and Team 1.0 approval</strong></summary>
+<summary><strong>M4-T11 — Outstanding: Verify Atlas Studio, extension, finance and warehouse sign-off, final validation and Team 1.0 approval</strong></summary>
 
 **Issue:** [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49). **Owner area:** Product owner + Flutter + backend release. **Dependencies:** All enabled M4 tasks; accepted M3.
 
@@ -3968,6 +4254,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Require valid M3 SW46, finance and extension decisions, SW47 with full month-end reconciliations, then SW48 on the signed pair. Check stock controls, renewed affected tests, migration continuity, native upgrades, support and independent approvals. No unresolved mandatory stock or finance blocker may pass release.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-21) · [SW48](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence) · [115 outcomes](../../specification/stock/STOCK_COVERAGE.csv) · [All stages](../../specification/stock/README.md)
+
+**M4 verification of Atlas Studio · 1.12 · pending**
+
+- [ ] Require preserved STU01–STU12 approvals, signed configuration, access and recovery verification, observed pilot scope, supported upgrades, affected retests and STU13–STU15 sign-off. Retain XF, P1–P10, FC34, SW47–SW48, Warehouse and Finance approvals. Record the decision by 14 May against the conditional 17 May 2027 target. Product approval cannot authorise a customer cutover.
+
+[STU13–STU15](../../specification/ATLAS_STUDIO.md#acceptance) · [Design references](../../specification/ATLAS_STUDIO.md#design) · [Decision and evidence](#studio-evidence)
 
 **Actual evidence:** Final GA acceptance NOT RECORDED; use the ledger above for revision and execution limits.
 
@@ -4052,7 +4344,7 @@ All 72 Team screen families have owning tasks. These links do not mark a whole s
 | SCR-O11 | POS sale, return and tenders | [M3-T30](#task-m3-t30) | Selected |
 | SCR-O12 | POS shift and cash-up | [M3-T30](#task-m3-t30) | Selected |
 | SCR-A01 | Users, roles, devices and approvals | [M3-T05](#task-m3-t05), [M3-T07](#task-m3-t07), [M4-T06](#task-m4-t06) | Core |
-| SCR-A02 | Forms, fields and workflow designer | [M3-T28](#task-m3-t28) | Core |
+| SCR-A02 | Atlas Studio — Forms, fields and workflow designer | [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29) | Core |
 | SCR-A03 | Print formats, reports and workspace configuration | [M3-T28](#task-m3-t28) | Core |
 | SCR-A04 | Business setup, opening and history import | [M3-T05](#task-m3-t05), [M3-T32](#task-m3-t32), [M3-T34](#task-m3-t34) | Core |
 | SCR-A05 | Integrations and durable job queues | [M3-T06](#task-m3-t06), [M3-T31](#task-m3-t31), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04) | Core |
