@@ -1,6 +1,6 @@
 # Atlas Team — current delivery priority
 
-**Current execution status — 31 December 2026:** use the [M3/M4 task register and evidence ledger](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md). It contains 36 M3 tasks (3 completed, 28 partial, 5 outstanding) and 11 M4 tasks (0 completed, 7 partial, 4 outstanding), with GitHub issues, remaining work and test-revision boundaries. Neither milestone is complete. Historical checkmarks and the first dashboard increment do not establish acceptance of the revised ERP scope. Tasks are work inside the same two milestones and add no per-task CI.
+**Current execution status · 1 January 2027** use the [M3/M4 task register and evidence ledger](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md). It contains 36 M3 tasks (3 completed, 28 partial, 5 outstanding) and 11 M4 tasks (0 completed, 7 partial, 4 outstanding), with GitHub issues, remaining work and test-revision boundaries. Neither milestone is complete. Historical checkmarks and the first dashboard increment do not establish acceptance of the revised ERP scope. Tasks are work inside the same two milestones and add no per-task CI.
 
 Decision: Kevin, 31 December 2026. **Prioritise Team over Solo for the time being.**
 This changes the work queue and release order. It does not mark a feature,
@@ -10,8 +10,8 @@ security review, device test or commercial gate complete.
 
 | Active milestone | Implementation scope | Exit evidence |
 | --- | --- | --- |
-| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: company/member setup, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance |
-| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user/month-end pilot evidence |
+| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: single-company and group setup, shared masters, linked trade, consolidated statements, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance |
+| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user, three-company month-end pilot evidence |
 | **Deferred — Solo M1/M2** | Dedicated Solo features, owner UX, observations, pilot and release | Resume when reprioritised; preserve its independent/offline and non-finance-user requirements |
 
 There are **two active delivery milestones**. Baseline capture, P0–P7 work
@@ -39,7 +39,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.7](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.8](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -57,7 +57,8 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 | 3 — Stock and financial evidence | Stable line/movement identities; independent goods, billing and money progress; counts/movements, warehouse/transit and bounded BOM conversion/reversal; original and dated adjusted costs; zero-quantity closing entries with before/after and exact GL links; reconciled operational/accountant reports | BP03; F13–F16/F23; G09–G11/G16; J06–J09; A11–A21/A31; ACC-01–ACC-09, N1–N5, C01–C10 |
 | 4 — Distribution workflows | Insight Transport Plan and Routes, allocated sales lines, picking, checked vehicle loading, documents, dispatch, driver evidence, undelivered goods, returns, returnable custody and charges, credits, cashier handover, clearing, exceptions and supervisor closure | BP05/BP06/BP08 · F05/F09/F14/F28 · G02/G05/G06/G09/G22 · J04/J12 · A08–A10/A26/A28/A41 · Q13 |
 | 5 — Commercial agreements | Customer Rebates as primary workflow. Shared contracts, eligible sales and exclusions, calculation, full-period review, approval, accrual, prior credit matching, customer deduction and payable settlement, recoverable runs and history | BP07 · F09/F23/F25/F28 · G18 · J13 · A26/A31/A42 · Q14–Q16 |
-| 6 — Selected ordinary modules | Select wider production/route/WIP beyond the bounded stock conversion, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service from actual product/deployment needs; qualify enabled modes without importing specialist or country scope | BP09/BP10; F12/F16–F22/F24; G11–G13/G15–G17; J08; A21–A25/A28/A30; unselected modules remain explicitly deferred for the candidate |
+| 6 — Selected ordinary modules | Select wider production/route/WIP beyond the bounded stock conversion, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service from actual product/deployment needs; qualify enabled modes without importing specialist or country scope | BP09/BP10; F12/F16–F22/F24; G11–G13/G15/G17; J08; A21–A25/A28/A30; unselected modules remain explicitly deferred for the candidate |
+| Throughout — Multi-company core | One sign-in, simultaneous authorised books, shared and private data, automatic counterpart documents, group credit and rebates, local period controls, consolidated reporting and eliminations | J14 · REP29 · G14/G16 · Q01–Q18 · [Worked examples](../specification/MULTI_COMPANY.md#examples) |
 | Throughout — Adoption and operations | Reusable opening/history take-on, pending transaction continuity, upgrade/restore, performance, diagnostics, attachments and support; use independent synthetic profiles | F25/F26; J11; A36–A40/A43; existing migration/recovery/release gates |
 
 **M3 exit:** the included common core and selected distribution/commercial
@@ -121,6 +122,12 @@ navigation now use the new visual system in Flutter. The
 [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md)
 records the implemented subset, local checks and remaining screen/release gates.
 This is work inside M3; it does not complete SCR-C02, M3 or the live pilot.
+
+### Multi-company operations inside M3 and M4
+
+**M3.** Ship [multi-company core](../specification/MULTI_COMPANY.md) in the same native Flutter build for a single company and a group. Keep T23 and T07 as the first inquiry and permission work. T04–T08 establish company keys, onboarding, isolated stores, grants, shared identities and policy resolution alongside that work. T09–T15 implement automatic intercompany pairs, independent local finance, FX, locks and the group journal. T16–T24 implement availability, title, cost, matching and REP29 statements with eliminations. T25–T31 preserve company ownership through routes, Customer Rebates, office work and integrations. T32–T36 prove transition, recovery, load, the exact backend pair and real-user acceptance. Keep group functions outside the optional module selector.
+
+**M4.** T01–T06 protect issuing, services, recovery and access. T07 runs the [three-company pilot](TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot). T08–T11 own requalification, upgrade, support and release. Require independent local and group reconciliations, recovery of incomplete pairs and evidence from the signed candidate. Keep one coordinated manual validation round per milestone candidate under the existing policy.
 
 ### Customer Rebates and commercial work inside M3 and M4
 

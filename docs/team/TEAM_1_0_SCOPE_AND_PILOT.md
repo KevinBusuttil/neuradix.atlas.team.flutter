@@ -5,14 +5,14 @@ Follow [the Team delivery plan](TEAM_FIRST_DELIVERY_PLAN.md). The scope/evidence
 below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
-**Target revised 31 December 2026:** the product owner's requested
-[specification v1.7](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+**Target revised 1 January 2027.** the product owner's requested
+[specification v1.8](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
 A feature is advertised only after end-to-end verification for the current
 client/backend candidate; until then it remains unavailable or clearly labelled.
-The target includes common trading/stock/finance, distribution reconciliation,
+The target includes the multi-company core with consolidated statements and eliminations, common trading, stock, finance, distribution reconciliation,
 returns/deposits and Customer Rebates with the selected settlement modes. Optional common modules are declared;
 country implementations and unrelated specialist paths remain deferred.
 
@@ -57,7 +57,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.7 are implementation gaps to
+The common capabilities required by specification v1.8 are implementation gaps to
 resolve inside M3/M4, even when listed above. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
@@ -83,7 +83,7 @@ with exact execution evidence; do not infer availability from this dated table.
 
 ## 4. Pilot plan (M4.6)
 
-**Participant.** The first live deployment of the commercial Atlas Team build, with at least an owner or accountant,
+**Participant.** Use a business group with three participating legal companies on the signed commercial Atlas Team build. Include at least an owner or accountant,
 one sales or purchasing user, and one stock or till user. At least two
 devices are active at the same time, and stock is in scope.
 
@@ -131,6 +131,19 @@ with date, users, devices and outcome.
 | P10 | Period close | The accountant locks the month on one device. A device that was offline then tries to post into it and is refused. Deny reopening for administration or lock rights alone. A separately authorised user reopens with expected lock and reason. Verify the audit trail |
 
 [Q17 and Q18](../specification/WORKED_ACCEPTANCE_CASES.md#q17) specify workloads, checkpoints and evidence. Use the same signed candidate throughout or record changed revisions and repeat affected checks. Retain the four-week pilot through month-end and independent accountant reconciliation.
+
+<a id="company-pilot"></a>
+
+**Multi-company acceptance within P1–P10.** Use the [group contract](../specification/MULTI_COMPANY.md#qualification) with M4-T07 over these same four weeks through month-end. Three companies make the pilot reproducible. The product supports variable membership. Keep the company map, live balances and evidence private.
+
+| Existing checks | Required evidence |
+| --- | --- |
+| Setup and P1–P3 | Reconcile opening books and shared identities, local overrides and restricted roles. Operate overlapping document numbers and simultaneous Flutter windows. Exercise company-local drafts, reservations and the existing P3 policy. Verify local and group credit decisions. |
+| P4–P6 and P8 | Remove one assignment while others continue. Replace a device. On a controlled copy restore a company and its coordination records, resolve missing acknowledgements and prove that retry cannot duplicate a transaction. Record alerts, time and recovery decisions. |
+| P7 and P9 | Observe intercompany trade from order through confirmed goods and matched invoices, corrections and settlement. Trace company allocations, pooled rebate contributions and any unmatched items. Reconcile each company's trial balance, AR/AP, cash, VAT, inventory, margin and period result independently. |
+| P7 and P10 | Lock one book independently. Reconcile member columns, mappings, translated amounts, matched balances and group-only eliminations to REP29. Require independent Finance sign-off. Prove internal margin deferral and subsequent release, stale-version rejection and reissue with original books intact. |
+
+Record observed business events separately from rehearsals. Exercise later-period release and disruptive faults on controlled copies when necessary. Keep unobserved live requirements open. Reconcile discrepancies and repeat affected checks after changes. Retain the [synthetic examples](../specification/MULTI_COMPANY.md#examples) separately from actual pilot results.
 
 <a id="insight-pilot"></a>
 

@@ -1,6 +1,6 @@
 # Atlas Team · Worked acceptance cases
 
-**1 January 2027 · Product specification 1.7 · Screen edition 1.5**
+**1 January 2027 · Product specification 1.8 · Screen edition 1.6**
 
 These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
 
@@ -16,10 +16,14 @@ These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acc
 
 For each enabled outcome record its source row or business requirement, edition and mode, primary screen or background process, fields and child records, validation, permissions, state changes, command or report, expected calculation and source links. Include a negative case, owner, evidence and any deferred variants with reasons. A list of screens is an index. The test must follow the actual operation.
 
-The [screen mappings](screens/ERPNext16_Screen_Traceability.csv) identify 13 primary references. Transport revises Driver and adds primary screens for Vehicle, Pick List, Delivery Trip and Delivery Note. The 475 source objects and their original qualification status remain unchanged.
+The [screen mappings](screens/ERPNext16_Screen_Traceability.csv) identify 20 primary references, including Company and six consolidated reports. All 475 source identities retain their execution status. Multi-company operations, intercompany trade and group reporting are mandatory for Team. Run the [three-company cases](MULTI_COMPANY.md#examples) with an unrelated tenant and a fresh single-company book.
 
 | ERPNext reference | Atlas owner and boundary | Required observation |
 | --- | --- | --- |
+| Company | A04 → A01 → C01 → C02 with F02 and A08 | Choose a group and two authorised companies. Verify role-specific switching and one-company regression. |
+| Consolidated Trial Balance, Consolidated Financial Statement | F01/F02/F04/F06/F07 → F08 and C04 | Verify the matched, translated, adjusted and approved group statements in Q15. |
+| Consolidated Accounts Receivable, Consolidated Accounts Receivable Summary | F08 → S08/M02 and C04 | Match ageing, settlements and internal balances to source. |
+| Consolidated Accounts Payable, Consolidated Accounts Payable Summary | F08 → P05/M02 and C04 | Match vendor balances, linked internal charges and payments at cutoff. |
 | Material Request | P02 purchase demand, W07 transfer/issue, O04 or O07 only when selected | A request creates no physical movement. Follow only the chosen route. Rejected demand releases the commitment. |
 | Blanket Order | S05 agreement → S04 releases. P03 owns selected supplier releases independently of manufacturing | Q11 proves the consumed quantity and controls. |
 | Price List, Item Price, Currency Exchange | S05 prices, F06 exchange rates | Show competing rules, currency and effective dates. A later rate or price change leaves issued documents reproducible. |
@@ -44,6 +48,8 @@ The [screen mappings](screens/ERPNext16_Screen_Traceability.csv) identify 13 pri
 - Repeat on desktop with keyboard and focus return, handheld with a partial scan and reconnection, large text, light/dark themes and reduced motion. Check 44 px touch targets, readable signs, labels, contrast and focus. A user must see confirmation controls and understand status without colour.
 
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** With the same register open in two tabs, drill into a voucher and detach its inquiry. Reattach and verify focus, filter and selection. Repeat with a denied user and a source that changed. Test tab close with pending work. In the [S04/W03 split view](screens/desktop/README.md#split), check the [DT09](DESKTOP_WORKFLOWS.md#dt09) 120-piece order against 104 free at Central and 142 free overall. Verify restricted scope, stale replies and a refreshed check after offline draft recovery.
+
+**Simultaneous companies.** With [two company contexts](MULTI_COMPANY.md#workspace), open invoices with identical numbers in two tabs and detach one inquiry. Verify company code, name, colour and accessible label. Keep a draft open in one and post an authorised change in the other. Change focus before the reply. Verify the correct destination, local ledger link, filter, restored focus and unchanged draft after restart.
 
 <a id="q03"></a>
 
@@ -72,6 +78,8 @@ Issue a linked credit for half the first row. Debit €50 to the original income
 
 On a separate copy reapply the payment. Deny a €9 write-off at a €5 limit. With authorised €10 limit, reason and account, write off €9 once, reverse and recover €9 due. Confirm an unrelated ledger journal cannot serve as this document or as a rebate credit.
 
+**J14 · Paired trade.** Follow the [seller and buyer](MULTI_COMPANY.md#trade) through linked order lines, delivery, expected receipt, confirmed receipt, customer invoice, supplier bill, AR/AP and payment matching. Initiate from each direction without a loop. Compare both independent local vouchers and numbers. With different company policies verify separate tax codes, currency rates, dimensions and periods. A one-company user gets only authorised status, even on a failed counterpart.
+
 <a id="q04"></a>
 
 ## Q04 · Match receipts, bills and price differences
@@ -84,6 +92,8 @@ On a separate copy reapply the payment. Deny a €9 write-off at a €5 limit. W
 4. Repeat with multiple receipts, identical items on distinct lines, a partial issue before billing, services and a final rounding residual. Prove sum of relieved amounts plus open accrual equals the original. Allocate differences to remaining stock, sold goods or variance under the selected method. Reverse exactly the attributed amounts or report the dependency that blocks reversal.
 
 **Selected capture and worksheet options.** Rescan the same supplier attachment from a different device and require one reviewed draft. Test each enabled purchase invoice, order or journal destination. Reject conflicting supplier policy, unauthorised AI and budget exhaustion while retaining manual entry. Import a transfer CSV twice with a duplicate reference and an invalid VAT row. Verify review, dimensions, corrected preview, one voucher per approved grouping, bank matching without reposting and authorised reversal. See [Finance](INSIGHT_BUSINESS_WORKFLOWS.md#finance) and [capture controls](INSIGHT_BUSINESS_WORKFLOWS.md#controls).
+
+**Paired receiving.** Dispatch six of ten units and acknowledge four. Under the agreed title policy show two in transit with one economic owner and four yet to dispatch. Check unit conversion, packing, batch identity, shortages, price tolerance and the unreceived share before accepting a paired supplier invoice. Another company's stock cannot fill the shortage automatically.
 
 <a id="q05"></a>
 
@@ -98,6 +108,8 @@ Use one voucher, the same item and warehouse, with two distinct issue lines cost
 - Repeat partial execution, rejected disposition, reversal and an attributable later cost. Track the goods, credit limit, settlement and refund independently.
 
 **Free-text credits and cancellation.** In Q03 race two credits exceeding the remaining original line. Permit only valid shares. Reject changes to historical VAT or dimensions and direct edits to the owned voucher. Block cancellation with live allocations or linked credits. Undo dependent settlements, reverse the credit and cancel via the owner, then amend with a new number and audit link. Test a standalone credit separately. Neither kind receives stock or qualifies as an existing manual rebate credit.
+
+**Paired corrections.** Return one eligible unit against the original linked receipt and sale. Match both local credits at original terms. Separately test a price-only correction, a cancelled leg, payment already applied and a closed partner period. Keep each side visible until resolved. Never issue, receive or credit the same share twice.
 
 <a id="q06"></a>
 
@@ -119,6 +131,8 @@ Freeze scope, model, eligible source identities and revisions, cutoff, period an
 Interrupt before and after each commit, restart and restore. Verify unchanged results on replay even after a new run ID. A changed input requires a new preview. Reverse the second run without dependencies to return to €136 and €104. With later consumption, returns, invoice or period lock, require a valid authorised dependency sequence or block with the affected IDs. Preserve previously issued, as-of and latest views independently. REP11/13/17 must identify the exact batch and accounts behind a discrepancy. Inject €156 into a comparison against €136 and require a €20 exception. Test each other valuation method on its own approved policy.
 
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Inspect both zero-quantity rows together in Compact and Comfortable. Compare [the proposed inspector](screens/desktop/README.md#stock) with original movement identities, the linked GL and an independently calculated report. Test light and dark plus printed output.
+
+**Group cost history.** After the [group close example](MULTI_COMPANY.md#examples) apply a dated supplier cost change. Trace the effect through closing inventory, sales cost and the remaining internal margin. Require a new approved reporting version. Preserve the prior group output and both original voucher chains.
 
 <a id="q07"></a>
 
@@ -153,6 +167,8 @@ Use the [command contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#111-command
 
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Leave a pending result in one window, attempt a second submit in another, then close, reconnect and reattach. Require one operation, one posting and one reconciled result. Keep a recoverable conflict for a different revision.
 
+**Failed counterpart.** After dispatch let the seller commit while the buyer period is locked. Lose the seller reply. Query status and show the outstanding leg. Reopen only under authority or correct in an approved period, then retry. Race duplicate messages, changed payload, an unrelated tenant carrying the same visible code and a fresh request ID for the same share. Require one financial effect per leg, no duplicate number and no premature completion. Test compensation and restart after asymmetric restore.
+
 <a id="q09"></a>
 
 ## Q09 · Decimal boundaries and residuals
@@ -186,6 +202,8 @@ Exercise session removal and company switch. Clear sensitive selections and inac
 
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Repeat for saved views, cached totals, search, tooltips, clipboard, accessibility labels, detached windows, recent tabs, printed pages and exports. Remove access with two windows open. A protected value must not reappear after restore, company change or reconnect.
 
+**Group permissions and isolation.** Run the [access case](MULTI_COMPANY.md#examples) with separate company databases. Test both a full group reviewer without posting rights and a person with distinct roles in two companies. Deny a third company and another tenant. Revoke one assignment while an inquiry and export are open. Check labels, counts, print jobs, recent files, offline work, search, attachments, sync, notifications and delayed replies. Verify the other assignment remains usable. A group total cannot disclose a hidden company.
+
 <a id="q11"></a>
 
 ## Q11 · Keep sales decisions reproducible
@@ -205,6 +223,8 @@ Exercise session removal and company switch. Clear sensitive selections and inac
 
 **[Issued documents](INSIGHT_BUSINESS_WORKFLOWS.md#documents).** Combine two orders with incompatible layouts. Require a decision before issue. Change the customer and template after issue. Retrieve the exact archived original, verify its fingerprint, mark a reprint as a copy and retain the original invoice on its credit.
 
+**Shared terms and exposure.** Reuse one approved party and product. Change the group price from €10 to €11 while B retains €12. Preserve earlier prices and reject duplicate barcodes. For exposure of €600 and €300 across two companies, enforce a €1,000 group limit. A new €150 passes A's local limit and fails group control by €50. Two concurrent €75 commitments can consume the remaining €100 capacity only once. A local exception cannot release the group hold. Verify the independent local-only policy as well.
+
 <a id="q12"></a>
 
 ## Q12 · Preserve stock through warehouse work and conversion
@@ -216,6 +236,8 @@ Pick six reserved units and dispatch four. Only four leave economic stock. Prese
 Run W09 with full manufacturing disabled. Consume two components at €6 each and capitalise €3 additional cost once. Produce one output worth €15 with links to both inputs, unit conversions and cost. Prove partial conversion, retry and reversal. After sale of the output, block a blind reversal and identify the dependent issue. Test approved recovery separately. **This bounded case is required independently of optional A21 production and WIP.** If quality is selected, keep rejected goods traceable and unavailable until authorised disposition. If service is selected, distinguish a warranty replacement from a paid repair.
 
 **[Conversion and stock purpose](INSIGHT_BUSINESS_WORKFLOWS.md#inventory).** Convert stock worth €100 with €12 of approved duty. Verify one €112 output and exactly one charge on retry. Convert back at the unchanged €112 carrying value with no automatic duty recovery. Assemble a hamper from €12 goods plus €3 packaging. Prove batch and unit ancestry, shortage refusal and stale preview rejection. Filter count, valuation correction, opening, original-cost adjustment, recalculation, close and reversal by purpose. Protect imported classifications and reconcile effective dates, execution times, before and after costs, vouchers and reversal links.
+
+**Availability by owner.** Compare A with 12 units less 4 reserved and B with 10 less 3. Show 8 and 7 free. The authorised aggregate is 15. Refuse a local reservation of 9 in A. Remove B access, repeat the search and export, then reconcile in-transit ownership. Distinguish an internal warehouse transfer from intercompany dispatch and receipt.
 
 <a id="q13"></a>
 
@@ -245,6 +267,8 @@ In the first handover case, transfer the remaining €2 from driver clearing onc
 
 **Pickup and output checks.** For one customer with two pickup addresses, include only one in the first run. Show the omitted visit and reason in the pack. Race creation of the same Collection Note, issue it once and reconcile expected, handed over and returned documents. Preserve original output. Confirm a second address stays available and any mandatory omission prevents dispatch.
 
+**Group delivery.** Dispatch a paired sale from the seller's Transport Route. Require separate buyer receipt evidence. A driver changing companies cannot use the first company's pending events, pickups or cashier balance in the other. Preserve company-specific originals and settlement. Block any configured shared resource conflict without disclosing protected assignments.
+
 <a id="q14"></a>
 
 ## Q14 · Correct a rebate only once
@@ -270,7 +294,9 @@ Use the [commercial workflow](INSIGHT_BUSINESS_WORKFLOWS.md#rebates) under M3-T2
 | Taxable payable | With the source-rate policy, three taxable €10 claims at evidenced 0%, 5% and 18% give €0, €0.50 and €1.80 VAT. Verify €2.30 tax and €32.30 payable. Block missing tax evidence. Reconcile payment independently. No automatic loan reduction. |
 | Restart and disposal | Use two customer groups and fail the second. Preserve the first voucher. Do not dispose of balances yet. Add a new claim and resume only the failed group from the frozen set. Block changed selected inputs. Separately test turnover cap zero, partial cap, carry, forfeit and cancel with dates, accounts and no second disposal. |
 
-Compare ordinary explanations and restricted simulation traces. Deny self-approval, a revoked operator and cross-company inquiry. Retry after an unknown commit outcome. Check correct original and recovery links and one net financial effect.
+Compare ordinary explanations and restricted simulation traces. Deny self-approval, a revoked operator and unauthorised cross-company inquiry. Retry after an unknown commit outcome. Check correct original and recovery links and one net financial effect.
+
+**Group-wide Customer Rebates.** Use two eligible external sales of €1,000 from different companies. At a shared threshold of €1,500 the pooled 3% benefit is €60, allocated €30 per company. Under a local-only rule both are zero. A €600 eligible return causes a €30 reduction in each company under the pooled policy. Lock one book, then resume only the outstanding correction. Prove that one company's posted credit cannot pay the other's share. Reconcile the approved allocation, rounding, prior payments and any held recovery.
 
 <a id="q15"></a>
 
@@ -278,7 +304,7 @@ Compare ordinary explanations and restricted simulation traces. Deny self-approv
 
 **M3-T13, T15, T23, T24 · M02, F01, F06–F08 · A15, A27–A31 · Review page 9**
 
-For each enabled REP01–REP28 definition record formula, granularity, scope, recognised dates, effective and recorded cutoffs, timezone, currency and rate, exclusions, authority, drill path, independent expectation and control total. Export and screen must apply the same filters and permissions. Store issued versions so late postings never silently rewrite them.
+For each enabled REP01–REP29 definition record formula, granularity, scope, recognised dates, effective and recorded cutoffs, timezone, currency and rate, exclusions, authority, drill path, independent expectation and control total. Export and screen must apply the same filters and permissions. Store issued versions so late postings never silently rewrite them.
 
 | Check | Expected outcome |
 | --- | --- |
@@ -292,6 +318,14 @@ For each enabled REP01–REP28 definition record formula, granularity, scope, re
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Place a matching row beyond 200. Compare full authorised grouped totals, selected cells, a later page, source navigation, full filtered export, print and PDF at one cutoff. Change the data concurrently and prove snapshot consistency.
 
 **[Finance pack](INSIGHT_BUSINESS_WORKFLOWS.md#finance).** Reconcile REP20 from eligible sales and exclusions to held, earned, accrued, credited, payable, paid, forfeited, cancelled and open amounts. Trace original source cost plus dated adjustment by invoice row as of two cutoffs. Show imported, booked and latest cost separately. Reconcile GL, customers, suppliers, stock, VAT, cost of sales, contribution, rebates and selected loans to independent controls. Assign each variance a document, value, owner and resolution. Test any enabled VAT approval by changing group, effective interval, direction and code.
+
+### J14 and REP29 · Three-company consolidation
+
+Use [the line-by-line consolidation example](MULTI_COMPANY.md#examples). Reconcile company books and group translation to the trial balance, financial statements, cash flows, AR/AP detail and summaries, inventory and contribution. Verify €1,000 reciprocal elimination, €160 unrealised profit deferral, €900 external sales, €360 cost of sales, €540 gross profit, €240 remaining inventory and €1,340 assets. Group adjustments change no member voucher, tax, inventory or balance. Sell the final four units next period and release €160 once.
+
+Compare the [customer and supplier statements](MULTI_COMPANY.md#reports) at consecutive cutoffs. The combined open amount changes from 170 to 130 after the first company settles 40. Confirm the second company's 70 is unchanged, and the earlier statement still shows 170. Test a dated membership change against an issued report and an open pair.
+
+Verify duplicate group membership rejection, dates, currency, rate direction, mapping gaps, one missing leg and a subsequent restatement. Translate 100 at 0.90 plus 50 to 140. Preserve that approved result after a new rate changes the draft to 145. Re-run identical inputs without duplicate journals. Grant a restricted subset and confirm no full-group issue or back-calculation of hidden balances. Compare exports and permissions to the same snapshot.
 
 <a id="q16"></a>
 
@@ -308,6 +342,8 @@ Declare **per adapter** which routes are offered, supported history range, retai
 
 **[Owner transfer and history](INSIGHT_BUSINESS_WORKFLOWS.md#migration).** Reimport after a CRA default change. Retain the original key, effective owner and earlier history. Refuse a non-equivalent group, item or cash-discount conversion. Test a period across cutoff and a late return. Preserve an archived reference with no new earning. Import a separate €100 obligation already settled for €70 and prove exactly €30 remains after retry, upgrade and restore. Verify imported invoice copies retain provenance and are distinguishable from issued originals.
 
+**Company migration.** Rehearse the [single-book upgrade](MULTI_COMPANY.md#migration). Preserve numbers, documents, drafts, locks and pending work. Stop ambiguous legacy rows and recover from interruption. Never join companies from matching names or email. Import independently, map shared identities, pair outstanding lines, preserve opening balances and prove an isolated rollback.
+
 <a id="q17"></a>
 
 ## Q17 · Qualify operations on the actual candidate
@@ -320,6 +356,8 @@ Declare **per adapter** which routes are offered, supported history range, retai
 - Require the exact signed build, backend and configuration for platform, privacy and release claims. Preserve release evidence, regression case, changed revisions and sign-off on retest. Use focused local tests and the existing [manual CI policy](../CI_POLICY.md). One coordinated hosted round at each candidate, additional runs for changed candidates, failures or required evidence unavailable locally.
 
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Exercise the [desktop workloads](DESKTOP_WORKFLOWS.md#dt01) on native builds. Include 100,000 ledger entries, 500 editable lines, mixed display scaling and a physical monitor disconnect. Measure p95 first usable page, typing, filtering, page change and export alongside memory, frame times and bounded fetches. Predeclare numeric budgets.
+
+**Group operations.** Agree a local performance budget before measuring repeated warm company switches, cold bootstrap, simultaneous windows, stock comparison and REP29 at declared volumes. Verify no routine sign-in, redownload or restart on an authorised warm switch. Capture elapsed time, memory, queue age and recovery checkpoints. Replace a device and restore participants at different checkpoints. Reconcile each local store and pending pair before resuming.
 
 <a id="q18"></a>
 
@@ -336,6 +374,8 @@ Record multiple roles and devices, timed reconnection and stock convergence, rev
 **Transport pilot.** Include [Q13](#q13) within P1–P10 and the same four weeks through month-end. Observe a real route from sales lines to closure, warehouse scans, driver disconnection and handover. Use controlled exercises for failures and denied actions outside live postings. Sign off on the exact pair with the warehouse, route supervisor, cashier and accountant.
 
 **Insight business acceptance.** Include Q03, Q05 and Q11–Q16 under P1–P10 in the existing signed four-week pilot through month-end. Reconcile the free-text balance and Customer Rebates run with the accountant. Document the selected options and any controlled substitutes. For enabled POS compare the same published terms in grid, basket, checkout, offline receipt and return after a price change. Retain the original version on return. Run failure and recovery exercises on a controlled copy.
+
+**Required three-company pilot.** Follow [the group acceptance plan](../team/TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) within P1–P10. Require real roles and concurrent devices, independently reconciled local closes, paired trade, matched balances and a signed REP29 run on the same release through month-end. Deliberate failure exercises stay on controlled copies. Keep a fresh single-company regression. A rehearsal alone cannot close the pilot.
 
 <a id="q19"></a>
 

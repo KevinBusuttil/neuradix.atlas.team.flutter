@@ -119,13 +119,15 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.7](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.8](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and
 **M4 Team 1.0**; dedicated Solo work is deferred.
 
 Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) with the [existing task register](phase-0/TEAM_ACCEPTANCE_BASELINE.md). Begin with M3-T23/T07 for permission-controlled document inquiry, then the paired purchase and sale chains, valuation and reporting, distribution and release gates. Bounded W09 conversion applies even without production. Separate P3 product evidence from optional POS deployment. Only actual execution can promote a task. Q19 remains a later Solo gate.
+
+**Multi-company implementation.** Apply [J14 and REP29](../specification/MULTI_COMPANY.md) throughout M3. Start with scoped grants, keys, local stores and upgrade safety alongside the exact-source inquiry. Add shared identities, local extensions, concurrent workspaces, linked trading and company-specific stock, credit and rebate effects. Reconcile company books and issue the translated, eliminated group statements before RC acceptance. Use the existing M3-T35/T36 and M4-T07–T11 gates for the [worked examples](../specification/MULTI_COMPANY.md#examples), pilot and release. A one-company deployment retains its simple setup. Keep any company count, local names and policies in configuration. No new milestone, edition or CI jobs.
 
 **Commercial implementation.** Follow the [Insight workflow requirements](../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) within the existing sequence. M3-T09/T10 and T12–T15 implement commercial terms, credit decisions, free-text documents, tax and settlement. T27 owns Customer Rebates through period review and recoverable settlement. T23/T24 cover inspection and contribution. Verify selected capture, POS, worksheets, classifications and migration under their existing owners. Preserve legacy terms and prove unique effective ownership with T32. M4 repeats the applicable cases in the signed pilot and reconciles the Finance pack. Keep the existing two milestones and manual candidate CI.
 
@@ -143,7 +145,7 @@ does not become an automatic implementation or CI checklist.
 | P0 inventory and fixtures | F01–F28 disposition by current capability and candidate scope; BP01–BP11 priorities; active posting profiles and source/voucher evidence; two synthetic profiles/fresh book |
 | P1/P2 contracts and persistence | Typed decimal commands, stable line/event IDs, versioned profiles, stock/value/GL/settlement links, orchestration identity and safe migration |
 | P3 accounting/stock | Common G01–G10/G14 and selected G11–G18/G22 modes; independent goods/credit/cash, closing deltas, exact account/dimension/currency output and replay-safe allocation |
-| P4 workflows/reports | Operational and accountant views; J01–J09/J11–J13, delivery and rebate review/confirmation, familiar stock-ledger before/after output and source drill-down |
+| P4 workflows/reports | Operational and accountant views; J01–J09/J11–J14, delivery and rebate review/confirmation, familiar stock-ledger before/after output and source drill-down |
 | P6/P7 qualification | Applicable A01–A43 with existing ACC/R/M/N/C cases, current backend pairing, history/restore, device and commercial/pilot evidence |
 | Deferred Solo-only work | J10/A39 owner observation and expansion, P5 embedding and dedicated release; preserve current offline support and shared correctness |
 

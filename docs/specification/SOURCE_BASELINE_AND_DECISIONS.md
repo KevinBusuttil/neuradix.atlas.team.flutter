@@ -1,6 +1,6 @@
 # Neuradix Atlas — Source Evidence and Scope Decisions
 
-1 January 2027 · Companion to functional/technical specification version 1.7
+1 January 2027 · Companion to functional/technical specification version 1.8
 
 ## 1. Scope decisions incorporated
 
@@ -11,6 +11,21 @@
 - Adopt [Insight Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md#decision) for BP06. Transport Route controls the run, with Route Feedback for reconciliation. The original AX observations below describe historical source evidence only. Preserve their applicable accounting and valuation controls. Exclude an AX warehouse load or work hierarchy from operational design.
 - Keep driver collections, returns, deposits and rebates reusable. Confirm the selected financial modes using setup and vouchers. Assess loan, facility and insurance programmes separately.
 - This publication updates product requirements and plans. It does not implement these capabilities, qualify AX output, complete runtime/pilot acceptance or run hosted CI.
+
+<a id="company-sources"></a>
+
+### Multi-company scope decision · 1 January 2027
+
+[Specification 1.8](MULTI_COMPANY.md) makes multi-company operation, intercompany trading and consolidated reporting with eliminations part of Team core. Six consolidated reports move to common scope. The 475 references retain their source identities and execution evidence. Use the existing candidate and pilot gates. Keep company names, codes, mappings and evidence of live use private.
+
+| Inspected source | Finding and remaining work |
+| --- | --- |
+| [Backend membership](https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/2f04b33062dfe3f6c28cfffc73857de45c4bf91a/migrations/0001_init.sql) and [company postings](https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/2f04b33062dfe3f6c28cfffc73857de45c4bf91a/migrations/0002_postings.sql) | Company and user memberships, separate devices, documents, stock, ledger, numbering and settlement keys exist. Preserve those boundaries and add dated group and book contexts. |
+| [Company-bound access tests](https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/2f04b33062dfe3f6c28cfffc73857de45c4bf91a/tests/tenant_isolation.rs) | The tests include a person in two companies and a device restricted to one. Keep these tests and add the permitted group cases, denial and concurrent client coverage. |
+| [Flutter session](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/7bf0e7241127ed936d1bc96b136e9d4833f5f0a8/lib/team/team_session.dart) and [dashboard](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/7bf0e7241127ed936d1bc96b136e9d4833f5f0a8/lib/experience/team/team_dashboard_data.dart) | The current client stores one active connection and uses a single connected book. The company control opens connection settings. Replace this assumption through scoped contexts and isolated stores. A disconnect or migration is unsuitable for routine switching. |
+| [Client database](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/7bf0e7241127ed936d1bc96b136e9d4833f5f0a8/lib/platform/core_ui/src/providers/core_providers.dart) and [lock refresh](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/7bf0e7241127ed936d1bc96b136e9d4833f5f0a8/lib/team/team_books_lock.dart) | The current installation opens one database and copies a server lock across company rows in that book. Bind lock refresh and recovery to the exact authorised company and book. |
+
+The reviewed backend source, migrations and test files match those at the Team pin 3cf978c. Static review cannot establish a release result. Group reporting, shared data, automatic counterpart recovery and a three-company pilot require recorded implementation and acceptance.
 
 <a id="insight-sources"></a>
 

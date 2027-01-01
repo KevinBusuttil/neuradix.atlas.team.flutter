@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.5",
+  "edition": "1.6",
   "date": "2027-01-01",
-  "baseline": "Product specification 1.7, Customer Rebates, free-text billing, Insight Transport Process and Routes, native Flutter desktop requirements and worked cases. Implementation acceptance pending.",
+  "baseline": "Product specification 1.8. Multi-company core, native Flutter desktop, Customer Rebates, free-text billing and Transport Process and Routes. Implementation acceptance pending.",
   "screen_count": 82,
   "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -18,27 +18,35 @@
       "roles": [
         "All Team users"
       ],
-      "goal": "Enter an authorised business and role workspace without exposing another organisation’s records.",
+      "goal": "Sign in once and choose an authorised company and book. Work in several companies without mixing drafts, rights or balances.",
       "fields": [
         "*Service address [address]",
         "*Sign-in method [choice]",
         "*Credentials [protected]",
         "Verification [conditional]",
         "*Business [authorised lookup]",
-        "Workspace [role choice]"
+        "Workspace [role choice]",
+        "Tenant, company code and name, colour, book and effective permissions [authorised context]"
       ],
       "actions": [
         "Sign in",
         "Verify",
         "Choose business",
         "Recover access",
-        "Sign out"
+        "Sign out",
+        "Switch company",
+        "Open company in new tab",
+        "Open company in new window",
+        "Resume approved draft"
       ],
       "rules": [
         "Only assigned businesses appear after authentication",
         "Failed sign-in has a recoverable generic message",
-        "Switching business clears prior selections and unsaved cross-business context",
-        "Session revocation takes effect on the next protected request"
+        "Session revocation takes effect on the next protected request",
+        "Sign in once and discover permitted assignments only",
+        "Preserve unfinished work in its original company and keep the destination clean",
+        "Show the active company in text and colour",
+        "Protect affected contexts on revocation"
       ],
       "states": [
         "Signed out",
@@ -48,20 +56,25 @@
         "Expired",
         "Access denied"
       ],
-      "acceptance": "A user with access to one business cannot find, open, search or export another business (A35/A38).",
+      "acceptance": "Switch between two companies while work is pending and verify the original result. A third inaccessible company cannot appear in search, reporting, previews or exports. Revoke one grant without affecting another (A35/A38/A43).",
       "pattern": "wizard",
       "scope": "Core",
       "edition": "Team",
       "related": [
         "C02",
-        "A01"
+        "A01",
+        "A04",
+        "F08"
       ],
       "effects": "No business or accounting entries.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q10"
+        "Q02",
+        "Q10",
+        "Q16"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#workspace"
     },
     {
       "id": "C02",
@@ -85,7 +98,8 @@
         "Tasks [read-only]",
         "Due approvals [read-only]",
         "Cash/stock indicators [permission filtered]",
-        "Data updated [timestamp]"
+        "Data updated [timestamp]",
+        "Company code, name, book and connection state [persistent]"
       ],
       "actions": [
         "Open task",
@@ -94,14 +108,18 @@
         "Open report",
         "Change workspace",
         "Refresh",
-        "Open ledger"
+        "Open ledger",
+        "Change company from header",
+        "Open group comparison"
       ],
       "rules": [
         "Operators see actionable work before finance totals",
         "CFO tiles open reports with identical filters",
         "Restricted cost or margin is not exposed through totals or tooltips",
         "Cached figures display their age and connection state",
-        "Keep business, book, currency, due window, effective cutoff and refresh checkpoint in drill-down"
+        "Keep business, book, currency, due window, effective cutoff and refresh checkpoint in drill-down",
+        "Each tab and window keeps its own scope",
+        "Retain separate cached records, layouts and drafts"
       ],
       "states": [
         "Loading",
@@ -118,14 +136,17 @@
         "C03",
         "C05",
         "F01",
-        "F08"
+        "F08",
+        "C01"
       ],
       "effects": "Navigation only; task actions use the owning document command.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q02"
+        "Q02",
+        "Q10"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#workspace"
     },
     {
       "id": "C03",
@@ -147,7 +168,8 @@
         "Module fields [filters]",
         "Columns [choice]",
         "Saved view [name]",
-        "Selection [record set]"
+        "Selection [record set]",
+        "Active company or authorised group [search scope]"
       ],
       "actions": [
         "Search",
@@ -157,13 +179,16 @@
         "Open record",
         "Create",
         "Export",
-        "Run allowed bulk action"
+        "Run allowed bulk action",
+        "Filter by permitted company"
       ],
       "rules": [
         "Pagination and totals use the whole permitted result set",
         "Bulk actions preview affected records and report per-record failure",
         "Export repeats screen permissions and filters",
-        "No global delete or post is implied by selecting rows"
+        "No global delete or post is implied by selecting rows",
+        "Distinguish matching numbers by owner",
+        "No hidden company values in counts, suggestions or exports"
       ],
       "states": [
         "Loading",
@@ -190,7 +215,8 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_split": "desktop/README.md#split",
-      "desktop_example": "desktop/README.md#ledger"
+      "desktop_example": "desktop/README.md#ledger",
+      "company_contract": "../MULTI_COMPANY.md#workspace"
     },
     {
       "id": "C04",
@@ -219,7 +245,8 @@
         "Audit [read-only]",
         "Source line and attributed share [filter/detail]",
         "This document or Related documents [choice]",
-        "Effective date and freshness [read-only]"
+        "Effective date and freshness [read-only]",
+        "Company, pair, share and counterpart state [linked history]"
       ],
       "actions": [
         "Open source",
@@ -231,7 +258,9 @@
         "Request correction",
         "View transactions",
         "Switch scope",
-        "Open exact voucher or movement"
+        "Open exact voucher or movement",
+        "Open authorised counterpart",
+        "Inspect outstanding leg"
       ],
       "rules": [
         "Posted fields are immutable",
@@ -241,7 +270,9 @@
         "Correction shows dependent documents before proceeding",
         "Start with direct effects and separate related history",
         "Only display permitted amounts and totals",
-        "Payments alone create no goods event"
+        "Payments alone create no goods event",
+        "A linked document grants no access by itself",
+        "Show pending outcomes and authorised resolution without repeating a posting"
       ],
       "states": [
         "Draft",
@@ -271,16 +302,21 @@
         "W13",
         "M01",
         "S07",
-        "P05"
+        "P05",
+        "P03",
+        "S04",
+        "F08"
       ],
       "effects": "Viewing creates no posting; corrections add linked authorised events.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q02",
-        "Q03"
+        "Q03",
+        "Q08"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "desktop_example": "desktop/README.md#windows"
+      "desktop_example": "desktop/README.md#windows",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "C05",
@@ -304,7 +340,8 @@
         "Document/revision [read-only]",
         "Exception [read-only]",
         "*Decision reason [conditional]",
-        "Delegation [permission]"
+        "Delegation [permission]",
+        "Company, delegated scope and affected revision [decision]"
       ],
       "actions": [
         "Open request",
@@ -312,7 +349,8 @@
         "Reject",
         "Request changes",
         "Reassign",
-        "Acknowledge alert"
+        "Acknowledge alert",
+        "Review paired exception or group adjustment"
       ],
       "rules": [
         "Approval is bound to the reviewed revision",
@@ -320,7 +358,9 @@
         "Maker/checker and amount limits apply at action time",
         "An alert acknowledgement is not financial approval",
         "Rejection retains the draft and reason",
-        "Invalidate protected approval on amount, allocation, payee, bank, currency or rule change"
+        "Invalidate protected approval on amount, allocation, payee, bank, currency or rule change",
+        "Recheck authority at approval",
+        "A group role cannot confer local finance rights"
       ],
       "states": [
         "Open",
@@ -342,9 +382,11 @@
       "effects": "Approval changes authority to proceed; posting remains an explicit owning operation.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q08",
         "Q10"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#authority"
     },
     {
       "id": "C06",
@@ -368,7 +410,8 @@
         "Output version [read-only]",
         "Operation/reference [read-only]",
         "Last confirmed state [read-only]",
-        "Issued PDF, source and digest [version]"
+        "Issued PDF, source and digest [version]",
+        "Legal issuer, company and book or reporting scope [output]"
       ],
       "actions": [
         "Upload",
@@ -381,7 +424,8 @@
         "Download diagnostics",
         "Check operation status",
         "Retrieve original",
-        "Print marked copy"
+        "Print marked copy",
+        "Check output ownership"
       ],
       "rules": [
         "Sending is an explicit action with recipients visible",
@@ -391,7 +435,8 @@
         "File errors do not silently discard the saved document",
         "Check operation before retry and reject changed intent under the same key",
         "Preserve issued data and layout across customer edits",
-        "Identify imported copies separately"
+        "Identify imported copies separately",
+        "Bind layout, addresses, files, previews and original delivery to the issuing scope"
       ],
       "states": [
         "Queued",
@@ -413,13 +458,15 @@
       "effects": "Output and recovery status do not independently repost the business document.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q02",
         "Q08",
         "Q10",
         "Q11",
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents",
+      "company_contract": "../MULTI_COMPANY.md#workspace"
     },
     {
       "id": "S01",
@@ -447,7 +494,8 @@
         "Account group/dimensions [finance]",
         "Active/block [status]",
         "Sales pool, sales group, delivery mode, Incoterm and shipping rule [defaults]",
-        "Critical date policy and Exclude from payment days [credit]"
+        "Critical date policy and Exclude from payment days [credit]",
+        "Group party, company extension and local terms [identity]"
       ],
       "actions": [
         "Create",
@@ -456,14 +504,18 @@
         "Review balance",
         "Place/release hold",
         "Open statement",
-        "Review inherited and overridden defaults"
+        "Review inherited and overridden defaults",
+        "Compare local overrides",
+        "Propose shared identity"
       ],
       "rules": [
         "Duplicate identity is reviewed rather than silently merged",
         "Historical documents keep their posted names/addresses/profile snapshots",
         "Credit overrides need authority and reason",
         "Deactivation preserves history and open obligations",
-        "Payment-days exemption retains the monetary limit"
+        "Payment-days exemption retains the monetary limit",
+        "Local credit, accounts and tax remain independent",
+        "A shared identity grants no access to another company balance"
       ],
       "states": [
         "Prospect",
@@ -479,7 +531,8 @@
         "S03",
         "S04",
         "S08",
-        "F03"
+        "F03",
+        "P01"
       ],
       "effects": "Master data only; credit limits do not create ledger entries.",
       "design_status": "Proposed functional design; implementation acceptance pending",
@@ -487,7 +540,8 @@
         "Q11"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing",
+      "company_contract": "../MULTI_COMPANY.md#masters"
     },
     {
       "id": "S02",
@@ -640,7 +694,8 @@
         "Delivery schedule [dates]",
         "Goods/billing/money progress [read-only]",
         "Inherited delivery and sales fields [override history]",
-        "Published price version and line eligibility [terms]"
+        "Published price version and line eligibility [terms]",
+        "Selling and buying company, partner rule, pair and remaining share [intercompany]"
       ],
       "actions": [
         "Save",
@@ -651,19 +706,23 @@
         "Create invoice/credit",
         "Cancel remainder",
         "Allocate eligible lines to a Transport Route",
-        "Inspect end discount and document layout"
+        "Inspect end discount and document layout",
+        "Generate or view paired purchase order",
+        "Review partner status"
       ],
       "rules": [
         "Keep +10 and -2 as separate lines and physical operations",
         "Expected returns cannot provide available stock",
         "Cancellation only closes unperformed portions",
-        "Blanket releases, drop shipment and intercompany flows require activated policies",
+        "Apply approved policy to blanket releases and selected drop shipment. Linked intercompany sales are core",
         "Mixed billing follows one configured invoice/credit representation",
         "A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity",
         "Show remaining demand after all active allocations and holds",
         "Direct delivery cannot consume quantities already committed to another route",
         "Retain deliberate overrides and reporting dimensions",
-        "Resolve conflicting order layouts before combined billing"
+        "Resolve conflicting order layouts before combined billing",
+        "Generate once per approved source share",
+        "Link partial shipments, invoices and amendments without reciprocal loops"
       ],
       "states": [
         "Draft",
@@ -685,12 +744,16 @@
         "W06",
         "S07",
         "M02",
-        "D01"
+        "D01",
+        "P03",
+        "P04"
       ],
       "effects": "Order/reservation commitments stay distinct from actual goods and invoice effects.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q02",
+        "Q03",
+        "Q04",
         "Q05",
         "Q11",
         "Q13"
@@ -699,7 +762,8 @@
       "desktop_split": "desktop/README.md#split",
       "desktop_example": "desktop/README.md#orders",
       "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "S05",
@@ -727,7 +791,8 @@
         "Agreement ceiling, released and available [quantities]",
         "Valid dates and priority [policy]",
         "Trade Agreement Journal and matrix [revision]",
-        "End discount eligibility [row]"
+        "End discount eligibility [row]",
+        "Group applicability, effective version and company override [terms]"
       ],
       "actions": [
         "Create version",
@@ -740,7 +805,8 @@
         "Explain rejected price",
         "Simulate matrix",
         "Approve journal",
-        "Publish complete version"
+        "Publish complete version",
+        "Simulate across permitted companies"
       ],
       "rules": [
         "Specific/group/default precedence is explicit",
@@ -750,7 +816,9 @@
         "Resolve price and discount precedence, currency, validity and rounding before freezing the accepted revision",
         "Use the posting evaluator",
         "Apply the end discount to eligible discounted lines with per-line rounding",
-        "Preserve original terms for credits and offline sales"
+        "Preserve original terms for credits and offline sales",
+        "Show the winning version per company",
+        "Protect issued prices when a group list changes"
       ],
       "states": [
         "Draft",
@@ -778,7 +846,8 @@
         "Q11"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing",
+      "company_contract": "../MULTI_COMPANY.md#commercial"
     },
     {
       "id": "S06",
@@ -805,7 +874,8 @@
         "Override [permission]",
         "Consolidation basis [choice]",
         "Due and critical dates, invoice tolerance and days exemption [policy]",
-        "Exposure, rule, stage, scope and release expiry [decision]"
+        "Exposure, rule, stage, scope and release expiry [decision]",
+        "Local limit, group decision, rate and commitment [credit]"
       ],
       "actions": [
         "Review hold",
@@ -818,7 +888,8 @@
         "Open readiness for the selected route",
         "Compare proposed policy",
         "Grant one-use release",
-        "Recheck free-text billing"
+        "Recheck free-text billing",
+        "Compare authorised group exposure"
       ],
       "rules": [
         "Exposure components and treatment of unbilled deliveries are profile-defined",
@@ -831,7 +902,9 @@
         "Recheck each eligible billing share before generation",
         "Check order, dispatch and billing separately",
         "A days exemption never bypasses the limit",
-        "Reject changed or consumed releases"
+        "Reject changed or consumed releases",
+        "Enforce both policies when configured and reserve headroom atomically",
+        "A local exception cannot release a group hold"
       ],
       "states": [
         "Ready",
@@ -862,7 +935,8 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#credit"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#credit",
+      "company_contract": "../MULTI_COMPANY.md#commercial"
     },
     {
       "id": "S07",
@@ -893,7 +967,8 @@
         "Description, income account and dimensions [free text]",
         "Rate, discount, tax code and inclusive flag [per line]",
         "Receivable, due date, external reference and original row [links]",
-        "Unapplied credit and live outstanding [balance]"
+        "Unapplied credit and live outstanding [balance]",
+        "Issuing company, supplier bill share and pair [intercompany]"
       ],
       "actions": [
         "Save draft",
@@ -909,7 +984,8 @@
         "Allocate or undo",
         "Request small-balance write-off",
         "View owned voucher",
-        "Retrieve issued PDF"
+        "Retrieve issued PDF",
+        "Inspect linked bill and correction"
       ],
       "rules": [
         "Already delivered goods are not issued again",
@@ -922,7 +998,9 @@
         "Use one balanced voucher and one independent customer open item",
         "Validate remaining net and tax under lock",
         "An original reference alone does not settle a credit",
-        "Resolve downstream links before cancellation"
+        "Resolve downstream links before cancellation",
+        "Validate tax, periods and numbering in the issuer",
+        "Keep free-text and goods evidence separate"
       ],
       "states": [
         "Draft",
@@ -949,7 +1027,8 @@
         "C04",
         "S06",
         "C06",
-        "F04"
+        "F04",
+        "P05"
       ],
       "effects": "Post income, tax and AR once. Keep authorised goods and payment operations separate. Free-text charges never move stock.",
       "design_status": "Proposed functional design; implementation acceptance pending",
@@ -960,7 +1039,8 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_example": "desktop/README.md#windows",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "S08",
@@ -1055,21 +1135,24 @@
         "Payment details [restricted]",
         "Item/vendor references [relations]",
         "Approval/block status [choice]",
-        "Account group [finance]"
+        "Account group [finance]",
+        "Shared party identity, reciprocal customer and company overrides [relationship]"
       ],
       "actions": [
         "Create",
         "Edit",
         "Validate payment detail change",
         "Review performance",
-        "Open payable statement"
+        "Open payable statement",
+        "Review supplier extension"
       ],
       "rules": [
         "Bank detail changes are audited and independently approved where configured",
         "Historical bills retain posted snapshots",
         "Blocked suppliers retain open balances",
         "Duplicate supplier identities are reviewed",
-        "A change of bank details requires fresh approval of affected payments"
+        "A change of bank details requires fresh approval of affected payments",
+        "Local bank changes, control accounts and settlement rights require local authority"
       ],
       "states": [
         "Draft",
@@ -1085,14 +1168,17 @@
         "P02",
         "P03",
         "P05",
-        "M04"
+        "M04",
+        "S01"
       ],
       "effects": "No financial posting from master changes.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q10"
+        "Q10",
+        "Q11"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#masters"
     },
     {
       "id": "P02",
@@ -1184,7 +1270,8 @@
         "Receipt/invoice tolerances [profile]",
         "Requested delivery [schedule]",
         "Goods/billing/payment [read-only]",
-        "Supplier agreement and unused limit [conditional]"
+        "Supplier agreement and unused limit [conditional]",
+        "Partner, order pair, transfer price, unit, FX and ownership point [policy]"
       ],
       "actions": [
         "Save",
@@ -1194,14 +1281,17 @@
         "Match bill",
         "Change remaining schedule",
         "Cancel remainder",
-        "Release against supplier agreement"
+        "Release against supplier agreement",
+        "Generate or match sales order",
+        "Open linked demand"
       ],
       "rules": [
         "Received or billed portions cannot be erased by editing the order",
         "Service acceptance and asset destination are explicit",
         "Charge debit/credit treatment comes from configured policy",
         "Excess receipts and price overrides require reason/authority",
-        "Check expiry, concurrent releases and original limit on release and cancellation"
+        "Check expiry, concurrent releases and original limit on release and cancellation",
+        "A buyer can initiate the same pair without creating a second order cycle"
       ],
       "states": [
         "Draft",
@@ -1220,15 +1310,18 @@
         "P04",
         "P05",
         "P06",
-        "W01"
+        "W01",
+        "S04"
       ],
       "effects": "Purchase commitments stay separate from actual receipt, cost, payable and payment events.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q03",
         "Q04",
         "Q11"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "P04",
@@ -1254,7 +1347,8 @@
         "Batch/serial/expiry [conditional]",
         "Provisional unit cost [policy/default]",
         "Supplier reference [text]",
-        "Inspection [conditional]"
+        "Inspection [conditional]",
+        "Partner dispatch, transit owner, lot and remaining quantity [receipt]"
       ],
       "actions": [
         "Scan/select",
@@ -1263,14 +1357,17 @@
         "Create inspection",
         "Print receipt",
         "Open matching bill",
-        "View transactions"
+        "View transactions",
+        "Compare expected and received goods"
       ],
       "rules": [
         "Rejected goods remain physically traceable in an ineligible location/status",
         "Receipt can create configured accounting before an invoice",
         "Received quantities are revalidated concurrently",
         "Service acceptance creates no fictitious item stock",
-        "Record the original provisional amount against each accepted receipt line independently of the bill"
+        "Record the original provisional amount against each accepted receipt line independently of the bill",
+        "Require physical receipt evidence",
+        "Track transit and shortages by paired line"
       ],
       "states": [
         "Draft",
@@ -1289,14 +1386,17 @@
         "W02",
         "W10",
         "O08",
-        "C04"
+        "C04",
+        "W05"
       ],
       "effects": "Actual stock/acceptance once, plus configured provisional valuation and accrual entries.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q04"
+        "Q04",
+        "Q12"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "P05",
@@ -1323,7 +1423,8 @@
         "Capitalise/expense basis [configured]",
         "Differences [read-only]",
         "Supplier rule and attachment duplicate [capture]",
-        "Beneficiary and source VAT [rebate payable]"
+        "Beneficiary and source VAT [rebate payable]",
+        "Partner invoice, matched share and discrepancy [intercompany]"
       ],
       "actions": [
         "Capture bill",
@@ -1335,7 +1436,9 @@
         "Link cost source",
         "View transactions",
         "Route capture for review",
-        "Inspect origin of payable"
+        "Inspect origin of payable",
+        "Match approved counterpart",
+        "Resume a blocked bill"
       ],
       "rules": [
         "Supplier/reference duplicate checks allow explicit reviewed exceptions",
@@ -1346,7 +1449,9 @@
         "Match supplier identity and reference across both imports and entry",
         "Separate amount cleared from bill value, variance, tolerance, residual and exceptional approval",
         "Human approval before posting",
-        "Do not duplicate a supplier obligation on retry"
+        "Do not duplicate a supplier obligation on retry",
+        "Preserve local invoice numbering, tax, locks and AP",
+        "Show a blocked counterpart without repeating the sale"
       ],
       "states": [
         "Draft",
@@ -1370,16 +1475,19 @@
         "W12",
         "C04",
         "R03",
-        "A05"
+        "A05",
+        "S07"
       ],
       "effects": "Payable/tax and configured expense, accrual relief or value adjustments with receipt allocations.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q04",
+        "Q08",
         "Q14"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#controls"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#controls",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "P06",
@@ -1404,7 +1512,8 @@
         "Credit amount/reason [conditional]",
         "Cost-source amount [conditional]",
         "Receipt allocation basis [quantity/value/weight/manual]",
-        "Already allocated [read-only]"
+        "Already allocated [read-only]",
+        "Original paired share, remaining amount and quantity [correction]"
       ],
       "actions": [
         "Dispatch return",
@@ -1413,14 +1522,16 @@
         "Allocate landed cost",
         "Preview differences",
         "Post authorised action",
-        "View transactions"
+        "View transactions",
+        "Reconcile linked return and commercial credit"
       ],
       "rules": [
         "Return carrying value can differ from supplier credit",
         "Cost already allocated cannot be consumed again under another run",
         "Fully sold stock can receive later cost in COGS",
         "Supplier credit does not imply goods returned or cash refunded",
-        "Manual allocations must conserve the source total"
+        "Manual allocations must conserve the source total",
+        "Check outstanding goods and money independently in both companies"
       ],
       "states": [
         "Draft",
@@ -1447,7 +1558,8 @@
         "Q04",
         "Q05"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "M01",
@@ -1546,7 +1658,8 @@
         "Discount/write-off [permission]",
         "Remaining/unapplied [read-only]",
         "Reason [conditional]",
-        "Credit reason and allocated amount [separate]"
+        "Credit reason and allocated amount [separate]",
+        "Partner receipt, payment and unmatched amount [reconciliation]"
       ],
       "actions": [
         "Suggest matches",
@@ -1556,7 +1669,8 @@
         "Undo selected allocation",
         "Open statement",
         "Undo allocation without reversing cash",
-        "Inspect rebate statement link"
+        "Inspect rebate statement link",
+        "Match reciprocal open items"
       ],
       "rules": [
         "Remaining balance is rechecked at commit",
@@ -1566,7 +1680,8 @@
         "Historic balances include settlements only when effective",
         "Include only allocations and reversals effective at the selected cutoff, with separate unapplied amounts",
         "Match free-text open items directly",
-        "Adoption of an issued rebate credit and allocation of customer AR are distinct"
+        "Adoption of an issued rebate credit and allocation of customer AR are distinct",
+        "Cross-company matching never creates cash or transfers a settlement to another book"
       ],
       "states": [
         "Unallocated",
@@ -1594,7 +1709,8 @@
         "Q15"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "M03",
@@ -1767,7 +1883,8 @@
         "Valuation method/cost pool [finance]",
         "Negative-stock policy [profile]",
         "Prices/suppliers [relations]",
-        "Linked item defaults and charge eligibility [policy]"
+        "Linked item defaults and charge eligibility [policy]",
+        "Shared product, barcode, unit and local overrides [identity]"
       ],
       "actions": [
         "Create",
@@ -1777,7 +1894,8 @@
         "Activate",
         "Deactivate",
         "Open transactions",
-        "Inspect linked item suggestions"
+        "Inspect linked item suggestions",
+        "Compare group and local versions"
       ],
       "rules": [
         "Posted UOM conversions and valuation scope remain historical facts",
@@ -1785,7 +1903,9 @@
         "Method changes require qualified transition",
         "Physical and financial negative-stock policies are separate",
         "Standard-cost returnables are not assumed to have zero value",
-        "A linked template alone creates no charge or container custody"
+        "A linked template alone creates no charge or container custody",
+        "Reject barcode collisions within scope",
+        "Preserve local lots, cost and tracking policy"
       ],
       "states": [
         "Draft",
@@ -1811,7 +1931,8 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing",
+      "company_contract": "../MULTI_COMPANY.md#masters"
     },
     {
       "id": "W02",
@@ -1897,7 +2018,8 @@
         "Expected supply/returns [separate]",
         "Source demand [lookup]",
         "*Reserve quantity [decimal]",
-        "Reservation priority [policy]"
+        "Reservation priority [policy]",
+        "Owning company, authorised warehouse, comparable unit and freshness [comparison]"
       ],
       "actions": [
         "Check availability",
@@ -1905,14 +2027,19 @@
         "Release reservation",
         "Reassign with authority",
         "Open supply/demand",
-        "Inspect route allocations and pick limits"
+        "Inspect route allocations and pick limits",
+        "Compare stock across companies",
+        "Request paired trade"
       ],
       "rules": [
         "Expected returns and orders do not count as available on hand",
         "Reservations are atomic against the selected policy",
         "Work-order ownership is preserved even in shared warehouses",
         "Negative stock limits are profile-specific, not a global screen toggle",
-        "Demand available to plan and physical stock available to pick remain distinct"
+        "Demand available to plan and physical stock available to pick remain distinct",
+        "Group availability is read-only",
+        "Reserve only in the owning company",
+        "Suppress restricted quantities and cost"
       ],
       "states": [
         "Available",
@@ -1931,7 +2058,8 @@
         "W04",
         "O05",
         "O06",
-        "D01"
+        "D01",
+        "P03"
       ],
       "effects": "Commitment/availability allocation only; no artificial value or GL row.",
       "design_status": "Proposed functional design; implementation acceptance pending",
@@ -1943,7 +2071,8 @@
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_split": "desktop/README.md#split",
       "desktop_example": "desktop/README.md#split",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse",
+      "company_contract": "../MULTI_COMPANY.md#commercial"
     },
     {
       "id": "W04",
@@ -2044,7 +2173,8 @@
         "Delivery address [snapshot]",
         "Carrier and Transport Route [where routed]",
         "Proof/reference [attachment]",
-        "Verified vehicle, load scan and manifest revision [route]"
+        "Verified vehicle, load scan and manifest revision [route]",
+        "Title rule, selling company, partner receipt and shipped share [dispatch]"
       ],
       "actions": [
         "Select eligible lines",
@@ -2056,7 +2186,8 @@
         "View transactions",
         "Verify vehicle and load",
         "Generate authorised documents",
-        "Print manifest"
+        "Print manifest",
+        "Trace expected receipt"
       ],
       "rules": [
         "Revalidate remaining quantity and stock at commit",
@@ -2067,7 +2198,8 @@
         "Expose the original movement and the precise delivered share billed by each invoice",
         "For routed deliveries the dispatcher confirms departure after verified loading and documents",
         "Reject wrong truck, excess, duplicate scan and open amendment",
-        "Direct delivery remains available outside allocated work"
+        "Direct delivery remains available outside allocated work",
+        "A delivery does not certify buyer acceptance or create a second economic issue"
       ],
       "states": [
         "Draft",
@@ -2088,7 +2220,8 @@
         "S07",
         "D01",
         "W11",
-        "C04"
+        "C04",
+        "P04"
       ],
       "effects": "One actual issue and applicable interim accounting under the selected goods policy. Invoice, departure and proof cannot repeat the movement.",
       "design_status": "Proposed functional design; implementation acceptance pending",
@@ -2098,7 +2231,8 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#warehouse",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "W06",
@@ -2205,7 +2339,8 @@
         "Transit location [conditional]",
         "Ownership/interunit basis [profile]",
         "Reason/approval [conditional]",
-        "Shipped/received/reversed [read-only]"
+        "Shipped/received/reversed [read-only]",
+        "Source and destination owner [transfer check]"
       ],
       "actions": [
         "Move locally",
@@ -2214,14 +2349,16 @@
         "Record gain/loss",
         "Report transit difference",
         "Reverse eligible portion",
-        "View transactions"
+        "View transactions",
+        "Route a change of legal owner to paired trade"
       ],
       "rules": [
         "Transfer shipment and receipt are separate where transit is enabled",
         "Equal row counts are not quantity reconciliation",
         "Same-account transfer does not invent an expense",
         "Interunit and ownership accounting follow profile",
-        "Intercompany trade uses explicit linked commercial documents"
+        "Intercompany trade uses explicit linked commercial documents",
+        "An intra-company warehouse transfer cannot substitute for intercompany commercial documents"
       ],
       "states": [
         "Draft",
@@ -2242,14 +2379,17 @@
         "W03",
         "W11",
         "F03",
-        "C04"
+        "C04",
+        "S04",
+        "P03"
       ],
       "effects": "Actual movements and applicable transfer/interunit or gain/loss accounting.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q12"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#trade"
     },
     {
       "id": "W08",
@@ -2701,7 +2841,8 @@
         "Expected containers and planned collections [links]",
         "Planning notes and optional proposal [review]",
         "Outstanding pickups by customer, address and visit [collection]",
-        "Missing documents and responsible role [pack]"
+        "Missing documents and responsible role [pack]",
+        "Operating company, crew and resource scope [route]"
       ],
       "actions": [
         "New route",
@@ -2720,7 +2861,8 @@
         "Open reconciliation",
         "Cancel with reason",
         "Create Collection Note",
-        "Review route print pack"
+        "Review route print pack",
+        "Review counterpart delivery status"
       ],
       "rules": [
         "One route per vehicle run, with distinct stops by address or visit",
@@ -2732,7 +2874,9 @@
         "Release additions once and preserve existing picks",
         "Only verified and documented runs may depart",
         "Reserve each pickup share once",
-        "Show omissions and block missing mandatory documents"
+        "Show omissions and block missing mandatory documents",
+        "Keep each route with one owner",
+        "Detect conflicting shared resource assignments without disclosing another route"
       ],
       "states": [
         "Planning",
@@ -2767,7 +2911,8 @@
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents",
+      "company_contract": "../MULTI_COMPANY.md#commercial"
     },
     {
       "id": "D02",
@@ -3032,7 +3177,8 @@
         "Group or selected items and dated exclusions [scope]",
         "Eligibility date, units and currency [basis]",
         "Priority and rate bands [terms]",
-        "Cash-discount change policy [company]"
+        "Cash-discount change policy [company]",
+        "Local or group agreement, membership dates, currency and allocation key [scope]"
       ],
       "actions": [
         "Create revision",
@@ -3046,7 +3192,8 @@
         "Remove Validation with reason",
         "Copy and Revise",
         "Preview bulk changes",
-        "Inspect legacy terms"
+        "Inspect legacy terms",
+        "Preview participating companies"
       ],
       "rules": [
         "Date-valid is not automatically validated, approved or payable",
@@ -3059,7 +3206,9 @@
         "Reject incomplete or overlapping bands",
         "Separate validation of terms from approval of claims",
         "Freeze earned terms and retain revision history",
-        "Distinguish ordinary, line and grant exclusions"
+        "Distinguish ordinary, line and grant exclusions",
+        "Each source contribution has one effective owner",
+        "Explicitly control internal sale eligibility"
       ],
       "states": [
         "Draft",
@@ -3092,7 +3241,8 @@
         "Q16"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#rebates"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#rebates",
+      "company_contract": "../MULTI_COMPANY.md#commercial"
     },
     {
       "id": "R02",
@@ -3123,7 +3273,8 @@
         "Omission or prospective change [reason]",
         "Effective window, cutoff and supporting evidence [review]",
         "Prior, proposed, forecast and difference [read-only]",
-        "Statement version and approval [history]"
+        "Statement version and approval [history]",
+        "Eligible turnover and prior, revised and allocated amounts by company [review]"
       ],
       "actions": [
         "Calculate",
@@ -3137,7 +3288,8 @@
         "Approve review",
         "Record difference",
         "Open statement",
-        "Open accrual in R03"
+        "Open accrual in R03",
+        "Recalculate a pooled period"
       ],
       "rules": [
         "Returns/corrections affect only linked entitlement under policy",
@@ -3151,7 +3303,8 @@
         "Invalidate stale approval",
         "A prospective change cannot be backdated",
         "Restrict the technical trace",
-        "No voucher from review"
+        "No voucher from review",
+        "Calculate a pooled threshold once and explain signed differences and rounding by company"
       ],
       "states": [
         "Draft",
@@ -3185,7 +3338,8 @@
         "Q15"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#review"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#review",
+      "company_contract": "../MULTI_COMPANY.md#commercial"
     },
     {
       "id": "R03",
@@ -3213,7 +3367,8 @@
         "Posting date, group and beneficiary [run]",
         "Source VAT evidence [per claim]",
         "Turnover cap and remaining action [policy]",
-        "Completed, excluded and failed groups [progress]"
+        "Completed, excluded and failed groups [progress]",
+        "Owning company, share, prior settlement and blocked corrections [run]"
       ],
       "actions": [
         "Preview route",
@@ -3229,7 +3384,8 @@
         "Preview run",
         "Confirm run",
         "Resume incomplete groups",
-        "Review carry, forfeit or cancel"
+        "Review carry, forfeit or cancel",
+        "Reconcile company allocations"
       ],
       "rules": [
         "Consume each entitlement once across both routes",
@@ -3243,7 +3399,9 @@
         "Exclude free-text credits from manual rebate adoption",
         "Freeze selected groups and reject stale inputs",
         "A zero cap pays nothing",
-        "Finish payments before disposing of any remainder"
+        "Finish payments before disposing of any remainder",
+        "A credit cannot consume a claim in a different legal company",
+        "Resume only unprocessed shares"
       ],
       "states": [
         "Approved entitlement",
@@ -3281,7 +3439,8 @@
         "Q15"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#settlement"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#settlement",
+      "company_contract": "../MULTI_COMPANY.md#commercial"
     },
     {
       "id": "F01",
@@ -3303,7 +3462,8 @@
         "AR/AP/bank/stock differences [indicators]",
         "Pending close/approval [tasks]",
         "Report version [read-only]",
-        "Owner/due date [work items]"
+        "Owner/due date [work items]",
+        "Local close, open intercompany exceptions and group checkpoints [period]"
       ],
       "actions": [
         "Open exception",
@@ -3311,13 +3471,16 @@
         "Reconcile subledger",
         "Run report",
         "Review close",
-        "Lock authorised period"
+        "Lock authorised period",
+        "Prepare group close",
+        "Review outstanding pairs"
       ],
       "rules": [
         "Every indicator states cutoff and currency",
         "Different books or companies are not silently mixed",
         "A green checklist is based on current revisions",
-        "Read-only CFO access does not imply posting rights"
+        "Read-only CFO access does not imply posting rights",
+        "A complete group close requires independent local controls and authorised issue"
       ],
       "states": [
         "Open period",
@@ -3340,9 +3503,11 @@
       "effects": "Navigation/checklist only; close and posting remain explicit commands.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q15"
+        "Q15",
+        "Q18"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#reports"
     },
     {
       "id": "F02",
@@ -3365,7 +3530,8 @@
         "Active dates [range]",
         "Posting restrictions [rules]",
         "Book/currencies [configuration]",
-        "Reporting mapping [relation]"
+        "Reporting mapping [relation]",
+        "Chart template, legal book and group account and dimension mappings [versions]"
       ],
       "actions": [
         "Create",
@@ -3373,14 +3539,16 @@
         "Map report line",
         "Restrict posting",
         "Retire unused code",
-        "View usage"
+        "View usage",
+        "Map local accounts to group roles"
       ],
       "rules": [
         "Referenced accounts/dimensions cannot be deleted from history",
         "Control-account direct posting is restricted",
         "Different books retain separate policy",
         "Chart changes do not rewrite previous vouchers",
-        "Generic tax and country compliance are distinct"
+        "Generic tax and country compliance are distinct",
+        "A template cannot pool accounts or rewrite historical journals"
       ],
       "states": [
         "Draft",
@@ -3401,9 +3569,12 @@
       "effects": "Configuration only; reclassification requires a dated authorised journal.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q07"
+        "Q01",
+        "Q07",
+        "Q15"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#masters"
     },
     {
       "id": "F03",
@@ -3497,7 +3668,8 @@
         "Recurring/accrual schedule [conditional]",
         "Allocation basis [conditional]",
         "Reversal date/reason [conditional]",
-        "Bank transfer CSV, source reference, VAT and dimensions [optional worksheet]"
+        "Bank transfer CSV, source reference, VAT and dimensions [optional worksheet]",
+        "Reporting layer, member vouchers and elimination ID [restricted]"
       ],
       "actions": [
         "Save journal",
@@ -3511,7 +3683,9 @@
         "View transactions",
         "Stage worksheet",
         "Approve valid rows",
-        "Open voucher or reversal"
+        "Open voucher or reversal",
+        "Review group adjustment",
+        "Reverse with reason"
       ],
       "rules": [
         "Balanced journals and open-period rules apply",
@@ -3520,7 +3694,8 @@
         "Source-generated vouchers are read-only",
         "Consolidated GL lines retain exact source allocations",
         "Recurring/reversal identity prevents duplicate runs",
-        "Block duplicate transfers across files and bank matching"
+        "Block duplicate transfers across files and bank matching",
+        "A group journal cannot change a local voucher or open item"
       ],
       "states": [
         "Draft",
@@ -3546,11 +3721,13 @@
       "worked_cases": [
         "Q02",
         "Q04",
-        "Q07"
+        "Q07",
+        "Q15"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_example": "desktop/README.md#ledger",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance",
+      "company_contract": "../MULTI_COMPANY.md#reports"
     },
     {
       "id": "F05",
@@ -3645,7 +3822,8 @@
         "Eligible balances [read-only]",
         "Previous valuation [read-only]",
         "Proposed gain/loss [read-only]",
-        "Reversal policy [choice]"
+        "Reversal policy [choice]",
+        "Reporting currency, rate type, date and direction [translation]"
       ],
       "actions": [
         "Maintain rate",
@@ -3653,14 +3831,16 @@
         "Explain balance",
         "Approve/post",
         "Reverse where required",
-        "Open realised FX"
+        "Open realised FX",
+        "Inspect translation difference"
       ],
       "rules": [
         "Transaction, accounting and reporting currency are separate",
         "Revaluation does not settle party balances or change stock quantity",
         "Duplicate valuation is prevented by source/cutoff identity",
         "A foreign-currency invoice alone is not evidence that FX gain/loss is qualified",
-        "Separate realised gain and prior revaluation. Retain rate date and frozen document rate"
+        "Separate realised gain and prior revaluation. Retain rate date and frozen document rate",
+        "Reject absent or conflicting rates and preserve issued rate snapshots"
       ],
       "states": [
         "Missing rate",
@@ -3686,7 +3866,8 @@
         "Q07",
         "Q15"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#reports"
     },
     {
       "id": "F07",
@@ -3708,7 +3889,8 @@
         "Retained earnings mapping [year-end]",
         "Report snapshot [reference]",
         "Lock/reopen reason [conditional]",
-        "Effective transfer date [conditional]"
+        "Effective transfer date [conditional]",
+        "Company locks, group cutoff and outstanding exceptions [close]"
       ],
       "actions": [
         "Review checklist",
@@ -3717,7 +3899,8 @@
         "Request reopen",
         "Preview year-end transfer",
         "Post transfer",
-        "Review opening"
+        "Review opening",
+        "Check group readiness"
       ],
       "rules": [
         "Inventory close, fiscal lock and year-end transfer are distinct",
@@ -3725,7 +3908,9 @@
         "Opening/closing classification comes from fiscal/source facts, not source-category zero alone",
         "Reopening requires authority and audit",
         "Unfinished work remains visible",
-        "Reopen requires an explicit grant separate from locking, an expected prior lock and a recorded reason"
+        "Reopen requires an explicit grant separate from locking, an expected prior lock and a recorded reason",
+        "One company lock leaves unrelated books unchanged",
+        "An incomplete partner transaction stays visible"
       ],
       "states": [
         "Open",
@@ -3750,10 +3935,13 @@
       "effects": "Period controls and explicit year-end/opening entries; no forced monthly inventory posting.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q08",
         "Q10",
+        "Q15",
         "Q18"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#reports"
     },
     {
       "id": "F08",
@@ -3780,7 +3968,8 @@
       "roles": [
         "Finance",
         "CFO",
-        "Permitted operators"
+        "Permitted operators",
+        "Group reviewer"
       ],
       "goal": "Run reconciled operational and financial reports with understandable basis and exact drill-down.",
       "fields": [
@@ -3795,7 +3984,8 @@
         "Projection horizon, scenario and opening checkpoint [conditional]",
         "Working capital mapping and cost basis [conditional]",
         "Agreement, statement, claim, hold and consumption [rebates]",
-        "Source row, original cost and dated adjustment [history]"
+        "Source row, original cost and dated adjustment [history]",
+        "Company, reporting group, member columns, mappings, FX, eliminations and issue version [REP29]"
       ],
       "actions": [
         "Run",
@@ -3809,7 +3999,11 @@
         "Explain working capital",
         "Reconcile REP20",
         "Open monthly Finance pack",
-        "Assign variance owner"
+        "Assign variance owner",
+        "Run consolidated statements",
+        "Reconcile internal balances",
+        "Trace unrealised margin",
+        "Submit group version for approval"
       ],
       "rules": [
         "Report headers declare basis and exclusions",
@@ -3820,7 +4014,10 @@
         "Group views cannot overwrite subsidiary books",
         "Include earned rebates once in contribution and keep imported profitability separate from posted values",
         "Reconcile earned benefit once",
-        "Distinguish imported as-of cost from booked and latest cost"
+        "Distinguish imported as-of cost from booked and latest cost",
+        "Separate combined from consolidated results",
+        "A restricted subset cannot be issued as a full group",
+        "Preserve standalone trial balances"
       ],
       "states": [
         "Parameters",
@@ -3830,7 +4027,7 @@
         "Saved snapshot",
         "Failed/resumable"
       ],
-      "acceptance": "GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40).",
+      "acceptance": "GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40). Reconcile REP29 to €540 group profit and €240 closing inventory with no change to member books (J14/Q15).",
       "pattern": "report",
       "scope": "Core",
       "edition": "Team",
@@ -3842,18 +4039,24 @@
         "F04",
         "A03",
         "R02",
-        "R03"
+        "R03",
+        "F01",
+        "F02",
+        "F06",
+        "F07"
       ],
       "effects": "Read-only reports; drill-down never posts another adjustment.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q14",
         "Q15",
-        "Q16"
+        "Q16",
+        "Q18"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_example": "desktop/README.md#ledger",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance",
+      "company_contract": "../MULTI_COMPANY.md#reports"
     },
     {
       "id": "O01",
@@ -4634,7 +4837,8 @@
         "Approval limits/maker-checker [policy]",
         "Session/device status [read-only]",
         "Offline POS allowance [qualified]",
-        "Revocation reason [conditional]"
+        "Revocation reason [conditional]",
+        "Dated company assignments, group rights, device and book scope [membership]"
       ],
       "actions": [
         "Invite/create user",
@@ -4642,7 +4846,9 @@
         "Preview effective access",
         "Register device",
         "Revoke session/device",
-        "Review access audit"
+        "Review access audit",
+        "Grant or revoke one company",
+        "Inspect group reporting permission"
       ],
       "rules": [
         "Default deny applies beyond granted scope",
@@ -4650,7 +4856,8 @@
         "Revocation applies on the next protected request",
         "Offline POS has bounded permitted behaviour",
         "Audit captures who changed access and when",
-        "Separate administration, financial posting, approval, cancellation, lock, reopen and sensitive export grants"
+        "Separate administration, financial posting, approval, cancellation, lock, reopen and sensitive export grants",
+        "Enforce effective permissions independently on each protected read and write"
       ],
       "states": [
         "Invited",
@@ -4675,7 +4882,8 @@
       "worked_cases": [
         "Q10"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#authority"
     },
     {
       "id": "A02",
@@ -4818,7 +5026,8 @@
       ],
       "roles": [
         "Implementation administrator",
-        "Finance approver"
+        "Finance approver",
+        "Group administrator"
       ],
       "goal": "Set up a fresh business or import opening/full history while preserving pending work and provenance.",
       "fields": [
@@ -4830,7 +5039,8 @@
         "Stock layers/open AR/AP [datasets]",
         "External payroll journal [optional batch]",
         "Exceptions/control totals [read-only]",
-        "Import destination, live mode, owner dates and cutoff [rebates]"
+        "Import destination, live mode, owner dates and cutoff [rebates]",
+        "Tenant, company code, name, colour, hierarchy, dates and reporting currency [organisation]"
       ],
       "actions": [
         "Configure business",
@@ -4842,7 +5052,10 @@
         "Approve handover",
         "Compare agreements",
         "Check unconverted terms",
-        "Verify unpaid opening obligations"
+        "Verify unpaid opening obligations",
+        "Create group or single company",
+        "Map shared masters",
+        "Migrate a verified local book"
       ],
       "rules": [
         "Opening and history overlap cannot be counted twice",
@@ -4852,7 +5065,9 @@
         "Cutover is separately authorised",
         "Show available history, reversible actions and the approved continuation basis for each opening or full-history route",
         "Reimport preserves source identity",
-        "Distinguish reference history from collectible or payable amounts"
+        "Distinguish reference history from collectible or payable amounts",
+        "Reject group cycles, duplicate members and ambiguous legacy records",
+        "Never infer a tenant from email"
       ],
       "states": [
         "Setup",
@@ -4874,15 +5089,18 @@
         "A05",
         "A06",
         "F08",
-        "R01"
+        "R01",
+        "C01"
       ],
       "effects": "Reconciled master/history/opening commands under one declared authority and scope.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q01",
         "Q16"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#migration"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#migration",
+      "company_contract": "../MULTI_COMPANY.md#migration"
     },
     {
       "id": "A05",
@@ -4907,7 +5125,8 @@
         "Queue/state [read-only]",
         "Failure details [redacted]",
         "Retry policy [bounded]",
-        "Supplier policy, budget and actual usage [when enabled]"
+        "Supplier policy, budget and actual usage [when enabled]",
+        "Pair, issuing company, target, child key and recovery state [job]"
       ],
       "actions": [
         "Configure/test connection",
@@ -4918,7 +5137,9 @@
         "Reconcile duplicate",
         "Rotate secret",
         "Review capture routing",
-        "Inspect AI usage and failure"
+        "Inspect AI usage and failure",
+        "Inspect blocked counterpart",
+        "Resolve prior outcome"
       ],
       "rules": [
         "Document ownership prevents two systems posting the same event",
@@ -4927,7 +5148,9 @@
         "Restored systems start integrations paused",
         "Unsupported country/specialist adapters remain disabled",
         "Meter once per authorised company request",
-        "Manual workflows remain available"
+        "Manual workflows remain available",
+        "Each job resumes in its originating context",
+        "Reject a changed payload on retry"
       ],
       "states": [
         "Disabled",
@@ -4957,7 +5180,8 @@
         "Q17"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#controls"
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#controls",
+      "company_contract": "../MULTI_COMPANY.md#authority"
     },
     {
       "id": "A06",
@@ -4980,7 +5204,8 @@
         "Compatibility checks [read-only]",
         "Checkpoint/report controls [read-only]",
         "Upgrade package/version [reference]",
-        "Approval/reason [conditional]"
+        "Approval/reason [conditional]",
+        "Company database, outbox, attachment manifest and group checkpoint [restore]"
       ],
       "actions": [
         "Back up",
@@ -4989,14 +5214,16 @@
         "Reconcile",
         "Upgrade preview",
         "Resume approved service",
-        "Export recovery evidence"
+        "Export recovery evidence",
+        "Reconcile restored group"
       ],
       "rules": [
         "Restore preserves IDs, allocations, outstanding work and report versions",
         "Integrations remain paused until deliberately resumed",
         "Destructive replacement needs explicit authority",
         "Recovery and timing targets are measured, not implied by a green job",
-        "Existing supported books remain readable"
+        "Existing supported books remain readable",
+        "Pause linked work after asymmetric restore until child results and source checkpoints reconcile"
       ],
       "states": [
         "Ready",
@@ -5021,9 +5248,11 @@
       "effects": "Recovery/upgrade of existing facts; no replayed business effects or duplicate integrations.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q16",
         "Q17"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#migration"
     },
     {
       "id": "A07",
@@ -5118,7 +5347,8 @@
         "Dependencies [read-only]",
         "Candidate evidence [links]",
         "Effective activation [date]",
-        "Exclusions [read-only]"
+        "Exclusions [read-only]",
+        "Core group capabilities and individual policy settings [scope]"
       ],
       "actions": [
         "Review capability",
@@ -5126,14 +5356,16 @@
         "Check prerequisites",
         "Approve activation",
         "Disable future use safely",
-        "Export profile"
+        "Export profile",
+        "Review single and multi-company evidence"
       ],
       "rules": [
         "Selection is not implementation acceptance",
         "Disabling a module preserves historical records",
         "Deferred country/payroll/specialist engines cannot be enabled by relabelling an import",
         "Same commercial build supports independent configured businesses",
-        "Team app never changes edition dynamically"
+        "Team app never changes edition dynamically",
+        "Company switching, shared masters, paired trade and group reporting are mandatory Team capabilities"
       ],
       "states": [
         "Proposed profile",
@@ -5160,7 +5392,8 @@
         "Q01",
         "Q18"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#scope"
     },
     {
       "id": "L01",
@@ -5803,6 +6036,15 @@
       "Q15",
       "Q16"
     ],
+    "acceptance": "Pending"
+  },
+  "multi_company_contract": {
+    "source": "../MULTI_COMPANY.md",
+    "edition": "Team",
+    "scope": "Core",
+    "applies": "All Team workspaces, including any activated optional module",
+    "journey": "J14",
+    "report": "REP29",
     "acceptance": "Pending"
   }
 }

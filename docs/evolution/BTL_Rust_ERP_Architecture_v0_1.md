@@ -170,12 +170,16 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.7](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.8](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 defines the retained ERPNext 16 business outcomes, selected AX-compatible source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put
 trading, stock and finance first, followed by reusable returns, delivery
 reconciliation, driver collections, returnables/deposits and rebates. Full production, assets, POS, projects and budgets are selected modules.
+**Multi-company decision · 1 January 2027.** The [Team group contract](../specification/MULTI_COMPANY.md#authority) applies to every deployment. Retain the single-company experience. One authenticated person can use several independently authorised companies at once. Bind Flutter windows, tabs, document leases, local stores, credentials, sync and queued work to their original context. Store a separate local database per company. The server validates current grants even after a context has been restored.
+
+Share versioned identities and policies through approved mappings with local overrides. Use a durable pair ID, transactional outbound events and unique receiving records to coordinate independently authorised company commits. Recover incomplete pairs without replaying successful effects. Keep physical receipt, legal title, billing and settlement distinct. Reconcile translated results with a versioned group journal and eliminations. Preserve original valuations and trial balances. [Upgrade checks](../specification/MULTI_COMPANY.md#migration) cover single-company provenance, mixed client versions and restore across different checkpoints.
+
 **Commercial decision · 1 January 2027.** Follow the [Customer Rebates and Insight contract](../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority). Native Flutter owns interaction and uses one Rust/PostgreSQL Team authority. Resolve CRA and supported earlier terms through one effective owner and the same evaluator. Keep immutable source contributions, approved period differences, claims and settlement shares. Persist durable child outcomes and protect against duplicate consumption across credit and payable commands. Model free-text documents with typed account lines and independently settleable customer open items. Pricing publication, credit releases, output originals, capture and Finance evidence use the same permission and recovery boundaries. Preserve offline POS and independent Solo behaviour.
 
 **Distribution decision · 1 January 2027.** Adopt [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) for outbound distribution. A Transport Plan groups runs. The Transport Route owns immutable stops, allocations from order lines, releases and manifest links. Transport Route Feedback records reconciliation. Warehouse checks and delivery completion cannot grant closure. Preserve direct sales, internal warehouse work and AX-derived valuation and accounting evidence. Do not introduce a parallel AX load or work hierarchy. Native Flutter and the Rust/PostgreSQL Team authority own the implementation. Preserve historical links without a runtime ERP dependency.
@@ -285,7 +289,7 @@ The physical and financial date distinction must support goods received before b
 
 A typed record and its JSON snapshot are not independent writable sources of truth. Assign ownership by record/command; commit the authoritative record and its projection together. Generic CRUD cannot change posted monetary, quantity, tax or allocation facts. Readable SQL views expose a coherent transaction model for reporting.
 
-Company-scoped foreign keys and commands prevent accidental cross-company links. Distinguish tenant/customer ownership from legal entities before supporting company groups. Database-per-tenant hosting remains an option; do not force an immediate hosting migration on existing installations.
+Use tenant, company and book keys in commands and storage. Validate relationships at the database and service boundaries. Dated groups define explicit sharing and reporting rights. Only typed coordination records can link independent company operations. Keep local financial effects in their owning books and group adjustments in a separate reporting ledger. Database-per-tenant hosting remains an option. No immediate hosting migration is required.
 
 ### 6.1 Reusable stock relationships and migration compatibility
 

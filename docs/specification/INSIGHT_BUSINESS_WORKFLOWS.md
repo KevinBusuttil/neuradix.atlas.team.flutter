@@ -1,6 +1,6 @@
 # Atlas Team · Customer Rebates and Insight business workflows
 
-**Product specification 1.7 · 1 January 2027 · Required behaviour and acceptance criteria**
+**Product specification 1.8 · 1 January 2027 · Required behaviour and acceptance criteria**
 
 [Functional and technical specification](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#commercial-contract) · [Flutter workspaces](USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace) · [Worked examples](WORKED_ACCEPTANCE_CASES.md#q14) · [Task ownership and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#insight-evidence)
 
@@ -21,6 +21,10 @@ Open **Customer Rebates** for new agreements, claims, Finance review and settlem
 | Specialist activity | Keep grant posting, loan principal and recovery, bespoke imports and country rules outside the default release. Record explicit approval and tests for each selected extension. A transfer to a supplier payable cannot silently discharge a loan. |
 
 The [review record](SOURCE_BASELINE_AND_DECISIONS.md#insight-sources) distinguishes the two Insight revisions. This document adopts selected integration work as Atlas requirements. It establishes no production configuration, release, migration or test result.
+
+**Core group scope.** Apply [multi-company commercial rules](MULTI_COMPANY.md#commercial) in a single company and across a group. Keep shared party and item identity separate from company ownership. Publish approved group prices and overrides. Support group exposure alongside company limits. Customer Rebate Agreements can use a local or group-wide basis. Pool eligible contributions once by approved scope, then allocate signed awards and corrections back to their owning companies. Keep a single owner per logical agreement and source event. Each ledger retains its own accrual, source VAT, credit, payable, payment and reversal.
+
+The default group policy excludes internal turnover. Freeze any explicit exception. Qualify the [€60 pooled rebate example](MULTI_COMPANY.md#examples) in Q14. Match a prior credit only within the issuing company. Keep free-text charges, approvals, layouts, bank allocations and original outputs with their issuer. Reconcile each company's REP15/20 to [REP29](MULTI_COMPANY.md#reports) without repeating rebates or internal margin.
 
 <a id="rebates"></a>
 

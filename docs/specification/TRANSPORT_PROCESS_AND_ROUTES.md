@@ -1,6 +1,6 @@
 # Atlas Team · Transport Process and Routes
 
-**Decision adopted 1 January 2027 · Product specification 1.7 · Screen edition 1.5 · Implementation and acceptance pending**
+**Decision adopted 1 January 2027 · Product specification 1.8 · Screen edition 1.6 · Implementation and acceptance pending**
 
 [Product contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#route-contract) · [User journeys](USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace) · [Worked examples](WORKED_ACCEPTANCE_CASES.md#q13) · [M3/M4 ownership and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#transport-evidence)
 
@@ -105,6 +105,8 @@ Declare and version the receipt policy. For capture into driver clearing, a conf
 - **Reports.** REP19 covers planned and remaining quantities, readiness, allocation, pick/load variances, route/stop documents, delivered/returned goods, returnables, tender and custody by driver, cashier readings, closure and adjustments. Reconcile REP18 and REP19 to the approved sources, stock and financial entries. Keep restricted amounts out of all views, printouts and exports.
 
 **Commercial workflow links.** Apply the current [credit release checks](INSIGHT_BUSINESS_WORKFLOWS.md#credit) at order, dispatch and billing. Use [address-specific pickup and original PDF controls](INSIGHT_BUSINESS_WORKFLOWS.md#documents) in the manifest and Route Feedback. Recheck [company AI policy](INSIGHT_BUSINESS_WORKFLOWS.md#controls) for optional proposals. A completed route cannot approve a rebate. Item-free invoices require no route.
+
+**Company ownership.** Apply the [paired trade contract](MULTI_COMPANY.md#trade) to intercompany deliveries. A route, its stock issues, originals, child operations, assignments, collections, custody and Feedback remain in the originating company. The partner's expected receipt cannot become an accepted receipt solely because a driver completed a stop. Prevent conflicting use of a shared vehicle without exposing another company's protected work. A driver changing context cannot replay a queued event against the new company. Reconcile partial and rejected quantities to the original pair. Keep the existing route closure checks.
 
 <a id="qualification"></a>
 

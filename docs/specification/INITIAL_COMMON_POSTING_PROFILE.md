@@ -2,7 +2,9 @@
 
 1 January 2027 · Qualification addendum to specification v1.4.
 
-**Current commercial requirements.** Use [specification 1.7](INSIGHT_BUSINESS_WORKFLOWS.md) to qualify Customer Rebates as the primary workflow. Test source-line VAT, customer and payable routes, an adopted credit with no repeat posting and independent free-text open items in Q03 and Q14. Keep the original account-role evidence states below.
+**Mandatory Team group qualification.** Apply [J14 and REP29](MULTI_COMPANY.md#trade) to intercompany goods, independent AR/AP, inventory ownership, reciprocal matching and group-only eliminations. Preserve the selected historical voucher evidence and distinguish interunit transfers from legal changes of owner. Require new synthetic and candidate results for the group workflow. Centralised cash settlement remains deferred.
+
+**Current commercial requirements.** Use [specification 1.8](INSIGHT_BUSINESS_WORKFLOWS.md) to qualify Customer Rebates as the primary workflow. Test source-line VAT, customer and payable routes, an adopted credit with no repeat posting and independent free-text open items in Q03 and Q14. Keep the original account-role evidence states below.
 
 Follow [Q07](WORKED_ACCEPTANCE_CASES.md#q07) for the comparison required in M3-T08. The nine source categories and 39 posting roles share vouchers. The 41 output-reviewed and seven aggregate-only rows still require approved source cases and an Atlas run. Reconcile side, signed amount and correction independently. A row is never qualified by matching an enum or by a balancing total. Retain the original evidence states in the CSV.
 

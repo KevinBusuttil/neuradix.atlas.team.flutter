@@ -1,17 +1,18 @@
 # Atlas product specification
 
-**Version 1.7 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
+**Version 1.8 · 1 January 2027.** Requirements and source evidence, not a declaration of implemented or accepted features.
 
 | Document | Purpose |
 | --- | --- |
-| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.5 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.6 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [Multi-company operations and group reporting](MULTI_COMPANY.md) | Required Team core. Company switching, simultaneous native workspaces, isolated books, shared masters, paired trade, consolidated statements and eliminations. [Acceptance examples](MULTI_COMPANY.md#examples) |
 | [Customer Rebates and Insight business workflows](INSIGHT_BUSINESS_WORKFLOWS.md) | Primary CRA workflow, compatible history, Finance review and settlement, free-text billing, pricing, credit, inventory and selected controls. [Existing tasks](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#insight-evidence) |
 | [Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md) | Insight operating model for BP06. Transport Plan, route, warehouse verification, driver evidence, cashier and supervisor closure in M3/M4. |
 | [Desktop workflows](DESKTOP_WORKFLOWS.md) · [Five proposed desktop views](screens/desktop/README.md) | Native Flutter keyboard, grids, Excel transfer, windows, monitors, authorised output and DT01–DT14 acceptance in M3/M4 |
 | [Worked acceptance cases](WORKED_ACCEPTANCE_CASES.md) | Q01–Q18 refine Team qualification. Q19 preserves later Solo owner testing. Includes numerical examples, required failure handling and evidence boundaries. |
 | [Visual and interaction design](VISUAL_DESIGN_SYSTEM.md) | Required Revolut Business-inspired original Atlas UI; light/dark themes, typography, components, responsive behaviour and UI acceptance |
 | [Structured screen register](screens/SCREEN_REGISTER.csv) | 72 Team and 10 later Solo screen families, scope and requirement references |
-| [ERPNext screen traceability](screens/ERPNext16_Screen_Traceability.csv) | 475 pinned objects with 13 primary workflows mapped, including five transport references. Blanket Order now belongs to common trade. Qualification remains open. |
+| [ERPNext screen traceability](screens/ERPNext16_Screen_Traceability.csv) | 475 pinned objects with 20 primary workflows mapped, including five transport references. Blanket Order now belongs to common trade. Qualification remains open. |
 | [Functional and technical specification](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) | User journeys, edition interfaces, common business scope, AX-compatible GL, stock/cost history, technical contracts and acceptance |
 | [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md) | Configuration/usage-informed qualification order; returns, payable rebates, conversion, interunit stock and costing profiles |
 | [Posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md) | Follow-up conclusions, evidence states and bounded implementation handoff |

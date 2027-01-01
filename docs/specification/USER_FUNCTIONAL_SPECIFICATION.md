@@ -1,10 +1,10 @@
 # Neuradix Atlas — User Functional Specification and Screens
 
-**Edition 1.5 · 1 January 2027 · Team first · Revolut Business-inspired visual direction**
+**Edition 1.6 · 1 January 2027 · Team first · Revolut Business-inspired visual direction**
 
-This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.7, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.8, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
-It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.5 retains a Revolut Business-inspired, modern and visually engaging interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.6 retains a Revolut Business-inspired, modern and visually engaging interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
 
 ## 1. Product scope and decisions
 
@@ -13,12 +13,13 @@ Atlas is a business ERP with two complete Flutter applications. Each application
 | Scope | User expectation | Delivery rule |
 | --- | --- | --- |
 | Common Team core | Setup, permissions, CRM, sales, purchasing, receipts/deliveries/returns, money, stock, costing, GL, reports, imports and operations | Implement and qualify inside M3; stabilise and pilot in M4 |
+| Core multi-company operations | Company groups, switching, concurrent workspaces, shared masters, company controls, paired trade and consolidated reporting | Required in M3 and the M4 three-company pilot. Preserve the single-company workflow. |
 | Priority commercial workflows | Insight Transport Process and Routes, driver collections, returnables, Customer Rebates and bounded stock conversion | Exercise the distribution profile in M3/M4. Retain direct sales and common financial commands. |
 | Selected common modules | Budgets, assets, manufacturing, subcontracting, quality, projects/services, support/maintenance and POS | Declare activation and evidence in the candidate profile; preserve existing working capability |
 | Solo | Guided business-owner workflows, local/offline use and accountant handover | Preserve requirements and shared regressions; dedicated interface delivery follows Team |
 | Deferred | Country packs, national submissions/certification, native payroll, specialist AX branches and advanced process/lean/project accounting | No enabled action may imply these are supported |
 
-The ERPNext reference inventory contains 475 objects: 281 non-child DocTypes and 194 reports, pinned to v16.64.2. Retention means preserving the business capability, with Atlas accounting and stock ownership; it does not mean copying every ERPNext screen or implementing every optional module before release. Moving Blanket Order from optional manufacturing to common sales agreements gives 334 included common ERP rows, 122 optional common-module rows, nine deferred country rows, seven optional adapter rows and three reference/optional ancillary rows. The mapping distinguishes primary screens for the 13 reviewed rows, including five transport references, from the broader requirement-family index. It does not claim a new field-by-field implementation audit or verification of releases after that pin.
+The ERPNext reference inventory contains 475 objects, comprising 281 non-child DocTypes and 194 reports pinned to v16.64.2. Blanket Order and six consolidated reports are included in common scope. There are 340 common rows, 116 optional common-module rows, nine deferred country rows, seven optional adapter rows and three ancillary rows. The [20 primary mappings](WORKED_ACCEPTANCE_CASES.md#q01) include Company, six consolidated reports and five transport references. Retention defines business outcomes. Runtime acceptance remains pending.
 
 Common AX output is retained for qualified source/event/profile combinations: exact accounts, dimensions, signs, currencies, dates, tax, reversals, settlement and source allocations. A source-category number, inventory origin and posting role are different concepts. A matching net total alone does not establish parity. The complete AX enum catalogue is not the release scope. Generic product terminology is used throughout; customer identity, account mappings, source extracts and live cutover evidence belong in private deployment records.
 
@@ -39,6 +40,8 @@ Common AX output is retained for qualified source/event/profile combinations: ex
 | Commercial manager | Customer Rebates → Agreements | Create and validate terms, simulate, inspect groups and prepare revisions | Claim authorisation and settlement require separate permissions |
 | Rebate Finance and approver | Customer Rebates → Claims and period review → Settlement runs | Investigate holds, authorise a difference, accrue and reconcile claims | Preserve independent approval and exact source evidence |
 | Finance/cost accountant | Period tasks and reconciliation | Bills, receipts, settlements, bank matching, journals, cost review and reports | Activation, close and write-off approvals according to limits |
+| Group administrator and master data steward | Company setup and shared records | Maintain group membership, shared identities and controlled overrides | No automatic company posting or unrestricted reporting grant |
+| Group accountant | Group close and reconciliation | Map, translate, reconcile and prepare eliminations | Issue a signed consolidated version only after independent approval |
 | CFO/reviewer | Financial reports and drill-down | Review position, profit, working capital and reconciliation | Viewing does not grant posting or configuration rights |
 | Production/service operator | Assigned jobs | Time, materials, output, inspections and service evidence | Rates, margins, unrestricted material substitution and costing policy |
 | Administrator | Users, configuration and operations | Access, metadata, integrations, backup and module configuration | Administrator access does not automatically grant finance posting |
@@ -129,6 +132,21 @@ Open **Customer Rebates** from Commercial or Finance. Both entry points show the
 
 See the [commercial workflow rules](INSIGHT_BUSINESS_WORKFLOWS.md#decision) for included and selected capabilities. A second TIA editor, specialist grants and loan principal processing require an explicit product decision. Optional screens and imported references must identify their status.
 
+<a id="company-workspace"></a>
+
+### 3.5 Working across companies in Atlas Team
+
+Use [multi-company operations](MULTI_COMPANY.md) from the existing Flutter workspaces. The same application supports a single business and a group of any configured size. Each tab, panel, window and posting confirmation identifies its own company. The [desktop rules](DESKTOP_WORKFLOWS.md#dt06) also apply to simultaneous work in different companies.
+
+| I want to | How I work |
+| --- | --- |
+| Change company or keep two open | [Choose company](#scr-c01) once signed in. Switch from the header or keyboard. Open another authorised company and book beside the first. Verify the short code, name and colour. Work left open stays with its original company and resumes there. |
+| Organise companies | In [setup](#scr-a04) create a group, set dates, choose company codes and colours and map the chart. Assign different [permissions](#scr-a01) for each person and company. |
+| Maintain shared records | Share approved [products and barcodes](#scr-w01), [customers](#scr-s01), [suppliers](#scr-p01) and [account templates](#scr-f02). Review field origins and company exceptions. Each company's taxes, bank details, inventory, ledger and number series remain independent. |
+| Check another company's stock | [Compare permitted quantities](#scr-w03) by owner, unit and warehouse. Reserve locally or initiate linked trade. Review local and group [credit decisions](#scr-s06), [prices](#scr-s05) and [Customer Rebates](#scr-r01) with appropriate rights. |
+| Sell to or buy from a group member | Open a [sales order](#scr-s04) or [purchase order](#scr-p03). Follow the paired documents, delivered and received quantities, invoices, credits and open balances. A blocked counterpart shows the reason and next permitted action. |
+| Close and report | From [Finance](#scr-f01) reconcile each book and internal difference. Compare [group statements](#scr-f08) before and after translated values and approved eliminations. Follow an amount to its company voucher if permitted. |
+
 ## 4. Common records, dates and calculations
 
 | Record area | Required functional information | Behaviour |
@@ -180,7 +198,7 @@ Explain expected absence in plain language, for example “This payment did not 
 
 ## 6. End-to-end user journeys
 
-Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is a screen; REQ-F01 is business setup**. J01–J13 and A01–A43 retain the IDs in the published technical specification. Each journey inherits permissions, dates, partial progress, correction and retry rules above.
+Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is a screen; REQ-F01 is business setup**. J01–J14 and A01–A43 retain the IDs in the published technical specification. Each journey inherits permissions, dates, partial progress, correction and retry rules above.
 
 | Journey and prerequisites | Screen route and normal work | Partial/error path and acceptance |
 | --- | --- | --- |
@@ -197,6 +215,7 @@ Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is
 | J11 Take on existing business: approved opening/history scope and mappings | A04 → F03/W10/M02 → F08/A07. Preview, import resumably, reconcile and approve handover | History plus opening cannot double count; pending goods, credits and money remain actionable; no automatic historical sends. A36/A43 |
 | J12 Transport Process and Routes | S04/S06 → D01 → W03/W04/W05 → D02 → D03/D04 → W06/S07/M01/M02. Allocate, release, verify, dispatch, declare return and reconcile | Child failures and unresolved goods, custody or technical differences block closure. Acknowledging a handover cannot duplicate settlement. [Q13](WORKED_ACCEPTANCE_CASES.md#q13) · A26/A28/A41 |
 | J13 Customer Rebates | R01 → R02 → R03 → S07 or payable → M02/M01 → F08. Validate terms, calculate claims, review, approve, accrue and settle | Preserve legacy owners, prior credits and signed adjustments. Never consume a share twice. [Q14](WORKED_ACCEPTANCE_CASES.md#q14) · A26/A42 |
+| J14 Multi-company operations | C01/A04/A01 → S04/P03 → W05/P04 → S07/P05 → M02 → F01/F08. Work across companies, trade and consolidate | Preserve local rights, reconcile partial legs and qualify [group controls](MULTI_COMPANY.md#examples) · A19/A30/A31/A35/A38/A43 |
 
 Optional subcontract, asset, project and POS workflows use the same source, permission, recovery and report contracts. Their detailed paths and acceptance conditions are in O01–O12; enabling a menu is not qualification.
 
@@ -286,8 +305,9 @@ All reports state business/book, filters, effective period, recorded cutoff or r
 | REP26 POS shift | Sales, returns, tender, expected/actual cash and differences | O11/O12 → receipts, sync operations and cash movements |
 | REP27 Accountant handover | Sales/credits, costs, money, outstanding, applicable stock/tax and attachments | L08 → same dated local facts with disclosed missing information |
 | REP28 Audit and recovery | User/action/revision, import exceptions, queues, restore checkpoints and access scope | A04–A07 → authorised source and operation detail |
+| REP29 Group statements and reconciliation | Local and translated trial balance, financial statements, cash flows, AR/AP, inventory and contribution, matched balances and eliminations | F08 → group adjustments, mapping, operation pair, member voucher and source shares. [Acceptance](WORKED_ACCEPTANCE_CASES.md#q15) |
 
-For every selected output show the formula, dates, currency basis, exclusions, source links, data freshness and permission scope. Export the same selection and preserve issued versions. [Q15](WORKED_ACCEPTANCE_CASES.md#q15) includes a dated settlement undo, supplier mirror, revaluation, contribution, forecast and working capital checks.
+For every required or selected output show the formula, dates, currency basis, exclusions, source links, data freshness and permission scope. Export the same selection and preserve issued versions. [Q15](WORKED_ACCEPTANCE_CASES.md#q15) includes a dated settlement undo, supplier mirror, revaluation, contribution, forecast and working capital checks.
 
 ## 10. Exceptions and user recovery
 
@@ -345,9 +365,11 @@ CI stays manual-only. Run focused local checks while working, and plan one coord
 
 M3 includes keyboard-only order and purchase entry, two-user access checks, full-result search, spreadsheet transfer, tab recovery and native dual-display qualification. M4 uses the same desktop journeys in the signed upgrade and four-week pilot through month-end. Check outputs against independent totals. Keep desktop evidence in [the existing register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#desktop-evidence).
 
+**Group acceptance.** M3 includes the entire J14 journey and REP29. M4 uses the same signed native candidate in a three-company pilot over four weeks through month-end. Reconcile local statements, both sides of each transfer of ownership, group results and approved eliminations. [Required checks](MULTI_COMPANY.md#qualification) preserve all prior release gates.
+
 ## 13. Evidence, limitations and document map
 
-This edition applies [product specification 1.7](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
+This edition applies [product specification 1.8](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The screen crosswalk retains every source object. Blanket Order has moved to common commercial agreements. See [Q01](WORKED_ACCEPTANCE_CASES.md#q01) for the refined primary workflows. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -357,7 +379,7 @@ The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be146
 | FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md | Canonical financial, stock, architecture, command and acceptance contracts |
 | screens/SCREEN_CATALOG.json | Structured screen fields, actions, rules, states, effects and acceptance |
 | screens/SCREEN_REGISTER.csv | Screen inventory, scope, requirement and related-screen references |
-| screens/ERPNext16_Screen_Traceability.csv | 475 reference objects with scope, primary routes for the 13 reviewed rows and screen-family references |
+| screens/ERPNext16_Screen_Traceability.csv | 475 reference objects with scope, primary routes for the 20 reviewed rows and screen-family references |
 | VISUAL_DESIGN_SYSTEM.md / screens/DESIGN_TOKENS.json | Required modern visual direction, both themes, components and UI acceptance |
 | [Desktop tasks](DESKTOP_WORKFLOWS.md) and [snapshots](screens/desktop/README.md) | Detailed keyboard, grid, enquiry, window and output interactions for the existing Team families |
 | screens/wireframes/*.svg | Original Atlas visual designs using synthetic examples |
@@ -465,27 +487,29 @@ Screen IDs carry the SCR- prefix in references; requirement IDs carry REQ-. Core
 
 **Team · Workspace · Core · Proposed design**
 
-Enter an authorised business and role workspace without exposing another organisation’s records.
+Sign in once and choose an authorised company and book. Work in several companies without mixing drafts, rights or balances.
 
 ![Proposed screen C01: Sign in and choose business](screens/wireframes/C01.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#workspace)
+
 **Users:** All Team users.
 
-**Fields:** *Service address [address]; *Sign-in method [choice]; *Credentials [protected]; Verification [conditional]; *Business [authorised lookup]; Workspace [role choice].
+**Fields:** *Service address [address]; *Sign-in method [choice]; *Credentials [protected]; Verification [conditional]; *Business [authorised lookup]; Workspace [role choice]; Tenant, company code and name, colour, book and effective permissions [authorised context].
 
-**Actions:** Sign in; Verify; Choose business; Recover access; Sign out.
+**Actions:** Sign in; Verify; Choose business; Recover access; Sign out; Switch company; Open company in new tab; Open company in new window; Resume approved draft.
 
-**Rules:** Only assigned businesses appear after authentication; Failed sign-in has a recoverable generic message; Switching business clears prior selections and unsaved cross-business context; Session revocation takes effect on the next protected request.
+**Rules:** Only assigned businesses appear after authentication; Failed sign-in has a recoverable generic message; Session revocation takes effect on the next protected request; Sign in once and discover permitted assignments only; Preserve unfinished work in its original company and keep the destination clean; Show the active company in text and colour; Protect affected contexts on revocation.
 
 **States:** Signed out; Verifying; Business selection; Active; Expired; Access denied.
 
 **Effects:** No business or accounting entries.
 
-**Acceptance:** A user with access to one business cannot find, open, search or export another business (A35/A38).
+**Acceptance:** Switch between two companies while work is pending and verify the original result. A third inaccessible company cannot appear in search, reporting, previews or exports. Revoke one grant without affecting another (A35/A38/A43).
 
-**Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q16](WORKED_ACCEPTANCE_CASES.md#q16)
 
-**Requirements:** REQ-F01, REQ-F03. **Related screens:** [SCR-C02](#scr-c02), [SCR-A01](#scr-a01).
+**Requirements:** REQ-F01, REQ-F03. **Related screens:** [SCR-C02](#scr-c02), [SCR-A01](#scr-a01), [SCR-A04](#scr-a04), [SCR-F08](#scr-f08).
 
 <a id="scr-c02"></a>
 
@@ -497,13 +521,15 @@ See today’s work, exceptions and business position with a role-specific starti
 
 ![Proposed screen C02: Team home and work queues](screens/wireframes/C02.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#workspace)
+
 **Users:** Operators; Manager; Finance; CFO.
 
-**Fields:** *Business [read-only]; Date range [filter]; Workspace [choice]; Tasks [read-only]; Due approvals [read-only]; Cash/stock indicators [permission filtered]; Data updated [timestamp].
+**Fields:** *Business [read-only]; Date range [filter]; Workspace [choice]; Tasks [read-only]; Due approvals [read-only]; Cash/stock indicators [permission filtered]; Data updated [timestamp]; Company code, name, book and connection state [persistent].
 
-**Actions:** Open task; Create document; Review exception; Open report; Change workspace; Refresh; Open ledger.
+**Actions:** Open task; Create document; Review exception; Open report; Change workspace; Refresh; Open ledger; Change company from header; Open group comparison.
 
-**Rules:** Operators see actionable work before finance totals; CFO tiles open reports with identical filters; Restricted cost or margin is not exposed through totals or tooltips; Cached figures display their age and connection state; Keep business, book, currency, due window, effective cutoff and refresh checkpoint in drill-down.
+**Rules:** Operators see actionable work before finance totals; CFO tiles open reports with identical filters; Restricted cost or margin is not exposed through totals or tooltips; Cached figures display their age and connection state; Keep business, book, currency, due window, effective cutoff and refresh checkpoint in drill-down; Each tab and window keeps its own scope; Retain separate cached records, layouts and drafts.
 
 **States:** Loading; Ready; No tasks; Partly unavailable; Offline read-only.
 
@@ -511,9 +537,9 @@ See today’s work, exceptions and business position with a role-specific starti
 
 **Acceptance:** Cash, outstanding customer and due-bill tiles open totals with matching filters. General ledger opens a usable register or account picker (A31/A35).
 
-**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
 
-**Requirements:** REQ-F03, REQ-F23. **Related screens:** [SCR-C03](#scr-c03), [SCR-C05](#scr-c05), [SCR-F01](#scr-f01), [SCR-F08](#scr-f08).
+**Requirements:** REQ-F03, REQ-F23. **Related screens:** [SCR-C03](#scr-c03), [SCR-C05](#scr-c05), [SCR-F01](#scr-f01), [SCR-F08](#scr-f08), [SCR-C01](#scr-c01).
 
 <a id="scr-c03"></a>
 
@@ -527,13 +553,15 @@ Find records quickly and manage consistent filtered lists across all enabled mod
 
 **Desktop example** · [Saved register layout and contextual actions](screens/desktop/README.md#ledger). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#workspace)
+
 **Users:** All authorised users.
 
-**Fields:** Search [text/barcode]; Business [read-only]; Status/date/owner [filters]; Module fields [filters]; Columns [choice]; Saved view [name]; Selection [record set].
+**Fields:** Search [text/barcode]; Business [read-only]; Status/date/owner [filters]; Module fields [filters]; Columns [choice]; Saved view [name]; Selection [record set]; Active company or authorised group [search scope].
 
-**Actions:** Search; Filter; Sort; Save view; Open record; Create; Export; Run allowed bulk action.
+**Actions:** Search; Filter; Sort; Save view; Open record; Create; Export; Run allowed bulk action; Filter by permitted company.
 
-**Rules:** Pagination and totals use the whole permitted result set; Bulk actions preview affected records and report per-record failure; Export repeats screen permissions and filters; No global delete or post is implied by selecting rows.
+**Rules:** Pagination and totals use the whole permitted result set; Bulk actions preview affected records and report per-record failure; Export repeats screen permissions and filters; No global delete or post is implied by selecting rows; Distinguish matching numbers by owner; No hidden company values in counts, suggestions or exports.
 
 **States:** Loading; Results; No matching records; Empty business; Failed; Partial bulk completion.
 
@@ -557,13 +585,15 @@ Understand a document and its related goods, billing, money and cost events.
 
 **Desktop example** · [Direct and related effects in independent windows](screens/desktop/README.md#windows). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Document users; Finance.
 
-**Fields:** Number/type [read-only]; Business [read-only]; Document/accounting/goods dates [distinct]; Revision [read-only]; Goods progress [read-only]; Billing progress [read-only]; Money progress [read-only]; Related documents [links]; Audit [read-only]; Source line and attributed share [filter/detail]; This document or Related documents [choice]; Effective date and freshness [read-only].
+**Fields:** Number/type [read-only]; Business [read-only]; Document/accounting/goods dates [distinct]; Revision [read-only]; Goods progress [read-only]; Billing progress [read-only]; Money progress [read-only]; Related documents [links]; Audit [read-only]; Source line and attributed share [filter/detail]; This document or Related documents [choice]; Effective date and freshness [read-only]; Company, pair, share and counterpart state [linked history].
 
-**Actions:** Open source; View line history; View stock; View accounting; Attach; Print; Request correction; View transactions; Switch scope; Open exact voucher or movement.
+**Actions:** Open source; View line history; View stock; View accounting; Attach; Print; Request correction; View transactions; Switch scope; Open exact voucher or movement; Open authorised counterpart; Inspect outstanding leg.
 
-**Rules:** Posted fields are immutable; Repeated item lines keep separate identities; A zero or unknown source code does not hide a real event; Cost/accounting tabs require permissions; Correction shows dependent documents before proceeding; Start with direct effects and separate related history; Only display permitted amounts and totals; Payments alone create no goods event.
+**Rules:** Posted fields are immutable; Repeated item lines keep separate identities; A zero or unknown source code does not hide a real event; Cost/accounting tabs require permissions; Correction shows dependent documents before proceeding; Start with direct effects and separate related history; Only display permitted amounts and totals; Payments alone create no goods event; A linked document grants no access by itself; Show pending outcomes and authorised resolution without repeating a posting.
 
 **States:** Draft; Awaiting approval; Confirmed; Part fulfilled; Completed; Reversed; Correction pending; No movement; No journal by policy; Waiting for confirmation; Restricted; Historical detail unavailable; Last confirmed offline.
 
@@ -571,9 +601,9 @@ Understand a document and its related goods, billing, money and cost events.
 
 **Acceptance:** Trace partial delivery, invoice and payment lines without duplicate stock or hidden cost leakage. Preserve filters on return (A05/A15/A27/A31/A35).
 
-**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](WORKED_ACCEPTANCE_CASES.md#q03)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q08](WORKED_ACCEPTANCE_CASES.md#q08)
 
-**Requirements:** REQ-F02, REQ-F11, REQ-F14, REQ-F25. **Related screens:** [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-M02](#scr-m02), [SCR-C06](#scr-c06), [SCR-W13](#scr-w13), [SCR-M01](#scr-m01), [SCR-S07](#scr-s07), [SCR-P05](#scr-p05).
+**Requirements:** REQ-F02, REQ-F11, REQ-F14, REQ-F25. **Related screens:** [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-M02](#scr-m02), [SCR-C06](#scr-c06), [SCR-W13](#scr-w13), [SCR-M01](#scr-m01), [SCR-S07](#scr-s07), [SCR-P05](#scr-p05), [SCR-P03](#scr-p03), [SCR-S04](#scr-s04), [SCR-F08](#scr-f08).
 
 <a id="scr-c05"></a>
 
@@ -585,13 +615,15 @@ Resolve work requiring a decision and see why a document cannot progress.
 
 ![Proposed screen C05: Approvals, alerts and work inbox](screens/wireframes/C05.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#authority)
+
 **Users:** Approver; Manager; Document owner.
 
-**Fields:** Type [filter]; Priority [filter]; Assigned user [lookup]; Due date [date]; Document/revision [read-only]; Exception [read-only]; *Decision reason [conditional]; Delegation [permission].
+**Fields:** Type [filter]; Priority [filter]; Assigned user [lookup]; Due date [date]; Document/revision [read-only]; Exception [read-only]; *Decision reason [conditional]; Delegation [permission]; Company, delegated scope and affected revision [decision].
 
-**Actions:** Open request; Approve; Reject; Request changes; Reassign; Acknowledge alert.
+**Actions:** Open request; Approve; Reject; Request changes; Reassign; Acknowledge alert; Review paired exception or group adjustment.
 
-**Rules:** Approval is bound to the reviewed revision; Changes affecting approval invalidate it; Maker/checker and amount limits apply at action time; An alert acknowledgement is not financial approval; Rejection retains the draft and reason; Invalidate protected approval on amount, allocation, payee, bank, currency or rule change.
+**Rules:** Approval is bound to the reviewed revision; Changes affecting approval invalidate it; Maker/checker and amount limits apply at action time; An alert acknowledgement is not financial approval; Rejection retains the draft and reason; Invalidate protected approval on amount, allocation, payee, bank, currency or rule change; Recheck authority at approval; A group role cannot confer local finance rights.
 
 **States:** Open; In review; Approved; Rejected; Returned; Superseded.
 
@@ -599,7 +631,7 @@ Resolve work requiring a decision and see why a document cannot progress.
 
 **Acceptance:** Changing a supplier amount after approval requires fresh approval where policy says so (A32/A33/A35).
 
-**Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
+**Worked checks** · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
 
 **Requirements:** REQ-F02, REQ-F03. **Related screens:** [SCR-C04](#scr-c04), [SCR-A01](#scr-a01), [SCR-A02](#scr-a02).
 
@@ -615,13 +647,15 @@ Manage evidence and printable documents and recover safely from uncertain operat
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#documents)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#workspace)
+
 **Users:** All permitted users.
 
-**Fields:** Attachment [file]; Description [text]; Visibility [scope]; Print template [choice]; Recipient [conditional]; Output version [read-only]; Operation/reference [read-only]; Last confirmed state [read-only]; Issued PDF, source and digest [version].
+**Fields:** Attachment [file]; Description [text]; Visibility [scope]; Print template [choice]; Recipient [conditional]; Output version [read-only]; Operation/reference [read-only]; Last confirmed state [read-only]; Issued PDF, source and digest [version]; Legal issuer, company and book or reporting scope [output].
 
-**Actions:** Upload; Preview; Print; Export; Send approved output; Check status; Retry same operation; Download diagnostics; Check operation status; Retrieve original; Print marked copy.
+**Actions:** Upload; Preview; Print; Export; Send approved output; Check status; Retry same operation; Download diagnostics; Check operation status; Retrieve original; Print marked copy; Check output ownership.
 
-**Rules:** Sending is an explicit action with recipients visible; Reprints identify version/copy according to document policy; Uncertain timeout checks the original operation before retry; Diagnostic export excludes credentials and unrelated records; File errors do not silently discard the saved document; Check operation before retry and reject changed intent under the same key; Preserve issued data and layout across customer edits; Identify imported copies separately.
+**Rules:** Sending is an explicit action with recipients visible; Reprints identify version/copy according to document policy; Uncertain timeout checks the original operation before retry; Diagnostic export excludes credentials and unrelated records; File errors do not silently discard the saved document; Check operation before retry and reject changed intent under the same key; Preserve issued data and layout across customer edits; Identify imported copies separately; Bind layout, addresses, files, previews and original delivery to the issuing scope.
 
 **States:** Queued; Working; Confirmed; Failed; Outcome unknown; Retry available.
 
@@ -629,7 +663,7 @@ Manage evidence and printable documents and recover safely from uncertain operat
 
 **Acceptance:** A lost reply recovers the first result. Reusing the key for €81 after €80 reports a conflict. Retain the original number and draft changes for review (A33/A34/A37).
 
-**Worked checks** · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
 **Requirements:** REQ-F02, REQ-F24, REQ-F26. **Related screens:** [SCR-C04](#scr-c04), [SCR-A05](#scr-a05), [SCR-A07](#scr-a07).
 
@@ -645,13 +679,15 @@ Maintain customer identity, contacts, addresses, commercial terms and credit def
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#pricing)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#masters)
+
 **Users:** Sales; Finance.
 
-**Fields:** *Customer name [text]; Account code [generated/editable before use]; Contacts/addresses [list]; Currency [default]; Price list [lookup]; Payment terms [lookup]; Credit limit [money]; Tax treatment [profile]; Account group/dimensions [finance]; Active/block [status]; Sales pool, sales group, delivery mode, Incoterm and shipping rule [defaults]; Critical date policy and Exclude from payment days [credit].
+**Fields:** *Customer name [text]; Account code [generated/editable before use]; Contacts/addresses [list]; Currency [default]; Price list [lookup]; Payment terms [lookup]; Credit limit [money]; Tax treatment [profile]; Account group/dimensions [finance]; Active/block [status]; Sales pool, sales group, delivery mode, Incoterm and shipping rule [defaults]; Critical date policy and Exclude from payment days [credit]; Group party, company extension and local terms [identity].
 
-**Actions:** Create; Edit; Add contact/address; Review balance; Place/release hold; Open statement; Review inherited and overridden defaults.
+**Actions:** Create; Edit; Add contact/address; Review balance; Place/release hold; Open statement; Review inherited and overridden defaults; Compare local overrides; Propose shared identity.
 
-**Rules:** Duplicate identity is reviewed rather than silently merged; Historical documents keep their posted names/addresses/profile snapshots; Credit overrides need authority and reason; Deactivation preserves history and open obligations; Payment-days exemption retains the monetary limit.
+**Rules:** Duplicate identity is reviewed rather than silently merged; Historical documents keep their posted names/addresses/profile snapshots; Credit overrides need authority and reason; Deactivation preserves history and open obligations; Payment-days exemption retains the monetary limit; Local credit, accounts and tax remain independent; A shared identity grants no access to another company balance.
 
 **States:** Prospect; Active; On hold; Inactive.
 
@@ -661,7 +697,7 @@ Maintain customer identity, contacts, addresses, commercial terms and credit def
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
-**Requirements:** REQ-F01, REQ-F05, REQ-F06. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-S08](#scr-s08), [SCR-F03](#scr-f03).
+**Requirements:** REQ-F01, REQ-F05, REQ-F06. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-S08](#scr-s08), [SCR-F03](#scr-f03), [SCR-P01](#scr-p01).
 
 <a id="scr-s02"></a>
 
@@ -737,13 +773,15 @@ Control partial fulfilment, repeated items and positive sale/negative return lin
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#pricing)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Sales; Warehouse; Manager.
 
-**Fields:** *Customer [lookup]; *Order/date [identity]; Currency/payment terms [defaults]; *Signed quantity/UOM [line]; *Item/service [line]; Price/discount/tax [line]; Delivery/return warehouse [conditional]; Original return source [conditional]; Delivery schedule [dates]; Goods/billing/money progress [read-only]; Inherited delivery and sales fields [override history]; Published price version and line eligibility [terms].
+**Fields:** *Customer [lookup]; *Order/date [identity]; Currency/payment terms [defaults]; *Signed quantity/UOM [line]; *Item/service [line]; Price/discount/tax [line]; Delivery/return warehouse [conditional]; Original return source [conditional]; Delivery schedule [dates]; Goods/billing/money progress [read-only]; Inherited delivery and sales fields [override history]; Published price version and line eligibility [terms]; Selling and buying company, partner rule, pair and remaining share [intercompany].
 
-**Actions:** Save; Confirm; Reserve; Release to warehouse; Receive return; Create invoice/credit; Cancel remainder; Allocate eligible lines to a Transport Route; Inspect end discount and document layout.
+**Actions:** Save; Confirm; Reserve; Release to warehouse; Receive return; Create invoice/credit; Cancel remainder; Allocate eligible lines to a Transport Route; Inspect end discount and document layout; Generate or view paired purchase order; Review partner status.
 
-**Rules:** Keep +10 and -2 as separate lines and physical operations; Expected returns cannot provide available stock; Cancellation only closes unperformed portions; Blanket releases, drop shipment and intercompany flows require activated policies; Mixed billing follows one configured invoice/credit representation; A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity; Show remaining demand after all active allocations and holds; Direct delivery cannot consume quantities already committed to another route; Retain deliberate overrides and reporting dimensions; Resolve conflicting order layouts before combined billing.
+**Rules:** Keep +10 and -2 as separate lines and physical operations; Expected returns cannot provide available stock; Cancellation only closes unperformed portions; Apply approved policy to blanket releases and selected drop shipment. Linked intercompany sales are core; Mixed billing follows one configured invoice/credit representation; A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity; Show remaining demand after all active allocations and holds; Direct delivery cannot consume quantities already committed to another route; Retain deliberate overrides and reporting dimensions; Resolve conflicting order layouts before combined billing; Generate once per approved source share; Link partial shipments, invoices and amendments without reciprocal loops.
 
 **States:** Draft; Confirmed; On hold; Part fulfilled; Part billed; Completed; Remainder cancelled.
 
@@ -751,9 +789,9 @@ Control partial fulfilment, repeated items and positive sale/negative return lin
 
 **Acceptance:** Same-item +10 and −2 net to +8. The separate +3 and −3 exchange at equal prices nets to zero. Both retain independent delivery and return tasks and costs (J02/J04/A07).
 
-**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-W06](#scr-w06), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02), [SCR-D01](#scr-d01).
+**Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-W06](#scr-w06), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02), [SCR-D01](#scr-d01), [SCR-P03](#scr-p03), [SCR-P04](#scr-p04).
 
 <a id="scr-s05"></a>
 
@@ -767,13 +805,15 @@ Maintain effective price lists, item/customer relations, promotions, charges and
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#pricing)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#commercial)
+
 **Users:** Sales manager; Finance.
 
-**Fields:** *Rule/name [text]; *Valid dates [range]; Customer/group [relation]; Item/group/variant [relation]; Currency/UOM [basis]; Quantity breaks [decimal]; Price/discount [decimal]; Priority/combinability [policy]; Exclusions [relations]; Approval limit [money]; Agreement ceiling, released and available [quantities]; Valid dates and priority [policy]; Trade Agreement Journal and matrix [revision]; End discount eligibility [row].
+**Fields:** *Rule/name [text]; *Valid dates [range]; Customer/group [relation]; Item/group/variant [relation]; Currency/UOM [basis]; Quantity breaks [decimal]; Price/discount [decimal]; Priority/combinability [policy]; Exclusions [relations]; Approval limit [money]; Agreement ceiling, released and available [quantities]; Valid dates and priority [policy]; Trade Agreement Journal and matrix [revision]; End discount eligibility [row]; Group applicability, effective version and company override [terms].
 
-**Actions:** Create version; Simulate price; Review conflicts; Approve; Activate; Expire; Review blanket releases; Explain rejected price; Simulate matrix; Approve journal; Publish complete version.
+**Actions:** Create version; Simulate price; Review conflicts; Approve; Activate; Expire; Review blanket releases; Explain rejected price; Simulate matrix; Approve journal; Publish complete version; Simulate across permitted companies.
 
-**Rules:** Specific/group/default precedence is explicit; Stacking and rounding have a declared policy; Existing confirmed price commitments require explicit repricing; Rebate eligibility is separate from invoice discounting; Resolve price and discount precedence, currency, validity and rounding before freezing the accepted revision; Use the posting evaluator; Apply the end discount to eligible discounted lines with per-line rounding; Preserve original terms for credits and offline sales.
+**Rules:** Specific/group/default precedence is explicit; Stacking and rounding have a declared policy; Existing confirmed price commitments require explicit repricing; Rebate eligibility is separate from invoice discounting; Resolve price and discount precedence, currency, validity and rounding before freezing the accepted revision; Use the posting evaluator; Apply the end discount to eligible discounted lines with per-line rounding; Preserve original terms for credits and offline sales; Show the winning version per company; Protect issued prices when a group list changes.
 
 **States:** Draft; Approved; Scheduled; Active; Expired; Superseded; Publication blocked.
 
@@ -799,13 +839,15 @@ Review credit exposure and convert eligible delivery portions into invoices with
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#credit)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#commercial)
+
 **Users:** Sales manager; Finance; Sales.
 
-**Fields:** Customer/date/status [filters]; Credit limit/exposure [read-only]; Due/overdue/ordered/delivered [separate measures]; Ready lines [selection]; Billing quantity [decimal]; Hold reason [text]; Override [permission]; Consolidation basis [choice]; Due and critical dates, invoice tolerance and days exemption [policy]; Exposure, rule, stage, scope and release expiry [decision].
+**Fields:** Customer/date/status [filters]; Credit limit/exposure [read-only]; Due/overdue/ordered/delivered [separate measures]; Ready lines [selection]; Billing quantity [decimal]; Hold reason [text]; Override [permission]; Consolidation basis [choice]; Due and critical dates, invoice tolerance and days exemption [policy]; Exposure, rule, stage, scope and release expiry [decision]; Local limit, group decision, rate and commitment [credit].
 
-**Actions:** Review hold; Approve release; Open order; Select delivery portions; Preview invoice; Create invoice; Send reminder; Open readiness for the selected route; Compare proposed policy; Grant one-use release; Recheck free-text billing.
+**Actions:** Review hold; Approve release; Open order; Select delivery portions; Preview invoice; Create invoice; Send reminder; Open readiness for the selected route; Compare proposed policy; Grant one-use release; Recheck free-text billing; Compare authorised group exposure.
 
-**Rules:** Exposure components and treatment of unbilled deliveries are profile-defined; Revalidate available-to-bill quantity at commit; Consolidation preserves every original line; Credit release is not stock allocation; Reminders show selected recipients and content; When billing already exposed goods replace the corresponding unbilled exposure without counting it twice; Refresh route readiness after a credit decision; Recheck each eligible billing share before generation; Check order, dispatch and billing separately; A days exemption never bypasses the limit; Reject changed or consumed releases.
+**Rules:** Exposure components and treatment of unbilled deliveries are profile-defined; Revalidate available-to-bill quantity at commit; Consolidation preserves every original line; Credit release is not stock allocation; Reminders show selected recipients and content; When billing already exposed goods replace the corresponding unbilled exposure without counting it twice; Refresh route readiness after a credit decision; Recheck each eligible billing share before generation; Check order, dispatch and billing separately; A days exemption never bypasses the limit; Reject changed or consumed releases; Enforce both policies when configured and reserve headroom atomically; A local exception cannot release a group hold.
 
 **States:** Ready; Credit hold; Awaiting goods; Part billed; Exception; Cleared; Comparison only; Release consumed.
 
@@ -831,13 +873,15 @@ Issue invoices, cash sales and credits, including free-text billing with a separ
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#billing)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Sales; Finance; Cashier where enabled.
 
-**Fields:** *Customer [lookup]; *Document kind [stock, service, cash, credit or free text]; *Accounting/document dates [dates]; *Lines [source allocations or direct]; Signed quantity/price [decimals]; Tax/discount/charges [details]; Goods action [conditional]; Original invoice/reason [credit]; Payment now [optional]; Totals/progress [read-only]; Description, income account and dimensions [free text]; Rate, discount, tax code and inclusive flag [per line]; Receivable, due date, external reference and original row [links]; Unapplied credit and live outstanding [balance].
+**Fields:** *Customer [lookup]; *Document kind [stock, service, cash, credit or free text]; *Accounting/document dates [dates]; *Lines [source allocations or direct]; Signed quantity/price [decimals]; Tax/discount/charges [details]; Goods action [conditional]; Original invoice/reason [credit]; Payment now [optional]; Totals/progress [read-only]; Description, income account and dimensions [free text]; Rate, discount, tax code and inclusive flag [per line]; Receivable, due date, external reference and original row [links]; Unapplied credit and live outstanding [balance]; Issuing company, supplier bill share and pair [intercompany].
 
-**Actions:** Save draft; Preview; Post invoice; Post credit; Record payment; Print/send; Open correction; View transactions; New Free Text Invoice; New Free Text Credit Note; Allocate or undo; Request small-balance write-off; View owned voucher; Retrieve issued PDF.
+**Actions:** Save draft; Preview; Post invoice; Post credit; Record payment; Print/send; Open correction; View transactions; New Free Text Invoice; New Free Text Credit Note; Allocate or undo; Request small-balance write-off; View owned voucher; Retrieve issued PDF; Inspect linked bill and correction.
 
-**Rules:** Already delivered goods are not issued again; Price-only credit has no goods action; A paid invoice credit becomes available credit until allocated/refunded; Combined sale/payment uses one recoverable operation; Mixed invoice or linked credit follows the chosen document policy exactly once; Free-text mode requires no item, order or delivery; No stock, COGS or automatic ordinary rebate on item-free rows; Use one balanced voucher and one independent customer open item; Validate remaining net and tax under lock; An original reference alone does not settle a credit; Resolve downstream links before cancellation.
+**Rules:** Already delivered goods are not issued again; Price-only credit has no goods action; A paid invoice credit becomes available credit until allocated/refunded; Combined sale/payment uses one recoverable operation; Mixed invoice or linked credit follows the chosen document policy exactly once; Free-text mode requires no item, order or delivery; No stock, COGS or automatic ordinary rebate on item-free rows; Use one balanced voucher and one independent customer open item; Validate remaining net and tax under lock; An original reference alone does not settle a credit; Resolve downstream links before cancellation; Validate tax, periods and numbering in the issuer; Keep free-text and goods evidence separate.
 
 **States:** Draft; Approval required; Posting; Issued; Part paid; Paid; Credit available; Reversed; Unallocated credit; Written off; Amended.
 
@@ -847,7 +891,7 @@ Issue invoices, cash sales and credits, including free-text billing with a separ
 
 **Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
-**Requirements:** REQ-F06, REQ-F10, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-C04](#scr-c04), [SCR-S06](#scr-s06), [SCR-C06](#scr-c06), [SCR-F04](#scr-f04).
+**Requirements:** REQ-F06, REQ-F10, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-C04](#scr-c04), [SCR-S06](#scr-s06), [SCR-C06](#scr-c06), [SCR-F04](#scr-f04), [SCR-P05](#scr-p05).
 
 <a id="scr-s08"></a>
 
@@ -889,13 +933,15 @@ Maintain supplier identities, contacts, ordering terms and payable defaults.
 
 ![Proposed screen P01: Suppliers and purchasing defaults](screens/wireframes/P01.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#masters)
+
 **Users:** Purchasing; Finance.
 
-**Fields:** *Supplier name [text]; Supplier code [identity]; Addresses/contacts [lists]; Currency/terms [defaults]; Tax treatment [profile]; Payment details [restricted]; Item/vendor references [relations]; Approval/block status [choice]; Account group [finance].
+**Fields:** *Supplier name [text]; Supplier code [identity]; Addresses/contacts [lists]; Currency/terms [defaults]; Tax treatment [profile]; Payment details [restricted]; Item/vendor references [relations]; Approval/block status [choice]; Account group [finance]; Shared party identity, reciprocal customer and company overrides [relationship].
 
-**Actions:** Create; Edit; Validate payment detail change; Review performance; Open payable statement.
+**Actions:** Create; Edit; Validate payment detail change; Review performance; Open payable statement; Review supplier extension.
 
-**Rules:** Bank detail changes are audited and independently approved where configured; Historical bills retain posted snapshots; Blocked suppliers retain open balances; Duplicate supplier identities are reviewed; A change of bank details requires fresh approval of affected payments.
+**Rules:** Bank detail changes are audited and independently approved where configured; Historical bills retain posted snapshots; Blocked suppliers retain open balances; Duplicate supplier identities are reviewed; A change of bank details requires fresh approval of affected payments; Local bank changes, control accounts and settlement rights require local authority.
 
 **States:** Draft; Active; On hold; Inactive.
 
@@ -903,9 +949,9 @@ Maintain supplier identities, contacts, ordering terms and payable defaults.
 
 **Acceptance:** An unauthorised purchaser cannot alter payment details or view restricted finance fields (A35).
 
-**Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
+**Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
-**Requirements:** REQ-F01, REQ-F07, REQ-F08. **Related screens:** [SCR-P02](#scr-p02), [SCR-P03](#scr-p03), [SCR-P05](#scr-p05), [SCR-M04](#scr-m04).
+**Requirements:** REQ-F01, REQ-F07, REQ-F08. **Related screens:** [SCR-P02](#scr-p02), [SCR-P03](#scr-p03), [SCR-P05](#scr-p05), [SCR-M04](#scr-m04), [SCR-S01](#scr-s01).
 
 <a id="scr-p02"></a>
 
@@ -945,13 +991,15 @@ Order stock, services or assets with staged receipts, approvals and matching tol
 
 ![Proposed screen P03: Purchase order](screens/wireframes/P03.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Purchasing; Approver.
 
-**Fields:** *Supplier [lookup]; *Dates/currency [basis]; *Item/service/asset lines [type]; *Quantity/UOM [decimal]; Price/discount/charges [decimal]; Receiving warehouse [conditional]; Receipt/invoice tolerances [profile]; Requested delivery [schedule]; Goods/billing/payment [read-only]; Supplier agreement and unused limit [conditional].
+**Fields:** *Supplier [lookup]; *Dates/currency [basis]; *Item/service/asset lines [type]; *Quantity/UOM [decimal]; Price/discount/charges [decimal]; Receiving warehouse [conditional]; Receipt/invoice tolerances [profile]; Requested delivery [schedule]; Goods/billing/payment [read-only]; Supplier agreement and unused limit [conditional]; Partner, order pair, transfer price, unit, FX and ownership point [policy].
 
-**Actions:** Save; Approve; Confirm/send; Receive; Match bill; Change remaining schedule; Cancel remainder; Release against supplier agreement.
+**Actions:** Save; Approve; Confirm/send; Receive; Match bill; Change remaining schedule; Cancel remainder; Release against supplier agreement; Generate or match sales order; Open linked demand.
 
-**Rules:** Received or billed portions cannot be erased by editing the order; Service acceptance and asset destination are explicit; Charge debit/credit treatment comes from configured policy; Excess receipts and price overrides require reason/authority; Check expiry, concurrent releases and original limit on release and cancellation.
+**Rules:** Received or billed portions cannot be erased by editing the order; Service acceptance and asset destination are explicit; Charge debit/credit treatment comes from configured policy; Excess receipts and price overrides require reason/authority; Check expiry, concurrent releases and original limit on release and cancellation; A buyer can initiate the same pair without creating a second order cycle.
 
 **States:** Draft; Awaiting approval; Ordered; Part received; Part billed; Complete; Closed remainder.
 
@@ -959,9 +1007,9 @@ Order stock, services or assets with staged receipts, approvals and matching tol
 
 **Acceptance:** One order supports two receipts and a partial supplier invoice while retaining exact remaining quantities (J03/A05).
 
-**Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
+**Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
-**Requirements:** REQ-F07, REQ-F08. **Related screens:** [SCR-P04](#scr-p04), [SCR-P05](#scr-p05), [SCR-P06](#scr-p06), [SCR-W01](#scr-w01).
+**Requirements:** REQ-F07, REQ-F08. **Related screens:** [SCR-P04](#scr-p04), [SCR-P05](#scr-p05), [SCR-P06](#scr-p06), [SCR-W01](#scr-w01), [SCR-S04](#scr-s04).
 
 <a id="scr-p04"></a>
 
@@ -973,13 +1021,15 @@ Record actual accepted/rejected receipts and service acceptance against orders o
 
 ![Proposed screen P04: Goods receipt and service acceptance](screens/wireframes/P04.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Warehouse; Purchasing; Quality.
 
-**Fields:** *Supplier/source [lookup]; *Goods date [date]; *Received quantity/UOM [line]; Accepted/rejected quantity [line]; Warehouse/location/status [dimensions]; Batch/serial/expiry [conditional]; Provisional unit cost [policy/default]; Supplier reference [text]; Inspection [conditional].
+**Fields:** *Supplier/source [lookup]; *Goods date [date]; *Received quantity/UOM [line]; Accepted/rejected quantity [line]; Warehouse/location/status [dimensions]; Batch/serial/expiry [conditional]; Provisional unit cost [policy/default]; Supplier reference [text]; Inspection [conditional]; Partner dispatch, transit owner, lot and remaining quantity [receipt].
 
-**Actions:** Scan/select; Split accepted/rejected; Record receipt; Create inspection; Print receipt; Open matching bill; View transactions.
+**Actions:** Scan/select; Split accepted/rejected; Record receipt; Create inspection; Print receipt; Open matching bill; View transactions; Compare expected and received goods.
 
-**Rules:** Rejected goods remain physically traceable in an ineligible location/status; Receipt can create configured accounting before an invoice; Received quantities are revalidated concurrently; Service acceptance creates no fictitious item stock; Record the original provisional amount against each accepted receipt line independently of the bill.
+**Rules:** Rejected goods remain physically traceable in an ineligible location/status; Receipt can create configured accounting before an invoice; Received quantities are revalidated concurrently; Service acceptance creates no fictitious item stock; Record the original provisional amount against each accepted receipt line independently of the bill; Require physical receipt evidence; Track transit and shortages by paired line.
 
 **States:** Draft; Needs inspection; Part accepted; Received; Reversal requested.
 
@@ -987,9 +1037,9 @@ Record actual accepted/rejected receipts and service acceptance against orders o
 
 **Acceptance:** Receive 100 at provisional 10 and later bill 40 at 12: value becomes 1,080, not 1,480 (A06/A11).
 
-**Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04)
+**Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
 
-**Requirements:** REQ-F07, REQ-F08, REQ-F14. **Related screens:** [SCR-P03](#scr-p03), [SCR-P05](#scr-p05), [SCR-W02](#scr-w02), [SCR-W10](#scr-w10), [SCR-O08](#scr-o08), [SCR-C04](#scr-c04).
+**Requirements:** REQ-F07, REQ-F08, REQ-F14. **Related screens:** [SCR-P03](#scr-p03), [SCR-P05](#scr-p05), [SCR-W02](#scr-w02), [SCR-W10](#scr-w10), [SCR-O08](#scr-o08), [SCR-C04](#scr-c04), [SCR-W05](#scr-w05).
 
 <a id="scr-p05"></a>
 
@@ -1003,13 +1053,15 @@ Match supplier invoices to one or more receipts, or record direct service/asset/
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#controls)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Finance; Purchasing with permission.
 
-**Fields:** *Supplier/reference [lookup/text]; *Document/accounting/due dates [dates]; *Currency/rate [basis]; Receipt portions [allocations]; Quantity/unit price [lines]; Tax/recoverability [profile]; Freight/other charges [lines]; Capitalise/expense basis [configured]; Differences [read-only]; Supplier rule and attachment duplicate [capture]; Beneficiary and source VAT [rebate payable].
+**Fields:** *Supplier/reference [lookup/text]; *Document/accounting/due dates [dates]; *Currency/rate [basis]; Receipt portions [allocations]; Quantity/unit price [lines]; Tax/recoverability [profile]; Freight/other charges [lines]; Capitalise/expense basis [configured]; Differences [read-only]; Supplier rule and attachment duplicate [capture]; Beneficiary and source VAT [rebate payable]; Partner invoice, matched share and discrepancy [intercompany].
 
-**Actions:** Capture bill; Select receipts; Review tolerance; Preview accounting; Post; Schedule payment; Link cost source; View transactions; Route capture for review; Inspect origin of payable.
+**Actions:** Capture bill; Select receipts; Review tolerance; Preview accounting; Post; Schedule payment; Link cost source; View transactions; Route capture for review; Inspect origin of payable; Match approved counterpart; Resume a blocked bill.
 
-**Rules:** Supplier/reference duplicate checks allow explicit reviewed exceptions; Matching goods does not receive them twice; Only billed portions relieve receipt accrual; Invoice-before-goods uses an explicitly enabled policy; Separate recoverable tax from inventory cost; Match supplier identity and reference across both imports and entry; Separate amount cleared from bill value, variance, tolerance, residual and exceptional approval; Human approval before posting; Do not duplicate a supplier obligation on retry.
+**Rules:** Supplier/reference duplicate checks allow explicit reviewed exceptions; Matching goods does not receive them twice; Only billed portions relieve receipt accrual; Invoice-before-goods uses an explicitly enabled policy; Separate recoverable tax from inventory cost; Match supplier identity and reference across both imports and entry; Separate amount cleared from bill value, variance, tolerance, residual and exceptional approval; Human approval before posting; Do not duplicate a supplier obligation on retry; Preserve local invoice numbering, tax, locks and AP; Show a blocked counterpart without repeating the sale.
 
 **States:** Draft; Matching; Difference approval; Ready; Posted; Part paid; Paid; Reversed.
 
@@ -1017,9 +1069,9 @@ Match supplier invoices to one or more receipts, or record direct service/asset/
 
 **Acceptance:** A bill spanning two receipts clears only matched accrual and explains any price and charge differences (J03/A05/A06).
 
-**Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q14](WORKED_ACCEPTANCE_CASES.md#q14)
+**Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q14](WORKED_ACCEPTANCE_CASES.md#q14)
 
-**Requirements:** REQ-F08, REQ-F10, REQ-F15. **Related screens:** [SCR-P04](#scr-p04), [SCR-P06](#scr-p06), [SCR-M01](#scr-m01), [SCR-M04](#scr-m04), [SCR-W12](#scr-w12), [SCR-C04](#scr-c04), [SCR-R03](#scr-r03), [SCR-A05](#scr-a05).
+**Requirements:** REQ-F08, REQ-F10, REQ-F15. **Related screens:** [SCR-P04](#scr-p04), [SCR-P06](#scr-p06), [SCR-M01](#scr-m01), [SCR-M04](#scr-m04), [SCR-W12](#scr-w12), [SCR-C04](#scr-c04), [SCR-R03](#scr-r03), [SCR-A05](#scr-a05), [SCR-S07](#scr-s07).
 
 <a id="scr-p06"></a>
 
@@ -1031,13 +1083,15 @@ Handle goods sent back, supplier credits and late cost allocation as related but
 
 ![Proposed screen P06: Supplier return, credit and landed costs](screens/wireframes/P06.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Purchasing; Warehouse; Finance.
 
-**Fields:** *Action [return/credit/cost]; *Supplier/source [lookup]; Eligible return quantity [read-only]; Actual quantity/location [conditional]; Credit amount/reason [conditional]; Cost-source amount [conditional]; Receipt allocation basis [quantity/value/weight/manual]; Already allocated [read-only].
+**Fields:** *Action [return/credit/cost]; *Supplier/source [lookup]; Eligible return quantity [read-only]; Actual quantity/location [conditional]; Credit amount/reason [conditional]; Cost-source amount [conditional]; Receipt allocation basis [quantity/value/weight/manual]; Already allocated [read-only]; Original paired share, remaining amount and quantity [correction].
 
-**Actions:** Dispatch return; Record credit; Allocate credit/refund; Allocate landed cost; Preview differences; Post authorised action; View transactions.
+**Actions:** Dispatch return; Record credit; Allocate credit/refund; Allocate landed cost; Preview differences; Post authorised action; View transactions; Reconcile linked return and commercial credit.
 
-**Rules:** Return carrying value can differ from supplier credit; Cost already allocated cannot be consumed again under another run; Fully sold stock can receive later cost in COGS; Supplier credit does not imply goods returned or cash refunded; Manual allocations must conserve the source total.
+**Rules:** Return carrying value can differ from supplier credit; Cost already allocated cannot be consumed again under another run; Fully sold stock can receive later cost in COGS; Supplier credit does not imply goods returned or cash refunded; Manual allocations must conserve the source total; Check outstanding goods and money independently in both companies.
 
 **States:** Draft; Goods returned; Awaiting credit; Credit available; Cost partly allocated; Complete.
 
@@ -1091,13 +1145,15 @@ Allocate balances to invoices and undo allocations with dated history.
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#billing)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Finance; Collections operator.
 
-**Fields:** *Party [lookup]; *Settlement date [date]; Open invoices/credits/advances [selection]; *Allocated amount [per target]; Currency/rate [basis]; Discount/write-off [permission]; Remaining/unapplied [read-only]; Reason [conditional]; Credit reason and allocated amount [separate].
+**Fields:** *Party [lookup]; *Settlement date [date]; Open invoices/credits/advances [selection]; *Allocated amount [per target]; Currency/rate [basis]; Discount/write-off [permission]; Remaining/unapplied [read-only]; Reason [conditional]; Credit reason and allocated amount [separate]; Partner receipt, payment and unmatched amount [reconciliation].
 
-**Actions:** Suggest matches; Allocate; Apply advance; Preview discount/FX; Undo selected allocation; Open statement; Undo allocation without reversing cash; Inspect rebate statement link.
+**Actions:** Suggest matches; Allocate; Apply advance; Preview discount/FX; Undo selected allocation; Open statement; Undo allocation without reversing cash; Inspect rebate statement link; Match reciprocal open items.
 
-**Rules:** Remaining balance is rechecked at commit; Allocation has no stock effect; Different currencies require the configured conversion/FX policy; Undo respects dependent allocations and period restrictions; Historic balances include settlements only when effective; Include only allocations and reversals effective at the selected cutoff, with separate unapplied amounts; Match free-text open items directly; Adoption of an issued rebate credit and allocation of customer AR are distinct.
+**Rules:** Remaining balance is rechecked at commit; Allocation has no stock effect; Different currencies require the configured conversion/FX policy; Undo respects dependent allocations and period restrictions; Historic balances include settlements only when effective; Include only allocations and reversals effective at the selected cutoff, with separate unapplied amounts; Match free-text open items directly; Adoption of an issued rebate credit and allocation of customer AR are distinct; Cross-company matching never creates cash or transfers a settlement to another book.
 
 **States:** Unallocated; Part allocated; Settled; Undo pending; Reversed allocation.
 
@@ -1179,13 +1235,15 @@ Define items and services, their tracking, commercial units and valuation defaul
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#pricing)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#masters)
+
 **Users:** Stock administrator; Purchasing; Finance.
 
-**Fields:** *Item code/name [identity]; *Stock/service/asset kind [choice]; Group/brand/variant [relations]; *Stock UOM [lookup]; Alternative UOM conversions [decimal]; Barcodes [unique list]; Batch/serial/expiry policy [choice]; Valuation method/cost pool [finance]; Negative-stock policy [profile]; Prices/suppliers [relations]; Linked item defaults and charge eligibility [policy].
+**Fields:** *Item code/name [identity]; *Stock/service/asset kind [choice]; Group/brand/variant [relations]; *Stock UOM [lookup]; Alternative UOM conversions [decimal]; Barcodes [unique list]; Batch/serial/expiry policy [choice]; Valuation method/cost pool [finance]; Negative-stock policy [profile]; Prices/suppliers [relations]; Linked item defaults and charge eligibility [policy]; Shared product, barcode, unit and local overrides [identity].
 
-**Actions:** Create; Add variant/barcode; Set UOM; Review model; Activate; Deactivate; Open transactions; Inspect linked item suggestions.
+**Actions:** Create; Add variant/barcode; Set UOM; Review model; Activate; Deactivate; Open transactions; Inspect linked item suggestions; Compare group and local versions.
 
-**Rules:** Posted UOM conversions and valuation scope remain historical facts; Cost and tracking dimensions are distinct; Method changes require qualified transition; Physical and financial negative-stock policies are separate; Standard-cost returnables are not assumed to have zero value; A linked template alone creates no charge or container custody.
+**Rules:** Posted UOM conversions and valuation scope remain historical facts; Cost and tracking dimensions are distinct; Method changes require qualified transition; Physical and financial negative-stock policies are separate; Standard-cost returnables are not assumed to have zero value; A linked template alone creates no charge or container custody; Reject barcode collisions within scope; Preserve local lots, cost and tracking policy.
 
 **States:** Draft; Active; Blocked for trade; Inactive.
 
@@ -1239,13 +1297,15 @@ See truthful on-hand, eligible, reserved and expected quantities and reserve the
 
 **Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#warehouse)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#commercial)
+
 **Users:** Sales; Warehouse; Production.
 
-**Fields:** *Item/UOM [lookup]; Warehouse/dimensions [filters]; As-of/current basis [choice]; On hand/eligible/reserved [read-only]; Expected supply/returns [separate]; Source demand [lookup]; *Reserve quantity [decimal]; Reservation priority [policy].
+**Fields:** *Item/UOM [lookup]; Warehouse/dimensions [filters]; As-of/current basis [choice]; On hand/eligible/reserved [read-only]; Expected supply/returns [separate]; Source demand [lookup]; *Reserve quantity [decimal]; Reservation priority [policy]; Owning company, authorised warehouse, comparable unit and freshness [comparison].
 
-**Actions:** Check availability; Reserve; Release reservation; Reassign with authority; Open supply/demand; Inspect route allocations and pick limits.
+**Actions:** Check availability; Reserve; Release reservation; Reassign with authority; Open supply/demand; Inspect route allocations and pick limits; Compare stock across companies; Request paired trade.
 
-**Rules:** Expected returns and orders do not count as available on hand; Reservations are atomic against the selected policy; Work-order ownership is preserved even in shared warehouses; Negative stock limits are profile-specific, not a global screen toggle; Demand available to plan and physical stock available to pick remain distinct.
+**Rules:** Expected returns and orders do not count as available on hand; Reservations are atomic against the selected policy; Work-order ownership is preserved even in shared warehouses; Negative stock limits are profile-specific, not a global screen toggle; Demand available to plan and physical stock available to pick remain distinct; Group availability is read-only; Reserve only in the owning company; Suppress restricted quantities and cost.
 
 **States:** Available; Part available; Reserved; Shortage; Awaiting supply; Stale view.
 
@@ -1255,7 +1315,7 @@ See truthful on-hand, eligible, reserved and expected quantities and reserve the
 
 **Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F14, REQ-F05, REQ-F07. **Related screens:** [SCR-S04](#scr-s04), [SCR-W04](#scr-w04), [SCR-O05](#scr-o05), [SCR-O06](#scr-o06), [SCR-D01](#scr-d01).
+**Requirements:** REQ-F14, REQ-F05, REQ-F07. **Related screens:** [SCR-S04](#scr-s04), [SCR-W04](#scr-w04), [SCR-O05](#scr-o05), [SCR-O06](#scr-o06), [SCR-D01](#scr-d01), [SCR-P03](#scr-p03).
 
 <a id="scr-w04"></a>
 
@@ -1299,13 +1359,15 @@ Confirm actual outbound goods, including partial deliveries and direct sales.
 
 **Transport workflow** · [Process and controls](TRANSPORT_PROCESS_AND_ROUTES.md#warehouse)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Warehouse; Dispatch; Sales.
 
-**Fields:** *Customer/source lines [lookup]; *Goods date [date]; *Quantity/UOM [line]; Warehouse/batch/serial [dimensions]; Picked quantities [read-only]; Delivery address [snapshot]; Carrier and Transport Route [where routed]; Proof/reference [attachment]; Verified vehicle, load scan and manifest revision [route].
+**Fields:** *Customer/source lines [lookup]; *Goods date [date]; *Quantity/UOM [line]; Warehouse/batch/serial [dimensions]; Picked quantities [read-only]; Delivery address [snapshot]; Carrier and Transport Route [where routed]; Proof/reference [attachment]; Verified vehicle, load scan and manifest revision [route]; Title rule, selling company, partner receipt and shipped share [dispatch].
 
-**Actions:** Select eligible lines; Confirm dispatch; Print delivery note; Open Transport Route; Invoice delivered portion; Request reversal; View transactions; Verify vehicle and load; Generate authorised documents; Print manifest.
+**Actions:** Select eligible lines; Confirm dispatch; Print delivery note; Open Transport Route; Invoice delivered portion; Request reversal; View transactions; Verify vehicle and load; Generate authorised documents; Print manifest; Trace expected receipt.
 
-**Rules:** Revalidate remaining quantity and stock at commit; Dispatch and invoice dates remain distinct; Direct invoice may combine goods and billing through the same rules; Cost visibility is role-based; A printed note alone is not a second dispatch; Expose the original movement and the precise delivered share billed by each invoice; For routed deliveries the dispatcher confirms departure after verified loading and documents; Reject wrong truck, excess, duplicate scan and open amendment; Direct delivery remains available outside allocated work.
+**Rules:** Revalidate remaining quantity and stock at commit; Dispatch and invoice dates remain distinct; Direct invoice may combine goods and billing through the same rules; Cost visibility is role-based; A printed note alone is not a second dispatch; Expose the original movement and the precise delivered share billed by each invoice; For routed deliveries the dispatcher confirms departure after verified loading and documents; Reject wrong truck, excess, duplicate scan and open amendment; Direct delivery remains available outside allocated work; A delivery does not certify buyer acceptance or create a second economic issue.
 
 **States:** Draft; Ready; Dispatched; Part delivered; Proof pending; Complete; Correction required.
 
@@ -1315,7 +1377,7 @@ Confirm actual outbound goods, including partial deliveries and direct sales.
 
 **Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-S06](#scr-s06), [SCR-S07](#scr-s07), [SCR-D01](#scr-d01), [SCR-W11](#scr-w11), [SCR-C04](#scr-c04).
+**Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-S06](#scr-s06), [SCR-S07](#scr-s07), [SCR-D01](#scr-d01), [SCR-W11](#scr-w11), [SCR-C04](#scr-c04), [SCR-P04](#scr-p04).
 
 <a id="scr-w06"></a>
 
@@ -1357,13 +1419,15 @@ Move stock between locations/sites and record approved gains, losses and in-tran
 
 ![Proposed screen W07: Stock movement and transfer](screens/wireframes/W07.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#trade)
+
 **Users:** Warehouse; Warehouse manager.
 
-**Fields:** *Movement type [choice]; *Item/quantity/UOM [lines]; From/to warehouse/location [dimensions]; *Effective date [date]; Transit location [conditional]; Ownership/interunit basis [profile]; Reason/approval [conditional]; Shipped/received/reversed [read-only].
+**Fields:** *Movement type [choice]; *Item/quantity/UOM [lines]; From/to warehouse/location [dimensions]; *Effective date [date]; Transit location [conditional]; Ownership/interunit basis [profile]; Reason/approval [conditional]; Shipped/received/reversed [read-only]; Source and destination owner [transfer check].
 
-**Actions:** Move locally; Ship transfer; Receive transfer; Record gain/loss; Report transit difference; Reverse eligible portion; View transactions.
+**Actions:** Move locally; Ship transfer; Receive transfer; Record gain/loss; Report transit difference; Reverse eligible portion; View transactions; Route a change of legal owner to paired trade.
 
-**Rules:** Transfer shipment and receipt are separate where transit is enabled; Equal row counts are not quantity reconciliation; Same-account transfer does not invent an expense; Interunit and ownership accounting follow profile; Intercompany trade uses explicit linked commercial documents.
+**Rules:** Transfer shipment and receipt are separate where transit is enabled; Equal row counts are not quantity reconciliation; Same-account transfer does not invent an expense; Interunit and ownership accounting follow profile; Intercompany trade uses explicit linked commercial documents; An intra-company warehouse transfer cannot substitute for intercompany commercial documents.
 
 **States:** Draft; Approved; Shipped; Part received; In transit; Received; Difference; Reversed.
 
@@ -1373,7 +1437,7 @@ Move stock between locations/sites and record approved gains, losses and in-tran
 
 **Worked checks** · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
 
-**Requirements:** REQ-F14, REQ-F15. **Related screens:** [SCR-W02](#scr-w02), [SCR-W03](#scr-w03), [SCR-W11](#scr-w11), [SCR-F03](#scr-f03), [SCR-C04](#scr-c04).
+**Requirements:** REQ-F14, REQ-F15. **Related screens:** [SCR-W02](#scr-w02), [SCR-W03](#scr-w03), [SCR-W11](#scr-w11), [SCR-F03](#scr-f03), [SCR-C04](#scr-c04), [SCR-S04](#scr-s04), [SCR-P03](#scr-p03).
 
 <a id="scr-w08"></a>
 
@@ -1567,13 +1631,15 @@ Create a Transport Plan and allocate outstanding sales order quantities to vehic
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#documents)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#commercial)
+
 **Users:** Transport planner; Dispatcher; Warehouse manager.
 
-**Fields:** *Company, operating date and warehouse [scope]; Transport Route and run label [identity]; Vehicle, driver and helpers [resources]; Order row, ship-to and visit [source]; Demand, allocations, available stock and pack conversion [quantity]; Stop sequence and time window [schedule]; Capacity and weight [limits]; Credit, readiness and owner [stage]; Expected containers and planned collections [links]; Planning notes and optional proposal [review]; Outstanding pickups by customer, address and visit [collection]; Missing documents and responsible role [pack].
+**Fields:** *Company, operating date and warehouse [scope]; Transport Route and run label [identity]; Vehicle, driver and helpers [resources]; Order row, ship-to and visit [source]; Demand, allocations, available stock and pack conversion [quantity]; Stop sequence and time window [schedule]; Capacity and weight [limits]; Credit, readiness and owner [stage]; Expected containers and planned collections [links]; Planning notes and optional proposal [review]; Outstanding pickups by customer, address and visit [collection]; Missing documents and responsible role [pack]; Operating company, crew and resource scope [route].
 
-**Actions:** New route; Allocate or split lines; Assign vehicle and crew; Attach collection; Check readiness; Review and apply optional AI Plan; Release for picking; Open picking; Verify loading; Request amendment; Generate documents; Print manifest; Confirm dispatch; Open reconciliation; Cancel with reason; Create Collection Note; Review route print pack.
+**Actions:** New route; Allocate or split lines; Assign vehicle and crew; Attach collection; Check readiness; Review and apply optional AI Plan; Release for picking; Open picking; Verify loading; Request amendment; Generate documents; Print manifest; Confirm dispatch; Open reconciliation; Cancel with reason; Create Collection Note; Review route print pack; Review counterpart delivery status.
 
-**Rules:** One route per vehicle run, with distinct stops by address or visit; Prevent overlapping bookings and double allocation across runs; Expose unknown capacity and itemised credit, address, crew, unit, stock and pick blockers; Recheck eligibility for each stage; Manual planning remains available; Applying a proposal only changes the plan; Release additions once and preserve existing picks; Only verified and documented runs may depart; Reserve each pickup share once; Show omissions and block missing mandatory documents.
+**Rules:** One route per vehicle run, with distinct stops by address or visit; Prevent overlapping bookings and double allocation across runs; Expose unknown capacity and itemised credit, address, crew, unit, stock and pick blockers; Recheck eligibility for each stage; Manual planning remains available; Applying a proposal only changes the plan; Release additions once and preserve existing picks; Only verified and documented runs may depart; Reserve each pickup share once; Show omissions and block missing mandatory documents; Keep each route with one owner; Detect conflicting shared resource assignments without disclosing another route.
 
 **States:** Planning; Released; Picking; Picked; Loading; Loaded; Dispatched; Returned; Closed; Cancelled.
 
@@ -1687,13 +1753,15 @@ Maintain a contract and validated Customer Rebate Agreements. Check who earns, w
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#rebates)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#commercial)
+
 **Users:** Commercial manager; Finance; Approver.
 
-**Fields:** *Agreement/version [identity]; *Valid dates [range]; Customer/group [relations]; Item/group inclusions [relations]; Exclusions [relations]; Rate/threshold/basis [decimal/policy]; Cumulation [invoice/selected period]; Tax treatment [profile]; Settlement route [customer deduction/payable]; Validation/approval [separate]; Rebate Contract, type and scheme [linked]; Owner, effective interval and source [read-only]; Group or selected items and dated exclusions [scope]; Eligibility date, units and currency [basis]; Priority and rate bands [terms]; Cash-discount change policy [company].
+**Fields:** *Agreement/version [identity]; *Valid dates [range]; Customer/group [relations]; Item/group inclusions [relations]; Exclusions [relations]; Rate/threshold/basis [decimal/policy]; Cumulation [invoice/selected period]; Tax treatment [profile]; Settlement route [customer deduction/payable]; Validation/approval [separate]; Rebate Contract, type and scheme [linked]; Owner, effective interval and source [read-only]; Group or selected items and dated exclusions [scope]; Eligibility date, units and currency [basis]; Priority and rate bands [terms]; Cash-discount change policy [company]; Local or group agreement, membership dates, currency and allocation key [scope].
 
-**Actions:** Create revision; Simulate eligibility; Validate; Request approval; Activate; Expire; Review source sales; New Customer Rebate Agreement; Remove Validation with reason; Copy and Revise; Preview bulk changes; Inspect legacy terms.
+**Actions:** Create revision; Simulate eligibility; Validate; Request approval; Activate; Expire; Review source sales; New Customer Rebate Agreement; Remove Validation with reason; Copy and Revise; Preview bulk changes; Inspect legacy terms; Preview participating companies.
 
-**Rules:** Date-valid is not automatically validated, approved or payable; Exclusions have explicit precedence; Eligibility retains invoice/line and agreement version; Payment-mode names do not prove bank instrument; Activate only qualified commercial routes; Use Customer Rebates as the primary entry; Only one effective owner per entitlement; Reject incomplete or overlapping bands; Separate validation of terms from approval of claims; Freeze earned terms and retain revision history; Distinguish ordinary, line and grant exclusions.
+**Rules:** Date-valid is not automatically validated, approved or payable; Exclusions have explicit precedence; Eligibility retains invoice/line and agreement version; Payment-mode names do not prove bank instrument; Activate only qualified commercial routes; Use Customer Rebates as the primary entry; Only one effective owner per entitlement; Reject incomplete or overlapping bands; Separate validation of terms from approval of claims; Freeze earned terms and retain revision history; Distinguish ordinary, line and grant exclusions; Each source contribution has one effective owner; Explicitly control internal sale eligibility.
 
 **States:** Draft; Invalid; Validated; Approval pending; Scheduled; Active; Expired; Superseded; Validation removed; Ownership conflict.
 
@@ -1717,13 +1785,15 @@ Explain earned claims and holds. Review an omission or future change over the co
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#review)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#commercial)
+
 **Users:** Commercial manager; Finance; Finance approver; Authorised auditor.
 
-**Fields:** *Agreement/period [scope]; Source invoices/returns [read-only]; Eligible basis [read-only]; Rate/tier [resolved]; Prior entitlement/accrual [read-only]; Proposed amount/tax [read-only]; Excluded rows/reason [detail]; Adjustment reason [conditional]; Source owner, band, units and reductions [explanation]; Zero contributions and holds [period]; Omission or prospective change [reason]; Effective window, cutoff and supporting evidence [review]; Prior, proposed, forecast and difference [read-only]; Statement version and approval [history].
+**Fields:** *Agreement/period [scope]; Source invoices/returns [read-only]; Eligible basis [read-only]; Rate/tier [resolved]; Prior entitlement/accrual [read-only]; Proposed amount/tax [read-only]; Excluded rows/reason [detail]; Adjustment reason [conditional]; Source owner, band, units and reductions [explanation]; Zero contributions and holds [period]; Omission or prospective change [reason]; Effective window, cutoff and supporting evidence [review]; Prior, proposed, forecast and difference [read-only]; Statement version and approval [history]; Eligible turnover and prior, revised and allocated amounts by company [review].
 
-**Actions:** Calculate; Explain line; Compare prior run; Review exclusions; Export calculation; Simulate; Review full period; Submit evidence; Approve review; Record difference; Open statement; Open accrual in R03.
+**Actions:** Calculate; Explain line; Compare prior run; Review exclusions; Export calculation; Simulate; Review full period; Submit evidence; Approve review; Record difference; Open statement; Open accrual in R03; Recalculate a pooled period.
 
-**Rules:** Returns/corrections affect only linked entitlement under policy; An entitlement cannot consume a source share twice. A distinct agreement may also earn; Input revisions and agreement version are checked before posting; Adjustment history is retained; Invoice discount and rebate are not counted twice; Show version and tier decisions. Recalculate the whole affected period and record only the difference; Include all contributions in a cumulative period; Hold uncertain ownership or conversion; Invalidate stale approval; A prospective change cannot be backdated; Restrict the technical trace; No voucher from review.
+**Rules:** Returns/corrections affect only linked entitlement under policy; An entitlement cannot consume a source share twice. A distinct agreement may also earn; Input revisions and agreement version are checked before posting; Adjustment history is retained; Invoice discount and rebate are not counted twice; Show version and tier decisions. Recalculate the whole affected period and record only the difference; Include all contributions in a cumulative period; Hold uncertain ownership or conversion; Invalidate stale approval; A prospective change cannot be backdated; Restrict the technical trace; No voucher from review; Calculate a pooled threshold once and explain signed differences and rounding by company.
 
 **States:** Draft; Calculating; Review; Source changed; Approved; Accrued; Adjusted; Reversed; Held; Approval invalidated; Difference recorded.
 
@@ -1747,13 +1817,15 @@ Approve claims, accrue, reconcile earlier credits and settle the balance with th
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#settlement)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#commercial)
+
 **Users:** Finance; Approver.
 
-**Fields:** *Approved entitlement [selection]; *Route [qualified choice]; Recipient/party relation [lookup]; Amount/tax [resolved]; Accrual/offset profile [read-only]; Credit/payable reference [linked]; Allocation/payment [separate]; Remaining entitlement [read-only]; Statement and existing credit rows [match]; Posting date, group and beneficiary [run]; Source VAT evidence [per claim]; Turnover cap and remaining action [policy]; Completed, excluded and failed groups [progress].
+**Fields:** *Approved entitlement [selection]; *Route [qualified choice]; Recipient/party relation [lookup]; Amount/tax [resolved]; Accrual/offset profile [read-only]; Credit/payable reference [linked]; Allocation/payment [separate]; Remaining entitlement [read-only]; Statement and existing credit rows [match]; Posting date, group and beneficiary [run]; Source VAT evidence [per claim]; Turnover cap and remaining action [policy]; Completed, excluded and failed groups [progress]; Owning company, share, prior settlement and blocked corrections [run].
 
-**Actions:** Preview route; Issue customer credit; Transfer to payable; Allocate credit; Schedule payment; Reverse eligible outcome; Approve eligible claims; Preview accrual; Post accrual; Match previously issued credit; Preview run; Confirm run; Resume incomplete groups; Review carry, forfeit or cancel.
+**Actions:** Preview route; Issue customer credit; Transfer to payable; Allocate credit; Schedule payment; Reverse eligible outcome; Approve eligible claims; Preview accrual; Post accrual; Match previously issued credit; Preview run; Confirm run; Resume incomplete groups; Review carry, forfeit or cancel; Reconcile company allocations.
 
-**Rules:** Consume each entitlement once across both routes; A rebate does not create returned goods; Recipient and account mapping are configurable; A payable transfer is not proof cash was paid; Reversal checks downstream credit allocation/payment and periods; One entitlement share cannot support both a credit and payable. Link corrections after payment to the original settlement; Check source tax evidence including explicit zero; Credit adoption creates no second voucher; Exclude free-text credits from manual rebate adoption; Freeze selected groups and reject stale inputs; A zero cap pays nothing; Finish payments before disposing of any remainder.
+**Rules:** Consume each entitlement once across both routes; A rebate does not create returned goods; Recipient and account mapping are configurable; A payable transfer is not proof cash was paid; Reversal checks downstream credit allocation/payment and periods; One entitlement share cannot support both a credit and payable. Link corrections after payment to the original settlement; Check source tax evidence including explicit zero; Credit adoption creates no second voucher; Exclude free-text credits from manual rebate adoption; Freeze selected groups and reject stale inputs; A zero cap pays nothing; Finish payments before disposing of any remainder; A credit cannot consume a claim in a different legal company; Resume only unprocessed shares.
 
 **States:** Approved entitlement; Credit created; Payable created; Part settled; Settled; Reversal blocked; Calculated; Accrued; Reserved; Run incomplete; Carried; Forfeited; Cancelled.
 
@@ -1775,13 +1847,15 @@ Monitor books, reconciliation exceptions and the actions needed to issue period 
 
 ![Proposed screen F01: Finance workspace and period checklist](screens/wireframes/F01.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#reports)
+
 **Users:** Accountant; Controller; CFO.
 
-**Fields:** *Business/book/period [scope]; Trial balance [summary]; AR/AP/bank/stock differences [indicators]; Pending close/approval [tasks]; Report version [read-only]; Owner/due date [work items].
+**Fields:** *Business/book/period [scope]; Trial balance [summary]; AR/AP/bank/stock differences [indicators]; Pending close/approval [tasks]; Report version [read-only]; Owner/due date [work items]; Local close, open intercompany exceptions and group checkpoints [period].
 
-**Actions:** Open exception; Review voucher; Reconcile subledger; Run report; Review close; Lock authorised period.
+**Actions:** Open exception; Review voucher; Reconcile subledger; Run report; Review close; Lock authorised period; Prepare group close; Review outstanding pairs.
 
-**Rules:** Every indicator states cutoff and currency; Different books or companies are not silently mixed; A green checklist is based on current revisions; Read-only CFO access does not imply posting rights.
+**Rules:** Every indicator states cutoff and currency; Different books or companies are not silently mixed; A green checklist is based on current revisions; Read-only CFO access does not imply posting rights; A complete group close requires independent local controls and authorised issue.
 
 **States:** Open period; Review; Exceptions; Ready for approval; Locked.
 
@@ -1789,7 +1863,7 @@ Monitor books, reconciliation exceptions and the actions needed to issue period 
 
 **Acceptance:** Stock and AR/AP differences drill to their contributing records and reappear if later eligible postings change the basis (A31/A32).
 
-**Worked checks** · [Q15](WORKED_ACCEPTANCE_CASES.md#q15)
+**Worked checks** · [Q15](WORKED_ACCEPTANCE_CASES.md#q15) · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Requirements:** REQ-F11, REQ-F23. **Related screens:** [SCR-F04](#scr-f04), [SCR-F07](#scr-f07), [SCR-F08](#scr-f08), [SCR-W13](#scr-w13), [SCR-M03](#scr-m03).
 
@@ -1803,13 +1877,15 @@ Maintain the chart, dimension structures, books and accounting defaults used by 
 
 ![Proposed screen F02: Accounts, dimensions and books](screens/wireframes/F02.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#masters)
+
 **Users:** Finance administrator; Controller.
 
-**Fields:** *Account code/name [identity]; *Account category [choice]; Control/offset role [policy]; Allowed dimensions [structure]; Active dates [range]; Posting restrictions [rules]; Book/currencies [configuration]; Reporting mapping [relation].
+**Fields:** *Account code/name [identity]; *Account category [choice]; Control/offset role [policy]; Allowed dimensions [structure]; Active dates [range]; Posting restrictions [rules]; Book/currencies [configuration]; Reporting mapping [relation]; Chart template, legal book and group account and dimension mappings [versions].
 
-**Actions:** Create; Validate structure; Map report line; Restrict posting; Retire unused code; View usage.
+**Actions:** Create; Validate structure; Map report line; Restrict posting; Retire unused code; View usage; Map local accounts to group roles.
 
-**Rules:** Referenced accounts/dimensions cannot be deleted from history; Control-account direct posting is restricted; Different books retain separate policy; Chart changes do not rewrite previous vouchers; Generic tax and country compliance are distinct.
+**Rules:** Referenced accounts/dimensions cannot be deleted from history; Control-account direct posting is restricted; Different books retain separate policy; Chart changes do not rewrite previous vouchers; Generic tax and country compliance are distinct; A template cannot pool accounts or rewrite historical journals.
 
 **States:** Draft; Active; Restricted; Retired.
 
@@ -1817,7 +1893,7 @@ Maintain the chart, dimension structures, books and accounting defaults used by 
 
 **Acceptance:** An invalid dimension combination fails before any source effects commit, with the missing setup identified (A32/A33).
 
-**Worked checks** · [Q07](WORKED_ACCEPTANCE_CASES.md#q07)
+**Worked checks** · [Q01](WORKED_ACCEPTANCE_CASES.md#q01) · [Q07](WORKED_ACCEPTANCE_CASES.md#q07) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15)
 
 **Requirements:** REQ-F01, REQ-F11. **Related screens:** [SCR-F03](#scr-f03), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08), [SCR-A04](#scr-a04).
 
@@ -1863,13 +1939,15 @@ Create authorised journals and inspect lossless accounting output from every sup
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#finance)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#reports)
+
 **Users:** Accountant; Finance approver; Auditor.
 
-**Fields:** *Journal/type/date/book [scope]; *Account/dimensions [lines]; *Signed amounts/currency [decimal]; Debit/credit/correction [separate]; Source/attachment [reference]; Recurring/accrual schedule [conditional]; Allocation basis [conditional]; Reversal date/reason [conditional]; Bank transfer CSV, source reference, VAT and dimensions [optional worksheet].
+**Fields:** *Journal/type/date/book [scope]; *Account/dimensions [lines]; *Signed amounts/currency [decimal]; Debit/credit/correction [separate]; Source/attachment [reference]; Recurring/accrual schedule [conditional]; Allocation basis [conditional]; Reversal date/reason [conditional]; Bank transfer CSV, source reference, VAT and dimensions [optional worksheet]; Reporting layer, member vouchers and elimination ID [restricted].
 
-**Actions:** Save journal; Balance/validate; Preview; Approve/post; Generate recurring/accrual; Allocate; Reverse; Drill to source; View transactions; Stage worksheet; Approve valid rows; Open voucher or reversal.
+**Actions:** Save journal; Balance/validate; Preview; Approve/post; Generate recurring/accrual; Allocate; Reverse; Drill to source; View transactions; Stage worksheet; Approve valid rows; Open voucher or reversal; Review group adjustment; Reverse with reason.
 
-**Rules:** Balanced journals and open-period rules apply; Control accounts cannot bypass subledger policy; Negative debit corrections retain their stored signs; Source-generated vouchers are read-only; Consolidated GL lines retain exact source allocations; Recurring/reversal identity prevents duplicate runs; Block duplicate transfers across files and bank matching.
+**Rules:** Balanced journals and open-period rules apply; Control accounts cannot bypass subledger policy; Negative debit corrections retain their stored signs; Source-generated vouchers are read-only; Consolidated GL lines retain exact source allocations; Recurring/reversal identity prevents duplicate runs; Block duplicate transfers across files and bank matching; A group journal cannot change a local voucher or open item.
 
 **States:** Draft; Unbalanced; Awaiting approval; Posted; Part reversed; Reversed; Source-linked read-only.
 
@@ -1877,7 +1955,7 @@ Create authorised journals and inspect lossless accounting output from every sup
 
 **Acceptance:** A consolidated voucher drills to every contributing source amount and reversal preserves original signs and history (A03/A30/A31/A34).
 
-**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q07](WORKED_ACCEPTANCE_CASES.md#q07)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q07](WORKED_ACCEPTANCE_CASES.md#q07) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15)
 
 **Requirements:** REQ-F11, REQ-F23. **Related screens:** [SCR-F03](#scr-f03), [SCR-F07](#scr-f07), [SCR-F08](#scr-f08), [SCR-C04](#scr-c04).
 
@@ -1921,13 +1999,15 @@ Maintain rates and qualify realised/unrealised currency differences with reprodu
 
 ![Proposed screen F06: Exchange rates and revaluation](screens/wireframes/F06.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#reports)
+
 **Users:** Finance; Controller.
 
-**Fields:** *Currency pair/date [identity]; *Rate/source [decimal/reference]; Rate type [choice]; Business/book/cutoff [scope]; Eligible balances [read-only]; Previous valuation [read-only]; Proposed gain/loss [read-only]; Reversal policy [choice].
+**Fields:** *Currency pair/date [identity]; *Rate/source [decimal/reference]; Rate type [choice]; Business/book/cutoff [scope]; Eligible balances [read-only]; Previous valuation [read-only]; Proposed gain/loss [read-only]; Reversal policy [choice]; Reporting currency, rate type, date and direction [translation].
 
-**Actions:** Maintain rate; Preview revaluation; Explain balance; Approve/post; Reverse where required; Open realised FX.
+**Actions:** Maintain rate; Preview revaluation; Explain balance; Approve/post; Reverse where required; Open realised FX; Inspect translation difference.
 
-**Rules:** Transaction, accounting and reporting currency are separate; Revaluation does not settle party balances or change stock quantity; Duplicate valuation is prevented by source/cutoff identity; A foreign-currency invoice alone is not evidence that FX gain/loss is qualified; Separate realised gain and prior revaluation. Retain rate date and frozen document rate.
+**Rules:** Transaction, accounting and reporting currency are separate; Revaluation does not settle party balances or change stock quantity; Duplicate valuation is prevented by source/cutoff identity; A foreign-currency invoice alone is not evidence that FX gain/loss is qualified; Separate realised gain and prior revaluation. Retain rate date and frozen document rate; Reject absent or conflicting rates and preserve issued rate snapshots.
 
 **States:** Missing rate; Ready; Previewed; Approved; Posted; Reversed.
 
@@ -1949,13 +2029,15 @@ Close fiscal work, issue reports and lock or reopen periods separately from inve
 
 ![Proposed screen F07: Period lock and financial year end](screens/wireframes/F07.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#reports)
+
 **Users:** Controller; Finance approver.
 
-**Fields:** *Business/book/period [scope]; Subledger/stock/tax checks [checklist]; Unfinished transactions [read-only]; Retained earnings mapping [year-end]; Report snapshot [reference]; Lock/reopen reason [conditional]; Effective transfer date [conditional].
+**Fields:** *Business/book/period [scope]; Subledger/stock/tax checks [checklist]; Unfinished transactions [read-only]; Retained earnings mapping [year-end]; Report snapshot [reference]; Lock/reopen reason [conditional]; Effective transfer date [conditional]; Company locks, group cutoff and outstanding exceptions [close].
 
-**Actions:** Review checklist; Issue reports; Lock period; Request reopen; Preview year-end transfer; Post transfer; Review opening.
+**Actions:** Review checklist; Issue reports; Lock period; Request reopen; Preview year-end transfer; Post transfer; Review opening; Check group readiness.
 
-**Rules:** Inventory close, fiscal lock and year-end transfer are distinct; Backdating requires permitted period and recorded-time history; Opening/closing classification comes from fiscal/source facts, not source-category zero alone; Reopening requires authority and audit; Unfinished work remains visible; Reopen requires an explicit grant separate from locking, an expected prior lock and a recorded reason.
+**Rules:** Inventory close, fiscal lock and year-end transfer are distinct; Backdating requires permitted period and recorded-time history; Opening/closing classification comes from fiscal/source facts, not source-category zero alone; Reopening requires authority and audit; Unfinished work remains visible; Reopen requires an explicit grant separate from locking, an expected prior lock and a recorded reason; One company lock leaves unrelated books unchanged; An incomplete partner transaction stays visible.
 
 **States:** Open; Review; Ready; Locked; Reopen requested; Reopened; Year transfer posted.
 
@@ -1963,7 +2045,7 @@ Close fiscal work, issue reports and lock or reopen periods separately from inve
 
 **Acceptance:** A prior issued report is reproducible after an authorised backdated correction and year-end does not duplicate opening balances (J09/A15/A30/A36).
 
-**Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
+**Worked checks** · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15) · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Requirements:** REQ-F11, REQ-F23. **Related screens:** [SCR-F01](#scr-f01), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08), [SCR-W13](#scr-w13), [SCR-A04](#scr-a04).
 
@@ -1981,23 +2063,25 @@ Run reconciled operational and financial reports with understandable basis and e
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#finance)
 
-**Users:** Finance; CFO; Permitted operators.
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#reports)
 
-**Fields:** *Report [catalogue]; *Business/book/currency [scope]; *Effective cutoff/period [dates]; Recorded/report-version cutoff [optional]; Dimensions/party/item [filters]; Original/as-of/latest cost [choice]; Comparative/budget [optional]; Detail/subtotals [options]; Projection horizon, scenario and opening checkpoint [conditional]; Working capital mapping and cost basis [conditional]; Agreement, statement, claim, hold and consumption [rebates]; Source row, original cost and dated adjustment [history].
+**Users:** Finance; CFO; Permitted operators; Group reviewer.
 
-**Actions:** Run; Explain measure; Drill to source/allocations; Save view; Export PDF/CSV; Issue versioned report; Compare periods; Compare actual cash and forecast; Explain working capital; Reconcile REP20; Open monthly Finance pack; Assign variance owner.
+**Fields:** *Report [catalogue]; *Business/book/currency [scope]; *Effective cutoff/period [dates]; Recorded/report-version cutoff [optional]; Dimensions/party/item [filters]; Original/as-of/latest cost [choice]; Comparative/budget [optional]; Detail/subtotals [options]; Projection horizon, scenario and opening checkpoint [conditional]; Working capital mapping and cost basis [conditional]; Agreement, statement, claim, hold and consumption [rebates]; Source row, original cost and dated adjustment [history]; Company, reporting group, member columns, mappings, FX, eliminations and issue version [REP29].
 
-**Rules:** Report headers declare basis and exclusions; Use only settlement and undo effects through the cutoff. Show later settlements separately; Latest-attributed cost is labelled and does not rewrite issued financial reports; Legacy profitability remains labelled evidence; Every export obeys field/record permissions; Group views cannot overwrite subsidiary books; Include earned rebates once in contribution and keep imported profitability separate from posted values; Reconcile earned benefit once; Distinguish imported as-of cost from booked and latest cost.
+**Actions:** Run; Explain measure; Drill to source/allocations; Save view; Export PDF/CSV; Issue versioned report; Compare periods; Compare actual cash and forecast; Explain working capital; Reconcile REP20; Open monthly Finance pack; Assign variance owner; Run consolidated statements; Reconcile internal balances; Trace unrealised margin; Submit group version for approval.
+
+**Rules:** Report headers declare basis and exclusions; Use only settlement and undo effects through the cutoff. Show later settlements separately; Latest-attributed cost is labelled and does not rewrite issued financial reports; Legacy profitability remains labelled evidence; Every export obeys field/record permissions; Group views cannot overwrite subsidiary books; Include earned rebates once in contribution and keep imported profitability separate from posted values; Reconcile earned benefit once; Distinguish imported as-of cost from booked and latest cost; Separate combined from consolidated results; A restricted subset cannot be issued as a full group; Preserve standalone trial balances.
 
 **States:** Parameters; Running; Complete; Partial/incomplete basis; Saved snapshot; Failed/resumable.
 
 **Effects:** Read-only reports; drill-down never posts another adjustment.
 
-**Acceptance:** GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40).
+**Acceptance:** GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40). Reconcile REP29 to €540 group profit and €240 closing inventory with no change to member books (J14/Q15).
 
-**Worked checks** · [Q14](WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](WORKED_ACCEPTANCE_CASES.md#q16)
+**Worked checks** · [Q14](WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](WORKED_ACCEPTANCE_CASES.md#q16) · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
 
-**Requirements:** REQ-F06, REQ-F08, REQ-F09, REQ-F10, REQ-F11, REQ-F12, REQ-F14, REQ-F15, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F23. **Related screens:** [SCR-C03](#scr-c03), [SCR-C04](#scr-c04), [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-A03](#scr-a03), [SCR-R02](#scr-r02), [SCR-R03](#scr-r03).
+**Requirements:** REQ-F06, REQ-F08, REQ-F09, REQ-F10, REQ-F11, REQ-F12, REQ-F14, REQ-F15, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F23. **Related screens:** [SCR-C03](#scr-c03), [SCR-C04](#scr-c04), [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-A03](#scr-a03), [SCR-R02](#scr-r02), [SCR-R03](#scr-r03), [SCR-F01](#scr-f01), [SCR-F02](#scr-f02), [SCR-F06](#scr-f06), [SCR-F07](#scr-f07).
 
 <a id="scr-o01"></a>
 
@@ -2331,13 +2415,15 @@ Grant scoped capabilities and revoke access without making system administration
 
 ![Proposed screen A01: Users, roles, devices and approvals](screens/wireframes/A01.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#authority)
+
 **Users:** Security administrator; Authorised approver.
 
-**Fields:** *User/device [identity]; *Business membership [scope]; Roles [selection]; Record/field/export policy [rules]; Approval limits/maker-checker [policy]; Session/device status [read-only]; Offline POS allowance [qualified]; Revocation reason [conditional].
+**Fields:** *User/device [identity]; *Business membership [scope]; Roles [selection]; Record/field/export policy [rules]; Approval limits/maker-checker [policy]; Session/device status [read-only]; Offline POS allowance [qualified]; Revocation reason [conditional]; Dated company assignments, group rights, device and book scope [membership].
 
-**Actions:** Invite/create user; Assign role; Preview effective access; Register device; Revoke session/device; Review access audit.
+**Actions:** Invite/create user; Assign role; Preview effective access; Register device; Revoke session/device; Review access audit; Grant or revoke one company; Inspect group reporting permission.
 
-**Rules:** Default deny applies beyond granted scope; Administrative access does not automatically grant posting/approval; Revocation applies on the next protected request; Offline POS has bounded permitted behaviour; Audit captures who changed access and when; Separate administration, financial posting, approval, cancellation, lock, reopen and sensitive export grants.
+**Rules:** Default deny applies beyond granted scope; Administrative access does not automatically grant posting/approval; Revocation applies on the next protected request; Offline POS has bounded permitted behaviour; Audit captures who changed access and when; Separate administration, financial posting, approval, cancellation, lock, reopen and sensitive export grants; Enforce effective permissions independently on each protected read and write.
 
 **States:** Invited; Active; Suspended; Device trusted; Revoked; Expired.
 
@@ -2419,13 +2505,15 @@ Set up a fresh business or import opening/full history while preserving pending 
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#migration)
 
-**Users:** Implementation administrator; Finance approver.
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#migration)
 
-**Fields:** *Business/profile [identity]; Fiscal years/currencies [settings]; Masters/accounts/tax [mappings]; *Opening or history scope [choice]; Source/date/key [file metadata]; Stock layers/open AR/AP [datasets]; External payroll journal [optional batch]; Exceptions/control totals [read-only]; Import destination, live mode, owner dates and cutoff [rebates].
+**Users:** Implementation administrator; Finance approver; Group administrator.
 
-**Actions:** Configure business; Upload/map; Preview; Reconcile; Import resumably; Continue pending work; Approve handover; Compare agreements; Check unconverted terms; Verify unpaid opening obligations.
+**Fields:** *Business/profile [identity]; Fiscal years/currencies [settings]; Masters/accounts/tax [mappings]; *Opening or history scope [choice]; Source/date/key [file metadata]; Stock layers/open AR/AP [datasets]; External payroll journal [optional batch]; Exceptions/control totals [read-only]; Import destination, live mode, owner dates and cutoff [rebates]; Tenant, company code, name, colour, hierarchy, dates and reporting currency [organisation].
 
-**Rules:** Opening and history overlap cannot be counted twice; Imported IDs/dates and unknown fields retain provenance; Import does not send historical messages, collect money or dispatch goods; External payroll import is not native payroll; Cutover is separately authorised; Show available history, reversible actions and the approved continuation basis for each opening or full-history route; Reimport preserves source identity; Distinguish reference history from collectible or payable amounts.
+**Actions:** Configure business; Upload/map; Preview; Reconcile; Import resumably; Continue pending work; Approve handover; Compare agreements; Check unconverted terms; Verify unpaid opening obligations; Create group or single company; Map shared masters; Migrate a verified local book.
+
+**Rules:** Opening and history overlap cannot be counted twice; Imported IDs/dates and unknown fields retain provenance; Import does not send historical messages, collect money or dispatch goods; External payroll import is not native payroll; Cutover is separately authorised; Show available history, reversible actions and the approved continuation basis for each opening or full-history route; Reimport preserves source identity; Distinguish reference history from collectible or payable amounts; Reject group cycles, duplicate members and ambiguous legacy records; Never infer a tenant from email.
 
 **States:** Setup; Mapping; Preview exceptions; Ready; Importing; Partial/resumable; Reconciled; Approved.
 
@@ -2433,9 +2521,9 @@ Set up a fresh business or import opening/full history while preserving pending 
 
 **Acceptance:** Reimport adds no duplicates and an imported part-received order can continue correctly (J11/A36/A43).
 
-**Worked checks** · [Q16](WORKED_ACCEPTANCE_CASES.md#q16)
+**Worked checks** · [Q01](WORKED_ACCEPTANCE_CASES.md#q01) · [Q16](WORKED_ACCEPTANCE_CASES.md#q16)
 
-**Requirements:** REQ-F01, REQ-F25, REQ-F27. **Related screens:** [SCR-F02](#scr-f02), [SCR-F03](#scr-f03), [SCR-A05](#scr-a05), [SCR-A06](#scr-a06), [SCR-F08](#scr-f08), [SCR-R01](#scr-r01).
+**Requirements:** REQ-F01, REQ-F25, REQ-F27. **Related screens:** [SCR-F02](#scr-f02), [SCR-F03](#scr-f03), [SCR-A05](#scr-a05), [SCR-A06](#scr-a06), [SCR-F08](#scr-f08), [SCR-R01](#scr-r01), [SCR-C01](#scr-c01).
 
 <a id="scr-a05"></a>
 
@@ -2449,13 +2537,15 @@ Configure selected adapters and reconcile external requests, callbacks and jobs.
 
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#controls)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#authority)
+
 **Users:** Integration administrator; Support.
 
-**Fields:** *Adapter/purpose [choice]; Source/destination ownership [contract]; Credentials [secret input]; Mapping/version [reference]; Idempotency/reference [read-only]; Queue/state [read-only]; Failure details [redacted]; Retry policy [bounded]; Supplier policy, budget and actual usage [when enabled].
+**Fields:** *Adapter/purpose [choice]; Source/destination ownership [contract]; Credentials [secret input]; Mapping/version [reference]; Idempotency/reference [read-only]; Queue/state [read-only]; Failure details [redacted]; Retry policy [bounded]; Supplier policy, budget and actual usage [when enabled]; Pair, issuing company, target, child key and recovery state [job].
 
-**Actions:** Configure/test connection; Enable; Pause; Inspect payload safely; Retry same job; Reconcile duplicate; Rotate secret; Review capture routing; Inspect AI usage and failure.
+**Actions:** Configure/test connection; Enable; Pause; Inspect payload safely; Retry same job; Reconcile duplicate; Rotate secret; Review capture routing; Inspect AI usage and failure; Inspect blocked counterpart; Resolve prior outcome.
 
-**Rules:** Document ownership prevents two systems posting the same event; Secrets never appear in ordinary exports; Callbacks and retries retain source identity; Restored systems start integrations paused; Unsupported country/specialist adapters remain disabled; Meter once per authorised company request; Manual workflows remain available.
+**Rules:** Document ownership prevents two systems posting the same event; Secrets never appear in ordinary exports; Callbacks and retries retain source identity; Restored systems start integrations paused; Unsupported country/specialist adapters remain disabled; Meter once per authorised company request; Manual workflows remain available; Each job resumes in its originating context; Reject a changed payload on retry.
 
 **States:** Disabled; Configured; Healthy; Queued; Failed; Quarantined; Paused.
 
@@ -2477,13 +2567,15 @@ Protect and recover business data, cost history, attachments and pending operati
 
 ![Proposed screen A06: Backup, restore and upgrade](screens/wireframes/A06.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#migration)
+
 **Users:** System administrator; Recovery operator.
 
-**Fields:** *Business/environment [scope]; Backup location/version [reference]; Last successful backup [read-only]; Restore target [isolated choice]; Compatibility checks [read-only]; Checkpoint/report controls [read-only]; Upgrade package/version [reference]; Approval/reason [conditional].
+**Fields:** *Business/environment [scope]; Backup location/version [reference]; Last successful backup [read-only]; Restore target [isolated choice]; Compatibility checks [read-only]; Checkpoint/report controls [read-only]; Upgrade package/version [reference]; Approval/reason [conditional]; Company database, outbox, attachment manifest and group checkpoint [restore].
 
-**Actions:** Back up; Verify archive; Restore to isolated target; Reconcile; Upgrade preview; Resume approved service; Export recovery evidence.
+**Actions:** Back up; Verify archive; Restore to isolated target; Reconcile; Upgrade preview; Resume approved service; Export recovery evidence; Reconcile restored group.
 
-**Rules:** Restore preserves IDs, allocations, outstanding work and report versions; Integrations remain paused until deliberately resumed; Destructive replacement needs explicit authority; Recovery and timing targets are measured, not implied by a green job; Existing supported books remain readable.
+**Rules:** Restore preserves IDs, allocations, outstanding work and report versions; Integrations remain paused until deliberately resumed; Destructive replacement needs explicit authority; Recovery and timing targets are measured, not implied by a green job; Existing supported books remain readable; Pause linked work after asymmetric restore until child results and source checkpoints reconcile.
 
 **States:** Ready; Backing up; Verified; Restoring; Validation; Upgrade blocked; Recovered; Failed/resumable.
 
@@ -2491,7 +2583,7 @@ Protect and recover business data, cost history, attachments and pending operati
 
 **Acceptance:** A restored copy reproduces document, stock, GL and pending-operation controls before it serves live users (A37/A40).
 
-**Worked checks** · [Q17](WORKED_ACCEPTANCE_CASES.md#q17)
+**Worked checks** · [Q16](WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](WORKED_ACCEPTANCE_CASES.md#q17)
 
 **Requirements:** REQ-F26, REQ-F25. **Related screens:** [SCR-A04](#scr-a04), [SCR-A05](#scr-a05), [SCR-A07](#scr-a07), [SCR-F08](#scr-f08).
 
@@ -2533,13 +2625,15 @@ Declare the supported business profile and activate only qualified optional capa
 
 ![Proposed screen A08: Module and commercial profile selection](screens/wireframes/A08.svg)
 
+**Multi-company** · [Scope and controls](MULTI_COMPANY.md#scope)
+
 **Users:** Product/deployment administrator; Business owner.
 
-**Fields:** *Business/profile version [identity]; Included core [read-only]; Optional modules [selection]; Qualified costing/posting modes [reference]; Dependencies [read-only]; Candidate evidence [links]; Effective activation [date]; Exclusions [read-only].
+**Fields:** *Business/profile version [identity]; Included core [read-only]; Optional modules [selection]; Qualified costing/posting modes [reference]; Dependencies [read-only]; Candidate evidence [links]; Effective activation [date]; Exclusions [read-only]; Core group capabilities and individual policy settings [scope].
 
-**Actions:** Review capability; Select module; Check prerequisites; Approve activation; Disable future use safely; Export profile.
+**Actions:** Review capability; Select module; Check prerequisites; Approve activation; Disable future use safely; Export profile; Review single and multi-company evidence.
 
-**Rules:** Selection is not implementation acceptance; Disabling a module preserves historical records; Deferred country/payroll/specialist engines cannot be enabled by relabelling an import; Same commercial build supports independent configured businesses; Team app never changes edition dynamically.
+**Rules:** Selection is not implementation acceptance; Disabling a module preserves historical records; Deferred country/payroll/specialist engines cannot be enabled by relabelling an import; Same commercial build supports independent configured businesses; Team app never changes edition dynamically; Company switching, shared masters, paired trade and group reporting are mandatory Team capabilities.
 
 **States:** Proposed profile; Prerequisites missing; Qualified; Active; Retired for new use.
 
@@ -2838,20 +2932,20 @@ All 28 published requirement families remain visible. These are normative target
 
 | Requirement | Capability | Principal condition | Proposed screens |
 | --- | --- | --- | --- |
-| REQ-F01 | **Business setup:** legal entities, fiscal years, charts, base/reporting currencies, branches, warehouses, numbering, addresses, contacts, bank accounts, opening balances and generic tax defaults. Support a fresh business and a business with history. | Setup produces usable defaults; legal-entity data cannot mix; imported balances reconcile before normal use. | SCR-C01, SCR-S01, SCR-P01, SCR-W02, SCR-F02, SCR-F03, SCR-A04, SCR-A08, SCR-L01, SCR-L09 |
+| REQ-F01 | **Business setup:** legal entities, fiscal years, charts, base/reporting currencies, branches, warehouses, numbering, addresses, contacts, bank accounts, opening balances and generic tax defaults. Support a fresh business and a business with history. Support one or many companies in a tenant, dated groups, independent books and chart templates. | Setup produces usable defaults; legal-entity data cannot mix; imported balances reconcile before normal use. Keep company identity, calendar, tax registration, numbering, bank, close and control balances independent. | SCR-C01, SCR-S01, SCR-P01, SCR-W02, SCR-F02, SCR-F03, SCR-A04, SCR-A08, SCR-L01, SCR-L09 |
 | REQ-F02 | **Metadata and customisation:** fields, custom entities, lists, forms, workflows, print formats, reports, imports, notifications and role workspaces. Preserve existing customer extensions and custom values. | Metadata changes are versioned and migratable; form customisation cannot bypass posting rules or mutate posted facts. | SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03 |
-| REQ-F03 | **Users and governance:** role/company/record/field permissions, approval limits, segregation of duties, device membership, session revocation and audit. | Server or local authority validates permissions at commit; reports and exports enforce the same scope as screens. | SCR-C01, SCR-C02, SCR-C03, SCR-C05, SCR-M04, SCR-A01, SCR-A02, SCR-A07, SCR-A08, SCR-L01, SCR-L10 |
+| REQ-F03 | **Users and governance:** role/company/record/field permissions, approval limits, segregation of duties, device membership, session revocation and audit. Discover authorised assignments after one sign-in. Bind roles, devices and credentials to each company. | Server or local authority validates permissions at commit; reports and exports enforce the same scope as screens. Preserve concurrent company workspaces. Revoke one assignment without granting access through another. | SCR-C01, SCR-C02, SCR-C03, SCR-C05, SCR-M04, SCR-A01, SCR-A02, SCR-A07, SCR-A08, SCR-L01, SCR-L10 |
 | REQ-F04 | **CRM:** leads, prospects, opportunities, quotations, campaigns, activities, appointments, contacts, pipeline, lost reasons and conversion history. | Conversion preserves party, quotation and source links; forecasting or a lead does not create financial entries. | SCR-S02, SCR-S03 |
-| REQ-F05 | **Sales:** quotations, orders, blanket arrangements, repeated items, alternatives, variants, price lists, promotions, discounts, charges, payment terms, credit limits and delivery schedules; optional drop shipment/intercompany trading. Use a Trade Agreement Journal and matrix, line then eligible end discounts, delivery defaults and credit comparison. | Partial delivery/billing works by stable line identity; commitments and actual movements remain distinct; mixed positive/negative order lines are supported. Publish a complete approved version. Preserve overrides, original discounts and one-use credit decisions through dispatch and billing. | SCR-S01, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-W03, SCR-W05, SCR-D01, SCR-L03, SCR-L09 |
+| REQ-F05 | **Sales:** quotations, orders, blanket arrangements, repeated items, alternatives, variants, price lists, promotions, discounts, charges, payment terms, credit limits and delivery schedules; optional drop shipment and mandatory intercompany trading in Team. Use a Trade Agreement Journal and matrix, line then eligible end discounts, delivery defaults and credit comparison. Resolve shared party, pricing versions, overrides and group exposure. | Partial delivery/billing works by stable line identity; commitments and actual movements remain distinct; mixed positive/negative order lines are supported. Publish a complete approved version. Preserve overrides, original discounts and one-use credit decisions through dispatch and billing. A sale can create the paired purchase order once. Check aggregate and local limits independently. | SCR-S01, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-W03, SCR-W05, SCR-D01, SCR-L03, SCR-L09 |
 | REQ-F06 | **Customer billing:** invoices, cash sales, free-text/service invoices, subscriptions, recurring invoices, credit notes, advances, instalments, dunning and statements. Offer distinct item-free invoices and credits with income account, tax and dimensions on each line. | Stock and non-stock lines post once; credit, refund and goods return remain independent; original taxes/discounts and correction reasons are traceable. One owned voucher and settleable open item per free-text document. No stock, COGS or automatic ordinary rebate. A source link alone cannot settle it. | SCR-S01, SCR-S06, SCR-S07, SCR-S08, SCR-M02, SCR-W06, SCR-F08, SCR-O11, SCR-L02, SCR-L03, SCR-L05, SCR-L07 |
-| REQ-F07 | **Procurement:** material requests, RFQs, supplier quotations/comparison, purchase orders, supplier scorecards, approvals, receipts, rejected goods, price/quantity tolerances and matching. | Order → multiple receipts → partial/multiple supplier invoices reconciles without receiving stock twice. | SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-W03, SCR-O04, SCR-L04, SCR-L09 |
-| REQ-F08 | **Supplier bills:** stock/service/asset purchases, direct bills, purchase credits/debit notes, supplier advances, charges, withholding and landed-cost invoices. | Payables, received-not-billed, recoverable tax, capitalised costs and expenses reconcile independently. | SCR-P01, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-M02, SCR-W06, SCR-F08, SCR-L04, SCR-L05, SCR-L07 |
+| REQ-F07 | **Procurement:** material requests, RFQs, supplier quotations/comparison, purchase orders, supplier scorecards, approvals, receipts, rejected goods, price/quantity tolerances and matching. Link intercompany purchase and sale lines automatically in either initiation direction. | Order → multiple receipts → partial/multiple supplier invoices reconciles without receiving stock twice. Record expected and actual receipts separately and block mismatched or duplicated shares. | SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-W03, SCR-O04, SCR-L04, SCR-L09 |
+| REQ-F08 | **Supplier bills:** stock/service/asset purchases, direct bills, purchase credits/debit notes, supplier advances, charges, withholding and landed-cost invoices. Match linked customer and supplier invoices to approved commercial and goods evidence. | Payables, received-not-billed, recoverable tax, capitalised costs and expenses reconcile independently. Maintain a balanced AP leg with independent tax, period, number, settlement and reversal. | SCR-P01, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-M02, SCR-W06, SCR-F08, SCR-L04, SCR-L05, SCR-L07 |
 | REQ-F09 | **Money and banking:** receipts, payments, payment requests/orders, split tenders, bank imports/rules, matching, deposits, cash/bank transfers, fees, cheques, overpayments and refunds. Support item-free open items and claim-linked credits. | Money movement and settlement are separate facts; bank import/matching does not book the same cash twice; allocations can be reversed with history. Undo allocation independently of cash and preserve write-off and reversal links. | SCR-S08, SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-D02, SCR-D03, SCR-R03, SCR-F06, SCR-F08, SCR-O11, SCR-O12, SCR-L02, SCR-L05, SCR-L07 |
 | REQ-F10 | **Generic tax:** configurable codes/templates, inclusive/exclusive pricing, exemptions, recoverable/nonrecoverable tax, adjustments, generic tax reports and optional configurable withholding. Country rules/returns and fiscal adapters are deferred. Support effective Finance approval of selected classifications. | Calculation, recognition date, correction basis, rounding and settlement match the selected generic policy; document identity survives reversals and imports. No national compliance claim is implied. Distinguish source-line zero VAT from missing evidence and invalidate changed classifications. | SCR-S07, SCR-P05, SCR-M01, SCR-F03, SCR-F05, SCR-F08, SCR-L03, SCR-L04 |
-| REQ-F11 | **General ledger:** journals, templates, recurring/accrual/deferral entries, source vouchers, dimensions, allocations, exchange revaluation, write-offs, period locks and year-end; optional books/layers and group reporting. Where selected, stage bank transfers in a reviewed worksheet. | Balanced entries with exact source links; versioned account resolution and financial reporting; no unexplained plug entries. Deduplicate external rows and preserve posted voucher identity through matching and reversal. | SCR-C04, SCR-F01, SCR-F02, SCR-F03, SCR-F04, SCR-F06, SCR-F07, SCR-F08 |
+| REQ-F11 | **General ledger:** journals, templates, recurring/accrual/deferral entries, source vouchers, dimensions, allocations, exchange revaluation, write-offs, period locks and year-end; optional extra books or layers and mandatory Team group reporting. Where selected, stage bank transfers in a reviewed worksheet. Maintain a separate group adjustment ledger for translation and eliminations. | Balanced entries with exact source links; versioned account resolution and financial reporting; no unexplained plug entries. Deduplicate external rows and preserve posted voucher identity through matching and reversal. Trace every approved consolidation version to the unchanged company books. | SCR-C04, SCR-F01, SCR-F02, SCR-F03, SCR-F04, SCR-F06, SCR-F07, SCR-F08 |
 | REQ-F12 | **Budgets and commitments:** cost-centre/project/dimension budgets, revisions, multi-period distribution, purchase commitments, warning/stop policies and variance reporting. | Request, order and actual expenditure are not double-counted. Commitment accounting is kept separate from ordinary actual GL unless the configured AX policy explicitly posts it. | SCR-F08, SCR-O01 |
-| REQ-F13 | **Items and storage:** stock/service/asset flags, variants, groups, brands, barcodes, UOMs, suppliers, prices, lead times, warehouse hierarchy, enabled inventory dimensions and item/warehouse account mappings. | Tracking dimensions and financial cost-pool dimensions are distinct and immutable for posted facts. | SCR-W01, SCR-W02, SCR-W10, SCR-L06, SCR-L09 |
-| REQ-F14 | **Warehouse operations.** Availability, reservations, picking, putaway, receipts, direct and routed deliveries, transfers and transit, returns, counts, quarantine, serials, batches, expiry and traceability. Classify stock changes by purpose, protecting imported origins. | Release routed picks by order line and run. Verify actual vehicle and quantities. A reservation, pick, loading scan or expected return cannot create an economic stock movement. Preserve lot and serial history. Show source voucher, effective date, execution time, before and after costs and reversal. | SCR-C04, SCR-S04, SCR-S06, SCR-S07, SCR-P04, SCR-P06, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-F08, SCR-O04, SCR-O05, SCR-O07, SCR-O08, SCR-L02, SCR-L03, SCR-L06, SCR-L07 |
+| REQ-F13 | **Items and storage:** stock/service/asset flags, variants, groups, brands, barcodes, UOMs, suppliers, prices, lead times, warehouse hierarchy, enabled inventory dimensions and item/warehouse account mappings. Allow shared product and barcode identities with effective company-specific overrides. | Tracking dimensions and financial cost-pool dimensions are distinct and immutable for posted facts. Do not pool quantities, tracking, warehouse identity, tax or valuation through a shared item. | SCR-W01, SCR-W02, SCR-W10, SCR-L06, SCR-L09 |
+| REQ-F14 | **Warehouse operations.** Availability, reservations, picking, putaway, receipts, direct and routed deliveries, transfers and transit, returns, counts, quarantine, serials, batches, expiry and traceability. Classify stock changes by purpose, protecting imported origins. Compare permitted availability by company, site, unit and date. | Release routed picks by order line and run. Verify actual vehicle and quantities. A reservation, pick, loading scan or expected return cannot create an economic stock movement. Preserve lot and serial history. Show source voucher, effective date, execution time, before and after costs and reversal. Restrict reservations to the owner. Link a separate transfer of title to both companies. | SCR-C04, SCR-S04, SCR-S06, SCR-S07, SCR-P04, SCR-P06, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-F08, SCR-O04, SCR-O05, SCR-O07, SCR-O08, SCR-L02, SCR-L03, SCR-L06, SCR-L07 |
 | REQ-F15 | **Inventory costing:** provisional receipts, invoice price adjustments, freight/duty/landed costs, original-source return costs, supported valuation methods, production costs, write-downs, recalculation/closing and stock-to-GL reconciliation. | Immutable original values plus dated adjustments; fully consumed items and zero-quantity adjustments are supported; no repeated allocation. | SCR-P05, SCR-P06, SCR-W01, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W11, SCR-W12, SCR-W13, SCR-D04, SCR-F03, SCR-F08, SCR-O05, SCR-O07, SCR-L06 |
 | REQ-F16 | **Manufacturing — optional common module:** BOMs, versions, routings, operations, workstations, planning/MRP/MPS, work orders, material reservation/transfer/consumption, job cards, time, semi-finished/finished outputs, scrap, rework and cost analysis. Specialist process/lean variants are deferred. | Input/output quantities and costs retain lineage; staged production and WIP reconcile; completion does not duplicate earlier material consumption. | SCR-W09, SCR-F08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-A08 |
 | REQ-F17 | **Subcontracting:** outbound processing, supplier-held materials, service costs, partial orders/receipts, unused material returns and inward subcontracting using customer-owned materials. | Ownership differs from custody: customer-owned materials are tracked without becoming the company's inventory asset; consumption, service billing and returns reconcile. | SCR-F08, SCR-O07, SCR-A08 |
@@ -2860,12 +2954,12 @@ All 28 published requirement families remain visible. These are normative target
 | REQ-F20 | **Projects and services — optional common module:** projects/tasks, templates, timesheets, expenses/materials, billing, milestones, actual costing, budgets and profitability. Advanced AX WIP/accrued-profit/retention/investment accounting is deferred. | Operational time does not automatically imply a GL posting; supported cost/billing recognition remains separate and reconciles. | SCR-F08, SCR-O09, SCR-A08 |
 | REQ-F21 | **POS and retail:** opening/closing shifts, cashiers, sales/returns, tenders, cash differences, loyalty/coupons, payments, printing, stock and safe offline operation. | Shift consolidation does not repost already recognised sales or payments; failed sync retries preserve original operation identity. | SCR-F08, SCR-O11, SCR-O12, SCR-A01, SCR-A08 |
 | REQ-F22 | **Support and maintenance:** issues, priorities, service levels, warranty claims, maintenance schedules/visits and installation/service history. | Work is traceable to customer/item/serial and can generate a linked quote, service invoice or replacement without duplicate billing. | SCR-F08, SCR-O10, SCR-A08 |
-| REQ-F23 | **Reporting and analysis:** GL, statements, AR/AP, bank, tax, stock, operational, manufacturing, asset, project and management reports; configurable financial report templates and group views. Include rebate eligibility, statement and settlement drill-through. | Every financial total has a declared date/currency/book basis and drill-down; exports agree with the visible report. Reconcile earned benefit once and distinguish imported as-of costs in the monthly Finance pack. | SCR-C02, SCR-C03, SCR-S08, SCR-M03, SCR-W11, SCR-W12, SCR-W13, SCR-R01, SCR-R02, SCR-F01, SCR-F04, SCR-F05, SCR-F07, SCR-F08, SCR-O01, SCR-O02, SCR-O09, SCR-O12, SCR-A03, SCR-A07, SCR-L02, SCR-L05, SCR-L08 |
+| REQ-F23 | **Reporting and analysis:** GL, statements, AR/AP, bank, tax, stock, operational, manufacturing, asset, project and management reports; configurable financial report templates and group views. Include rebate eligibility, statement and settlement drill-through. Issue REP29 with member columns, intercompany matching, group adjustments and eliminations. | Every financial total has a declared date/currency/book basis and drill-down; exports agree with the visible report. Reconcile earned benefit once and distinguish imported as-of costs in the monthly Finance pack. Reconcile every group total to dated inputs and protect partial and restricted scopes. | SCR-C02, SCR-C03, SCR-S08, SCR-M03, SCR-W11, SCR-W12, SCR-W13, SCR-R01, SCR-R02, SCR-F01, SCR-F04, SCR-F05, SCR-F07, SCR-F08, SCR-O01, SCR-O02, SCR-O09, SCR-O12, SCR-A03, SCR-A07, SCR-L02, SCR-L05, SCR-L08 |
 | REQ-F24 | **Integration:** documented APIs, durable import/export, webhooks, email, payments, banking, shipping, barcode/printing and optional external services. For selected capture and AI services apply supplier rules, duplicate controls, human review and a shared company budget. | Each adapter declares document ownership, idempotency, external status and reconciliation; secrets are excluded from business exports. Generated proposals never post automatically. | SCR-C06, SCR-M03, SCR-A05 |
-| REQ-F25 | **Migration and continuity:** opening-only and full-history imports, reusable AX/ERPNext adapters, masters, documents, stock/cost layers, GL, tax, open balances and settlements. Separate historical rebate references from transferable unpaid obligations. | IDs and dates are preserved through mappings; imported outstanding work can continue; historical ledger and opening entries are never counted twice. Validate owner intervals, carry-in and remaining balances before activation. | SCR-C04, SCR-A04, SCR-A05, SCR-A06, SCR-L08 |
+| REQ-F25 | **Migration and continuity:** opening-only and full-history imports, reusable AX/ERPNext adapters, masters, documents, stock/cost layers, GL, tax, open balances and settlements. Separate historical rebate references from transferable unpaid obligations. Upgrade a single connected book to a verified company context. | IDs and dates are preserved through mappings; imported outstanding work can continue; historical ledger and opening entries are never counted twice. Validate owner intervals, carry-in and remaining balances before activation. Separate legacy caches, map common identities explicitly and recover open pairs without duplicate effects. | SCR-C04, SCR-A04, SCR-A05, SCR-A06, SCR-L08 |
 | REQ-F26 | **Operations:** backups, restore, upgrades, health/queue visibility, diagnostics, support exports, retention and measured performance. | A tested restore reproduces documents, stock/cost history, vouchers, pending work and report results, with integrations paused until explicitly resumed. | SCR-C06, SCR-A01, SCR-A05, SCR-A06, SCR-A07, SCR-L10 |
 | REQ-F27 | **HR/payroll and adjacent apps:** preserve employee references and controlled journal import from external payroll/expense systems. Native payroll, lending, education, healthcare and country-specific engines are deferred; other integrations require explicit selection. | Imported financial batches reconcile through supported journal commands. An import does not claim that Atlas implements the source application or its specialist posting lifecycle. | SCR-A04, SCR-A08 |
-| REQ-F28 | **Distribution and commercial modules.** Apply Insight route planning, dispatch, driver collections, route reconciliation, returns, deposits and commercial rebates. Qualify posting profiles from configuration and vouchers. Assess specialist loan, facility and marine insurance programmes separately. Customer Rebates is the primary workflow for the distribution profile. | Use the route and exact source rows for goods, invoice, credit, tender, allocation and voucher links. Preserve agreement lineage. Verify each enabled mode. A transfer of custody or completed stop cannot settle an invoice or close a route. One effective owner, an approved period difference and one settlement per share across customer and payable routes. | SCR-W06, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-R01, SCR-R02, SCR-R03, SCR-A08 |
+| REQ-F28 | **Distribution and commercial modules.** Apply Insight route planning, dispatch, driver collections, route reconciliation, returns, deposits and commercial rebates. Qualify posting profiles from configuration and vouchers. Assess specialist loan, facility and marine insurance programmes separately. Customer Rebates is the primary workflow for the distribution profile. Qualify local and group-wide Customer Rebate rules with company-specific accrual and settlement. | Use the route and exact source rows for goods, invoice, credit, tender, allocation and voucher links. Preserve agreement lineage. Verify each enabled mode. A transfer of custody or completed stop cannot settle an invoice or close a route. One effective owner, an approved period difference and one settlement per share across customer and payable routes. Preserve route ownership and correct each share once when pooled thresholds change. | SCR-W06, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-R01, SCR-R02, SCR-R03, SCR-A08 |
 
 ## 17. Acceptance coverage
 
@@ -2891,7 +2985,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 | A16 | Close reversal/restart with subsequent issues, returns, invoices and period locks preserves history and adds no duplicate effects. | SCR-F07, SCR-W13 |
 | A17 | Count 100→98 at cost 10 posts −2/−20 and a 20 shortage; concurrent movements and unaffected layers are preserved. | SCR-L06, SCR-W08, SCR-W11, SCR-W13 |
 | A18 | Write-down/limited reversal, subsequent sale/disposal and allowance release do not expense the same loss twice. | SCR-W12, SCR-W13 |
-| A19 | Transfers/transit, interunit balances, ownership and intercompany effects reconcile without fictitious purchases or losses. | SCR-F04, SCR-W02, SCR-W04, SCR-W07, SCR-W10 |
+| A19 | Reconcile transfer, transit and interunit balances. Demonstrate automated seller and buyer orders, deliveries, receipts, invoices, AR/AP, inventory and corrections under one operation. Recover a failed counterpart without duplicate effects. | SCR-F04, SCR-W02, SCR-W04, SCR-W07, SCR-W10, SCR-S04, SCR-P03, SCR-W05, SCR-P04, SCR-S07, SCR-P05, SCR-M02 |
 | A20 | FIFO/moving-average and additional enabled model fixtures pass independently, including negative stock/backdating, variance and rounding policies. Check source-attributed conversion costs and reversal separately from optional production. | SCR-F03, SCR-F06, SCR-W01, SCR-W03, SCR-W09, SCR-W13 |
 | A21 | If the common manufacturing module is enabled, material, labour, overhead, partial/SFG/FG outputs, ordinary scrap, WIP and final variances reconcile. Specialist process/lean variants remain deferred. | SCR-O03, SCR-O04, SCR-O05, SCR-O06 |
 | A22 | Same-source/WIP warehouse reservations remain owned by the correct work order; another work order cannot consume them improperly. | SCR-O05, SCR-W03 |
@@ -2902,26 +2996,26 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 | A27 | Settlement/undo, cash discounts, overpayment, write-off, tax and FX agree with historical AR/AP at every cutoff. Count dated allocation and undo only through the cutoff. Preserve unapplied money independently. | SCR-C04, SCR-F06, SCR-F08, SCR-L05, SCR-M01, SCR-M02, SCR-P06, SCR-R03, SCR-S08 |
 | A28 | Bank matching, payment fees, ordinary cheques and enabled POS shifts never duplicate cash or existing sales. Specialist negotiable-instrument lifecycles are deferred. Register, expire and release an informational guarantee without a new money movement. | SCR-M03, SCR-M04, SCR-O11, SCR-O12 |
 | A29 | Generic tax and enabled configurable withholding fixtures pass for codes, recoverability, recognition, adjustments and settlement. Country-specific fixtures/certification are not required in this scope. | SCR-F03, SCR-F05 |
-| A30 | Deferrals, period close, opening transfer and activated ordinary budget/group-reporting features have distinct ledger ownership. Public-sector and advanced consolidation/elimination paths are deferred. | SCR-F04, SCR-F06, SCR-F07, SCR-O01 |
-| A31 | GL/stock/party/tax/asset/project reports reconcile; consolidated GL lines retain exact source allocation drill-down. View transactions separates direct and linked amounts. Confirm working capital, projected versus actual cash and contribution against dated sources. | SCR-A03, SCR-C02, SCR-C04, SCR-F01, SCR-F04, SCR-F05, SCR-F08, SCR-L08, SCR-M02, SCR-M03, SCR-O02, SCR-O09, SCR-O10, SCR-O12, SCR-W11, SCR-W12 |
+| A30 | Preserve independent company close, opening, deferrals and activated budgets. Require consolidated trial balance, financial statements, receivables and payables, reconciled matching, signed adjustments and eliminations in a separate group layer. Preserve all company books. | SCR-F04, SCR-F06, SCR-F07, SCR-O01, SCR-F01, SCR-F02, SCR-F08 |
+| A31 | Reconcile GL, stock, party, tax and enabled asset or project reports. Trace both combined voucher allocations and REP29 group results to source rows. Prove working capital, actual and projected cash, contribution, translation and reversal of unrealised margin. | SCR-A03, SCR-C02, SCR-C04, SCR-F01, SCR-F04, SCR-F05, SCR-F08, SCR-L08, SCR-M02, SCR-M03, SCR-O02, SCR-O09, SCR-O10, SCR-O12, SCR-W11, SCR-W12 |
 | A32 | Posting-profile changes affect new applicable postings; old snapshots/reversals retain the intended original policy. | SCR-A02, SCR-A07, SCR-C05, SCR-F01, SCR-F02, SCR-F03, SCR-O03, SCR-S01, SCR-S05, SCR-W01 |
 | A33 | Stale preview/revision, missing account, invalid decimal or unknown event fails before financial effects are committed. A changed payload under the same key fails even when the document ID matches. No invalid amount may silently become zero. | SCR-C05, SCR-C06, SCR-F02, SCR-F03 |
 | A34 | Retry, timeout, process failure and different-key concurrency preserve numbering and atomic stock/GL/subledger effects. Test recovery by operation identity, a lost reply and reused intent across keys, including opportunity conversion and supplier award. | SCR-A05, SCR-C06, SCR-D02, SCR-F04, SCR-M02, SCR-M04, SCR-O04, SCR-O06, SCR-O11, SCR-P02, SCR-S02, SCR-S06, SCR-S08, SCR-W04, SCR-W09, SCR-W13 |
-| A35 | Tenant/company/role/field/export restrictions and session revocation apply to commands, reports and attachments. Administration alone cannot grant financial posting, cancellation or period authority. Test effective grants on read, write, approval, replay and export. | SCR-A01, SCR-A02, SCR-A03, SCR-A07, SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-D01, SCR-P01, SCR-S01 |
+| A35 | Enforce tenant, group, company, book, role, record, field, attachment and export permissions. Revalidate each read, write, approval, replay and report. Test revocation in concurrent company windows. Administration alone grants no financial or group authority. | SCR-A01, SCR-A02, SCR-A03, SCR-A07, SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-D01, SCR-P01, SCR-S01 |
 | A36 | Migration preserves history and pending work; import retry and history/opening combination produce no duplicates. | SCR-A04, SCR-A05, SCR-F07 |
 | A37 | Backup/restore and upgrades preserve all IDs, cost/GL links, settlements, queued operations and report checkpoints. | SCR-A05, SCR-A06, SCR-A07, SCR-C06, SCR-L10 |
-| A38 | Team candidate passes integrated backend, multi-user/device and selected native-platform checks; no local authority fallback. Capture role-specific keyboard, handheld, scaled-text and reconnection outcomes on the selected builds. | SCR-A01, SCR-A05, SCR-C01, SCR-C02, SCR-D02, SCR-O06, SCR-O11 |
+| A38 | Prove the exact Team backend and native client with multiple roles, devices and company contexts. Include keyboard, handheld, scaled text, isolated database and draft recovery, reconnect and denial of local authority fallback. | SCR-A01, SCR-A05, SCR-C01, SCR-C02, SCR-D02, SCR-O06, SCR-O11, SCR-A04, SCR-A06 |
 | A39 | Supported Solo operations and accountant export run offline; representative non-finance owners complete ordinary journeys without finance assistance. Include unaided blank setup, trading, stock count and offline accountant handover independently of backup. | SCR-L01, SCR-L02, SCR-L03, SCR-L04, SCR-L05, SCR-L06, SCR-L07, SCR-L08, SCR-L09, SCR-L10 |
 | A40 | Performance and bulk processing meet measured, agreed workload budgets; failed large jobs resume with accurate progress. Agree numeric latency, throughput, close and recovery thresholds before testing and record actual results. | SCR-A04, SCR-A05, SCR-A06, SCR-A07, SCR-C03, SCR-F08, SCR-O04 |
 | A41 | A Transport Route controls planning, release, checked loading, dispatch and return. Closure requires reconciled documents, goods, money and sync, signed exceptions where permitted, exact source lines and retry-safe child postings. Preserve gross effects and prohibit fabricated settlement. | SCR-W04, SCR-W05, SCR-D01, SCR-D02, SCR-D03, SCR-D04 |
 | A42 | Customer Rebates preserves eligible and excluded sales, version and dated ownership across CRA and TIA. Demonstrate cumulative awards, approved differences, accrual, existing credits, source VAT, recoverable runs and corrected customer or payable settlements without double consumption. | SCR-R01, SCR-R02, SCR-R03, SCR-S07, SCR-F08, SCR-A04 |
-| A43 | Two independent synthetic company profiles with different identities/accounts and a fresh book use the same build and domain commands; no customer-specific branch, label, seeded account or fixed migration date is required. | SCR-A04, SCR-A08, SCR-F03 |
+| A43 | Qualify two independent synthetic profiles and a fresh book. Add a three-company group, an unrelated tenant and a different membership configuration on the same generic build. Preserve one-company use. Require M4 group reconciliation through month-end with no fixed customer, company count, codes, accounts or dates. | SCR-A04, SCR-A08, SCR-F03, SCR-C01, SCR-A01, SCR-F08 |
 
 ## 18. Reference links
 
 - [Visual and interaction design](VISUAL_DESIGN_SYSTEM.md)
 - [Design tokens](screens/DESIGN_TOKENS.json)
-- [Published specification v1.7](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Published specification v1.8](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)
