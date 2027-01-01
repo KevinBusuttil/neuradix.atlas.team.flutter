@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "direction": "Revolut Business-inspired original Atlas design",
   "font_family": [
     "DM Sans",
@@ -85,5 +85,59 @@
     "right_aligned_in_tables": true,
     "explicit_currency_and_date_basis": true
   },
-  "status": "Proposed design tokens; Flutter implementation acceptance pending"
+  "status": "Proposed design tokens; Flutter implementation acceptance pending",
+  "desktop": {
+    "applies_to": "Team",
+    "grid_row_min_logical_px": {
+      "compact_pointer": 32,
+      "comfortable": 48
+    },
+    "touch_min_logical_px": 44,
+    "control_min_height_scope": "Touch controls. Compact pointer cells expand with text and input mode.",
+    "navigation": [
+      "expanded",
+      "rail",
+      "collapsed"
+    ],
+    "panes": [
+      "split",
+      "tile",
+      "follow_selection",
+      "pin_selection",
+      "resize",
+      "collapse",
+      "maximise",
+      "reset"
+    ],
+    "workspace": [
+      "new",
+      "tab_manager",
+      "safe_close_all",
+      "queue_status"
+    ],
+    "rail": {
+      "background": "#141D31",
+      "label": "#B8C5DA",
+      "selected": "#23375E",
+      "active_label": "#9BC2FF"
+    },
+    "windows": [
+      "tabs",
+      "detach",
+      "reattach",
+      "recover_on_main_display"
+    ],
+    "display_test_percent": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "text_scale_test_percent": [
+      100,
+      200
+    ],
+    "desktop_grid_auto_cards": false,
+    "contract": "../DESKTOP_WORKFLOWS.md"
+  }
 }

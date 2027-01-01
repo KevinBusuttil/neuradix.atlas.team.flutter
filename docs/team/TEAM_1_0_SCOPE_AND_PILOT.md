@@ -6,7 +6,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 31 December 2026:** the product owner's requested
-[specification v1.4](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.5](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -18,6 +18,8 @@ country implementations and unrelated specialist paths remain deferred.
 
 Solo is not affected by anything here. It stays local-first and complete on
 its own.
+
+**Desktop pilot · 1 January 2027.** Use [DT01–DT14](../specification/DESKTOP_WORKFLOWS.md) in M3-T35/T36 and M4-T06–T11. With an operator and accountant, verify the linked sales and inventory workspace with an offline shortage, desktop entry, filters and saved views, Excel range handling, exact-source inquiry, two-monitor recovery and report output on the declared hardware. Record tasks, timing, mistakes, assistance and discrepancies under the existing P1–P10 and month-end gates. Keep handheld and offline POS checks.
 
 ## 1. Historical implementation baseline (reverify current candidate)
 
@@ -55,7 +57,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.4 are implementation gaps to
+The common capabilities required by specification v1.5 are implementation gaps to
 resolve inside M3/M4, even when listed above. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.

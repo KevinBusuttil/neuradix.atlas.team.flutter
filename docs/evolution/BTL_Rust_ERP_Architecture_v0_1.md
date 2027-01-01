@@ -170,7 +170,7 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.4](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.5](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 defines the retained ERPNext 16 business outcomes, selected AX-compatible source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put

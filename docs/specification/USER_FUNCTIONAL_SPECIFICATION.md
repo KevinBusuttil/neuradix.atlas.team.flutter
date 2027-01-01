@@ -1,10 +1,10 @@
 # Neuradix Atlas — User Functional Specification and Screens
 
-**Edition 1.2 · 1 January 2027 · Team first · Revolut Business-inspired visual direction**
+**Edition 1.3 · 1 January 2027 · Team first · Revolut Business-inspired visual direction**
 
-This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.4, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.5, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
-It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.2 retains a Revolut Business-inspired, modern and visually engaging interface the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+It contains **82 screen families: 72 Team and 10 later Solo**, with 53 core Team screens, seven priority distribution/commercial screens and 12 screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.3 retains a Revolut Business-inspired, modern and visually engaging interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
 
 ## 1. Product scope and decisions
 
@@ -69,9 +69,29 @@ Atlas must use a **Revolut Business-inspired UI: modern, polished and visually e
 
 Team combines an approachable operational workspace with readable finance tables and source drill-downs. Its illustrated manager home shows cash, outstanding work and recent activity; operational roles still prioritise their tasks and cannot see restricted finance totals. Solo uses the same visual quality with fewer choices and business language. Its normal sale, cost, payment, correction and accountant-pack flows do not ask the owner to choose finance codes.
 
-Use bundled DM Sans typography, a consistent spacing scale, labelled outline icons, 20–26 px cards, rounded primary actions and at least 44 px interactive hit targets. Values remain exact and distinguish cash, sales, customer debt, supplier bills and profit. Before/change/after cost review and separate return/credit/refund cards remain explicit. Colour and animation never replace status text, source evidence or posting confirmation.
+Use bundled DM Sans typography, a consistent spacing scale, labelled outline icons, 20–26 px cards, rounded primary actions and at least 44 px touch targets. Values remain exact and distinguish cash, sales, customer debt, supplier bills and profit. Before/change/after cost review and separate return/credit/refund cards remain explicit. Colour and animation never replace status text, source evidence or posting confirmation.
 
 Responsive Flutter implementation must reflow content for tablets and handheld tasks, preserve keyboard access and text scaling, and respect reduced motion. Ordinary text contrast targets 4.5:1 in both themes. The SVGs are fixed-size design references; a scaled preview is not device acceptance. These UI checks belong inside the existing M3/M4 evidence record and add no milestone or automatic CI.
+
+<a id="team-desktop"></a>
+
+### 3.2 Working at a desktop
+
+Use [DT01–DT14](DESKTOP_WORKFLOWS.md) across the applicable Team screens. [View five proposed layouts](screens/desktop/README.md). These views extend the existing screen families. They use synthetic values and carry no acceptance status.
+
+| When I want to… | What I can do in Atlas Team |
+| --- | --- |
+| Check stock while quoting | Open the [sales and inventory split view](screens/desktop/README.md#split). Keep typing on the left while the right pane follows the selected line. Pin an item, check customer credit or incoming orders and compare warehouse, bin and lot availability with the requested quantity. The example shows a 16-piece shortage at Central even though other sites have stock. |
+| Manage a busy workspace | Split, tile, resize, maximise or detach open tabs. Use Manage tabs to find a document. Review unsaved work before Close all. Switch back to a single grid on a smaller screen without losing position. |
+| Work through a network outage | See when availability was last confirmed. Save an allowed local draft and distinguish it from queued work and a submitted order. Recheck availability and credit on reconnect before submitting. |
+| Enter a long order | Switch to Compact, collapse navigation and the record list, resize panes and keep the line grid visible even on a scaled laptop. Tab through editable fields, open a lookup, correct an error and save without reaching for the mouse. A separate review and explicit confirmation are still required to post. |
+| Work with Excel | Select a range, copy permitted cells and preview a paste into a draft. Inspect row errors and the proposed changes before applying the entire valid range. Undo without affecting posted history. |
+| Find and compare movements | Search all authorised rows, filter multiple accounts and dates, resize and freeze columns, group with subtotals, and compare the selected range with the filtered total. Save my view and restore the default whenever needed. |
+| Follow an invoice | Keep the customer and order open in tabs. Open This document, then Related documents. Detach the inquiry to the other monitor. Return to the same source line, filter, scroll position and keyboard focus. A second window cannot submit the same operation twice. |
+| Review or share information | Select permitted text, including references and errors. Right-click, use Shift+F10 or open the visible actions menu. Preview or print the authorised result, including columns outside the viewport. A restricted field remains restricted everywhere. |
+| Recover my place | Reattach a window, unplug a display or return after an interruption. Find unsaved work and pending actions safely. Another company or user must never inherit my data. |
+
+Use the same business rules on desktop, tablet and phone. A compact desktop window should provide a way to maximise the grid before offering a card layout. Touch-first and handheld workflows keep large targets, focused tasks and explicit status. The dashboard retains the original Atlas visual direction.
 
 ## 4. Common records, dates and calculations
 
@@ -287,9 +307,11 @@ For each enabled screen/journey, record the implementation revision, command/rep
 
 CI stays manual-only. Run focused local checks while working, and plan one coordinated hosted validation round for each milestone candidate. Additional runs need a changed candidate, failure or evidence unavailable locally. Do not add push/PR/scheduled workflows or duplicate hosted checks for individual screens. This documentation publication does not require hosted CI or change application behaviour.
 
+M3 includes keyboard-only order and purchase entry, two-user access checks, full-result search, spreadsheet transfer, tab recovery and native dual-display qualification. M4 uses the same desktop journeys in the signed upgrade and four-week pilot through month-end. Check outputs against independent totals. Keep desktop evidence in [the existing register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#desktop-evidence).
+
 ## 13. Evidence, limitations and document map
 
-This edition applies [product specification 1.4](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
+This edition applies [product specification 1.5](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The screen crosswalk retains every source object. Blanket Order has moved to common commercial agreements. See [Q01](WORKED_ACCEPTANCE_CASES.md#q01) for the refined primary workflows. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -301,6 +323,7 @@ The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be146
 | screens/SCREEN_REGISTER.csv | Screen inventory, scope, requirement and related-screen references |
 | screens/ERPNext16_Screen_Traceability.csv | 475 reference objects with scope, primary routes for the nine reviewed rows and screen-family references |
 | VISUAL_DESIGN_SYSTEM.md / screens/DESIGN_TOKENS.json | Required modern visual direction, both themes, components and UI acceptance |
+| [Desktop tasks](DESKTOP_WORKFLOWS.md) and [snapshots](screens/desktop/README.md) | Detailed keyboard, grid, enquiry, window and output interactions for the existing Team families |
 | screens/wireframes/*.svg | Original Atlas visual designs using synthetic examples |
 | WORKED_ACCEPTANCE_CASES.md | Q01–Q18 expected Team outcomes and Q19 later Solo observations |
 | PDF export | Earlier exports are snapshots. Check the edition against this document. |
@@ -466,6 +489,8 @@ Find records quickly and manage consistent filtered lists across all enabled mod
 
 ![Proposed screen C03: Search, lists and saved views](screens/wireframes/C03.svg)
 
+**Desktop example** · [Saved register layout and contextual actions](screens/desktop/README.md#ledger). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
+
 **Users:** All authorised users.
 
 **Fields:** Search [text/barcode]; Business [read-only]; Status/date/owner [filters]; Module fields [filters]; Columns [choice]; Saved view [name]; Selection [record set].
@@ -493,6 +518,8 @@ Find records quickly and manage consistent filtered lists across all enabled mod
 Understand a document and its related goods, billing, money and cost events.
 
 ![Proposed screen C04: Document detail and linked history](screens/wireframes/C04.svg)
+
+**Desktop example** · [Direct and related effects in independent windows](screens/desktop/README.md#windows). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
 
 **Users:** Document users; Finance.
 
@@ -662,6 +689,10 @@ Control partial fulfilment, repeated items and positive sale/negative return lin
 
 ![Proposed screen S04: Sales order and mixed exchange](screens/wireframes/S04.svg)
 
+**Desktop example** · [Compact order entry and spreadsheet validation](screens/desktop/README.md#orders). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
+
+**Linked workspace** · [Sales order and stock availability](screens/desktop/README.md#split). [Follow the selected line, pin the item or recover a draft](DESKTOP_WORKFLOWS.md#dt09).
+
 **Users:** Sales; Warehouse; Manager.
 
 **Fields:** *Customer [lookup]; *Order/date [identity]; Currency/payment terms [defaults]; *Signed quantity/UOM [line]; *Item/service [line]; Price/discount/tax [line]; Delivery/return warehouse [conditional]; Original return source [conditional]; Delivery schedule [dates]; Goods/billing/money progress [read-only].
@@ -676,7 +707,7 @@ Control partial fulfilment, repeated items and positive sale/negative return lin
 
 **Acceptance:** Same-item +10 and −2 net to +8. The separate +3 and −3 exchange at equal prices nets to zero. Both retain independent delivery and return tasks and costs (J02/J04/A07).
 
-**Worked checks** · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
 **Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-W06](#scr-w06), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02).
 
@@ -745,6 +776,8 @@ Review credit exposure and convert eligible delivery portions into invoices with
 Issue direct or staged stock/service invoices and separate commercial credits from goods and refunds.
 
 ![Proposed screen S07: Customer invoice, cash sale and credit](screens/wireframes/S07.svg)
+
+**Desktop example** · [Invoice beside its detached transaction inquiry](screens/desktop/README.md#windows). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
 
 **Users:** Sales; Finance; Cashier where enabled.
 
@@ -1138,6 +1171,8 @@ See truthful on-hand, eligible, reserved and expected quantities and reserve the
 
 ![Proposed screen W03: Availability and reservations](screens/wireframes/W03.svg)
 
+**Linked workspace** · [Sales order and stock availability](screens/desktop/README.md#split). [Follow the selected line, pin the item or recover a draft](DESKTOP_WORKFLOWS.md#dt09).
+
 **Users:** Sales; Warehouse; Production.
 
 **Fields:** *Item/UOM [lookup]; Warehouse/dimensions [filters]; As-of/current basis [choice]; On hand/eligible/reserved [read-only]; Expected supply/returns [separate]; Source demand [lookup]; *Reserve quantity [decimal]; Reservation priority [policy].
@@ -1152,7 +1187,7 @@ See truthful on-hand, eligible, reserved and expected quantities and reserve the
 
 **Acceptance:** Concurrent reservations cannot allocate the same last units under a no-negative profile (A09/A20/A22).
 
-**Worked checks** · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
+**Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
 
 **Requirements:** REQ-F14, REQ-F05, REQ-F07. **Related screens:** [SCR-S04](#scr-s04), [SCR-W04](#scr-w04), [SCR-O05](#scr-o05), [SCR-O06](#scr-o06).
 
@@ -1362,6 +1397,8 @@ Explain every quantity or stock-value change, including zero-quantity closing en
 
 ![Proposed screen W11: Stock ledger](screens/wireframes/W11.svg)
 
+**Desktop example** · [Stock ledger with a cost adjustment inspector](screens/desktop/README.md#stock). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
+
 **Users:** Warehouse with cost permission; Finance; CFO.
 
 **Fields:** *Item/business [scope]; Warehouse/dimensions/UOM [filters]; *As-of/effective date [basis]; Recorded/report version [optional cutoff]; Movement/value entries [table]; Running quantity/value [read-only]; Cost/GL source [links]; Movement-only filter [explicit exclusion].
@@ -1417,6 +1454,8 @@ Explain original, provisional, financial and later attributed cost of a movement
 Preview and post remaining cost allocations or approved valuation changes with before/after evidence.
 
 ![Proposed screen W13: Cost close, adjustments and write-downs](screens/wireframes/W13.svg)
+
+**Desktop example** · [Closing allocation and value-only entries](screens/desktop/README.md#stock). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
 
 **Users:** Cost accountant; Finance approver.
 
@@ -1726,6 +1765,8 @@ Create authorised journals and inspect lossless accounting output from every sup
 
 ![Proposed screen F04: Journals, vouchers and allocations](screens/wireframes/F04.svg)
 
+**Desktop example** · [Voucher groups and accounting drill-down](screens/desktop/README.md#ledger). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
+
 **Users:** Accountant; Finance approver; Auditor.
 
 **Fields:** *Journal/type/date/book [scope]; *Account/dimensions [lines]; *Signed amounts/currency [decimal]; Debit/credit/correction [separate]; Source/attachment [reference]; Recurring/accrual schedule [conditional]; Allocation basis [conditional]; Reversal date/reason [conditional].
@@ -1837,6 +1878,8 @@ Close fiscal work, issue reports and lock or reopen periods separately from inve
 Run reconciled operational and financial reports with understandable basis and exact drill-down.
 
 ![Proposed screen F08: Reports, statements and contribution](screens/wireframes/F08.svg)
+
+**Desktop example** · [General ledger and range selection](screens/desktop/README.md#ledger). [Workflow and acceptance](DESKTOP_WORKFLOWS.md).
 
 **Users:** Finance; CFO; Permitted operators.
 
@@ -2770,7 +2813,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 
 - [Visual and interaction design](VISUAL_DESIGN_SYSTEM.md)
 - [Design tokens](screens/DESIGN_TOKENS.json)
-- [Published specification v1.4](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Published specification v1.5](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Posting qualification findings](POSTING_QUALIFICATION_FINDINGS.md)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)

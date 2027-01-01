@@ -1,6 +1,6 @@
 # Atlas visual and interaction design
 
-**Revision 1.1 · 31 December 2026 · Required product direction**
+**Revision 1.2 · 1 January 2027 · Required product direction**
 
 Atlas must have a **Revolut Business-inspired UI: modern, visually engaging and easy to use**. Apply this across Team and Solo, with original Atlas branding, graphics and components. The reference informs the clear hierarchy, prominent balances, quick actions, restrained colour, rounded surfaces and coherent desktop/mobile experience. The product remains an ERP with its full document, stock and financial history.
 
@@ -44,7 +44,7 @@ The machine-readable definitions are in [screens/DESIGN_TOKENS.json](screens/DES
 | Attention status | #8A5C08 on #FFF1D1 | #F1CB85 on #3B2E19 |
 | Error status | #AD3545 on #FFE9EE | #FFB0BD on #45242D |
 
-Use a 4/8/12/16/24/32/48 spacing scale. Typical body text is 16 px, labels 13–14 px, section headings 21 px, page titles 30–32 px and primary figures 40–50 px. These are reference sizes; responsive layout and accessibility text scaling may change them. Financial figures use tabular digits and are never truncated to an unexplained abbreviation. A rounded status badge is informational; an interactive chip has at least a 44 px hit target even where its painted badge is smaller.
+Use a 4/8/12/16/24/32/48 spacing scale. Typical body text is 16 px, labels 13–14 px, section headings 21 px, page titles 30–32 px and primary figures 40–50 px. These are reference sizes; responsive layout and accessibility text scaling may change them. Financial figures use tabular digits and are never truncated to an unexplained abbreviation. A rounded status badge is informational; a touch-enabled chip has at least a 44 px hit target even where its painted badge is smaller.
 
 DM Sans is distributed under the SIL Open Font License. Retain the supplied [font licence](screens/DM_SANS_OFL.txt) with bundled font files. The HTML export embeds its fonts and runs without external font, script or image requests. No runtime font service is required for the proposed Flutter implementation.
 
@@ -54,7 +54,13 @@ The Team manager/finance home shows clear cash and outstanding balances, recent 
 
 Commercial documents use a clean editing area and a review panel containing totals, outstanding work and the next step. Finance users retain detailed account, dimension, posting-role, currency and source drill-downs. The stock ledger includes value-only rows by default. Closing review places **before / change / after** side by side. Goods returns, commercial credits and money refunds have separate cards and progress; visual simplification must not merge their effects.
 
-Desktop finance tables may offer a compact density setting and keyboard shortcuts. The comfortable layout remains readable on tablets. A selected row opens its related detail without losing filters or scroll position. Bulk actions first show scope and then individual results. No icon, double-click, hover or animation posts a financial event by itself.
+Desktop tables provide Compact and Comfortable settings, adjustable columns and keyboard shortcuts. The comfortable layout remains readable on tablets. A selected row opens its related detail without losing filters or scroll position. Bulk actions first show scope and then individual results. No icon, double-click, hover or animation posts a financial event by itself.
+
+### Desktop composition
+
+[Desktop examples](screens/desktop/README.md) take precedence for desktop interaction where the older generic wireframes simplify it. Use [DT01–DT14](DESKTOP_WORKFLOWS.md) for sizing, behaviour and verification. Retain the calm Home overview and task-oriented handheld screens. On wide screens offer a narrow, labelled dark navigation rail with an active marker, global search, distinct primary and linked tabs, a keyboard-operable splitter and a bottom status strip. Keep the queue, draft state, stock scope and last sync legible. Use smaller radii on dense grid surfaces and controls. Reduce ornamental spacing in operational tables. Keep tab labels, active business, connection, primary document, basis, selection and pending state visible. Distinguish focus, selection, frozen boundaries, grouped amounts, pinned totals and validation errors by shape or labels as well as colour.
+
+Use 32 and 48 logical pixels as compact pointer and comfortable row starting heights. Expand rows for large text, never clip amounts, preserve a visible focus outline and use at least 44 × 44 logical pixels for touch. Never switch an active keyboard grid to cards on width alone. Use a splitter grip, maximise control, compact rail and a reversible panel toggle. Detached windows repeat business, title and status and expose reattach. A secondary screen never becomes necessary for a complete task.
 
 ## Solo experience
 
@@ -69,7 +75,8 @@ A stylish interface does not prove usability. Representative non-finance owners 
 | Context | Layout and behaviour |
 | --- | --- |
 | Wide desktop | Sidebar, primary work area and optional review panel; persistent filters and keyboard navigation |
-| Tablet / narrow desktop | Collapsible navigation; cards and review panels reflow; touch targets remain at least 44 px |
+| Narrow desktop | Collapse, resize or hide side panes. Prioritise editable rows, pinned keys, horizontal scrolling and accessible totals. Keep the desktop grid available at high DPI. |
+| Tablet | Collapsible navigation, reflowing cards and review panels, touch targets of at least 44 px |
 | Phone / handheld | Focused task view for drivers, warehouse and operators; one obvious next action; no miniature desktop form |
 | Dense finance report | Accessible horizontally scrollable table or focused row detail; values, basis and source links remain available |
 | Offline or uncertain result | Clear last-confirmed state and pending work; no success animation until the authoritative outcome is known |
@@ -92,6 +99,7 @@ The SVG designs illustrate layout at a fixed reference size. The HTML viewer can
 | UI08 Feedback | Motion is restrained and removable; success feedback follows a confirmed operation |
 | UI09 Practical use | Representative users complete their role journeys; Solo usability observation remains a later edition gate |
 | UI10 Contract continuity | Original stock, posting, return/credit/refund, reporting and acceptance contracts continue to pass |
+| UI11 Desktop execution | DT01–DT14 pass on claimed desktop platforms with native multi-window and mixed-scale display evidence, a keyboard journey and reconciled report output |
 
 Implement this direction within **M3 Team RC → M4 Team 1.0**. Dedicated Solo interface implementation remains deferred; shared visual components and necessary regressions can be prepared with Team. This adds no milestone and no automatic CI workflow. Use local visual/interaction checks and the existing candidate validation policy.
 

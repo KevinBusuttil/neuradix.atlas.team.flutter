@@ -1,6 +1,6 @@
 # Atlas Team · Worked acceptance cases
 
-**1 January 2027 · Product specification 1.4 · Screen edition 1.2**
+**1 January 2027 · Product specification 1.5 · Screen edition 1.3**
 
 These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
 
@@ -29,13 +29,15 @@ For each enabled outcome record its source row or business requirement, edition 
 
 ## Q02 · Follow a transaction from the dashboard or a document
 
-**M3-T07, T23, T24, T29 · C02, C04, F04, W11–W13 · A05, A15, A31, A35 · Review page 3**
+**M3-T07, T09, T16, T23, T24, T29 · C02, C04, S04, W03, F04, W11–W13 · A05, A15, A31, A35 · Review page 3**
 
 - Select a cash tile. The same authorised cash and bank entries must sum to the tile at its company, book, currency, cutoff and refresh checkpoint. Open ledger outside a tile starts with account selection or a usable register. Outstanding customers and bills due must preserve the amount filters, unpaid state and due window, including overdue items.
 - Open **View transactions** from every posted receipt, delivery, invoice, credit, payment, stock document and journal. Default to **This document**. Offer **Related documents** as a separate view. Follow one source line through goods, financial value, vouchers, party, tax, allocations, payments, settlement undo, later adjustments and reversals. Show the attributed amount of a summarised entry and its permitted full voucher separately. Never sum the same event twice.
 - Keep the company, book, source revision, dates, currency, valuation basis, selection and position when navigating back. Sharing a document number, item or warehouse is insufficient to identify a row. A deep link must recheck access.
 - Show a reason for no movement, policy with no journal, operation pending, historical detail unavailable, stale/offline results and access withheld. Show the last confirmed time when appropriate. Suppress restricted values and derived totals. Never substitute zero for unknown or withheld detail.
 - Repeat on desktop with keyboard and focus return, handheld with a partial scan and reconnection, large text, light/dark themes and reduced motion. Check 44 px touch targets, readable signs, labels, contrast and focus. A user must see confirmation controls and understand status without colour.
+
+**Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** With the same register open in two tabs, drill into a voucher and detach its inquiry. Reattach and verify focus, filter and selection. Repeat with a denied user and a source that changed. Test tab close with pending work. In the [S04/W03 split view](screens/desktop/README.md#split), check the [DT09](DESKTOP_WORKFLOWS.md#dt09) 120-piece order against 104 free at Central and 142 free overall. Verify restricted scope, stale replies and a refreshed check after offline draft recovery.
 
 <a id="q03"></a>
 
@@ -53,6 +55,8 @@ Start with ten units at €10. Under the sample interim-issue policy, invoice at
 | Undo the match only | Reverse the dated €50 allocation. No new bank, goods or journal entry in this policy | Invoice open €80 and unapplied receipt €50. Net amount due €30. |
 
 Then reapply and finish the order. Re-run direct sale, same-day staged, physical GL off and permitted billing before goods with their own expected journals. Where prohibited, early billing fails before posting. Verify exactly one inventory issue per fulfilled quantity, correct interim relief and a traceable remaining balance at every cutoff. Include one reversal and one failed retry.
+
+**Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Enter the six-unit delivery order from the keyboard. Compare the direct €120 debit and €120 credit totals of the four invoice legs with the €80 invoice face value. Open the €50 receipt separately. The related three-voucher journal totals €230 on each side before allocation undo. Compare the [posted example](screens/desktop/README.md#windows).
 
 <a id="q04"></a>
 
@@ -96,6 +100,8 @@ Freeze scope, model, eligible source identities and revisions, cutoff, period an
 
 Interrupt before and after each commit, restart and restore. Verify unchanged results on replay even after a new run ID. A changed input requires a new preview. Reverse the second run without dependencies to return to €136 and €104. With later consumption, returns, invoice or period lock, require a valid authorised dependency sequence or block with the affected IDs. Preserve previously issued, as-of and latest views independently. REP11/13/17 must identify the exact batch and accounts behind a discrepancy. Inject €156 into a comparison against €136 and require a €20 exception. Test each other valuation method on its own approved policy.
 
+**Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Inspect both zero-quantity rows together in Compact and Comfortable. Compare [the proposed inspector](screens/desktop/README.md#stock) with original movement identities, the linked GL and an independently calculated report. Test light and dark plus printed output.
+
 <a id="q07"></a>
 
 ## Q07 · Qualify a posting profile against source evidence
@@ -126,6 +132,8 @@ Use the [command contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#111-command
 3. Separately change approval, profile, period, rate, available stock or revision between preview and commit. Reject a stale material decision and show the affected line and recovery action. Revoke permissions and retry. Prior access cannot authorise disclosing the result.
 4. Interrupt before commit, after commit, before acknowledgment and during external delivery. Restore from a checkpoint. Look up the result before resubmission. Reconcile uncertain external deliveries before another send. Confirm no duplicate email, payment, webhook, expiry job, serial issue or posting.
 5. Exercise a supported older client, unsupported command version and queued draft after upgrade. Either execute the agreed capability or refuse before mutation, preserve input and explain recovery. Team must never switch to local financial authority.
+
+**Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Leave a pending result in one window, attempt a second submit in another, then close, reconnect and reattach. Require one operation, one posting and one reconciled result. Keep a recoverable conflict for a different revision.
 
 <a id="q09"></a>
 
@@ -158,6 +166,8 @@ Test positive and negative results via UI and direct commands. Repeat against se
 
 Exercise session removal and company switch. Clear sensitive selections and inaccessible cached payloads on loss of authority. Revalidate offline work on reconnect and explain rejected changes. Preserve audit history under restricted access.
 
+**Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Repeat for saved views, cached totals, search, tooltips, clipboard, accessibility labels, detached windows, recent tabs, printed pages and exports. Remove access with two windows open. A protected value must not reappear after restore, company change or reconnect.
+
 <a id="q11"></a>
 
 ## Q11 · Keep sales decisions reproducible
@@ -168,6 +178,8 @@ Exercise session removal and company switch. Clear sensitive selections and inac
 - Set one dated negotiated price and one general price. For this fixture use specific before general, prohibit stacking unless explicitly enabled and freeze at confirmation. Show rejected competitors, unit/currency conversion, discount basis, rounding, expiry and reason. A deliberate reprice creates a new revision and invalidates affected approvals. Old invoices keep their values.
 - Release 60 of an agreement for 100. Reject another 41, release the last 40 within validity, then cancel 10 unfulfilled units. Restore exactly 10 available. Reject expired, excessive and duplicate releases. Test the same controls for each enabled supplier call-off.
 - With a €1,000 limit, €750 outstanding, €200 delivered and unbilled and €100 new exposure, hold the €50 excess for authorised release. Recheck at commitment. Billing that delivery shifts €200 into receivables and never counts it twice.
+
+**Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Paste a rectangle including a duplicate item, leading-zero ID, signed quantity and invalid price. Require row-specific correction before any draft change. Confirm the valid preview once, undo and verify the original. Complete a separate 30-line order with keyboard alone.
 
 <a id="q12"></a>
 
@@ -216,6 +228,8 @@ For each enabled REP01–REP28 definition record formula, granularity, scope, re
 | Working capital, REP04 | On one cutoff and currency basis subtract mapped current liabilities from mapped current assets. Show included accounts and exceptions. €1,200 less €500 gives €700. Drill each side to the trial balance. No forecast writes to GL. |
 | Stock and open stages, REP11–14 and REP17 | Use Q03, Q04 and Q06. Attribute every difference to a source, date and account. Require zero unexplained differences. Never hide a pending receipt, bill, return, credit or cost batch with netting. |
 
+**Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Place a matching row beyond 200. Compare full authorised grouped totals, selected cells, a later page, source navigation, full filtered export, print and PDF at one cutoff. Change the data concurrently and prove snapshot consistency.
+
 <a id="q16"></a>
 
 ## Q16 · Start trading after an import
@@ -240,6 +254,8 @@ Declare **per adapter** which routes are offered, supported history range, retai
 - Test total host loss with the documented objectives of at most 24 hours data loss and four hours to restored service. Obtain business acceptance of actual exposure or agree stricter targets and prove them. Measure last recoverable committed event through failure, and outage to verified availability. Include attachments, credentials and mappings, pending work, audit, devices and report checkpoints. Keep integrations paused until the restoration and lost-record report are reconciled. Revoke a device and test alerts, rollback, mixed-version clients and resumption without duplicate external effects.
 - Require the exact signed build, backend and configuration for platform, privacy and release claims. Preserve release evidence, regression case, changed revisions and sign-off on retest. Use focused local tests and the existing [manual CI policy](../CI_POLICY.md). One coordinated hosted round at each candidate, additional runs for changed candidates, failures or required evidence unavailable locally.
 
+**Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Exercise the [desktop workloads](DESKTOP_WORKFLOWS.md#dt01) on native builds. Include 100,000 ledger entries, 500 editable lines, mixed display scaling and a physical monitor disconnect. Measure p95 first usable page, typing, filtering, page change and export alongside memory, frame times and bounded fetches. Predeclare numeric budgets.
+
 <a id="q18"></a>
 
 ## Q18 · Pilot and optional POS
@@ -249,6 +265,8 @@ Declare **per adapter** which routes are offered, supported history range, retai
 Keep the [P1–P10 pilot](../team/TEAM_1_0_SCOPE_AND_PILOT.md) and four weeks including a real month-end. At M3 selection, record the pilot's enabled modes and P3 environment. If the deployment uses POS, run the one-hour offline till scenario there. Otherwise qualify P3 in a separate POS-enabled setup on the same candidate and run a separately agreed disconnected draft/recovery scenario in the actual deployment. Keep the two records distinct. Never enable a till for the customer just to pass the test. P3 stays open until proved.
 
 Record multiple roles and devices, timed reconnection and stock convergence, revocation, lock/reopen denial, recovery and alerts. Reconcile normal trade, contribution, inventory close, tax, allocations and selected route, returnable and rebate cases with the accountant. Obtain dated written pilot approval. Unresolved posting, privacy, history or recovery blockers and missing real-user evidence prevent acceptance.
+
+**Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Include the desktop journeys within the existing four weeks. Observe order entry, lookup beyond 200, Excel hand-off, month-end comparison, multi-window recovery and printing. Record errors, timings, assistance, operator and accountant decisions and signed-build retest evidence.
 
 <a id="q19"></a>
 

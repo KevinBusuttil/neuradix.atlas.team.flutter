@@ -39,7 +39,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.4](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.5](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -121,6 +121,10 @@ navigation now use the new visual system in Flutter. The
 [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md)
 records the implemented subset, local checks and remaining screen/release gates.
 This is work inside M3; it does not complete SCR-C02, M3 or the live pilot.
+
+### Desktop delivery inside M3 and M4
+
+Retain native Flutter and the [desktop requirements](../specification/DESKTOP_WORKFLOWS.md). Use the [proposed screens](../specification/screens/desktop/README.md) as references. Start the shared grid and workspace alongside M3-T23/T07. M3-T29 owns document tabs, panes, context actions and native windows, T28 editable grids and transfer, T09/T16 the linked order and availability workspace, T24 complete report queries and output, T34 workloads and mixed-scale displays, T35/T36 exact pair and real users. Apply the controls to enabled documents in their owning tasks. M4 repeats permissions, upgrades, support and month-end acceptance in the existing pilot. Keep the two manual candidate rounds. Do not mark an unexecuted desktop check complete.
 
 ### Implementation order after the specification review
 

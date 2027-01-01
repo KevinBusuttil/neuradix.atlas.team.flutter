@@ -1,12 +1,14 @@
 # Neuradix Atlas — Functional and Technical Specification
 
-**Version 1.4 · 1 January 2027 · Product specification baseline**
+**Version 1.5 · 1 January 2027 · Product specification baseline**
 **Owner:** Busuttil Technologies Limited / Kevin Busuttil  
 **Delivery priority:** Atlas Team, then dedicated Atlas Solo work  
 **Business reference:** Trading/distribution requirements informed by an inspected AX implementation, generalised into reusable Atlas capabilities; country-specific implementations deferred  
 **Status:** Requirements and design, supported by source inspection. This is not a declaration that these capabilities are implemented, tested or commercially accepted.
 
-The companion [user functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) defines 82 proposed screen families, role navigation, field/action/state contracts, reports and screen acceptance. Its [visual direction](VISUAL_DESIGN_SYSTEM.md) requires a modern Revolut Business-inspired interface with original Atlas components and accessible light/dark themes. It is aligned with this v1.4 baseline and does not change the financial or stock rules below. Proposed layouts are not implementation or release evidence.
+The companion [user functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) defines 82 proposed screen families, role navigation, field/action/state contracts, reports and screen acceptance. Its [visual direction](VISUAL_DESIGN_SYSTEM.md) requires a modern Revolut Business-inspired interface with original Atlas components and accessible light/dark themes. It is aligned with this v1.5 baseline and does not change the financial or stock rules below. Proposed layouts are not implementation or release evidence.
+
+**Revision 1.5.** Retain native Flutter for Atlas Team. The [desktop workflows and acceptance checks](DESKTOP_WORKFLOWS.md) and [proposed views](screens/desktop/README.md) extend the 1.4 baseline. Desktop changes affect interaction, data retrieval and disclosure. All existing financial rules, worked cases, handheld and offline POS guarantees continue to apply.
 
 **Revision 1.4.** The [worked acceptance cases](WORKED_ACCEPTANCE_CASES.md) are part of this contract. General controls apply across enabled modes. Sample account roles, posting choices, tolerances, rounding and examples define repeatable tests. They do not prove configured AX equivalence. Track completion and test evidence in the [Team baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) under M3 Team RC and M4 Team 1.0. No automatic CI or new milestone follows from these changes.
 
@@ -123,6 +125,10 @@ There are two complete Flutter applications: `neuradix.atlas.team.flutter` and `
 **UX-05:** Solo core operations, local printing/export, backup and recovery remain offline. Team uses the authoritative service; losing a session must not turn it into a local financial authority. Retain the separately defined offline POS contract and visibly distinguish queued activity from server-confirmed posting.
 
 **UX-06:** Search, filters, saved views, keyboard entry, barcode entry, accessible labels, responsive layouts, attachments, document links, audit history and printable outputs are consistent across modules. Busy/failed operations show a recoverable status; retries cannot create duplicates.
+
+**UX-07 · Desktop workspaces.** Keep Home focused on balances and tasks. Use an adjustable, compact workspace for sales, purchasing, stock, accounting and administration. Support document tabs, resizable and collapsible panes, detached native windows, two monitors, selectable authorised text and equivalent keyboard, right-click and visible-menu actions. Preserve draft, focus and position. Respect scaling, screen readers and light/dark themes. Maintain comfortable touch mode on smaller devices.
+
+**UX-08 · Registers and line entry.** Use virtualised grids with pinned keys, adjustable columns, personal views, fast keyboard entry, full-result query, grouping, subtotals and explicit selection scope. Permit rectangular Excel-compatible copy and validated preview/undo of draft paste. Reconcile authorised view, print, spreadsheet and drill-through results. Follow [DT01–DT14](DESKTOP_WORKFLOWS.md#interaction-and-acceptance) for acceptance within F02, F03, F04–F11, F13–F16, F23 and F26 and the enabled workflows using those controls.
 
 ## 3. Functional requirements — features users can expect
 
@@ -472,6 +478,25 @@ Team host: existing Rust service and PostgreSQL. Solo host: local engine, with s
 
 The authoritative host owns validation, permissions, concurrency, numbering and commit. Widgets and generic metadata CRUD do not own postings. External adapters receive committed events through an outbox; they cannot partially commit business books.
 
+<a id="desktop-technical"></a>
+
+### 9.1 Desktop rendering, sessions and query ownership
+
+The existing Flutter desktop client owns presentation and editing. Rust and PostgreSQL own official Team commands and authoritative online report results. Require one versioned interface for list, aggregate, source and export requests. Retain the application’s local draft and offline till paths. Changing the UI must never confer local financial authority.
+
+| Boundary | Required behaviour |
+| --- | --- |
+| Query | Authenticate and derive effective company, book, user and policy scope on the server. Validate permitted projection, typed predicates, dimensions, grouping, sort, period, valuation basis, locale-independent decimals and bounded page size. Use indexed database filtering and stable keyset or equivalent paging with an immutable tie-breaker. Do not fetch the first 200 and then search that subset. |
+| Result | Return stable document, line, movement and allocation keys, revision, effective scope, checkpoint, freshness, page continuation and applicable counts and aggregates. Bind continuation to the caller, scope, query and revision. Reauthorise every page and export. Reject a changed scope or expired checkpoint and offer an explicit refresh. Keep results and totals at one consistent snapshot. Cancel obsolete requests and ignore late responses. |
+| Rendering | Build visible rows and columns plus a bounded cache using a shared Flutter grid adapter. Separate edit state from recycled cells. Track focus, selection and pending validation by immutable keys. Evaluate native keyboard, clipboard, accessibility, licensing, maintenance and supported platforms before committing to a package. |
+| Drafts | Parse clipboard text into a typed staging model. Validate the whole mapping, limits, permissions and revision. Derive new line IDs for inserted rows. Apply valid edits as one undoable draft change. Submit only through existing validated commands and preserve unknown-outcome recovery. No business mutations on navigation, print, restore, focus or paste alone. |
+| Linked panes | Route focus and selection through stable company, book, workspace, document revision and line keys. Bind each query to its current selection generation, stock dimensions, date, unit, permission scope and snapshot. Cancel or reject obsolete replies. Pinning freezes the selected identity while access and data freshness still apply. Search, tile, detach and close tabs without duplicating controllers or triggering mutations. On reconnect revalidate availability, credit and pricing before any official order or reservation. |
+| Sessions | Keep one authoritative session, operation coordinator and editor lease per document across native windows. Register subscriptions by scope, propagate permission and source changes, release listeners at close and reject stale edits. Never spawn a second sync or posting worker for a detached view. Handle per-monitor scaling and missing displays. |
+| Data protection | Filter restricted data before sync, caching, aggregates, print, clipboard, deep links, accessibility and export. Enforce access on the server and through permitted offline data. Invalidate retained values on restriction or business change. Co-ordinate invalidation with history, cursor and pending-draft recovery. Hiding a column is insufficient. |
+| View preferences | Version by principal, business, book, screen and schema. Validate stored field keys, clamp restored window bounds and preserve audit and domain data on reset. Never restore sensitive payloads from layout state. Distinguish stale permitted local data from complete online results. |
+
+The [desktop checks](DESKTOP_WORKFLOWS.md) are binding for these interfaces. Preserve the supported client/backend pin and negotiate any new capabilities before using them. A design revision alone makes no protocol change.
+
 ## 10. Logical data model
 
 The following defines responsibilities and mandatory fields, not final SQL names. Existing compatible tables should be extended rather than duplicated.
@@ -573,6 +598,8 @@ Measure interactive save/post/report latency, concurrent posting, bulk import th
 
 For each advertised adapter state explicitly whether it supports opening balances, full history or both, the provenance of continuation cost and which historical actions remain available. Missing history requires a declared continuation basis or an actionable refusal. Prove [Q16](WORKED_ACCEPTANCE_CASES.md#q16) independently per route. Agree measured capacity and recovery budgets before release qualification under [Q17](WORKED_ACCEPTANCE_CASES.md#q17). Record real pilot and optional POS evidence separately under [Q18](WORKED_ACCEPTANCE_CASES.md#q18).
 
+**Desktop performance.** For [DT01/DT02](DESKTOP_WORKFLOWS.md#dt01) instrument a 100,000-entry ledger, a document with 500 editable rows and a 30-line keyboard journey. Measure p95 first usable page, filter, next page, key-to-paint and return-to-source latency, frame times, memory after repeated tab/window cycles and full filtered export. Freeze budgets and test profiles before qualification. Record cold/warm runs, fetch and cell counts, network conditions, consistency under concurrent edits and failures under Q17. Use the same screens and data scope when comparing results.
+
 ## 13. Acceptance and proof of compatibility
 
 ### 13.1 Source qualification process
@@ -655,6 +682,8 @@ Use the ordered work groups and candidate scope record in [the Team delivery pla
 Run relevant local tests with each behavioural change. Use one planned coordinated manual GitHub validation round per candidate milestone; additional runs only for failures, changed candidates or checks unavailable locally. Avoid duplicate unit suites and unchanged native matrices. No new automatic CI is needed for writing this specification. Dedicated Solo UX/release work stays deferred while preserving existing offline functionality and shared correctness fixes.
 
 The [worked cases](WORKED_ACCEPTANCE_CASES.md) refine these gates. Dedicated [Solo owner trials](WORKED_ACCEPTANCE_CASES.md#q19) follow Team. Resolve optional POS activation independently of product-level offline till regression. Keep the four-week pilot through month-end and all P1–P10 evidence.
+
+**Desktop acceptance.** M3-T29 owns DT01–DT14 with T07, T23, T24, T28 and T34–T36. Deliver functional Windows desktop evidence and qualify every additional claimed target. M4-T06–T11 repeat the signed-build, permission, operational, release and month-end checks on the commercial profile. Track results under A31, A34, A35, A38 and A40 alongside the existing worked cases. See the [desktop evidence record](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#desktop-evidence).
 
 ## 15. Decisions and missing evidence to resolve during implementation
 

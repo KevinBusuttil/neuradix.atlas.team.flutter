@@ -25,9 +25,27 @@ administrative metadata. At publication, native milestone records are not create
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
 
+<a id="desktop-evidence"></a>
+
+## Specification 1.5 · Team desktop acceptance
+
+[Product contract 1.5](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.3](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
+
+Keep native Flutter, the Rust authority and Team first. Keep **36 M3 tasks and 11 M4 tasks**. The three closed tasks retain their original scope. The 44 open tasks carry specific additional desktop checks below. E08 records design review only. All previous acceptance checks, dependency gates and historical test limits continue to apply.
+
+| Sequence | Existing owners | What must be demonstrated |
+| --- | --- | --- |
+| M3 scope and authority | T04, T05–T08, T23 | Declare enabled screens and budgets. Begin with T07/T23 for permission-safe source inquiry. Preserve identity, role, checkpoint, posting and recovery across windows. |
+| M3 shared controls | T28/T29 with T24, T06 and T07 | Implement the grid, keyboard, clipboard, tabs, view persistence, resizing and independent windows. Query complete authorised data. Reconcile all output. |
+| M3 business work | T09–T27 and T30–T33 as applicable | Demonstrate actual keyboard, drill, print and recovery journeys in the enabled modules. Retain the touch and offline flows and exact stock and ledger controls. |
+| M3 qualification | T34–T36 | Measure real workloads, mixed scaling and physical monitor loss. Record paired versions and independent expectations, failures and accessibility evidence on the declared desktops. |
+| M4 release | T01–T06, T07–T11 | Exercise the signed pair, repeat permission and recovery checks, pilot for four weeks through month-end, retest defects, document support boundaries and obtain sign-off. |
+
+Attach observed results at the relevant task with its DT IDs, worked case, screen, environment, role, fixture, expected result and client/backend pair. Record an explicit reason for an inapplicable check. Use local checks first and the existing [minimal CI policy](../../CI_POLICY.md) for the coordinated candidates. No separate desktop pipeline or milestone.
+
 ## Specification 1.4 · scope and acceptance
 
-[Product contract](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) · [Screen edition 1.2](../../specification/USER_FUNCTIONAL_SPECIFICATION.md) · [Worked checks](../../specification/WORKED_ACCEPTANCE_CASES.md)
+[Product contract](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) · [Screen edition 1.3](../../specification/USER_FUNCTIONAL_SPECIFICATION.md) · [Worked checks](../../specification/WORKED_ACCEPTANCE_CASES.md)
 
 The 1 January review changes acceptance requirements. **No new runtime pass or task closure.** The 47 tasks below retain their implementation status. Each open issue carries its specific new checks and direct links. Completed tasks keep their original boundary. Q01–Q18 refine Team acceptance. [Q19](../../specification/WORKED_ACCEPTANCE_CASES.md#q19) preserves later Solo A39.
 
@@ -122,6 +140,10 @@ inspection does not replace execution against the actual pin.
 **E07 · Static review and specification checks only.** Reviewed Team d2e0f73, Solo 0f3dc99 and backend d169089 with the client pin 3cf978c unchanged. Inspected selected source paths for return selection, receipt clearance, administrative rights, numeric conversion, replay and dashboard routing. Compared the 475 pinned ERPNext object identities and AX enum references. Recalculated the example expectations independently. These findings do not establish live failure, AX equivalence or application acceptance.
 
 For this revision, local checks cover matching Team/Solo copies, CSV and screen relationships, 82 screen definitions and wireframes, 43 acceptance descriptions, 47 task/issue pairs and the two checklists, case links, numerical examples, manual workflow triggers and documentation diffs. The same checks apply to both editions. **No ERP execution, hosted CI, device trial or pilot was performed.** Keep E01–E06 as dated prior evidence.
+
+**E08 · Desktop specification and design review only.** Reviewed Team c76d6b7, Solo 3436ffc and backend c8703fc with the existing client pin 3cf978c. At that Team revision the metadata list searches an already limited result, the generic ERP table and some reports build rows eagerly, and the child table can choose cards below 720 logical pixels. These observations motivate DT01, DT02 and DT05. They are source observations, with no measured device result.
+
+The desktop revision checks screen and task references, the paired issue text, five proposed views, example arithmetic and documentation scope. The illustrations use synthetic records. **No runtime, performance, native-window, printer, authorisation, hosted CI or pilot pass is added.** Preserve E01–E07 within their recorded limits.
 
 Historical passed/skipped counts are not added to current test counts. The 13
 companion tests overlap edition coverage and are not 13 new independent features.
@@ -338,6 +360,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Declare Windows and each additional supported desktop, monitor/scaling and input matrix. Map DT01–DT14 to enabled screens, fixture, owner and measurable budgets before qualification.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** A01-A03/A43 coverage and independent fixture review; source-output review must remain distinct from Atlas execution and acceptance.
@@ -372,6 +400,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Set up a fresh company and two differently mapped businesses. Invite, restrict, revoke and replace users and devices. Check a company switch cannot retain another business’s accessible records or implied finance grants.
 
 **Worked checks** · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Switch user or business with a dirty tab and detached inquiry. Resolve the draft safely, clear prior titles, queries and preferences, reauthorise restored context and prove layout isolation.
+
+**Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -411,6 +445,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Edit the same draft from two windows, lose one submit reply and reopen. Prove one editor owner, a visible version conflict, one authoritative outcome, retained pending status and no duplicate sync or financial effect. Cancel Close all with unsaved edits and an unknown outcome. Reopen without losing either.
+
+**Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E02, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current real backend/PostgreSQL E2E and interruption/concurrency cases; local UI guard tests alone are insufficient.
@@ -448,6 +488,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Exercise a cost-restricted warehouse user, reassigned driver and read-only reviewer across direct links, history, cached results, exports, attachments, operation lookup and both UI and API.
 
 **Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Revoke finance access while two windows are open. Check server responses, sync, cached rows, saved filters, labels, totals, clipboard, contextual commands, restored tabs, print and export with a restricted operator and finance user. Restrict a warehouse and credit view. Check linked panels, totals and shortage messages for leakage.
+
+**Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [DT13](../../specification/DESKTOP_WORKFLOWS.md#dt13) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E02, E03, E04, E05; use the ledger above for revision and execution limits.
 
@@ -487,6 +533,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Review the signed voucher preview by source line and posting role at the same scope as its printout. Mark a changed source stale across open tabs and require renewed review before confirmation.
+
+**Desktop checks** · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent expected debit/credit distributions and subledger/stock/tax outcomes for each selected profile; passing old fixture counts is not AX parity.
@@ -524,6 +576,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Enter 30 order lines without a mouse. Paste repeated items and an invalid rate, navigate to the exact error, correct, preview, apply and undo. Recheck prices and credit limits. Keep the grid at 150% scaling. Keep stock linked to the active line. Test the Central shortage, pinning and offline local save with no reservation. Revalidate on reconnect.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current order/pricing and credit-control scenarios, partials and mixed exchanges; exact source-line identity survives every conversion.
@@ -559,6 +617,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Deliver six, invoice four and collect €50. Show four units on hand, €20 interim and €30 open under the sample policy. Compare direct, staged and early billing and the physical-GL switch. Retry and reverse without duplicate goods.
 
 **Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Keep order, delivery, invoice and payment open. Use keyboard-only conversion and drill-through, preserving unsaved lines and position. Match Q03 with no repeat goods or posting on navigation.
+
+**Desktop checks** · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -597,6 +661,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Compare offers in adjustable panes, paste a supplier schedule and correct invalid UOMs before applying. Enter the receipt by keyboard. Validate receipt variance and matching by immutable line after sorting.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** PO -> partial receipts -> partial/many-receipt invoices -> settlement, including goods/billing timing and duplicate invoice rejection.
@@ -633,6 +703,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Sort repeated items with distinct origin costs. Select the second source line by keyboard and context menu. Confirm goods, credit and refund stay separate through navigation and paste validation.
+
+**Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Original-source return fixtures, partial/over-return rejection, credit without goods and goods without refund; compare each ledger independently.
@@ -668,6 +744,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Record, monitor, expire and release a bank guarantee under authority. Reject duplicates and verify no automatic cash or GL entry from tracking.
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Allocate from the keyboard with a filtered invoice list open. Keep selected versus total amounts separate, preserve pending work and verify the allocation, undo and bank effect in linked tabs.
+
+**Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -707,6 +789,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Verify signed amounts, currencies, precision and line versus invoice rounding across pasted values, the tax review, saved draft and authorised printed output.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent source/tax/voucher fixtures at event and period cutoffs; no jurisdictional compliance claim from generic calculation tests.
@@ -744,6 +832,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Enter a balanced journal by keyboard, paste a draft range, confirm debit and credit totals, drill to the original and reversal, and block changes to locked or posted rows.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current C5 authority/period-lock cases plus cross-period FX, automated journal and year-end/opening reconciliation.
@@ -779,6 +873,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Reserve six, dispatch four and explain the two remaining. Verify item, unit, bin, lot, serial, warehouse and ownership constraints. Deny duplicate serial use and disclosure of restricted cost.
 
 **Worked checks** · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Use multi-warehouse filters and saved item views. Open availability and lot detail by keyboard or right-click. Verify unit, warehouse scope and restricted cost fields after switching roles. Exercise S04 with W03. Confirm 104 free at Central versus 142 overall, a 16-piece local shortage and no reservation for the unsaved draft. Ignore obsolete lookup replies.
+
+**Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -816,6 +916,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Freeze source keys, inspect separate goods and billing progress and select the original movement in a split pane. Restore filters, row and position after a tab round trip including repeated items.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Repeated-item partials, many-receipt allocations and the 100-at-10/40-at-12 recognition fixture; no duplicated quantity/value or overwritten originals.
@@ -852,6 +958,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Paste counts into a draft with serial, location and unit validation. Check keyboard correction and follow linked transfer and transit rows without merging sites or posting twice.
+
+**Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E03; use the ledger above for revision and execution limits.
 
 **Verification to close:** 100-to-98 count at cost 10, concurrent movement, transfer/transit cancellation and interunit stock-to-GL tie-outs.
@@ -887,6 +999,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Keep material input and output visible through resize. Enter the conversion by keyboard, compare costs, drill to the source and verify the reversal without changing the manufacturing selection.
+
+**Desktop checks** · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Synthetic conversion/reversal with source-cost, stock/GL and replay comparisons against current backend authority.
@@ -921,6 +1039,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Select return cost from an exact eligible issue, even for repeated lines. Test later adjustments, physical and financial negative-stock rules, backdating and distinct FIFO and moving-average results. Trace 210 and 225 independently where enabled.
 
 **Worked checks** · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Save a valuation view with basis, cutoff and currency. Restore it across tabs, compare layer attribution and show incomplete or restricted cost history explicitly.
+
+**Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E03, E05; use the ledger above for revision and execution limits.
 
@@ -958,6 +1082,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Select a landed-cost line and show receipt, allocation split, previous cost, change and resulting value in the inspector. Preserve exact identities through sort, resize and navigation.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Late-charge fixtures after partial sale/all goods sold, replay adds zero, stock/COGS/GL agree with independent expected allocations.
@@ -994,6 +1124,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Show Q06 value-only rows by default. Display before, change and after with exact GL links in the grid, inspector and PDF. Never expose an intermediate balance as committed or invent a unit price.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Run A13 numerical sequence (12 units/value 136/COGS 104, then value 146/COGS 114), zero replay, fully consumed stock, reversal and report-cutoff fixtures.
@@ -1029,6 +1165,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Correct the cash, outstanding and bill tiles and general ledger entry point. Preserve scope on return. Test restricted, no-effect, missing-history, pending and stale results separately on desktop and handheld.
 
 **Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Implement This document and Related documents in tabs or a detached inquiry. Restore filter, focus and position, keep Q03 payment stock empty, fix Open ledger and prove role-safe exact source allocations.
+
+**Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -1067,6 +1209,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Provide virtualised reports with database-level multi-filter, stable sort and paging, frozen adjustable columns, grouping, subtotals and personal layouts. Find a match after 200 and reconcile selected cells, full totals, PDF and Excel output at one checkpoint.
+- [ ] Cross a page boundary with equal sort keys during a concurrent insert. Require one checkpoint with no missing or repeated records. Show offline scope and keep restricted amounts out of all aggregates.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent expected period/currency totals and source allocations, export comparisons, role-restricted reports and cost-close before/after snapshots.
@@ -1102,6 +1251,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Dispatch ten, record one undelivered and one returned, credit €40 and collect €120 cash plus €40 card. Fail and retry the credit only. Keep the €2 deposit shortfall in driver clearing and the customer at zero. Test reassignment.
 
 **Worked checks** · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Operate dispatch and route reconciliation in adjacent panes with keyboard navigation. Restore unresolved exceptions after a driver sync. Keep the single-task handheld flow and offline recovery.
+
+**Desktop checks** · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -1139,6 +1294,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Filter custody by customer and container, compare quantities with deposits and charges separately, then reconcile the authorised statement and its linked ledger lines.
+
+**Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent returnable fixtures through sale/delivery/return/credit/payment and load reconciliation; no current executed result recorded.
@@ -1173,6 +1334,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Save and reopen a rebate review grouped by agreement and customer. Trace a qualifying sale, exclusion and correction to their exact entries. Preserve the cutoff and distinguish selected from full totals.
+
+**Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** J13/A42 independent source/calculation/voucher/settlement fixtures for both selected outcomes; a reviewed payable voucher alone does not pass.
@@ -1206,6 +1373,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Enforce approval by company, delegated scope, period, amount and currency. Invalidate approval after material or beneficiary changes. Verify protected self-approval denial and the same restrictions on metadata, print, attachments, exports and cached results.
 
 **Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Deliver shared metadata editors, pinned and resizable columns, keyboard traversal, range clipboard preview/validation/undo, private layouts, accessible right-click alternatives, selectable permitted text and full-width print/PDF.
+- [ ] Exercise Shift+F10, keyboard and screen-reader equivalents. Test copy restrictions, repeated lines, invalid cells, leading zeroes, signed quantities, formula-like text and cancellation. Block the whole invalid paste.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [DT13](../../specification/DESKTOP_WORKFLOWS.md#dt13) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -1242,6 +1416,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Trace all 72 Team screens to both acceptance and task ownership. Exercise P02 and S02 retry checks. Verify keyboard focus and return, 44 px touch targets, text scaling, both themes, reduced motion and a handheld partial scan through reconnection.
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Own native Flutter desktop interaction across the enabled families. Preserve the modern home and touch flows. Deliver compact and comfortable density, resizable and collapsible panes, document tabs, safe close/restore, independent windows, reattach and dual-monitor recovery. Support New workspace, split, tile, Manage tabs and safe Close all. Demonstrate follow and pin, last sync and separate draft and queue states.
+- [ ] At 1920 × 1080 and 150% scaling collapse side panes first. Keep the line editor, totals, validation and keyboard focus reachable when the detail area falls below 720 logical pixels. Verify both themes and independent text enlargement.
+- [ ] Keep linked documents open and restore the exact context on return. Move an inquiry to a second physical display, unplug it and recover on the main display with the same authority, draft and operation identity.
+
+**Desktop checks** · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -1282,6 +1464,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Apply the relevant controls to enabled optional modules. Confirm comfortable touch mode on operator tablets and offline till continuity. Record deferred profiles explicitly without adding optional scope.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Execute the relevant A21-A25/A28/A30 module cases only for enabled modes. Unselected scope needs an explicit disposition; existing tests do not activate every module.
@@ -1319,6 +1507,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Prove version negotiation, typed amounts and durable delivery identity. Interrupt after commit and before acknowledgement. Resume each child once and reconcile an unknown external result before sending again, including after restore.
 
 **Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Show one durable job identity and current status across windows. Reopen or retry from another tab after timeout without reissuing a successful external action. Check stale results and revocation.
+
+**Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E02, E04, E05; use the ledger above for revision and execution limits.
 
@@ -1358,6 +1552,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Query imported records beyond the first page, follow original history with provenance and compare full filtered export totals. Show unavailable historical detail without substituting zero.
+
+**Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Two synthetic imported profiles plus fresh book, interrupted import/resume, post-take-on business continuation and accountant reconciliation.
@@ -1393,6 +1593,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Restore a checkpoint with pending work, cost batches, attachments, issued reports and settlement history. Keep external sends paused. Prove original operation IDs, no replay duplication, mixed-version upgrade and measured loss and recovery windows.
 
 **Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Restore an authorised draft and an unknown outcome after restart and upgrade. Revalidate layout keys, move lost windows onto the main screen and verify no stale disclosure or repeated posting. Recover a locally saved offline sales draft without implying a reservation or implicit submission.
+
+**Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1431,6 +1637,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Measure 100,000 ledger entries and a 500-line document with budgets agreed before execution. Capture p95 input, filter, first page, page change, export, frame time, memory and bounded fetch/build counts. Test Windows at 100/125/150/200%, 200% text and a physical mixed-DPI disconnect.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Installable exact-SHA native artifacts and physical device measurements; use local builds first and one selected candidate build round.
@@ -1468,6 +1680,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Record DT01–DT14 results for the exact native client/backend pair. Include negative permissions, concurrent paging, clipboard validation, keyboard, accessibility, two displays and reconciled report output. Link evidence and unresolved blockers per enabled screen.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E01, E02, E03, E04; current full run NOT EXECUTED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current complete candidate evidence, not an old green job or test-file inventory; no required acceptance gate is waived for CI cost.
@@ -1504,6 +1722,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Observe two real users on two devices. Complete order entry and finance review by keyboard, follow a source onto another display, unplug it, recover focus and reconcile authorised output. Retain the independent handheld checks. Have the operator find a local shortage beside the order without losing entry focus.
+
+**Desktop checks** · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** No real-device RC acceptance recorded; use the ledger above for revision and execution limits.
 
 **Verification to close:** Dated users/devices/builds/scenarios/results and sign-off after T35; developer tests or screenshots do not substitute.
@@ -1537,6 +1761,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Interrupt transactional mail after dispatch and before acknowledgment. Reconcile a provider result by durable delivery identity, recheck recipient and attachment access, and prove no duplicate after restart or restore.
 
 **Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Preview recipient and authorised output in a second window. Close after an uncertain send and recover the same delivery status from the original tab. Verify no duplicate email or unauthorised attachment.
+
+**Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -1572,6 +1802,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] On the signed build, group receipt, fee and payout entries by provider with drill-through. Reconcile the complete filtered clearing report and print against settlement totals after a retry.
+
+**Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E04, E05; provider end-to-end NOT VERIFIED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Provider sandbox/live-approved test evidence for success, duplicate/reordered callbacks, refund, fees and payout-to-bank matching.
@@ -1606,6 +1842,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Test each selected job, portal or integration after access revocation, unsupported schema, timeout and restore. Prove no repeated external action, no stale disclosure and visible progress for every failed child.
 
 **Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] For selected connectors, verify status, current access and recovery in concurrent operations views. Reject stale actions and keep secrets out of previews, window titles and clipboard.
+
+**Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E04, E05; use the ledger above for revision and execution limits.
 
@@ -1643,6 +1885,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] On a controlled deployment and rollback verify version negotiation, safe invalidation of open queries, recoverable pending operations and no stale session after desktop reconnection.
+
+**Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E03, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Deployment/rollback rehearsal, forced outage/stale-backup alerts, readiness/log redaction and measured operational limits.
@@ -1678,6 +1926,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Include a signed desktop reconnect after the timed restore. Verify a missing display, preserved operation identity, safe history checks and no silent repost or replay from a restored tab.
+
+**Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E03, E04; production drill NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Filed production-backup restore report and accountant comparison; a development seed restore is not this evidence.
@@ -1712,6 +1966,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Repeat the effective permission matrix on the signed release, including administrators without financial grants, protected bank changes, device revocation, related documents, attachments, exports, cached aggregates, operation lookup and tenant isolation.
 
 **Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Repeat the disclosure and revocation matrix on the signed build. Include clipboard, saved views, native windows, search, print/PDF, export and accessibility labels. Capture evidence using sanitised examples.
+
+**Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [DT13](../../specification/DESKTOP_WORKFLOWS.md#dt13) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1750,6 +2010,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] During the existing four-week pilot through month-end, observe order entry, Excel transfer, saved register, multi-window reconciliation, display recovery and authorised output. Record time, errors, assistance, operator and accountant sign-off. Observe the order and stock split during an offline interruption. Recheck stock on reconnect before submission.
+- [ ] Record one complete keyboard-only entry and a two-display inquiry during real work. Compare the signed candidate with independent source, stock, journal and output totals at month-end.
+
+**Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** Pilot NOT STARTED in available records; use the ledger above for revision and execution limits.
 
 **Verification to close:** Dated real-use log, exports/screenshots, accountant reconciliation, restore/alert evidence and customer sign-off; automated tests never count as pilot evidence.
@@ -1782,6 +2049,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Link each pilot finding to its affected Q and A cases, data impact, corrective revision and regression evidence. Repeat affected operating and real-user checks. Leave unexplained financial, privacy or recovery differences blocking.
 
 **Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Map each desktop pilot finding to affected DT, Q and A checks. Reproduce on the same display, data volume, role and input path. Retest the fix with the affected users and reconcile any outputs.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** No pilot defect/retest evidence yet; use the ledger above for revision and execution limits.
 
@@ -1816,6 +2089,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Verify signed packages and upgrade/rollback on every claimed platform. Exercise a queued draft, unsupported command version, offline status and resumed operation without loss or duplicate posting. Retain exact client and server identities.
 
 **Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Exercise fresh install, signed upgrade and rollback on each claimed desktop OS. Include private layout migration, dirty tabs, mixed-DPI window restoration and accessibility. Confirm native extension support and licence obligations.
+
+**Desktop checks** · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -1852,6 +2131,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Publish supported OS and scaling limits, keyboard reference, Excel conventions, print scope, layout reset and lost-window recovery. Verify guidance with operators. State any unqualified limitations.
+
+**Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT12](../../specification/DESKTOP_WORKFLOWS.md#dt12) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
 **Actual evidence:** E05; commercial approval NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Review guidance against the final executable and pilot experience; commercial/owner decisions require recorded approval, not automated tests.
@@ -1886,6 +2171,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Require accepted M3, versioned profile, resolved blockers, signed packages, P1–P10, accountant reconciliation, recovery evidence and final owner approval on the release pair. Coordinate the manual M4 round and revalidate changed evidence only where affected. No automatic CI or implicit customer cutover.
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
+**Desktop 1.5 · awaiting verification**
+
+- [ ] Require the signed release pair, mapped DT01–DT14 evidence, resolved desktop blockers and real month-end reconciliation. Preserve P1–P10, recovery, security and final product approval.
+
+**Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT11](../../specification/DESKTOP_WORKFLOWS.md#dt11) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
 **Actual evidence:** Final GA acceptance NOT RECORDED; use the ledger above for revision and execution limits.
 
