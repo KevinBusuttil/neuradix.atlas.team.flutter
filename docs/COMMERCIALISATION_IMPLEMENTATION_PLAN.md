@@ -2,6 +2,8 @@
 
 **Current execution status — 31 December 2026:** use the [M3/M4 task register and evidence ledger](evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md). It contains 36 M3 tasks (3 completed, 28 partial, 5 outstanding) and 11 M4 tasks (0 completed, 7 partial, 4 outstanding), with GitHub issues, remaining work and test-revision boundaries. Neither milestone is complete. Historical checkmarks and the first dashboard increment do not establish acceptance of the revised ERP scope. Tasks are work inside the same two milestones and add no per-task CI.
 
+**Delivery targets for 2027.** Follow the [five parallel workstreams](team/TEAM_FIRST_DELIVERY_PLAN.md#parallel-workstreams) towards M3 RC by 31 March, the four-week pilot through April month-end and M4 Team 1.0 readiness on 17 May. Keep all existing financial, pilot and release conditions. Approval for any deployment remains separate.
+
 > **31 December 2026 consolidation:** the [current architecture](evolution/BTL_Rust_ERP_Architecture_v0_1.md) and [implementation plan](evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) govern the two complete Solo/Team Flutter repositories and supersede the former separate Core/Hub ownership. Solo targets owners without finance knowledge; independent use is an acceptance requirement. Existing commercial release gates below remain in force. See [implemented scope and validation](evolution/CONSOLIDATION_STATUS.md).
 
 **Status:** canonical implementation sequence for commercial readiness  

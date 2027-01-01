@@ -12,6 +12,8 @@ dashboard and acceptance of the full commercial application are distinct results
 
 ## Start here
 
+- [Five parallel workstreams and integration calendar](../../team/TEAM_FIRST_DELIVERY_PLAN.md#parallel-workstreams) · M3 RC by 31 March and M4 Team 1.0 readiness targeted for **17 May 2027**.
+
 - [M3 Team RC coordination and checklist](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1)
 - [M4 Team 1.0 coordination and checklist](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2)
 - [M3 task register](#m3-task-register) · [M4 task register](#m4-task-register)
@@ -180,6 +182,8 @@ foundation code, but the revised common ERP/AX/stock requirements remain incompl
 
 ## Immediate execution order inside M3
 
+Run the five [workstreams](../../team/TEAM_FIRST_DELIVERY_PLAN.md#parallel-workstreams) concurrently. This order describes integration dependencies. The register gives the lead, contributors and targeted review for each issue. All dates are in 2027. A review records progress and blockers. Only the existing acceptance conditions can close a task. Baseline rows retain their original completion evidence.
+
 1. **M3-T23**: correct the dashboard ledger entry point and deliver a secure,
    exact-source View transactions flow for existing posted documents. Coordinate
    M3-T07 permission fixes and M3-T05 company context, store and identity work.
@@ -252,60 +256,60 @@ No percentage of the functional specification is inferred from test counts.
 
 ## M3 task register
 
-| Task / GitHub issue | Deliverable | Implementation | Actual evidence |
-| --- | --- | --- | --- |
-| [M3-T01 #3](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/3) | [Integrate Core/Hub into complete Team and Solo apps](#task-m3-t01) | **Completed** | E01, E02 |
-| [M3-T02 #4](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/4) | [Implement the first Team dashboard and responsive navigation slice](#task-m3-t02) | **Completed** | E02 |
-| [M3-T03 #5](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/5) | [Keep two milestones and manual candidate CI](#task-m3-t03) | **Completed** | E06 |
-| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze candidate scope and require evidence of financial completeness](#task-m3-t04) | **Partial** | E05 |
-| [M3-T05 #7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/7) | [Complete multi-company setup, membership, switching and device onboarding](#task-m3-t05) | **Partial** | E01, E03, E04 |
-| [M3-T06 #8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8) | [Qualify sync, concurrency, numbering and replay-safe posting](#task-m3-t06) | **Partial** | E02, E03, E04 |
-| [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9) | [Enforce permissions throughout UI, reports, exports and server commands](#task-m3-t07) | **Partial** | E02, E03, E04, E05 |
-| [M3-T08 #10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/10) | [Implement and qualify selected posting profiles and voucher preview](#task-m3-t08) | **Partial** | E01, E03, E04 |
-| [M3-T09 #11](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/11) | [Complete CRM, quotations, pricing, sales orders and credit control](#task-m3-t09) | **Partial** | E01, E03, E04 |
-| [M3-T10 #12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12) | [Complete sales delivery, free-text invoices and credits, service and recurring billing](#task-m3-t10) | **Partial** | E01, E03, E04 |
-| [M3-T11 #13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/13) | [Complete procurement, intercompany orders, receipts and supplier-invoice matching](#task-m3-t11) | **Partial** | E01, E03, E04 |
-| [M3-T12 #14](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/14) | [Complete independent goods returns, credits, refunds and exchanges](#task-m3-t12) | **Partial** | E01, E03, E04 |
-| [M3-T13 #15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15) | [Complete dated AR/AP, payment allocation, advances, cash and bank reconciliation](#task-m3-t13) | **Partial** | E01, E03, E04 |
-| [M3-T14 #16](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/16) | [Qualify generic tax, charges and signed corrections](#task-m3-t14) | **Partial** | E01, E03, E04 |
-| [M3-T15 #17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/17) | [Complete GL, accruals, FX, fiscal close, controlled reopening and group eliminations](#task-m3-t15) | **Partial** | E01, E03, E04 |
-| [M3-T16 #18](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/18) | [Complete item, warehouse, reservation and traceability operations](#task-m3-t16) | **Partial** | E01, E03, E04 |
-| [M3-T17 #19](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/19) | [Complete detailed stock transactions and independent goods/billing progress](#task-m3-t17) | **Partial** | E01, E05 |
-| [M3-T18 #20](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/20) | [Qualify counts, transfers, transit and interunit stock accounting](#task-m3-t18) | **Partial** | E01, E03 |
-| [M3-T19 #21](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/21) | [Implement bounded BOM conversion, repacking and reversal](#task-m3-t19) | **Partial** | E01, E05 |
-| [M3-T20 #22](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/22) | [Qualify costing methods and physical/financial negative-stock policies](#task-m3-t20) | **Partial** | E01, E03, E05 |
-| [M3-T21 #23](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/23) | [Complete landed costs, invoice price adjustments and cost allocation history](#task-m3-t21) | **Partial** | E01, E05 |
-| [M3-T22 #24](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/24) | [Implement cost close/recalculation, before/after values and reversal](#task-m3-t22) | **Outstanding** | E05 |
-| [M3-T23 #25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/25) | [Add document View transactions and correct dashboard ledger navigation](#task-m3-t23) | **Partial** | E01, E02, E05 |
-| [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26) | [Reconcile historical and current finance reports, consolidation, contribution and exports](#task-m3-t24) | **Partial** | E01, E02, E05 |
-| [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27) | [Implement Transport Process and Routes from planning through reconciliation](#task-m3-t25) | **Partial** | E01, E05 |
-| [M3-T26 #28](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/28) | [Implement returnable containers and separate commercial deposits](#task-m3-t26) | **Outstanding** | E05 |
-| [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) | [Implement Customer Rebates from agreement through Finance review and settlement](#task-m3-t27) | **Outstanding** | E05 |
-| [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30) | [Complete metadata, approvals, attachments, printing and work inbox](#task-m3-t28) | **Partial** | E01, E05 |
-| [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31) | [Finish Team screens and multi-company Flutter workspaces for operators and accountants](#task-m3-t29) | **Partial** | E01, E02, E05 |
-| [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) | [Select and qualify optional ordinary modules without losing retained scope](#task-m3-t30) | **Partial** | E01, E05 |
-| [M3-T31 #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33) | [Complete integration contracts and route generated transactions through Team authority](#task-m3-t31) | **Partial** | E01, E02, E04, E05 |
-| [M3-T32 #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34) | [Complete supported opening/history migration and continuity of pending work](#task-m3-t32) | **Partial** | E01, E04 |
-| [M3-T33 #35](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/35) | [Qualify data preservation, upgrade, backup and recovery on the current candidate](#task-m3-t33) | **Partial** | E01, E03, E04 |
-| [M3-T34 #36](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/36) | [Measure performance and produce installable native RC packages](#task-m3-t34) | **Partial** | E01, E05 |
-| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Prove mandatory financial completeness and full client/backend RC qualification](#task-m3-t35) | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
-| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Require financial sign-off and real two-user/two-device RC acceptance](#task-m3-t36) | **Outstanding** | No real-device RC acceptance recorded |
+| Task / GitHub issue | Deliverable | Lead | With | Review | Implementation | Actual evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| [M3-T01 #3](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/3) | [Integrate Core/Hub into complete Team and Solo apps](#task-m3-t01) | **D** | A, B, C, E | Baseline | **Completed** | E01, E02 |
+| [M3-T02 #4](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/4) | [Implement the first Team dashboard and responsive navigation slice](#task-m3-t02) | **D** | A, E | Baseline | **Completed** | E02 |
+| [M3-T03 #5](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/5) | [Keep two milestones and manual candidate CI](#task-m3-t03) | **E** | A, B, C, D | Baseline | **Completed** | E06 |
+| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze candidate scope and require evidence of financial completeness](#task-m3-t04) | **A** | B, C, D, E | 15 Jan | **Partial** | E05 |
+| [M3-T05 #7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/7) | [Complete multi-company setup, membership, switching and device onboarding](#task-m3-t05) | **A** | D, E | 22 Jan | **Partial** | E01, E03, E04 |
+| [M3-T06 #8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8) | [Qualify sync, concurrency, numbering and replay-safe posting](#task-m3-t06) | **A** | C, D, E | 27 Jan | **Partial** | E02, E03, E04 |
+| [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9) | [Enforce permissions throughout UI, reports, exports and server commands](#task-m3-t07) | **A** | C, D, E | 22 Jan | **Partial** | E02, E03, E04, E05 |
+| [M3-T08 #10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/10) | [Implement and qualify selected posting profiles and voucher preview](#task-m3-t08) | **A** | B, C, E | 27 Jan | **Partial** | E01, E03, E04 |
+| [M3-T09 #11](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/11) | [Complete CRM, quotations, pricing, sales orders and credit control](#task-m3-t09) | **C** | A, D | 31 Jan | **Partial** | E01, E03, E04 |
+| [M3-T10 #12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12) | [Complete sales delivery, free-text invoices and credits, service and recurring billing](#task-m3-t10) | **C** | A, B, D | 15 Feb | **Partial** | E01, E03, E04 |
+| [M3-T11 #13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/13) | [Complete procurement, intercompany orders, receipts and supplier-invoice matching](#task-m3-t11) | **C** | A, B, E | 15 Feb | **Partial** | E01, E03, E04 |
+| [M3-T12 #14](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/14) | [Complete independent goods returns, credits, refunds and exchanges](#task-m3-t12) | **C** | A, B, D | 19 Feb | **Partial** | E01, E03, E04 |
+| [M3-T13 #15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15) | [Complete dated AR/AP, payment allocation, advances, cash and bank reconciliation](#task-m3-t13) | **A** | C, E | 15 Feb | **Partial** | E01, E03, E04 |
+| [M3-T14 #16](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/16) | [Qualify generic tax, charges and signed corrections](#task-m3-t14) | **A** | B, C | 15 Feb | **Partial** | E01, E03, E04 |
+| [M3-T15 #17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/17) | [Complete GL, accruals, FX, fiscal close, controlled reopening and group eliminations](#task-m3-t15) | **A** | B, C, E | 24 Feb | **Partial** | E01, E03, E04 |
+| [M3-T16 #18](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/18) | [Complete item, warehouse, reservation and traceability operations](#task-m3-t16) | **B** | C, D | 27 Jan | **Partial** | E01, E03, E04 |
+| [M3-T17 #19](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/19) | [Complete detailed stock transactions and independent goods/billing progress](#task-m3-t17) | **B** | A, C, E | 31 Jan | **Partial** | E01, E05 |
+| [M3-T18 #20](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/20) | [Qualify counts, transfers, transit and interunit stock accounting](#task-m3-t18) | **B** | A, D, E | 15 Feb | **Partial** | E01, E03 |
+| [M3-T19 #21](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/21) | [Implement bounded BOM conversion, repacking and reversal](#task-m3-t19) | **B** | C, D | 15 Mar | **Partial** | E01, E05 |
+| [M3-T20 #22](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/22) | [Qualify costing methods and physical/financial negative-stock policies](#task-m3-t20) | **B** | A, E | 10 Feb | **Partial** | E01, E03, E05 |
+| [M3-T21 #23](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/23) | [Complete landed costs, invoice price adjustments and cost allocation history](#task-m3-t21) | **B** | A, C, E | 17 Feb | **Partial** | E01, E05 |
+| [M3-T22 #24](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/24) | [Implement cost close/recalculation, before/after values and reversal](#task-m3-t22) | **B** | A, E | 24 Feb | **Outstanding** | E05 |
+| [M3-T23 #25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/25) | [Add document View transactions and correct dashboard ledger navigation](#task-m3-t23) | **D** | A, B, E | 26 Feb | **Partial** | E01, E02, E05 |
+| [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26) | [Reconcile historical and current finance reports, consolidation, contribution and exports](#task-m3-t24) | **A** | B, C, D, E | 15 Mar | **Partial** | E01, E02, E05 |
+| [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27) | [Implement Transport Process and Routes from planning through reconciliation](#task-m3-t25) | **D** | A, B, C | 10 Mar | **Partial** | E01, E05 |
+| [M3-T26 #28](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/28) | [Implement returnable containers and separate commercial deposits](#task-m3-t26) | **B** | A, C, D | 15 Mar | **Outstanding** | E05 |
+| [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) | [Implement Customer Rebates from agreement through Finance review and settlement](#task-m3-t27) | **C** | A, B, E | 15 Mar | **Outstanding** | E05 |
+| [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30) | [Complete metadata, approvals, attachments, printing and work inbox](#task-m3-t28) | **D** | A, C | 15 Mar | **Partial** | E01, E05 |
+| [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31) | [Finish Team screens and multi-company Flutter workspaces for operators and accountants](#task-m3-t29) | **D** | A, B, C, E | 17 Mar | **Partial** | E01, E02, E05 |
+| [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) | [Select and qualify optional ordinary modules without losing retained scope](#task-m3-t30) | **C** | A, B, D, E | 15 Mar | **Partial** | E01, E05 |
+| [M3-T31 #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33) | [Complete integration contracts and route generated transactions through Team authority](#task-m3-t31) | **E** | A, C, D | 15 Feb | **Partial** | E01, E02, E04, E05 |
+| [M3-T32 #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34) | [Complete supported opening/history migration and continuity of pending work](#task-m3-t32) | **E** | A, B, C, D | 28 Feb | **Partial** | E01, E04 |
+| [M3-T33 #35](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/35) | [Qualify data preservation, upgrade, backup and recovery on the current candidate](#task-m3-t33) | **E** | A, B, D | 15 Mar | **Partial** | E01, E03, E04 |
+| [M3-T34 #36](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/36) | [Measure performance and produce installable native RC packages](#task-m3-t34) | **D** | A, B, E | 19 Mar | **Partial** | E01, E05 |
+| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Prove mandatory financial completeness and full client/backend RC qualification](#task-m3-t35) | **A** | B, C, D, E | 24 Mar | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
+| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Require financial sign-off and real two-user/two-device RC acceptance](#task-m3-t36) | **D** | A, B, C, E | 26 Mar | **Outstanding** | No real-device RC acceptance recorded |
 
 ## M4 task register
 
-| Task / GitHub issue | Deliverable | Implementation | Actual evidence |
-| --- | --- | --- | --- |
-| [M4-T01 #39](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/39) | [Deliver backend transactional email and observable send status](#task-m4-t01) | **Outstanding** | E05 |
-| [M4-T02 #40](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/40) | [Complete payment-provider clearing, fees, payouts and reconciliation](#task-m4-t02) | **Partial** | E04, E05; provider end-to-end NOT VERIFIED |
-| [M4-T03 #41](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/41) | [Qualify selected always-on integrations, portals and scheduled jobs](#task-m4-t03) | **Partial** | E01, E04, E05 |
-| [M4-T04 #42](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/42) | [Prove production deployment, monitoring, alerting and rollback](#task-m4-t04) | **Partial** | E03, E04, E05 |
-| [M4-T05 #43](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/43) | [Complete production-backup restore drills and recovery objectives](#task-m4-t05) | **Partial** | E03, E04; production drill NOT RECORDED |
-| [M4-T06 #44](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/44) | [Complete security and privacy acceptance for the commercial profile](#task-m4-t06) | **Partial** | E01, E03, E04 |
-| [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45) | [Run the three-company pilot and obtain independent local and group month-end sign-off](#task-m4-t07) | **Outstanding** | Pilot NOT STARTED in available records |
-| [M4-T08 #46](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/46) | [Resolve pilot findings and requalify changed candidates](#task-m4-t08) | **Outstanding** | No pilot defect/retest evidence yet |
-| [M4-T09 #47](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/47) | [Prepare signed native releases, distribution and upgrade support](#task-m4-t09) | **Partial** | E01, E02, E05 |
-| [M4-T10 #48](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/48) | [Complete commercial scope, user guidance and support readiness](#task-m4-t10) | **Partial** | E05; commercial approval NOT RECORDED |
-| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Verify financial sign-off, final candidate validation and Team 1.0 release approval](#task-m4-t11) | **Outstanding** | Final GA acceptance NOT RECORDED |
+| Task / GitHub issue | Deliverable | Lead | With | Review | Implementation | Actual evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| [M4-T01 #39](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/39) | [Deliver backend transactional email and observable send status](#task-m4-t01) | **C** | D, E | 29 Mar | **Outstanding** | E05 |
+| [M4-T02 #40](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/40) | [Complete payment-provider clearing, fees, payouts and reconciliation](#task-m4-t02) | **A** | C, E | 29 Mar | **Partial** | E04, E05; provider end-to-end NOT VERIFIED |
+| [M4-T03 #41](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/41) | [Qualify selected always-on integrations, portals and scheduled jobs](#task-m4-t03) | **C** | A, D, E | 29 Mar | **Partial** | E01, E04, E05 |
+| [M4-T04 #42](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/42) | [Prove production deployment, monitoring, alerting and rollback](#task-m4-t04) | **E** | A, D | 29 Mar | **Partial** | E03, E04, E05 |
+| [M4-T05 #43](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/43) | [Complete production-backup restore drills and recovery objectives](#task-m4-t05) | **E** | A, B, D | 30 Mar | **Partial** | E03, E04; production drill NOT RECORDED |
+| [M4-T06 #44](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/44) | [Complete security and privacy acceptance for the commercial profile](#task-m4-t06) | **A** | C, D, E | 31 Mar | **Partial** | E01, E03, E04 |
+| [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45) | [Run the three-company pilot and obtain independent local and group month-end sign-off](#task-m4-t07) | **A** | B, C, D, E | 30 Apr | **Outstanding** | Pilot NOT STARTED in available records |
+| [M4-T08 #46](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/46) | [Resolve pilot findings and requalify changed candidates](#task-m4-t08) | **B** | A, C, D, E | 7 May | **Outstanding** | No pilot defect/retest evidence yet |
+| [M4-T09 #47](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/47) | [Prepare signed native releases, distribution and upgrade support](#task-m4-t09) | **D** | A, E | 11 May | **Partial** | E01, E02, E05 |
+| [M4-T10 #48](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/48) | [Complete commercial scope, user guidance and support readiness](#task-m4-t10) | **D** | A, C, E | 13 May | **Partial** | E05; commercial approval NOT RECORDED |
+| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Verify financial sign-off, final candidate validation and Team 1.0 release approval](#task-m4-t11) | **A** | B, C, D, E | 14 May | **Outstanding** | Final GA acceptance NOT RECORDED |
 
 ## Updating and closing tasks
 
