@@ -1,6 +1,6 @@
 # Neuradix Atlas — Source Evidence and Scope Decisions
 
-1 January 2027 · Companion to functional/technical specification version 1.6
+1 January 2027 · Companion to functional/technical specification version 1.7
 
 ## 1. Scope decisions incorporated
 
@@ -11,6 +11,21 @@
 - Adopt [Insight Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md#decision) for BP06. Transport Route controls the run, with Route Feedback for reconciliation. The original AX observations below describe historical source evidence only. Preserve their applicable accounting and valuation controls. Exclude an AX warehouse load or work hierarchy from operational design.
 - Keep driver collections, returns, deposits and rebates reusable. Confirm the selected financial modes using setup and vouchers. Assess loan, facility and insurance programmes separately.
 - This publication updates product requirements and plans. It does not implement these capabilities, qualify AX output, complete runtime/pilot acceptance or run hosted CI.
+
+<a id="insight-sources"></a>
+
+### Customer Rebates and distribution decision · 1 January 2027
+
+Adopt the [Insight workflow requirements](INSIGHT_BUSINESS_WORKFLOWS.md). This is a source comparison and a product decision. Company settings, usage, contracts and financial evidence must be verified for each migration. Keep private repository details, source identifiers, customers, accounts and settings outside product code and public fixtures.
+
+| Reviewed revision | Evidence and consequence |
+| --- | --- |
+| Insight main 46f0e5d | Customer Rebate and Trade Incentive terms coexist. The operator and migration guides, ownership checks, calculation engine and processing runs distinguish new-import preferences from existing source identity, dated ownership and live mode. Settings can default new imports to CRA while older imports can still resolve to TIA. Some group, selection and discount combinations cannot transfer equivalently. Make CRA primary and protect active exceptions. |
+| Insight main 46f0e5d | Free-text billing, commercial terms, credit control, sales documents, conversion, stock purpose, worksheets, capture and AI guidance inform reusable workflows. Preserve business outcomes using native Team commands. Source-specific journal and document conventions are adapter concerns. |
+| Insight integration 6f86c4c | Finance period review, previously issued credit matching, historical references and print copies, VAT approval, legacy line cost and monthly Finance pack inform additional requirements. These were reviewed separately from main. The Atlas history cutoff and activation belong to company configuration. |
+| Atlas Team 3eb99aa and backend 9c60859 | Standard item lines require an item. The inspected posting path resolves a single invoice income account and limits payment targets to sales and purchase invoices. Existing billing helpers and an item-based service line cannot establish item-free settlement. Implement and qualify the distinct S07 path under M3-T10. M3-T27 remains outstanding. |
+
+The reviewed posting code at the Team backend pin matched the reviewed backend head. The accepted version pairing still requires candidate testing. Preserve historical AX accounting and stock observations below. Use Q03, Q11 and Q14–Q16 for the additional checks.
 
 ## 2. Source provenance and limitations
 

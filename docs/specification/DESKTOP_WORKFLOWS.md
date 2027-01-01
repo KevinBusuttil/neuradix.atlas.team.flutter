@@ -1,6 +1,6 @@
 # Atlas Team desktop workflows
 
-**Product specification 1.6 · Screen edition 1.4 · 1 January 2027 · Required, awaiting implementation and acceptance**
+**Product specification 1.7 · Screen edition 1.5 · 1 January 2027 · Required, awaiting implementation and acceptance**
 
 [Five proposed desktop views](screens/desktop/README.md) · [User specification](USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [Technical contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [Existing tasks and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#desktop-evidence)
 
@@ -86,6 +86,8 @@ Show on hand, allocations and available quantities for the allowed warehouse, bi
 **Worked desktop check under Q02.** In the illustrative unit and policy, allow access to all three warehouses and use no reservations for this draft. Central has 142 on hand and 38 allocated. North has 38 free and East has zero. The aggregate is 180 on hand, 38 allocated, 142 available. A line for 120 at Central leaves a shortage of 16 against its 104 free. No transfer or allocation is implied. Deny North and recheck all counts, totals, messages and output for disclosure. Switch to a second line while the first query is pending, then pin, unpin, resize, go offline, save, reopen and reconnect after a stock change. Require a refreshed check before an official action. Test seven open tabs with a dirty order and a pending result. Cancel Close all and verify no lost edits or repeated command.
 
 **Transport workspaces.** The [Load Planning Hub](TRANSPORT_PROCESS_AND_ROUTES.md#planning) links a filtered sales line grid to the selected run, vehicle, capacity, stops and readiness. Keep the entered quantity and keyboard focus on a failed check. The [Route Reconciliation Hub](TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) links returned routes to documents, returns, empties, cashier and supervisor checks. Preserve scope when detaching an inspection pane. A scanner terminator cannot approve a discrepancy or confirm dispatch, handover or closure. Preserve dedicated driver and picker touch journeys. Exercise both hubs in Q13.
+
+**Commercial workspaces.** Open [Customer Rebates](USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace) from the commercial or Finance workspace with one shared record. Keep the claim grid beside the contributing sales, period comparison or authorised statement. Preserve company, cutoff, selection and focus on return from a voucher. In S07 enter account, description, amount, VAT and dimensions by keyboard without an item lookup. Compare the issued charge, credit and remaining balance in linked panes. Mask restricted details consistently in detached views, clipboard, exports and output. A shortcut or paste cannot validate an agreement, adopt a credit, approve a payment or post a draft. Verify Q03 and Q14 on the same native candidate.
 
 <a id="dt10"></a>
 ### DT10 · Independent native windows

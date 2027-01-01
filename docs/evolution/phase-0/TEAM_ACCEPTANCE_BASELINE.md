@@ -25,11 +25,31 @@ administrative metadata. At publication, native milestone records are not create
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
 
+<a id="insight-evidence"></a>
+
+## Specification 1.7 · Customer Rebates and Insight business workflows
+
+[Operating requirements](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md) · [Screen edition 1.5](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#commercial-contract) · [Free-text billing](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Customer Rebates](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
+
+Customer Rebates is the primary workflow for the Team distribution profile. Keep one effective calculation owner per logical agreement across native and legacy terms. Earlier Trade Incentive Agreements retain their history and outstanding obligations. The second editor and specialist programmes depend on actual need. Price agreements, rebate benefits, free-text credits, physical returns and cash allocations are separate operations.
+
+| Existing owners | Required outcome |
+| --- | --- |
+| M3-T04–T08 | Declare the reference profile, effective owners, additional options, grants, monetary policies, unique operation effects and qualification evidence. |
+| M3-T09–T15 | Publish approved pricing, manage credit decisions, issue item-free invoices and credits and settle them through the normal controls. Cover selected worksheet, capture and VAT options. [T10](#task-m3-t10) remains partial. |
+| M3-T16–T26 | Preserve inventory purpose, conversion, cost, issued route records, pickup and container identity. Trace and reconcile customer positions and rebates in REP15/20. |
+| [M3-T27](#task-m3-t27) | R01–R03 from agreement through claim, Finance review, accrual, prior credit matching, payable or customer settlement and recovery. Outstanding implementation and acceptance. |
+| M3-T28–T36 | Qualify original output, native Flutter workspaces, selected integrations, history, recovery, load, exact pairing and real users. Preserve legacy entitlements through upgrade. |
+| M4-T01–T06 | Confirm provider and email delivery, access, recoverable operations and support across the signed native client and Rust backend. |
+| M4-T07–T11 | Observe the four-week pilot through month-end. Reconcile the Finance pack, obtain independent acceptance, retest changes and sign the release. Preserve P1–P10 and separate live rollout authority. |
+
+New checkboxes below are pending. Keep the 47 execution tasks, prior status evidence and [manual CI policy](../../CI_POLICY.md). Use one coordinated hosted validation round per milestone candidate with existing exceptions only. Add no automatic jobs.
+
 <a id="transport-evidence"></a>
 
 ## Specification 1.6 · Transport Process and Routes
 
-[Decision and workflow](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md) · [Screen edition 1.4](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#route-contract) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+[Decision and workflow](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md) · [Screen edition 1.5](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace) · [Authority and data model](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#route-contract) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
 
 The Insight operating model governs outbound distribution. One **Transport Route** controls each vehicle run. No AX load or work hierarchy is part of this workflow. Preserve independent direct delivery, warehouse controls, approved accounting and cost history. Native Flutter and the Rust Team authority remain the targets. Keep 36 M3 tasks and 11 M4 tasks. This change adds pending requirements to existing work and closes no issue.
 
@@ -47,7 +67,7 @@ Record run and revision, profile, source line IDs, expected and actual stock, cu
 
 ## Specification 1.5 · Team desktop acceptance
 
-[Product contract 1.6](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.4](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
+[Product contract 1.7](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.5](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
 
 Keep native Flutter, the Rust authority and Team first. Keep **36 M3 tasks and 11 M4 tasks**. The three closed tasks retain their original scope. The 44 open tasks carry specific additional desktop checks below. E08 records design review only. All previous acceptance checks, dependency gates and historical test limits continue to apply.
 
@@ -63,7 +83,7 @@ Attach observed results at the relevant task with its DT IDs, worked case, scree
 
 ## Specification 1.4 · scope and acceptance
 
-[Product contract](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) · [Screen edition 1.4](../../specification/USER_FUNCTIONAL_SPECIFICATION.md) · [Worked checks](../../specification/WORKED_ACCEPTANCE_CASES.md)
+[Product contract](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) · [Screen edition 1.5](../../specification/USER_FUNCTIONAL_SPECIFICATION.md) · [Worked checks](../../specification/WORKED_ACCEPTANCE_CASES.md)
 
 The 1 January review changes acceptance requirements. **No new runtime pass or task closure.** The 47 tasks below retain their implementation status. Each open issue carries its specific new checks and direct links. Completed tasks keep their original boundary. Q01–Q18 refine Team acceptance. [Q19](../../specification/WORKED_ACCEPTANCE_CASES.md#q19) preserves later Solo A39.
 
@@ -127,7 +147,7 @@ foundation code, but the revised common ERP/AX/stock requirements remain incompl
    closing/reversal with before/delta/after and exact GL links; finish T23/T24
    adjustment drill-through and report reconciliation on that basis.
 4. **M3-T25/T26/T27**: deliver the Insight route process, returnables and
-   rebate paths alongside the remaining setup, screen, migration and quality gates.
+   Customer Rebates alongside the remaining setup, screen, migration and quality gates.
 5. **M3-T35/T36**: qualify the exact candidate and real users/devices, then accept
    Team RC. M4 handles real-business pilot findings and commercial readiness.
 
@@ -167,6 +187,10 @@ The desktop revision checks screen and task references, the paired issue text, f
 
 [Reference scope and provenance](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#decision) and [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) define the pending checks. Local documentation checks cover links, screen and case references, task/issue agreement, quantity and money examples, mirrored documents and CI triggers. **No new runtime, source-parity, deployment, device, CI or pilot result.** Preserve E01–E08 under their recorded limits.
 
+**E10 · Insight commercial scope and documentation only.** Reviewed Insight main 46f0e5d and integration 6f86c4c against Team 3eb99aa, Solo mirror 4df485f and backend 9c60859. The Team backend pin remains 3cf978c. Source evidence shows concurrent CRA and TIA representations and separate import and activation decisions. The reviewed Team item, posting and payment target checks leave native free-text settlement unverified. Keep M3-T10 partial and M3-T27 outstanding.
+
+[Provenance and decisions](../../specification/SOURCE_BASELINE_AND_DECISIONS.md#insight-sources) and [worked expectations](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) define the pending work. Local documentation checks cover task alignment, screen mappings, worked arithmetic, links, paired document content and CI triggers. This record adds no application execution, migration, production use, hosted validation, device test or pilot result. E01–E09 retain their existing limits.
+
 Historical passed/skipped counts are not added to current test counts. The 13
 companion tests overlap edition coverage and are not 13 new independent features.
 No percentage of the functional specification is inferred from test counts.
@@ -184,7 +208,7 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9) | [Enforce permissions throughout UI, reports, exports and server commands](#task-m3-t07) | **Partial** | E02, E03, E04, E05 |
 | [M3-T08 #10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/10) | [Implement and qualify selected posting profiles and voucher preview](#task-m3-t08) | **Partial** | E01, E03, E04 |
 | [M3-T09 #11](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/11) | [Complete CRM, quotations, pricing, sales orders and credit control](#task-m3-t09) | **Partial** | E01, E03, E04 |
-| [M3-T10 #12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12) | [Complete sales delivery, invoicing and recurring/service billing](#task-m3-t10) | **Partial** | E01, E03, E04 |
+| [M3-T10 #12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12) | [Complete sales delivery, free-text invoices and credits, service and recurring billing](#task-m3-t10) | **Partial** | E01, E03, E04 |
 | [M3-T11 #13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/13) | [Complete procurement, receipts and supplier-invoice matching](#task-m3-t11) | **Partial** | E01, E03, E04 |
 | [M3-T12 #14](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/14) | [Complete independent goods returns, credits, refunds and exchanges](#task-m3-t12) | **Partial** | E01, E03, E04 |
 | [M3-T13 #15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15) | [Complete payments, allocations, advances and bank reconciliation](#task-m3-t13) | **Partial** | E01, E03, E04 |
@@ -201,7 +225,7 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26) | [Complete reconciled reports, templates, contribution and exports](#task-m3-t24) | **Partial** | E01, E02, E05 |
 | [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27) | [Implement Transport Process and Routes from planning through reconciliation](#task-m3-t25) | **Partial** | E01, E05 |
 | [M3-T26 #28](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/28) | [Implement returnable containers and separate commercial deposits](#task-m3-t26) | **Outstanding** | E05 |
-| [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) | [Implement rebate eligibility, accrual, customer deduction and payable settlement](#task-m3-t27) | **Outstanding** | E05 |
+| [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) | [Implement Customer Rebates from agreement through Finance review and settlement](#task-m3-t27) | **Outstanding** | E05 |
 | [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30) | [Complete metadata, approvals, attachments, printing and work inbox](#task-m3-t28) | **Partial** | E01, E05 |
 | [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31) | [Finish Team screen families and operational/accountant usability](#task-m3-t29) | **Partial** | E01, E02, E05 |
 | [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) | [Select and qualify optional ordinary modules without losing retained scope](#task-m3-t30) | **Partial** | E01, E05 |
@@ -394,6 +418,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Decision](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#decision) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Declare Customer Rebates as primary for distribution. Include customer deduction and payable, period review, previous credit matching and free-text billing. Record owner, rules, cutoff, disabled and comparison modes and source evidence for each profile.
+- [ ] List active TIA exceptions, grants and loans separately. Record the decision on a second editor, worksheets, capture, AI, POS, VAT approvals, conversion and history. Require compatible results or hold activation for affected obligations.
+
+[Scope](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#decision) · [History and transfer](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#migration) · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** A01-A03/A43 coverage and independent fixture review; source-output review must remain distinct from Atlas execution and acceptance.
@@ -440,6 +471,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Bind crew and device to their authorised business and assignments. Test a new driver, a second company, device replacement and revoked access. Preserve review of queued evidence without exposing another driver's stops.
 
 [Driver](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#driver) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Configure company-scoped rebate types, schemes, accounts, calendar, activation, import preference, payee links, cash-discount policies and role limits. Prove a missing or changed setting cannot silently enable earning or switch existing ownership.
+
+[Agreements](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#rebates) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -491,6 +528,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Race owner transfer, invoice rating, period changes, payment and credit adoption across devices. Prove stable effect identity, status lookup, version conflict and exact replay with a lost reply. Reuse of a key with changed intent must fail.
+
+[Server controls](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
+
 **Actual evidence:** E02, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current real backend/PostgreSQL E2E and interruption/concurrency cases; local UI guard tests alone are insufficient.
@@ -540,6 +583,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Enforce planner, picker, loader, dispatcher, driver, receiver, cashier and supervisor grants in the Rust authority. Test restricted credit, customer and cost data, crew reassignment, denied offline replay, self-approval and a revoked device.
 
 [Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Separate terms maintenance, review authorisation, accrual, payment, release, write-off and reversal grants. Deny self-approval where independent review is required. Restrict simulator traces, original PDFs, provider usage, statement rows and exports across roles and companies.
+
+[Server controls](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
 
 **Actual evidence:** E02, E03, E04, E05; use the ledger above for revision and execution limits.
 
@@ -591,6 +640,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Qualify scheme accounts and dates for accrual, credit, AP, source VAT, cancellation, forfeiture and recoveries. Compare exact vouchers and signed reversals. Manual adoption of a valid issued credit must add no ledger entry.
+- [ ] Verify a free-text preview with separate income, VAT and dimensions per row, one customer open item and no stock. Compare the posted voucher, correction and restricted write-off to approved expectations.
+
+[Settlement](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#settlement) · [Free-text billing](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#billing) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent expected debit/credit distributions and subledger/stock/tax outcomes for each selected profile; passing old fixture counts is not AX parity.
@@ -640,6 +696,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Carry sales pool, group, delivery mode, Incoterm and shipping rule through order and fulfilment. Preserve overrides. Author a Trade Agreement Journal and matrix, simulate using the issuing rules and publish an approved version atomically.
+- [ ] Apply eligible end discounts after line discounts. Verify €9.99 across three €33.33 rows with an excluded €20 row. A credit must reproduce original terms. Keep rebate eligibility separate.
+- [ ] Compare before enforcing due and critical dates, invoice tolerance, payment-days exemption and exposure. Keep €50 excess on €1,050 against €1,000. Validate and consume an exact one-use release at its stage. Recheck order, dispatch, billing and direct free-text charges.
+
+[Commercial terms](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#pricing) · [Credit control](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#credit) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current order/pricing and credit-control scenarios, partials and mixed exchanges; exact source-line identity survives every conversion.
@@ -656,7 +720,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t10"></a>
 
 <details>
-<summary><strong>M3-T10 — Partial: Complete sales delivery, invoicing and recurring/service billing</strong></summary>
+<summary><strong>M3-T10 — Partial: Complete sales delivery, free-text invoices and credits, service and recurring billing</strong></summary>
 
 **Issue:** [M3-T10 #12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12). **Owner area:** Flutter + backend. **Dependencies:** M3-T08 M3-T09 M3-T17.
 
@@ -687,6 +751,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Generate route documents from verified load lines with exact sales, pick and tracking links. Block early departure. Fail one stop and resume only its missing documents. Prove one stock issue under each enabled policy and preserve ordinary partial and direct sales.
 
 [Warehouse](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#warehouse) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Implement native S07 Free Text Invoice and Free Text Credit Note modes with description, income account, quantity, rate, discount, inclusive or exclusive VAT and dimensions per line. No item, stock, order, dispatch, COGS or automatic ordinary rebate. Preserve ordinary item checks.
+- [ ] Extend Rust posting, contract and settlement targets to produce one protected voucher and one independent customer open item per document. Preserve internal number, external reference, output, dates and original line limits through partial credit, cancellation and amendment.
+- [ ] Prove €100 at 18% plus €50 at 0% posts €168. Allocate €59 credit and €100 receipt to leave €9. Undo only the receipt allocation for €109 due plus €100 unapplied. Verify statement, voucher, ageing, tax and controlled write-off with T12–T14.
+
+[Free-text billing](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#billing) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -730,6 +802,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Compare offers in adjustable panes, paste a supplier schedule and correct invalid UOMs before applying. Enter the receipt by keyboard. Validate receipt variance and matching by immutable line after sorting.
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] For enabled capture, resolve supplier rules and attachment duplicates across devices. Route only reviewed drafts to supplier invoice, order or journal. Preserve source, corrections, matching controls and manual entry. A rescan or retry must not duplicate work.
+
+[Capture and AI](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#controls) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -779,6 +857,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Support standalone and linked partial free-text credits with historical accounts, tax and dimensions. Race remaining net, VAT and total limits. Prove a reference alone leaves credit unallocated. Reverse dependencies before cancellation. Reject this credit type for manual rebate matching.
+- [ ] Reproduce original end discounts and reverse only eligible rebate shares on linked returns, including after transfer, payment or a threshold change. Keep goods, credit and refund independent.
+
+[Free-text billing](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#billing) · [Calculation](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#claims) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Original-source return fixtures, partial/over-return rejection, credit without goods and goods without refund; compare each ledger independently.
@@ -827,6 +912,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Extend target resolution, live balances, ageing, split receipt, allocation, undo, refunds and authorised small-balance write-off to free-text open items. Block payment above remaining due from the document. Prove undo changes no cash.
+- [ ] Reconcile adopted credit, deduction, AP transfer, bank payment and remaining entitlement separately. A supplier payable cannot automatically repay a loan. Ensure a worksheet transfer already posted is matched without a new payment.
+
+[Free-text billing](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#billing) · [Settlement](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#settlement) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Payment, cancellation/unallocation, partial/overpayment, FX and import/retry fixtures against current Team authority.
@@ -871,6 +963,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Check inclusive and exclusive free-text amounts and original tax on credits. For taxable payable claims of €10 each at evidenced 0%, 5% and 18%, require €2.30 VAT and €32.30 payable. Block missing evidence and inconsistent manual-credit tax.
+- [ ] If classification approval is enabled, require Finance approval by company, sale or purchase, group, code and effectivity. Material changes invalidate approval. Protect history and keep source-specific mappings private.
+
+[Settlement](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#settlement) · [Finance](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#finance) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent source/tax/voucher fixtures at event and period cutoffs; no jurisdictional compliance claim from generic calculation tests.
@@ -913,6 +1012,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Enter a balanced journal by keyboard, paste a draft range, confirm debit and credit totals, drill to the original and reversal, and block changes to locked or posted rows.
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] When the Journal Entry Worksheet is selected, deduplicate bank-transfer CSV by external row identity across files. Validate VAT, dimensions and balance, approve a frozen preview and link vouchers. Resume and reverse safely. Keep bank matching separate.
+
+[Finance](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#finance) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -962,6 +1067,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Warehouse](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#warehouse) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Keep linked item and packaging defaults distinct from a decision to charge, issue, track custody or grant a rebate. Verify overrides, group membership and unit conversions by effective date.
+
+[Commercial terms](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#pricing) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Quantity/UOM/dimension/ownership fixtures, concurrent availability and blocked-stock selection, including traceability from source line to movement.
@@ -1010,6 +1121,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Records](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#records) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Expose purpose, original voucher and line, effective date, execution time and reversal links through inventory transactions. Preserve imported classifications, batch ancestry and before and after costs in inquiry and export.
+
+[Inventory](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#inventory) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Repeated-item partials, many-receipt allocations and the 100-at-10/40-at-12 recognition fixture; no duplicated quantity/value or overwritten originals.
@@ -1052,6 +1169,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT03](../../specification/DESKTOP_WORKFLOWS.md#dt03) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Distinguish count, opening and valuation correction from a cost adjustment or close. Protect imported purpose, require correction authority and trace the reversing event without overwriting the original.
+
+[Inventory](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#inventory) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
+
 **Actual evidence:** E01, E03; use the ledger above for revision and execution limits.
 
 **Verification to close:** 100-to-98 count at cost 10, concurrent movement, transfer/transit cancellation and interunit stock-to-GL tie-outs.
@@ -1093,6 +1216,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Prove €100 duty-free stock plus €12 charge yields €112 once. Convert back at carrying value with no automatic duty recovery. Assemble a hamper with packaging. Verify unit and batch lineage, shortage, changed preview, duplicate submission and reversal.
+
+[Inventory](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#inventory) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Synthetic conversion/reversal with source-cost, stock/GL and replay comparisons against current backend authority.
@@ -1133,6 +1262,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Save a valuation view with basis, cutoff and currency. Restore it across tabs, compare layer attribution and show incomplete or restricted cost history explicitly.
 
 **Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Under each declared costing policy, reconcile carrying value and available quantity across both directions of conversion. Confirm an unauthorised shortage cannot bypass negative-stock policy and original imported cost cannot replace book cost.
+
+[Inventory](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#inventory) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
 **Actual evidence:** E01, E03, E05; use the ledger above for revision and execution limits.
 
@@ -1176,6 +1311,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Distinguish a posted conversion charge from later landed-cost corrections. Preserve source invoice row, original cost, adjustment and as-of date. Prove no duplicate duty in stock or contribution.
+
+[Finance](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#finance) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Late-charge fixtures after partial sale/all goods sold, replay adds zero, stock/COGS/GL agree with independent expected allocations.
@@ -1217,6 +1358,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Show Q06 value-only rows by default. Display before, change and after with exact GL links in the grid, inspector and PDF. Never expose an intermediate balance as committed or invent a unit price.
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Filter original-cost adjustment, recalculation, close and reversal by purpose and run. Retain effective and execution time, original voucher, zero-quantity cost change and linked reversal across restart and month-end.
+
+[Inventory](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#inventory) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -1265,6 +1412,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Drill from a route, stop, load line or Feedback record to authorised picks, delivery, invoice, stock movements, container records, receipts, cashier transfer, adjustments and GL. Restore the selected run and original source when returning. Never infer links from an item or stop sequence alone.
 
 [Records](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#records) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] From S07 and R01–R03 open exact source rows, owned voucher, accrued share, previous credit, payment and any reversal. Preserve period and permission scope. Show an empty stock history for free-text billing separately from unavailable or denied data.
+
+[Server controls](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -1315,6 +1468,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Reconcile REP18 and REP19 from demand through released, picked, loaded and returned goods, documents, containers, cashier sessions, driver clearing and approved exceptions. Match full outputs to inventory, receipts, credits, bank and GL at one cutoff.
 
 [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Reconcile REP20 eligibility, exclusions, holds, accruals, adjustments, issued credits, AP, payments, disposal and remaining balances. REP15 deducts earned benefits once. Compare historical line cost and dated adjustments with booked and latest cost.
+- [ ] Produce the monthly Finance pack with independent GL, AR, AP, stock, VAT, cost of sales, contribution, rebate and enabled loan totals. Link each difference to a document, amount, owner and resolution.
+
+[Finance](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#finance) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -1370,6 +1530,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Decision](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#decision) · [Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Warehouse](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#warehouse) · [Driver](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#driver) · [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] In the Load Planning Hub list outstanding pickups across addresses. Race one Collection Note per selected share. Show omitted pickups and mandatory blockers in the versioned route pack. Reconcile originals and returned documents with Route Feedback.
+- [ ] Revalidate order, dispatch and billing credit decisions against current exposure. Preserve order delivery overrides. Keep free-text charges independent of route documents.
+
+[Output and pickups](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#documents) · [Credit control](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#credit) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** J12/A41 and Q13 from planning through closure on the exact candidate. Include partial deliveries, damaged and undelivered goods, existing credits, split collections, retries and reconciliation of gross effects. Preserve prior driver proof and event history without inferring closure.
@@ -1418,6 +1585,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Reconcile suggested linked items, separately authorised charges, container custody and ordinary rebate exclusions. A template alone cannot issue a container, charge a deposit or earn a benefit.
+
+[Commercial terms](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#pricing) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent returnable fixtures through sale/delivery/return/credit/payment and route reconciliation; no current executed result recorded.
@@ -1432,7 +1605,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t27"></a>
 
 <details>
-<summary><strong>M3-T27 — Outstanding: Implement rebate eligibility, accrual, customer deduction and payable settlement</strong></summary>
+<summary><strong>M3-T27 — Outstanding: Implement Customer Rebates from agreement through Finance review and settlement</strong></summary>
 
 **Issue:** [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29). **Owner area:** Backend + Flutter commercial agreements. **Dependencies:** M3-T08 M3-T10 M3-T13 M3-T14.
 
@@ -1457,6 +1630,19 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Save and reopen a rebate review grouped by agreement and customer. Trace a qualifying sale, exclusion and correction to their exact entries. Preserve the cutoff and distinguish selected from full totals.
 
 **Desktop checks** · [DT02](../../specification/DESKTOP_WORKFLOWS.md#dt02) · [DT07](../../specification/DESKTOP_WORKFLOWS.md#dt07) · [DT08](../../specification/DESKTOP_WORKFLOWS.md#dt08) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Make Customer Rebates the primary Flutter workspace. R01 supports shared contract, type, scheme, customer and item scope, selected items, unit conversion, date basis, minima and bands. Validate, Remove Validation with reason, freeze earned terms and Copy and Revise. Keep validation separate from claim approval.
+- [ ] Preview bulk expiry, copy, update, revalidation and cash-discount assignment or rate changes. Retain per-row results. Test ordinary item and group exclusions separately from invoice-line and grant exclusions.
+- [ ] Use one effective owner per logical agreement and posting date across CRA and TIA. Preserve source identities, incompatible active terms and prior obligations. Block unsupported activation. Two representations of one entitlement earn once. An independent agreement may also earn.
+- [ ] In R02 explain and simulate priority reductions, percentage, fixed and per-unit awards, signed returns and holds. Retain zero contributions and restricted traces. Prove the €1,500 monthly threshold case earns €60 on €2,000, adds nothing on rerun and records a €60 reduction after the €600 return.
+- [ ] Review omissions and prospective changes across the full period. Bind prior, forecast, revised, VAT and difference to immutable inputs, cutoff and independent approval. Invalidate stale statements. Create only the approved difference without posting from the review.
+- [ ] In R03 preview approval and accrual, dates, source VAT, payee, grouped totals and exclusions. Test explicit turnover cap zero. Resume an interrupted frozen run once. Carry, forfeit or cancel only after payment processing succeeds.
+- [ ] Adopt only eligible standalone stock-neutral posted Sales Invoice return rows under an approved statement. Match €40 once against €100 leaving €60 without another posting. Reject journals, free-text credits, duplicate rows and mismatched VAT, dimensions, dates or party.
+- [ ] Race customer credit against AP. Keep one consumption per share. Reconcile €32.30 mixed-rate payable and hold missing source VAT. Trace recoveries after payment through REP20 and REP15 without repeating cost or loan settlement.
+
+[Agreements](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#rebates) · [History and transfer](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#migration) · [Calculation](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#claims) · [Finance review](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#review) · [Settlement](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#settlement) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -1504,6 +1690,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Provide controlled pick sheets, outstanding work, collection notes, route manifest, original invoice pack, cashier receipts and closure record. Preserve permissions, issued basis and revision on reprint. Printing and scanning a returned document cannot post money or close a route.
 
 [Warehouse](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#warehouse) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Freeze the selected layout and source data. Retrieve the exact issued PDF after edits, mark copies, retain original invoice references and identify imported output. Handle conflicting order layouts and missing route pack documents. Enforce output permissions and audit.
+
+[Output and pickups](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#documents) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -1555,6 +1747,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Complete keyboard and linked-pane workflows for Customer Rebates and item-free billing. Preserve cutoff, selected rows, focus, unsaved edits and access restrictions. Verify clear separation of terms validation, period approval, accrual and settlement.
+
+[Scope](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#decision) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace)
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Production widget/integration checks plus human/device evidence per enabled screen; synthetic render snapshots alone do not accept usability.
@@ -1599,6 +1797,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Apply the relevant controls to enabled optional modules. Confirm comfortable touch mode on operator tablets and offline till continuity. Record deferred profiles explicitly without adding optional scope.
 
 **Desktop checks** · [DT01](../../specification/DESKTOP_WORKFLOWS.md#dt01) · [DT04](../../specification/DESKTOP_WORKFLOWS.md#dt04) · [DT05](../../specification/DESKTOP_WORKFLOWS.md#dt05) · [DT09](../../specification/DESKTOP_WORKFLOWS.md#dt09) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] For enabled POS use the same published terms in grid, basket, checkout and returns. Preserve original price revision and permitted offline behaviour after changes. Declare selected specialist agreement options without requiring a second TIA editor by default.
+
+[Commercial terms](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#pricing) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -1650,6 +1854,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] For enabled capture and route proposals enforce company consent, provider and data rules, shared budgets and usage accounting once per request. Preserve review, duplicate checks, manual fallback and current server approval on retry or provider failure.
+
+[Capture and AI](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#controls) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+
 **Actual evidence:** E01, E02, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Negative local-authority checks plus end-to-end recurring, channel, manufacturing, depreciation and other enabled automation; timeout replay produces one effect.
@@ -1700,6 +1910,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Inventory agreement import preferences, live mode, dated owners, unconverted rules, open periods, prior payments, grants and holds. Compare source sales and returns before and after transfer. Require approved carry-in and compatible terms. Reimport without changing effective owner.
+- [ ] Preserve historical claims, statements, original output copies and source-line posted cost, adjustment and as-of date. Keep reference history inert. Prove a €100 obligation already settled for €70 leaves only €30 after migration and retry.
+
+[History and transfer](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#migration) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
+
 **Actual evidence:** E01, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Two synthetic imported profiles plus fresh book, interrupted import/resume, post-take-on business continuation and accountant reconciliation.
@@ -1747,6 +1964,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Upgrade existing Delivery Route stops, status events and proofs with stable links. Preserve historical Completed records without awarding reconciliation. Reopen pending scans and driver evidence safely after restore. Reconcile unknown effects before any retry.
 
 [Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Rehearse upgrade, interruption, restore and rollback with legacy agreements, issued PDFs, pending runs, adopted credits and free-text allocations. Preserve stable IDs, review approvals, settled shares and protected classifications. Prevent historical sends or replayed payments.
+
+[Server controls](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1797,6 +2020,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Measure period recalculation, pricing matrix preview, settlement resume, claim drill-down and Finance pack exports at declared volumes. Report latency, memory, paging and contention against approved budgets on the packaged native pair.
+
+[Qualification](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Installable exact-SHA native artifacts and physical device measurements; use local builds first and one selected candidate build round.
@@ -1846,6 +2075,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Run Q03/Q05 and Q11–Q16 with the existing gates on the exact native Flutter, Rust and PostgreSQL candidate. Include two synthetic profiles, a fresh book, mixed VAT, competing settlements, stale approval, denial and interrupted recovery. Attach actual results and failures.
+
+[Qualification](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
+
 **Actual evidence:** E01, E02, E03, E04; current full run NOT EXECUTED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current complete candidate evidence, not an old green job or test-file inventory; no required acceptance gate is waived for CI cost.
@@ -1894,6 +2129,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Observe two users and devices completing an agreement revision, independent review, accrual, matched credit, settlement and the item-free invoice journey. Retry a lost reply, deny a revoked role and reconcile balances with Finance before RC acceptance.
+
+[Qualification](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace)
+
 **Actual evidence:** No real-device RC acceptance recorded; use the ledger above for revision and execution limits.
 
 **Verification to close:** Dated users/devices/builds/scenarios/results and sign-off after T35; developer tests or screenshots do not substitute.
@@ -1933,6 +2174,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Preview recipient and authorised output in a second window. Close after an uncertain send and recover the same delivery status from the original tab. Verify no duplicate email or unauthorised attachment.
 
 **Desktop checks** · [DT06](../../specification/DESKTOP_WORKFLOWS.md#dt06) · [DT10](../../specification/DESKTOP_WORKFLOWS.md#dt10) · [DT14](../../specification/DESKTOP_WORKFLOWS.md#dt14) · [Proposed views](../../specification/screens/desktop/README.md)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Send the authorised issued PDF or approved statement revision to the intended recipient. Retain original versus copy identity. Retry failed delivery without recreating the document, claim, credit, allocation or voucher.
+
+[Output and pickups](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#documents) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -1980,6 +2227,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] For enabled providers reconcile actual receipt or payout, fees and clearing to the exact free-text or payable allocation. Duplicate callbacks must never consume another entitlement, post another payment or infer loan recovery.
+
+[Settlement](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#settlement) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
+
 **Actual evidence:** E04, E05; provider end-to-end NOT VERIFIED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Provider sandbox/live-approved test evidence for success, duplicate/reordered callbacks, refund, fees and payout-to-bank matching.
@@ -2026,6 +2279,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] For enabled planning integrations verify failure, stale results, repeated response, privacy, monitoring and manual fallback on the signed candidate. Keep external optimisation independent of posting and route closure.
 
 [Planning](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#planning) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] With enabled capture, AI or scheduled processing, test company isolation, duplicate suppression, shared usage caps, provider failure, approval and manual fallback. Resume only eligible work. Automatic proposals cannot post bills or dispatch routes.
+
+[Capture and AI](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#controls) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
 
 **Actual evidence:** E01, E04, E05; use the ledger above for revision and execution limits.
 
@@ -2075,6 +2334,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Monitor failed rating, period holds, stale statements, payment groups, missing credit evidence and enabled provider usage. Exercise alerts, safe status lookup, controlled resume and rollback with no duplicate financial result.
+
+[Server controls](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
 **Actual evidence:** E03, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Deployment/rollback rehearsal, forced outage/stale-backup alerts, readiness/log redaction and measured operational limits.
@@ -2122,6 +2387,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Restore owner intervals, historic statements, pending settlement groups, matched credits, unused free-text balances, original PDFs and usage records. Reconcile available and consumed shares before resuming integrations. Verify one result through retry.
+
+[History and transfer](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#migration) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
+
 **Actual evidence:** E03, E04; production drill NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Filed production-backup restore report and accountant comparison; a development seed restore is not this evidence.
@@ -2168,6 +2439,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Verify crew reassignment, lost device, protected proof and addresses, cashier separation and denial of self-approved variances on the signed pair. Check server responses, offline records, print and report exports as well as both hubs.
 
 [Driver](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#driver) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Verify access to terms, credit releases, Finance approvals, settlement, manual adoption, write-offs, simulation detail, exports and archived output on the release pair. Test changed roles, stale approvals and cross-company denial. Review optional provider data handling.
+
+[Server controls](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -2220,6 +2497,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Reconciliation](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#reconcile) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] During the existing four-week pilot through month-end observe commercial terms and credit, item-free invoice and credit, Customer Rebates agreement through approved adjustment, prior credit, accrual and remaining settlement, pickups, conversion and applicable options. Keep deliberate faults on controlled copies.
+- [ ] Obtain independent Finance sign-off on source eligibility, credits, accrual, AP, VAT, cash, AR and the full monthly Finance pack. Record original versus booked contribution, selected loans, unresolved differences, owners and exact signed revisions. Separate observed results from controlled substitutes.
+
+[Qualification](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) · [Finance](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#finance) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace)
+
 **Actual evidence:** Pilot NOT STARTED in available records; use the ledger above for revision and execution limits.
 
 **Verification to close:** Dated real-use log, exports/screenshots, accountant reconciliation, restore/alert evidence and customer sign-off; automated tests never count as pilot evidence.
@@ -2264,6 +2548,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Trace each transport pilot defect to its run, role, device, operation and Q13 step. Reproduce with synthetic data. Retest the affected permissions, child effects and reconciliation after fixes on the release pair.
 
 [Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] For every commercial pilot defect reproduce the affected version, balance and source row. Correct through the owning command. Recheck the dependent statements, tax, allocations, inventory and reports on the changed pair. Retain original evidence.
+
+[Qualification](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Actual evidence:** No pilot defect/retest evidence yet; use the ledger above for revision and execution limits.
 
@@ -2310,6 +2600,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Verify signed desktop and handheld upgrades with open work, pending evidence and legacy Completed routes. Check old-client behaviour, rollback and outbox recovery without fabricating closure or posting again.
 
 [Server controls](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Rehearse native client and server upgrade with a pending rebate run, earlier terms, invoice originals and unsettled free-text credits. Reject unsupported writes. Restore or resume without changing owners, losing history or replaying settled work.
+
+[Server controls](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -2358,6 +2654,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
 
+**Insight 1.7 · awaiting verification**
+
+- [ ] Publish role guidance for Customer Rebates, held claims, previous credits, recovery, item-free billing, pricing, credit releases and document retrieval. Explain enabled options, supported legacy obligations and escalation for incompatible terms. Keep private mappings out of product guides.
+
+[Scope](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#decision) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Flutter workspaces](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#commercial-workspace)
+
 **Actual evidence:** E05; commercial approval NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Review guidance against the final executable and pilot experience; commercial/owner decisions require recorded approval, not automated tests.
@@ -2404,6 +2706,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Require the approved Insight route workflow on the signed distribution pair, Q13 and A41 evidence, successful restore, month-end reconciliation, resolved blockers and operator, supervisor and accountant approval. Keep the existing P1–P10, release and product-owner gates.
 
 [Qualification](../../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Hub screens](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace)
+
+**Insight 1.7 · awaiting verification**
+
+- [ ] Require approval of the exact paired release, Customer Rebates, free-text billing, selected options and reconciled monthly Finance pack. Record exclusions and unresolved blockers. Reuse valid evidence under manual candidate CI and keep customer cutover approval separate.
+
+[Qualification](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Actual evidence:** Final GA acceptance NOT RECORDED; use the ledger above for revision and execution limits.
 
@@ -2464,9 +2772,9 @@ All 72 Team screen families have owning tasks. These links do not mark a whole s
 | SCR-D02 | Driver route and stop | [M3-T25](#task-m3-t25) | Priority |
 | SCR-D03 | Route Reconciliation Hub | [M3-T25](#task-m3-t25) | Priority |
 | SCR-D04 | Returnable containers and charges | [M3-T26](#task-m3-t26) | Priority |
-| SCR-R01 | Rebate agreement and eligibility | [M3-T27](#task-m3-t27) | Priority |
-| SCR-R02 | Rebate calculation and accrual review | [M3-T27](#task-m3-t27) | Priority |
-| SCR-R03 | Rebate credit, payable and settlement | [M3-T27](#task-m3-t27) | Priority |
+| SCR-R01 | Customer Rebates · Agreements | [M3-T27](#task-m3-t27) | Priority |
+| SCR-R02 | Customer Rebates · Claims and period review | [M3-T27](#task-m3-t27) | Priority |
+| SCR-R03 | Customer Rebates · Settlement runs | [M3-T27](#task-m3-t27) | Priority |
 | SCR-F01 | Finance workspace and period checklist | [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24) | Core |
 | SCR-F02 | Accounts, dimensions and books | [M3-T05](#task-m3-t05), [M3-T15](#task-m3-t15) | Core |
 | SCR-F03 | Posting profiles and accounting preview | [M3-T08](#task-m3-t08) | Core |

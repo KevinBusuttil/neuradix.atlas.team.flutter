@@ -39,7 +39,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.6](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.7](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -53,10 +53,10 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 | Order | Required outcome | Requirement / acceptance mapping |
 | --- | --- | --- |
 | 1 — Baseline and authority | Map the existing UI to actual server commands; classify current capability and gaps; capture posting profiles and independent expected vouchers; confirm fresh-company setup, roles, periods and exact client/backend pairing | F01–F03, F10/F11; A01–A03, A32–A35, A38/A43; existing authority/protocol gates |
-| 2 — Trading and money | Correct orders, pricing/discounts, credit control, purchases/receipts, delivery/invoicing, stock/service bills, free-text credits, generic tax, AR/AP, cash/bank, advances, settlement and FX | BP01/BP02/BP04; F04–F11; G01–G08/G14; J01–J05/J09; A04–A10/A27–A30 |
+| 2 — Trading and money | Correct orders, pricing/discounts, credit control, purchases/receipts, delivery/invoicing, stock/service bills, free-text invoices and credits, generic tax, AR/AP, cash/bank, advances, settlement and FX | BP01/BP02/BP04; F04–F11; G01–G08/G14; J01–J05/J09; A04–A10/A27–A30 |
 | 3 — Stock and financial evidence | Stable line/movement identities; independent goods, billing and money progress; counts/movements, warehouse/transit and bounded BOM conversion/reversal; original and dated adjusted costs; zero-quantity closing entries with before/after and exact GL links; reconciled operational/accountant reports | BP03; F13–F16/F23; G09–G11/G16; J06–J09; A11–A21/A31; ACC-01–ACC-09, N1–N5, C01–C10 |
 | 4 — Distribution workflows | Insight Transport Plan and Routes, allocated sales lines, picking, checked vehicle loading, documents, dispatch, driver evidence, undelivered goods, returns, returnable custody and charges, credits, cashier handover, clearing, exceptions and supervisor closure | BP05/BP06/BP08 · F05/F09/F14/F28 · G02/G05/G06/G09/G22 · J04/J12 · A08–A10/A26/A28/A41 · Q13 |
-| 5 — Commercial agreements | Rebate eligibility/exclusions, calculation, accrual/adjustment, approval, the selected customer credit/deduction and payable routes; source sales and contribution reporting | BP07; F23/F28; G18; J13; A26/A31/A42 |
+| 5 — Commercial agreements | Customer Rebates as primary workflow. Shared contracts, eligible sales and exclusions, calculation, full-period review, approval, accrual, prior credit matching, customer deduction and payable settlement, recoverable runs and history | BP07 · F09/F23/F25/F28 · G18 · J13 · A26/A31/A42 · Q14–Q16 |
 | 6 — Selected ordinary modules | Select wider production/route/WIP beyond the bounded stock conversion, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service from actual product/deployment needs; qualify enabled modes without importing specialist or country scope | BP09/BP10; F12/F16–F22/F24; G11–G13/G15–G17; J08; A21–A25/A28/A30; unselected modules remain explicitly deferred for the candidate |
 | Throughout — Adoption and operations | Reusable opening/history take-on, pending transaction continuity, upgrade/restore, performance, diagnostics, attachments and support; use independent synthetic profiles | F25/F26; J11; A36–A40/A43; existing migration/recovery/release gates |
 
@@ -121,6 +121,14 @@ navigation now use the new visual system in Flutter. The
 [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md)
 records the implemented subset, local checks and remaining screen/release gates.
 This is work inside M3; it does not complete SCR-C02, M3 or the live pilot.
+
+### Customer Rebates and commercial work inside M3 and M4
+
+**Scope.** The [Insight requirements](../specification/INSIGHT_BUSINESS_WORKFLOWS.md) apply to the existing Team programme. The distribution reference profile uses CRA first. Keep earlier TIA terms, one effective owner, historical references and unsettled claims. A second editor, unrestricted grants and loan principal remain conditional. Record each approved option in T04. Keep native Flutter, Team server authority and the current manual CI policy.
+
+**M3.** T09 owns pricing publication, defaults and credit. [T10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12) owns free-text billing with T12–T14 for credits, payment and VAT. [T27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) owns R01–R03 from agreement through approved difference and settlement. T23/T24 reconcile source entries, statements and contribution. T25/T28 preserve pickup documents and output originals. T16–T22 retain stock purpose and conversion evidence. T11/T14/T15/T30/T31 cover selected capture, classifications, worksheet, POS and AI. T32–T36 verify history, recovery, performance, exact pairing and user acceptance. Preserve the existing order of work.
+
+**M4.** Use the [pilot acceptance plan](TEAM_1_0_SCOPE_AND_PILOT.md#insight-pilot) to repeat the selected checks on the signed pair through month-end. Reconcile booked and imported measures separately. T07 owns observed evidence. T08–T11 resolve findings and qualify the release. No automatic CI or separate commercial milestone.
 
 ### Transport delivery inside M3 and M4
 

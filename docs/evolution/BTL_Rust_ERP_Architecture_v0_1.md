@@ -170,12 +170,14 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.6](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.7](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 defines the retained ERPNext 16 business outcomes, selected AX-compatible source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put
 trading, stock and finance first, followed by reusable returns, delivery
 reconciliation, driver collections, returnables/deposits and rebates. Full production, assets, POS, projects and budgets are selected modules.
+**Commercial decision · 1 January 2027.** Follow the [Customer Rebates and Insight contract](../specification/INSIGHT_BUSINESS_WORKFLOWS.md#authority). Native Flutter owns interaction and uses one Rust/PostgreSQL Team authority. Resolve CRA and supported earlier terms through one effective owner and the same evaluator. Keep immutable source contributions, approved period differences, claims and settlement shares. Persist durable child outcomes and protect against duplicate consumption across credit and payable commands. Model free-text documents with typed account lines and independently settleable customer open items. Pricing publication, credit releases, output originals, capture and Finance evidence use the same permission and recovery boundaries. Preserve offline POS and independent Solo behaviour.
+
 **Distribution decision · 1 January 2027.** Adopt [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) for outbound distribution. A Transport Plan groups runs. The Transport Route owns immutable stops, allocations from order lines, releases and manifest links. Transport Route Feedback records reconciliation. Warehouse checks and delivery completion cannot grant closure. Preserve direct sales, internal warehouse work and AX-derived valuation and accounting evidence. Do not introduce a parallel AX load or work hierarchy. Native Flutter and the Rust/PostgreSQL Team authority own the implementation. Preserve historical links without a runtime ERP dependency.
 
 Bounded W09 conversion and repacking remain ordinary stock operations even with full production disabled. Bind changed retries, decimal values and effective permissions to the [versioned posting requirements](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#111-command-and-response-contract).

@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.4",
+  "edition": "1.5",
   "date": "2027-01-01",
-  "baseline": "Product specification 1.6, Insight Transport Process and Routes, native Flutter desktop requirements and worked cases. Implementation acceptance pending.",
+  "baseline": "Product specification 1.7, Customer Rebates, free-text billing, Insight Transport Process and Routes, native Flutter desktop requirements and worked cases. Implementation acceptance pending.",
   "screen_count": 82,
   "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -367,7 +367,8 @@
         "Recipient [conditional]",
         "Output version [read-only]",
         "Operation/reference [read-only]",
-        "Last confirmed state [read-only]"
+        "Last confirmed state [read-only]",
+        "Issued PDF, source and digest [version]"
       ],
       "actions": [
         "Upload",
@@ -378,7 +379,9 @@
         "Check status",
         "Retry same operation",
         "Download diagnostics",
-        "Check operation status"
+        "Check operation status",
+        "Retrieve original",
+        "Print marked copy"
       ],
       "rules": [
         "Sending is an explicit action with recipients visible",
@@ -386,7 +389,9 @@
         "Uncertain timeout checks the original operation before retry",
         "Diagnostic export excludes credentials and unrelated records",
         "File errors do not silently discard the saved document",
-        "Check operation before retry and reject changed intent under the same key"
+        "Check operation before retry and reject changed intent under the same key",
+        "Preserve issued data and layout across customer edits",
+        "Identify imported copies separately"
       ],
       "states": [
         "Queued",
@@ -409,9 +414,12 @@
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q08",
-        "Q10"
+        "Q10",
+        "Q11",
+        "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents"
     },
     {
       "id": "S01",
@@ -437,7 +445,9 @@
         "Credit limit [money]",
         "Tax treatment [profile]",
         "Account group/dimensions [finance]",
-        "Active/block [status]"
+        "Active/block [status]",
+        "Sales pool, sales group, delivery mode, Incoterm and shipping rule [defaults]",
+        "Critical date policy and Exclude from payment days [credit]"
       ],
       "actions": [
         "Create",
@@ -445,13 +455,15 @@
         "Add contact/address",
         "Review balance",
         "Place/release hold",
-        "Open statement"
+        "Open statement",
+        "Review inherited and overridden defaults"
       ],
       "rules": [
         "Duplicate identity is reviewed rather than silently merged",
         "Historical documents keep their posted names/addresses/profile snapshots",
         "Credit overrides need authority and reason",
-        "Deactivation preserves history and open obligations"
+        "Deactivation preserves history and open obligations",
+        "Payment-days exemption retains the monetary limit"
       ],
       "states": [
         "Prospect",
@@ -474,7 +486,8 @@
       "worked_cases": [
         "Q11"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
     },
     {
       "id": "S02",
@@ -625,7 +638,9 @@
         "Delivery/return warehouse [conditional]",
         "Original return source [conditional]",
         "Delivery schedule [dates]",
-        "Goods/billing/money progress [read-only]"
+        "Goods/billing/money progress [read-only]",
+        "Inherited delivery and sales fields [override history]",
+        "Published price version and line eligibility [terms]"
       ],
       "actions": [
         "Save",
@@ -635,7 +650,8 @@
         "Receive return",
         "Create invoice/credit",
         "Cancel remainder",
-        "Allocate eligible lines to a Transport Route"
+        "Allocate eligible lines to a Transport Route",
+        "Inspect end discount and document layout"
       ],
       "rules": [
         "Keep +10 and -2 as separate lines and physical operations",
@@ -645,7 +661,9 @@
         "Mixed billing follows one configured invoice/credit representation",
         "A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity",
         "Show remaining demand after all active allocations and holds",
-        "Direct delivery cannot consume quantities already committed to another route"
+        "Direct delivery cannot consume quantities already committed to another route",
+        "Retain deliberate overrides and reporting dimensions",
+        "Resolve conflicting order layouts before combined billing"
       ],
       "states": [
         "Draft",
@@ -680,7 +698,8 @@
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_split": "desktop/README.md#split",
       "desktop_example": "desktop/README.md#orders",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
     },
     {
       "id": "S05",
@@ -706,7 +725,9 @@
         "Exclusions [relations]",
         "Approval limit [money]",
         "Agreement ceiling, released and available [quantities]",
-        "Valid dates and priority [policy]"
+        "Valid dates and priority [policy]",
+        "Trade Agreement Journal and matrix [revision]",
+        "End discount eligibility [row]"
       ],
       "actions": [
         "Create version",
@@ -716,14 +737,20 @@
         "Activate",
         "Expire",
         "Review blanket releases",
-        "Explain rejected price"
+        "Explain rejected price",
+        "Simulate matrix",
+        "Approve journal",
+        "Publish complete version"
       ],
       "rules": [
         "Specific/group/default precedence is explicit",
         "Stacking and rounding have a declared policy",
         "Existing confirmed price commitments require explicit repricing",
         "Rebate eligibility is separate from invoice discounting",
-        "Resolve price and discount precedence, currency, validity and rounding before freezing the accepted revision"
+        "Resolve price and discount precedence, currency, validity and rounding before freezing the accepted revision",
+        "Use the posting evaluator",
+        "Apply the end discount to eligible discounted lines with per-line rounding",
+        "Preserve original terms for credits and offline sales"
       ],
       "states": [
         "Draft",
@@ -731,7 +758,8 @@
         "Scheduled",
         "Active",
         "Expired",
-        "Superseded"
+        "Superseded",
+        "Publication blocked"
       ],
       "acceptance": "A simulation explains the selected price and rejected competing rules and reproduces the order total (F05/A32).",
       "pattern": "workbench",
@@ -741,14 +769,16 @@
         "S03",
         "S04",
         "R01",
-        "F03"
+        "F03",
+        "O11"
       ],
       "effects": "Configuration only until a document uses the resolved version.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q11"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
     },
     {
       "id": "S06",
@@ -773,7 +803,9 @@
         "Billing quantity [decimal]",
         "Hold reason [text]",
         "Override [permission]",
-        "Consolidation basis [choice]"
+        "Consolidation basis [choice]",
+        "Due and critical dates, invoice tolerance and days exemption [policy]",
+        "Exposure, rule, stage, scope and release expiry [decision]"
       ],
       "actions": [
         "Review hold",
@@ -783,7 +815,10 @@
         "Preview invoice",
         "Create invoice",
         "Send reminder",
-        "Open readiness for the selected route"
+        "Open readiness for the selected route",
+        "Compare proposed policy",
+        "Grant one-use release",
+        "Recheck free-text billing"
       ],
       "rules": [
         "Exposure components and treatment of unbilled deliveries are profile-defined",
@@ -793,7 +828,10 @@
         "Reminders show selected recipients and content",
         "When billing already exposed goods replace the corresponding unbilled exposure without counting it twice",
         "Refresh route readiness after a credit decision",
-        "Recheck each eligible billing share before generation"
+        "Recheck each eligible billing share before generation",
+        "Check order, dispatch and billing separately",
+        "A days exemption never bypasses the limit",
+        "Reject changed or consumed releases"
       ],
       "states": [
         "Ready",
@@ -801,7 +839,9 @@
         "Awaiting goods",
         "Part billed",
         "Exception",
-        "Cleared"
+        "Cleared",
+        "Comparison only",
+        "Release consumed"
       ],
       "acceptance": "Two users cannot bill the same remaining delivery portion twice, even with separate requests (A05/A09/A34).",
       "pattern": "workbench",
@@ -821,7 +861,8 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#credit"
     },
     {
       "id": "S07",
@@ -837,10 +878,10 @@
         "Finance",
         "Cashier where enabled"
       ],
-      "goal": "Issue direct or staged stock/service invoices and separate commercial credits from goods and refunds.",
+      "goal": "Issue invoices, cash sales and credits, including free-text billing with a separate income account and VAT choice on each line.",
       "fields": [
         "*Customer [lookup]",
-        "*Document kind [invoice/cash sale/credit]",
+        "*Document kind [stock, service, cash, credit or free text]",
         "*Accounting/document dates [dates]",
         "*Lines [source allocations or direct]",
         "Signed quantity/price [decimals]",
@@ -848,7 +889,11 @@
         "Goods action [conditional]",
         "Original invoice/reason [credit]",
         "Payment now [optional]",
-        "Totals/progress [read-only]"
+        "Totals/progress [read-only]",
+        "Description, income account and dimensions [free text]",
+        "Rate, discount, tax code and inclusive flag [per line]",
+        "Receivable, due date, external reference and original row [links]",
+        "Unapplied credit and live outstanding [balance]"
       ],
       "actions": [
         "Save draft",
@@ -858,14 +903,26 @@
         "Record payment",
         "Print/send",
         "Open correction",
-        "View transactions"
+        "View transactions",
+        "New Free Text Invoice",
+        "New Free Text Credit Note",
+        "Allocate or undo",
+        "Request small-balance write-off",
+        "View owned voucher",
+        "Retrieve issued PDF"
       ],
       "rules": [
         "Already delivered goods are not issued again",
         "Price-only credit has no goods action",
         "A paid invoice credit becomes available credit until allocated/refunded",
         "Combined sale/payment uses one recoverable operation",
-        "Mixed invoice or linked credit follows the chosen document policy exactly once"
+        "Mixed invoice or linked credit follows the chosen document policy exactly once",
+        "Free-text mode requires no item, order or delivery",
+        "No stock, COGS or automatic ordinary rebate on item-free rows",
+        "Use one balanced voucher and one independent customer open item",
+        "Validate remaining net and tax under lock",
+        "An original reference alone does not settle a credit",
+        "Resolve downstream links before cancellation"
       ],
       "states": [
         "Draft",
@@ -875,9 +932,12 @@
         "Part paid",
         "Paid",
         "Credit available",
-        "Reversed"
+        "Reversed",
+        "Unallocated credit",
+        "Written off",
+        "Amended"
       ],
-      "acceptance": "Direct cash sale and staged invoice produce the selected stock/tax/party effects once; price-only credit changes no stock (J01/A04/A08).",
+      "acceptance": "Verify direct and staged billing without repeat stock. Post a €168 free-text invoice. Apply €59 credit and €100 receipt for €9 due. Undo only the receipt allocation and verify €109 due plus €100 unapplied (Q03/Q05/A26).",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -886,16 +946,21 @@
         "W06",
         "M01",
         "M02",
-        "C04"
+        "C04",
+        "S06",
+        "C06",
+        "F04"
       ],
-      "effects": "Authorised revenue/tax/AR and optional goods/payment operations, with distinct source links.",
+      "effects": "Post income, tax and AR once. Keep authorised goods and payment operations separate. Free-text charges never move stock.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q03",
-        "Q05"
+        "Q05",
+        "Q11"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "desktop_example": "desktop/README.md#windows"
+      "desktop_example": "desktop/README.md#windows",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing"
     },
     {
       "id": "S08",
@@ -919,7 +984,8 @@
         "Recurring schedule [frequency/date]",
         "Terms/instalments [schedule]",
         "Reminder history [read-only]",
-        "Disputed amounts [reason]"
+        "Disputed amounts [reason]",
+        "Free-text balances and unused credit [account]"
       ],
       "actions": [
         "Open statement",
@@ -927,13 +993,15 @@
         "Create reminder",
         "Generate due recurring draft",
         "Pause schedule",
-        "Export statement"
+        "Export statement",
+        "View original and credit allocations"
       ],
       "rules": [
         "Historical outstanding reverses the effect of settlements after the cutoff",
         "Recurring jobs use period/source identity to avoid duplicates",
         "Disputes do not silently change the ledger",
-        "Reminder and billing recipients are explicit"
+        "Reminder and billing recipients are explicit",
+        "Explain any difference between invoice due and net customer position"
       ],
       "states": [
         "Current",
@@ -957,9 +1025,12 @@
       "effects": "Statements are views; generated billing/payment/settlement effects use their owning commands.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q03",
+        "Q05",
         "Q15"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing"
     },
     {
       "id": "P01",
@@ -1250,7 +1321,9 @@
         "Tax/recoverability [profile]",
         "Freight/other charges [lines]",
         "Capitalise/expense basis [configured]",
-        "Differences [read-only]"
+        "Differences [read-only]",
+        "Supplier rule and attachment duplicate [capture]",
+        "Beneficiary and source VAT [rebate payable]"
       ],
       "actions": [
         "Capture bill",
@@ -1260,7 +1333,9 @@
         "Post",
         "Schedule payment",
         "Link cost source",
-        "View transactions"
+        "View transactions",
+        "Route capture for review",
+        "Inspect origin of payable"
       ],
       "rules": [
         "Supplier/reference duplicate checks allow explicit reviewed exceptions",
@@ -1269,7 +1344,9 @@
         "Invoice-before-goods uses an explicitly enabled policy",
         "Separate recoverable tax from inventory cost",
         "Match supplier identity and reference across both imports and entry",
-        "Separate amount cleared from bill value, variance, tolerance, residual and exceptional approval"
+        "Separate amount cleared from bill value, variance, tolerance, residual and exceptional approval",
+        "Human approval before posting",
+        "Do not duplicate a supplier obligation on retry"
       ],
       "states": [
         "Draft",
@@ -1291,14 +1368,18 @@
         "M01",
         "M04",
         "W12",
-        "C04"
+        "C04",
+        "R03",
+        "A05"
       ],
       "effects": "Payable/tax and configured expense, accrual relief or value adjustments with receipt allocations.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q04"
+        "Q04",
+        "Q14"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#controls"
     },
     {
       "id": "P06",
@@ -1391,7 +1472,8 @@
         "Method/reference [text]",
         "Allocations [optional]",
         "Fees/discounts [conditional]",
-        "Available credit [read-only]"
+        "Available credit [read-only]",
+        "Free-text open item and owned voucher [payment target]"
       ],
       "actions": [
         "Record receipt",
@@ -1400,7 +1482,8 @@
         "Refund available credit",
         "Preview",
         "Print acknowledgement",
-        "View transactions"
+        "View transactions",
+        "Refresh amount due"
       ],
       "rules": [
         "Money movement and allocation are separate",
@@ -1408,7 +1491,8 @@
         "Refund limits consider prior refunds and credits under concurrency",
         "A credit note alone is not a bank payment",
         "Split tenders sum to the confirmed amount",
-        "A receipt and a later bank match cannot create a second collection"
+        "A receipt and a later bank match cannot create a second collection",
+        "Reject a second receipt against a settled balance"
       ],
       "states": [
         "Draft",
@@ -1436,7 +1520,8 @@
       "worked_cases": [
         "Q03"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing"
     },
     {
       "id": "M02",
@@ -1460,7 +1545,8 @@
         "Currency/rate [basis]",
         "Discount/write-off [permission]",
         "Remaining/unapplied [read-only]",
-        "Reason [conditional]"
+        "Reason [conditional]",
+        "Credit reason and allocated amount [separate]"
       ],
       "actions": [
         "Suggest matches",
@@ -1468,7 +1554,9 @@
         "Apply advance",
         "Preview discount/FX",
         "Undo selected allocation",
-        "Open statement"
+        "Open statement",
+        "Undo allocation without reversing cash",
+        "Inspect rebate statement link"
       ],
       "rules": [
         "Remaining balance is rechecked at commit",
@@ -1476,7 +1564,9 @@
         "Different currencies require the configured conversion/FX policy",
         "Undo respects dependent allocations and period restrictions",
         "Historic balances include settlements only when effective",
-        "Include only allocations and reversals effective at the selected cutoff, with separate unapplied amounts"
+        "Include only allocations and reversals effective at the selected cutoff, with separate unapplied amounts",
+        "Match free-text open items directly",
+        "Adoption of an issued rebate credit and allocation of customer AR are distinct"
       ],
       "states": [
         "Unallocated",
@@ -1499,9 +1589,12 @@
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q03",
+        "Q05",
+        "Q14",
         "Q15"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#billing"
     },
     {
       "id": "M03",
@@ -1524,7 +1617,8 @@
         "Book candidates [selection]",
         "Match amounts [decimal]",
         "Fee/adjustment [conditional]",
-        "Reconciliation difference [read-only]"
+        "Reconciliation difference [read-only]",
+        "Worksheet transfer ID [where selected]"
       ],
       "actions": [
         "Import",
@@ -1533,14 +1627,16 @@
         "Split/multi-match",
         "Create missing receipt/payment",
         "Reconcile",
-        "Undo match"
+        "Undo match",
+        "Match posted transfer"
       ],
       "rules": [
         "Import identity prevents duplicate statements/lines",
         "Matching existing entries does not post money again",
         "Rule suggestions need review under policy",
         "Reconciliation preserves statement provenance and cutoff",
-        "Difference cannot be hidden with an unexplained balancing line"
+        "Difference cannot be hidden with an unexplained balancing line",
+        "Matching an existing worksheet entry must never post it again"
       ],
       "states": [
         "Imported",
@@ -1563,9 +1659,11 @@
       "effects": "Match links only unless a distinct authorised missing-transaction command is selected.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q04",
         "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance"
     },
     {
       "id": "M04",
@@ -1668,7 +1766,8 @@
         "Batch/serial/expiry policy [choice]",
         "Valuation method/cost pool [finance]",
         "Negative-stock policy [profile]",
-        "Prices/suppliers [relations]"
+        "Prices/suppliers [relations]",
+        "Linked item defaults and charge eligibility [policy]"
       ],
       "actions": [
         "Create",
@@ -1677,14 +1776,16 @@
         "Review model",
         "Activate",
         "Deactivate",
-        "Open transactions"
+        "Open transactions",
+        "Inspect linked item suggestions"
       ],
       "rules": [
         "Posted UOM conversions and valuation scope remain historical facts",
         "Cost and tracking dimensions are distinct",
         "Method changes require qualified transition",
         "Physical and financial negative-stock policies are separate",
-        "Standard-cost returnables are not assumed to have zero value"
+        "Standard-cost returnables are not assumed to have zero value",
+        "A linked template alone creates no charge or container custody"
       ],
       "states": [
         "Draft",
@@ -1705,9 +1806,12 @@
       "effects": "Configuration only; revaluation is a separate authorised process.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q12"
+        "Q11",
+        "Q12",
+        "Q13"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
     },
     {
       "id": "W02",
@@ -2169,7 +2273,8 @@
         "Book quantity [restricted until review]",
         "Intervening movements [read-only]",
         "Difference/reason [line]",
-        "Approval [status]"
+        "Approval [status]",
+        "Count, valuation or opening purpose [classification]"
       ],
       "actions": [
         "Start count",
@@ -2179,14 +2284,16 @@
         "Reconcile movements",
         "Review difference",
         "Post adjustment",
-        "View transactions"
+        "View transactions",
+        "Check imported origin"
       ],
       "rules": [
         "Blind count does not leak book quantity to counters",
         "Freeze or movement reconciliation is explicit",
         "Posting uses current eligible revisions",
         "Only differences affect quantity/value",
-        "Cost of unaffected layers is preserved"
+        "Cost of unaffected layers is preserved",
+        "Source classifications are protected"
       ],
       "states": [
         "Planned",
@@ -2213,7 +2320,8 @@
       "worked_cases": [
         "Q12"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#inventory"
     },
     {
       "id": "W09",
@@ -2238,7 +2346,8 @@
         "Additional costs [source]",
         "Yield/scrap [decimal]",
         "Effective date [date]",
-        "Reversal source [conditional]"
+        "Reversal source [conditional]",
+        "Duty addition, packaging, batches and carrying value [recipe]"
       ],
       "actions": [
         "Choose recipe",
@@ -2247,14 +2356,19 @@
         "Preview cost",
         "Confirm conversion",
         "Reverse eligible conversion",
-        "View transactions"
+        "View transactions",
+        "Preview duty conversion",
+        "Preview hamper assembly"
       ],
       "rules": [
         "No fictitious raw-material cost item is required for monetary charges",
         "Components/output retain source lineage",
         "Reversal checks downstream consumption and substitutions",
         "Bounded conversion does not activate route/WIP production automatically",
-        "Quantity and cost differences require reason"
+        "Quantity and cost differences require reason",
+        "Amendment invalidates preview",
+        "Apply one charge only",
+        "Return to duty-free at carrying value without automatic duty recovery"
       ],
       "states": [
         "Draft",
@@ -2280,7 +2394,8 @@
       "worked_cases": [
         "Q12"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#inventory"
     },
     {
       "id": "W10",
@@ -2371,7 +2486,8 @@
         "Movement/value entries [table]",
         "Running quantity/value [read-only]",
         "Cost/GL source [links]",
-        "Movement-only filter [explicit exclusion]"
+        "Movement-only filter [explicit exclusion]",
+        "Purpose, original voucher and reversed event [history]"
       ],
       "actions": [
         "Filter",
@@ -2380,13 +2496,15 @@
         "Open cost history",
         "Open GL allocation",
         "Compare close",
-        "Export"
+        "Export",
+        "Filter counts, valuation, opening, original cost, recalculation, close and reversal"
       ],
       "rules": [
         "Zero-quantity adjustments are visible by default and have blank movement unit cost",
         "Orders/picks/payments without stock effects stay in related history",
         "Batch subtotals are not separately committed balances",
-        "Never combine incompatible UOM/currencies into a unit cost"
+        "Never combine incompatible UOM/currencies into a unit cost",
+        "Show effective and execution dates separately"
       ],
       "states": [
         "Loading",
@@ -2410,10 +2528,12 @@
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q02",
-        "Q06"
+        "Q06",
+        "Q12"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "desktop_example": "desktop/README.md#stock"
+      "desktop_example": "desktop/README.md#stock",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#inventory"
     },
     {
       "id": "W12",
@@ -2579,7 +2699,9 @@
         "Capacity and weight [limits]",
         "Credit, readiness and owner [stage]",
         "Expected containers and planned collections [links]",
-        "Planning notes and optional proposal [review]"
+        "Planning notes and optional proposal [review]",
+        "Outstanding pickups by customer, address and visit [collection]",
+        "Missing documents and responsible role [pack]"
       ],
       "actions": [
         "New route",
@@ -2596,7 +2718,9 @@
         "Print manifest",
         "Confirm dispatch",
         "Open reconciliation",
-        "Cancel with reason"
+        "Cancel with reason",
+        "Create Collection Note",
+        "Review route print pack"
       ],
       "rules": [
         "One route per vehicle run, with distinct stops by address or visit",
@@ -2606,7 +2730,9 @@
         "Manual planning remains available",
         "Applying a proposal only changes the plan",
         "Release additions once and preserve existing picks",
-        "Only verified and documented runs may depart"
+        "Only verified and documented runs may depart",
+        "Reserve each pickup share once",
+        "Show omissions and block missing mandatory documents"
       ],
       "states": [
         "Planning",
@@ -2640,7 +2766,8 @@
         "Q13"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning"
+      "transport_contract": "../TRANSPORT_PROCESS_AND_ROUTES.md#planning",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents"
     },
     {
       "id": "D02",
@@ -2877,8 +3004,8 @@
     },
     {
       "id": "R01",
-      "title": "Rebate agreement and eligibility",
-      "module": "Rebates",
+      "title": "Customer Rebates · Agreements",
+      "module": "Customer Rebates",
       "requirements": [
         "F23",
         "F28"
@@ -2888,7 +3015,7 @@
         "Finance",
         "Approver"
       ],
-      "goal": "Define a reusable commercial rebate agreement and explain which sales qualify.",
+      "goal": "Maintain a contract and validated Customer Rebate Agreements. Check who earns, which sales qualify and when the terms change.",
       "fields": [
         "*Agreement/version [identity]",
         "*Valid dates [range]",
@@ -2899,7 +3026,13 @@
         "Cumulation [invoice/selected period]",
         "Tax treatment [profile]",
         "Settlement route [customer deduction/payable]",
-        "Validation/approval [separate]"
+        "Validation/approval [separate]",
+        "Rebate Contract, type and scheme [linked]",
+        "Owner, effective interval and source [read-only]",
+        "Group or selected items and dated exclusions [scope]",
+        "Eligibility date, units and currency [basis]",
+        "Priority and rate bands [terms]",
+        "Cash-discount change policy [company]"
       ],
       "actions": [
         "Create revision",
@@ -2908,14 +3041,25 @@
         "Request approval",
         "Activate",
         "Expire",
-        "Review source sales"
+        "Review source sales",
+        "New Customer Rebate Agreement",
+        "Remove Validation with reason",
+        "Copy and Revise",
+        "Preview bulk changes",
+        "Inspect legacy terms"
       ],
       "rules": [
         "Date-valid is not automatically validated, approved or payable",
         "Exclusions have explicit precedence",
         "Eligibility retains invoice/line and agreement version",
         "Payment-mode names do not prove bank instrument",
-        "Activate only qualified commercial routes"
+        "Activate only qualified commercial routes",
+        "Use Customer Rebates as the primary entry",
+        "Only one effective owner per entitlement",
+        "Reject incomplete or overlapping bands",
+        "Separate validation of terms from approval of claims",
+        "Freeze earned terms and retain revision history",
+        "Distinguish ordinary, line and grant exclusions"
       ],
       "states": [
         "Draft",
@@ -2925,9 +3069,11 @@
         "Scheduled",
         "Active",
         "Expired",
-        "Superseded"
+        "Superseded",
+        "Validation removed",
+        "Ownership conflict"
       ],
-      "acceptance": "An excluded item remains excluded even when its group qualifies, and an unvalidated agreement cannot create payable entitlement (A42).",
+      "acceptance": "Exclude a named item even when its group qualifies. Reject invalid terms. Copy an earned agreement, test both sides of transfer and preserve every prior claim. Preview bulk expiry and discount changes with per-record results (Q14/Q16/A42).",
       "pattern": "form",
       "scope": "Priority",
       "edition": "Team",
@@ -2935,28 +3081,34 @@
         "S05",
         "R02",
         "R03",
-        "C05"
+        "C05",
+        "A04",
+        "A08"
       ],
       "effects": "Agreement configuration only; no accrual, credit or payable from activation alone.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q14"
+        "Q14",
+        "Q16"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#rebates"
     },
     {
       "id": "R02",
-      "title": "Rebate calculation and accrual review",
-      "module": "Rebates",
+      "title": "Customer Rebates · Claims and period review",
+      "module": "Customer Rebates",
       "requirements": [
         "F23",
         "F28"
       ],
       "roles": [
         "Commercial manager",
-        "Finance"
+        "Finance",
+        "Finance approver",
+        "Authorised auditor"
       ],
-      "goal": "Calculate eligible earned rebates, reconcile exclusions and approve accrual or adjustment.",
+      "goal": "Explain earned claims and holds. Review an omission or future change over the complete period and record the approved difference.",
       "fields": [
         "*Agreement/period [scope]",
         "Source invoices/returns [read-only]",
@@ -2965,24 +3117,41 @@
         "Prior entitlement/accrual [read-only]",
         "Proposed amount/tax [read-only]",
         "Excluded rows/reason [detail]",
-        "Adjustment reason [conditional]"
+        "Adjustment reason [conditional]",
+        "Source owner, band, units and reductions [explanation]",
+        "Zero contributions and holds [period]",
+        "Omission or prospective change [reason]",
+        "Effective window, cutoff and supporting evidence [review]",
+        "Prior, proposed, forecast and difference [read-only]",
+        "Statement version and approval [history]"
       ],
       "actions": [
         "Calculate",
         "Explain line",
         "Compare prior run",
         "Review exclusions",
-        "Approve accrual",
-        "Post adjustment",
-        "Export calculation"
+        "Export calculation",
+        "Simulate",
+        "Review full period",
+        "Submit evidence",
+        "Approve review",
+        "Record difference",
+        "Open statement",
+        "Open accrual in R03"
       ],
       "rules": [
         "Returns/corrections affect only linked entitlement under policy",
-        "Source invoice lines cannot be consumed twice",
+        "An entitlement cannot consume a source share twice. A distinct agreement may also earn",
         "Input revisions and agreement version are checked before posting",
         "Adjustment history is retained",
         "Invoice discount and rebate are not counted twice",
-        "Version overlap and tier choices. Recompute only the entitlement difference after a linked return"
+        "Show version and tier decisions. Recalculate the whole affected period and record only the difference",
+        "Include all contributions in a cumulative period",
+        "Hold uncertain ownership or conversion",
+        "Invalidate stale approval",
+        "A prospective change cannot be backdated",
+        "Restrict the technical trace",
+        "No voucher from review"
       ],
       "states": [
         "Draft",
@@ -2992,9 +3161,12 @@
         "Approved",
         "Accrued",
         "Adjusted",
-        "Reversed"
+        "Reversed",
+        "Held",
+        "Approval invalidated",
+        "Difference recorded"
       ],
-      "acceptance": "Repeated calculation/posting does not duplicate earned entitlement and a later return produces a traceable adjustment (J13/A42).",
+      "acceptance": "Reach €60 on €2,000, rerun unchanged and reduce to zero after a €600 return. Reject a stale omission review. Record only the authorised difference (J13/Q14/A42).",
       "pattern": "workbench",
       "scope": "Priority",
       "edition": "Team",
@@ -3003,19 +3175,22 @@
         "R03",
         "S07",
         "F04",
-        "F08"
+        "F08",
+        "C05"
       ],
-      "effects": "Approved accrual/adjustment entries only; calculation itself is non-posting.",
+      "effects": "Simulation and review have no ledger effect. Record a linked difference claim. R03 controls accrual and settlement.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q14"
+        "Q14",
+        "Q15"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#review"
     },
     {
       "id": "R03",
-      "title": "Rebate credit, payable and settlement",
-      "module": "Rebates",
+      "title": "Customer Rebates · Settlement runs",
+      "module": "Customer Rebates",
       "requirements": [
         "F09",
         "F28"
@@ -3024,7 +3199,7 @@
         "Finance",
         "Approver"
       ],
-      "goal": "Convert approved entitlement to customer deduction/credit or the selected payable route and settle it.",
+      "goal": "Approve claims, accrue, reconcile earlier credits and settle the balance with the customer or an authorised supplier.",
       "fields": [
         "*Approved entitlement [selection]",
         "*Route [qualified choice]",
@@ -3033,7 +3208,12 @@
         "Accrual/offset profile [read-only]",
         "Credit/payable reference [linked]",
         "Allocation/payment [separate]",
-        "Remaining entitlement [read-only]"
+        "Remaining entitlement [read-only]",
+        "Statement and existing credit rows [match]",
+        "Posting date, group and beneficiary [run]",
+        "Source VAT evidence [per claim]",
+        "Turnover cap and remaining action [policy]",
+        "Completed, excluded and failed groups [progress]"
       ],
       "actions": [
         "Preview route",
@@ -3041,7 +3221,15 @@
         "Transfer to payable",
         "Allocate credit",
         "Schedule payment",
-        "Reverse eligible outcome"
+        "Reverse eligible outcome",
+        "Approve eligible claims",
+        "Preview accrual",
+        "Post accrual",
+        "Match previously issued credit",
+        "Preview run",
+        "Confirm run",
+        "Resume incomplete groups",
+        "Review carry, forfeit or cancel"
       ],
       "rules": [
         "Consume each entitlement once across both routes",
@@ -3049,7 +3237,13 @@
         "Recipient and account mapping are configurable",
         "A payable transfer is not proof cash was paid",
         "Reversal checks downstream credit allocation/payment and periods",
-        "One entitlement share cannot support both a credit and payable. Link corrections after payment to the original settlement"
+        "One entitlement share cannot support both a credit and payable. Link corrections after payment to the original settlement",
+        "Check source tax evidence including explicit zero",
+        "Credit adoption creates no second voucher",
+        "Exclude free-text credits from manual rebate adoption",
+        "Freeze selected groups and reject stale inputs",
+        "A zero cap pays nothing",
+        "Finish payments before disposing of any remainder"
       ],
       "states": [
         "Approved entitlement",
@@ -3057,9 +3251,16 @@
         "Payable created",
         "Part settled",
         "Settled",
-        "Reversal blocked"
+        "Reversal blocked",
+        "Calculated",
+        "Accrued",
+        "Reserved",
+        "Run incomplete",
+        "Carried",
+        "Forfeited",
+        "Cancelled"
       ],
-      "acceptance": "Switching/retrying the route cannot create both a customer credit and a payable from the same entitlement (A26/A27/A42).",
+      "acceptance": "Match €40 once against €100. Allow only €60 more across both routes. Confirm the €32.30 mixed-rate payable and resume an interrupted run without repeated payment (A26/A27/A42).",
       "pattern": "workbench",
       "scope": "Priority",
       "edition": "Team",
@@ -3068,14 +3269,19 @@
         "S07",
         "M01",
         "M02",
-        "M04"
+        "M04",
+        "P05",
+        "F08",
+        "F04"
       ],
-      "effects": "One authorised commercial outcome plus distinct allocation/payment operations.",
+      "effects": "Link the accrual and each settlement to exact claim shares. Allocation, cash and balance disposal remain separate.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q14"
+        "Q14",
+        "Q15"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#settlement"
     },
     {
       "id": "F01",
@@ -3290,7 +3496,8 @@
         "Source/attachment [reference]",
         "Recurring/accrual schedule [conditional]",
         "Allocation basis [conditional]",
-        "Reversal date/reason [conditional]"
+        "Reversal date/reason [conditional]",
+        "Bank transfer CSV, source reference, VAT and dimensions [optional worksheet]"
       ],
       "actions": [
         "Save journal",
@@ -3301,7 +3508,10 @@
         "Allocate",
         "Reverse",
         "Drill to source",
-        "View transactions"
+        "View transactions",
+        "Stage worksheet",
+        "Approve valid rows",
+        "Open voucher or reversal"
       ],
       "rules": [
         "Balanced journals and open-period rules apply",
@@ -3309,7 +3519,8 @@
         "Negative debit corrections retain their stored signs",
         "Source-generated vouchers are read-only",
         "Consolidated GL lines retain exact source allocations",
-        "Recurring/reversal identity prevents duplicate runs"
+        "Recurring/reversal identity prevents duplicate runs",
+        "Block duplicate transfers across files and bank matching"
       ],
       "states": [
         "Draft",
@@ -3334,10 +3545,12 @@
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q02",
+        "Q04",
         "Q07"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "desktop_example": "desktop/README.md#ledger"
+      "desktop_example": "desktop/README.md#ledger",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance"
     },
     {
       "id": "F05",
@@ -3361,7 +3574,8 @@
         "Accounts/dimensions [mapping]",
         "Withholding [optional qualified mode]",
         "Source correction basis [policy]",
-        "Period/book [report scope]"
+        "Period/book [report scope]",
+        "Company, direction, group, code and effective dates [selected approval]"
       ],
       "actions": [
         "Configure version",
@@ -3369,14 +3583,18 @@
         "Review tax register",
         "Drill to source",
         "Reconcile GL",
-        "Post permitted adjustment"
+        "Post permitted adjustment",
+        "Approve classification",
+        "Inspect source VAT row"
       ],
       "rules": [
         "Rounding and inclusive price basis are explicit",
         "Nonrecoverable tax follows selected expense/capitalisation policy",
         "Credits retain original applicable tax basis",
         "Country returns, fiscal certification and national e-invoicing are deferred",
-        "No compliance claim is implied by a generic report"
+        "No compliance claim is implied by a generic report",
+        "Material changes revoke approval",
+        "Explicit zero and missing VAT are distinct"
       ],
       "states": [
         "Draft setup",
@@ -3399,9 +3617,12 @@
       "effects": "Setup/report only except explicit qualified tax adjustment/settlement commands.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q09"
+        "Q09",
+        "Q14",
+        "Q15"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance"
     },
     {
       "id": "F06",
@@ -3572,7 +3793,9 @@
         "Comparative/budget [optional]",
         "Detail/subtotals [options]",
         "Projection horizon, scenario and opening checkpoint [conditional]",
-        "Working capital mapping and cost basis [conditional]"
+        "Working capital mapping and cost basis [conditional]",
+        "Agreement, statement, claim, hold and consumption [rebates]",
+        "Source row, original cost and dated adjustment [history]"
       ],
       "actions": [
         "Run",
@@ -3583,7 +3806,10 @@
         "Issue versioned report",
         "Compare periods",
         "Compare actual cash and forecast",
-        "Explain working capital"
+        "Explain working capital",
+        "Reconcile REP20",
+        "Open monthly Finance pack",
+        "Assign variance owner"
       ],
       "rules": [
         "Report headers declare basis and exclusions",
@@ -3592,7 +3818,9 @@
         "Legacy profitability remains labelled evidence",
         "Every export obeys field/record permissions",
         "Group views cannot overwrite subsidiary books",
-        "Include earned rebates once in contribution and keep imported profitability separate from posted values"
+        "Include earned rebates once in contribution and keep imported profitability separate from posted values",
+        "Reconcile earned benefit once",
+        "Distinguish imported as-of cost from booked and latest cost"
       ],
       "states": [
         "Parameters",
@@ -3612,15 +3840,20 @@
         "W11",
         "W12",
         "F04",
-        "A03"
+        "A03",
+        "R02",
+        "R03"
       ],
       "effects": "Read-only reports; drill-down never posts another adjustment.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q15"
+        "Q14",
+        "Q15",
+        "Q16"
       ],
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
-      "desktop_example": "desktop/README.md#ledger"
+      "desktop_example": "desktop/README.md#ledger",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#finance"
     },
     {
       "id": "O01",
@@ -4263,7 +4496,8 @@
         "Original receipt [return]",
         "*Tenders [split amounts]",
         "Loyalty/coupon [qualified]",
-        "Receipt/confirmation status [read-only]"
+        "Receipt/confirmation status [read-only]",
+        "Published commercial terms [version]"
       ],
       "actions": [
         "Scan",
@@ -4272,14 +4506,16 @@
         "Take payment",
         "Return item",
         "Print receipt",
-        "View sync status"
+        "View sync status",
+        "Compare grid, basket and checkout prices"
       ],
       "rules": [
         "Offline POS follows its explicit device/stock/credit/numbering limits",
         "Pending receipts are visibly distinct from server-confirmed outcomes",
         "Loyalty and coupons cannot be consumed twice",
         "Sync uses original receipt/operation identity",
-        "Fiscal certification remains deferred"
+        "Fiscal certification remains deferred",
+        "Use original receipt terms on returns and preserve offline price evidence"
       ],
       "states": [
         "Cart",
@@ -4304,9 +4540,11 @@
       "effects": "Canonical sale/payment/return under the enabled offline POS contract; no unrestricted Team fallback.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q11",
         "Q18"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#pricing"
     },
     {
       "id": "O12",
@@ -4524,7 +4762,8 @@
         "Branding [configured]",
         "Locale/number format [choice]",
         "Delivery defaults [optional]",
-        "Preview [synthetic]"
+        "Preview [synthetic]",
+        "Customer layout and source order [version]"
       ],
       "actions": [
         "Design",
@@ -4532,14 +4771,16 @@
         "Validate totals/permissions",
         "Publish",
         "Assign to role/document",
-        "Restore prior version"
+        "Restore prior version",
+        "Resolve conflicting layouts"
       ],
       "rules": [
         "Printed/exported amounts use canonical calculations",
         "Hidden costs remain hidden in outputs",
         "Issued outputs retain version identity",
         "Country fiscal layouts are not claimed certified",
-        "Workspace shortcuts do not grant new permissions"
+        "Workspace shortcuts do not grant new permissions",
+        "Freeze template and data at issue"
       ],
       "states": [
         "Draft",
@@ -4560,9 +4801,11 @@
       "effects": "Presentation/configuration only.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
-        "Q10"
+        "Q10",
+        "Q11"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#documents"
     },
     {
       "id": "A04",
@@ -4586,7 +4829,8 @@
         "Source/date/key [file metadata]",
         "Stock layers/open AR/AP [datasets]",
         "External payroll journal [optional batch]",
-        "Exceptions/control totals [read-only]"
+        "Exceptions/control totals [read-only]",
+        "Import destination, live mode, owner dates and cutoff [rebates]"
       ],
       "actions": [
         "Configure business",
@@ -4595,7 +4839,10 @@
         "Reconcile",
         "Import resumably",
         "Continue pending work",
-        "Approve handover"
+        "Approve handover",
+        "Compare agreements",
+        "Check unconverted terms",
+        "Verify unpaid opening obligations"
       ],
       "rules": [
         "Opening and history overlap cannot be counted twice",
@@ -4603,7 +4850,9 @@
         "Import does not send historical messages, collect money or dispatch goods",
         "External payroll import is not native payroll",
         "Cutover is separately authorised",
-        "Show available history, reversible actions and the approved continuation basis for each opening or full-history route"
+        "Show available history, reversible actions and the approved continuation basis for each opening or full-history route",
+        "Reimport preserves source identity",
+        "Distinguish reference history from collectible or payable amounts"
       ],
       "states": [
         "Setup",
@@ -4624,14 +4873,16 @@
         "F03",
         "A05",
         "A06",
-        "F08"
+        "F08",
+        "R01"
       ],
       "effects": "Reconciled master/history/opening commands under one declared authority and scope.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q16"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#migration"
     },
     {
       "id": "A05",
@@ -4655,7 +4906,8 @@
         "Idempotency/reference [read-only]",
         "Queue/state [read-only]",
         "Failure details [redacted]",
-        "Retry policy [bounded]"
+        "Retry policy [bounded]",
+        "Supplier policy, budget and actual usage [when enabled]"
       ],
       "actions": [
         "Configure/test connection",
@@ -4664,14 +4916,18 @@
         "Inspect payload safely",
         "Retry same job",
         "Reconcile duplicate",
-        "Rotate secret"
+        "Rotate secret",
+        "Review capture routing",
+        "Inspect AI usage and failure"
       ],
       "rules": [
         "Document ownership prevents two systems posting the same event",
         "Secrets never appear in ordinary exports",
         "Callbacks and retries retain source identity",
         "Restored systems start integrations paused",
-        "Unsupported country/specialist adapters remain disabled"
+        "Unsupported country/specialist adapters remain disabled",
+        "Meter once per authorised company request",
+        "Manual workflows remain available"
       ],
       "states": [
         "Disabled",
@@ -4695,10 +4951,13 @@
       "effects": "Only declared adapter-owned commands; job delivery itself is not a new business event.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
+        "Q04",
         "Q08",
+        "Q13",
         "Q17"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "commercial_contract": "../INSIGHT_BUSINESS_WORKFLOWS.md#controls"
     },
     {
       "id": "A06",
@@ -5529,6 +5788,21 @@
     "operational_record": "Transport Route",
     "reconciliation_record": "Transport Route Feedback",
     "case": "Q13",
+    "acceptance": "Pending"
+  },
+  "commercial_contract": {
+    "source": "../INSIGHT_BUSINESS_WORKFLOWS.md",
+    "edition": "Team",
+    "primary": "Customer Rebates",
+    "authoring": "Customer Rebate Agreement",
+    "cases": [
+      "Q03",
+      "Q05",
+      "Q11",
+      "Q14",
+      "Q15",
+      "Q16"
+    ],
     "acceptance": "Pending"
   }
 }

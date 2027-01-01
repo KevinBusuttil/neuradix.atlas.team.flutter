@@ -6,14 +6,14 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 31 December 2026:** the product owner's requested
-[specification v1.6](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.7](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
 A feature is advertised only after end-to-end verification for the current
 client/backend candidate; until then it remains unavailable or clearly labelled.
 The target includes common trading/stock/finance, distribution reconciliation,
-returns/deposits and selected rebate modes. Optional common modules are declared;
+returns/deposits and Customer Rebates with the selected settlement modes. Optional common modules are declared;
 country implementations and unrelated specialist paths remain deferred.
 
 Solo is not affected by anything here. It stays local-first and complete on
@@ -57,7 +57,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.6 are implementation gaps to
+The common capabilities required by specification v1.7 are implementation gaps to
 resolve inside M3/M4, even when listed above. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
@@ -131,6 +131,12 @@ with date, users, devices and outcome.
 | P10 | Period close | The accountant locks the month on one device. A device that was offline then tries to post into it and is refused. Deny reopening for administration or lock rights alone. A separately authorised user reopens with expected lock and reason. Verify the audit trail |
 
 [Q17 and Q18](../specification/WORKED_ACCEPTANCE_CASES.md#q17) specify workloads, checkpoints and evidence. Use the same signed candidate throughout or record changed revisions and repeat affected checks. Retain the four-week pilot through month-end and independent accountant reconciliation.
+
+<a id="insight-pilot"></a>
+
+**Customer Rebates and free-text billing within P1–P10.** Exercise the [Insight workflows](../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) in the same four-week pilot through month-end. Observe roles separately. The commercial user validates terms. Finance reviews claims and omissions. An independent approver authorises the difference. Trace accrued amounts, previously issued credits, payable VAT, actual settlement, holds, prior payments and corrections to exact vouchers. Follow free-text charges through credit, allocation, ageing, tax and original output. Confirm no stock movement.
+
+Use the agreed candidate profiles for pricing, credit, issued copies, pickups, conversion, stock classifications and enabled modules. In the [Finance pack](../specification/INSIGHT_BUSINESS_WORKFLOWS.md#finance), reconcile customer and supplier balances, GL, VAT, inventory, cost of sales, contribution, rebates and selected loans. Document variances and signatories. Use a controlled copy for duplicate-ownership, stale-approval, failed-run, partial-credit and restore tests. Separate observed results from exercises, omissions and blockers. Preserve the existing P1–P10 conditions and CI budget.
 
 **Transport acceptance within P1–P10.** Use the [Insight route workflow](../specification/TRANSPORT_PROCESS_AND_ROUTES.md) and [Q13](../specification/WORKED_ACCEPTANCE_CASES.md#q13) on the signed distribution reference profile. Across the existing four-week pilot through month-end, observe order-line planning, readiness, incremental picks, vehicle verification, generated documents, departure, assigned driver capture, declared return and supervisor closure. Retain the independent direct-delivery path. If the live site does not use a mode, qualify that mode in an appropriate controlled environment and label the evidence accurately.
 

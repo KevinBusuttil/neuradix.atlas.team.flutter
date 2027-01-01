@@ -1,6 +1,6 @@
 # Atlas Team · Transport Process and Routes
 
-**Decision adopted 1 January 2027 · Product specification 1.6 · Screen edition 1.4 · Implementation and acceptance pending**
+**Decision adopted 1 January 2027 · Product specification 1.7 · Screen edition 1.5 · Implementation and acceptance pending**
 
 [Product contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#route-contract) · [User journeys](USER_FUNCTIONAL_SPECIFICATION.md#transport-workspace) · [Worked examples](WORKED_ACCEPTANCE_CASES.md#q13) · [M3/M4 ownership and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#transport-evidence)
 
@@ -103,6 +103,8 @@ Declare and version the receipt policy. For capture into driver clearing, a conf
 - Lock affected resources, original order lines, allocations, route, custody and posting records in a deterministic order. Validate over-allocation, race conditions, booking conflicts and close eligibility under the transaction. Uniquely bind each effect to its source and operation. Commit each authoritative child and its durable outcome together. Return child IDs, receipts, remaining quantity, state and revision. Reconcile pending work after restart or restore before retrying.
 - **Upgrade existing Delivery Routes safely.** Inventory the present Delivery Note stops, event sequence and proofs. Preserve original IDs and history, assign stable route/stop/line identities with a reversible mapping and flag ambiguous links. A legacy Completed run has no implicit warehouse, cashier or closure evidence. Preserve it as history or place an active unresolved run in review. Do not generate picks, stock, invoices or receipts by migration. Verify old clients cannot skip the new controls. Keep the existing backend pin until a compatible implementation is qualified.
 - **Reports.** REP19 covers planned and remaining quantities, readiness, allocation, pick/load variances, route/stop documents, delivered/returned goods, returnables, tender and custody by driver, cashier readings, closure and adjustments. Reconcile REP18 and REP19 to the approved sources, stock and financial entries. Keep restricted amounts out of all views, printouts and exports.
+
+**Commercial workflow links.** Apply the current [credit release checks](INSIGHT_BUSINESS_WORKFLOWS.md#credit) at order, dispatch and billing. Use [address-specific pickup and original PDF controls](INSIGHT_BUSINESS_WORKFLOWS.md#documents) in the manifest and Route Feedback. Recheck [company AI policy](INSIGHT_BUSINESS_WORKFLOWS.md#controls) for optional proposals. A completed route cannot approve a rebate. Item-free invoices require no route.
 
 <a id="qualification"></a>
 

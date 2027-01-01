@@ -1,6 +1,6 @@
 # Atlas Team · Worked acceptance cases
 
-**1 January 2027 · Product specification 1.6 · Screen edition 1.4**
+**1 January 2027 · Product specification 1.7 · Screen edition 1.5**
 
 These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
 
@@ -64,6 +64,14 @@ Then reapply and finish the order. Re-run direct sale, same-day staged, physical
 
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Enter the six-unit delivery order from the keyboard. Compare the direct €120 debit and €120 credit totals of the four invoice legs with the €80 invoice face value. Open the €50 receipt separately. The related three-voucher journal totals €230 on each side before allocation undo. Compare the [posted example](screens/desktop/README.md#windows).
 
+### Item-free billing · M3-T10/T12–T14 · S07/M01/M02 · A26
+
+Use [free-text billing](INSIGHT_BUSINESS_WORKFLOWS.md#billing) for a €100 charge at 18% and €50 at an explicit 0%, on different income accounts and dimensions. Post one voucher with €168 customer debit, €100 and €50 income credits and €18 VAT credit. Confirm an independently settleable €168 open item and no stock, COGS, ordinary item rebate or dispatch. A €118 inclusive first row must produce the same €100 net and €18 VAT. Test a valid discount and reject a nonpositive total.
+
+Issue a linked credit for half the first row. Debit €50 to the original income account and €9 to tax and credit the customer €59. Verify €168 still due on the invoice and €59 available credit before matching. Allocate the credit and then a €100 receipt. Verify €9 due. Undo only the receipt allocation. The invoice now shows €109 due and the customer has €100 unapplied with identical cash and bank movements. Reconcile net AR to €9. Retry posting from a second device and inspect the original PDF, voucher, ageing, allocations and tax.
+
+On a separate copy reapply the payment. Deny a €9 write-off at a €5 limit. With authorised €10 limit, reason and account, write off €9 once, reverse and recover €9 due. Confirm an unrelated ledger journal cannot serve as this document or as a rebate credit.
+
 <a id="q04"></a>
 
 ## Q04 · Match receipts, bills and price differences
@@ -74,6 +82,8 @@ Then reapply and finish the order. Re-run direct sale, same-day staged, physical
 2. Order 100, receive 80, bill 90. The zero-tolerance test blocks posting until the extra ten are received or the bill is corrected. If approved exceptions are supported, test an authorised variance, reason, limit and residual quantity separately. Require accepted service evidence for a service line. Enforce the supplier/company document identity across concurrent imports and manual entry. A repeated number for a different supplier is a separate check.
 3. On a fresh receipt, receive 100 at €10. Debit inventory €1,000 and credit the receipt accrual €1,000. Bill 40 at €12 before any issue. Under immediate capitalisation debit the original accrual €400, debit inventory €80 and credit payable €480. Inventory is €1,080 and unbilled accrual €600 for 60 units. No second receipt. Never substitute the billed €480 for the original accrual consumed.
 4. Repeat with multiple receipts, identical items on distinct lines, a partial issue before billing, services and a final rounding residual. Prove sum of relieved amounts plus open accrual equals the original. Allocate differences to remaining stock, sold goods or variance under the selected method. Reverse exactly the attributed amounts or report the dependency that blocks reversal.
+
+**Selected capture and worksheet options.** Rescan the same supplier attachment from a different device and require one reviewed draft. Test each enabled purchase invoice, order or journal destination. Reject conflicting supplier policy, unauthorised AI and budget exhaustion while retaining manual entry. Import a transfer CSV twice with a duplicate reference and an invalid VAT row. Verify review, dimensions, corrected preview, one voucher per approved grouping, bank matching without reposting and authorised reversal. See [Finance](INSIGHT_BUSINESS_WORKFLOWS.md#finance) and [capture controls](INSIGHT_BUSINESS_WORKFLOWS.md#controls).
 
 <a id="q05"></a>
 
@@ -86,6 +96,8 @@ Use one voucher, the same item and warehouse, with two distinct issue lines cost
 - A separate €20 credit changes the customer account. Neither credit nor refund restores quantity. A price-only €10 credit on a paid invoice leaves €10 available, unchanged quantity and cost. A later €10 refund consumes it exactly once.
 - For +10 and −2 keep gross tasks and net +8 units. For [N4](../evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md#62-independently-calculated-return-fixtures) use +3 and −3 at €20. Start with three worth €36, issue them and restore three at €8 from a prior sale. Net ordered quantity and commercial value are zero. End with three worth €24 and €12 net cost of sales. Preserve progress on both lines even at zero header value. Never settle the prior paid invoice again.
 - Repeat partial execution, rejected disposition, reversal and an attributable later cost. Track the goods, credit limit, settlement and refund independently.
+
+**Free-text credits and cancellation.** In Q03 race two credits exceeding the remaining original line. Permit only valid shares. Reject changes to historical VAT or dimensions and direct edits to the owned voucher. Block cancellation with live allocations or linked credits. Undo dependent settlements, reverse the credit and cancel via the owner, then amend with a new number and audit link. Test a standalone credit separately. Neither kind receives stock or qualifies as an existing manual rebate credit.
 
 <a id="q06"></a>
 
@@ -187,6 +199,12 @@ Exercise session removal and company switch. Clear sensitive selections and inac
 
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Paste a rectangle including a duplicate item, leading-zero ID, signed quantity and invalid price. Require row-specific correction before any draft change. Confirm the valid preview once, undo and verify the original. Complete a separate 30-line order with keyboard alone.
 
+**[Pricing](INSIGHT_BUSINESS_WORKFLOWS.md#pricing).** Approve and publish a complete journal matrix. Reject one invalid row without partial publication. For three eligible €33.33 amounts after line discounts and an excluded €20 row, apply a 10% end discount. Round each eligible discount to €3.33. Verify €9.99 discount and €110.00 net, with zero discount on €20. Change the price list. Credit against the original price and discount. Compare simulator and invoice. Preserve sales pool, group, delivery mode, Incoterm, shipping rule and deliberate overrides.
+
+**[Credit](INSIGHT_BUSINESS_WORKFLOWS.md#credit).** Run the same €1,050 exposure in comparison and enforcement modes. Exclude the customer from payment days and confirm the €50 over-limit decision remains. Exercise due date, critical date and invoice tolerance boundaries. Reuse an old release against a different order, a changed amount, a different stage and an expired rule. Deny all four. An exact retry after a lost response returns the existing result. Check dispatch and billing again, including a direct free-text charge.
+
+**[Issued documents](INSIGHT_BUSINESS_WORKFLOWS.md#documents).** Combine two orders with incompatible layouts. Require a decision before issue. Change the customer and template after issue. Retrieve the exact archived original, verify its fingerprint, mark a reprint as a copy and retain the original invoice on its credit.
+
 <a id="q12"></a>
 
 ## Q12 · Preserve stock through warehouse work and conversion
@@ -196,6 +214,8 @@ Exercise session removal and company switch. Clear sensitive selections and inac
 Pick six reserved units and dispatch four. Only four leave economic stock. Preserve the two open reservations until dispatched or released. Prevent duplicate serial ownership or spending the same reservation twice. Transfer six via transit and receive four. Reconcile two still in transit, source, destination, ownership, dimensions, cost and approved differences before completion.
 
 Run W09 with full manufacturing disabled. Consume two components at €6 each and capitalise €3 additional cost once. Produce one output worth €15 with links to both inputs, unit conversions and cost. Prove partial conversion, retry and reversal. After sale of the output, block a blind reversal and identify the dependent issue. Test approved recovery separately. **This bounded case is required independently of optional A21 production and WIP.** If quality is selected, keep rejected goods traceable and unavailable until authorised disposition. If service is selected, distinguish a warranty replacement from a paid repair.
+
+**[Conversion and stock purpose](INSIGHT_BUSINESS_WORKFLOWS.md#inventory).** Convert stock worth €100 with €12 of approved duty. Verify one €112 output and exactly one charge on retry. Convert back at the unchanged €112 carrying value with no automatic duty recovery. Assemble a hamper from €12 goods plus €3 packaging. Prove batch and unit ancestry, shortage refusal and stale preview rejection. Filter count, valuation correction, opening, original-cost adjustment, recalculation, close and reversal by purpose. Protect imported classifications and reconcile effective dates, execution times, before and after costs, vouchers and reversal links.
 
 <a id="q13"></a>
 
@@ -223,6 +243,8 @@ Pick one case and six loose pieces against the 24. Require a supervisor to appro
 
 In the first handover case, transfer the remaining €2 from driver clearing once on actual receipt. In the count variance case, verify the approved exception and its exact scope. Confirm documents, goods, money and technical checks under the route lock. Seal one Feedback snapshot. Replay close, restore a backup, then deliver a late event. Require review, an independent approval into an open session where applicable, a linked adjustment in an authorised period and an unchanged original closure. Reconcile REP18 and REP19 to GL, stock, customer, driver and cashier totals. Test a legacy Completed run with missing proof of reconciliation. It stays historical or under review with no fabricated closure or postings.
 
+**Pickup and output checks.** For one customer with two pickup addresses, include only one in the first run. Show the omitted visit and reason in the pack. Race creation of the same Collection Note, issue it once and reconcile expected, handed over and returned documents. Preserve original output. Confirm a second address stays available and any mandatory omission prevents dispatch.
+
 <a id="q14"></a>
 
 ## Q14 · Correct a rebate only once
@@ -232,6 +254,23 @@ In the first handover case, transfer the remaining €2 from driver clearing onc
 Apply a flat 5% to €1,000 net-of-tax sales less €100 excluded goods and €100 eligible returns. The €800 basis earns €40. A linked €100 later return makes €700 eligible and €35 earned. Post only the €5 reduction. A rerun creates no additional entitlement. An excluded return changes nothing.
 
 Freeze the agreement and version, source line shares, eligibility, exclusions, tier boundaries, overlap priority, tax treatment and accrual recognition date. Exercise both sides of a tier, competing agreements, stale inputs, approval and correction after payment. Link a recoverable difference or offset to the original settlement under the selected rule. The same share may fund a customer credit **or** a payable exactly once. Distinguish accrual, deduction, payment, tax and correction in contribution and GL.
+
+### Customer Rebates · agreements, review and settlement
+
+Use the [commercial workflow](INSIGHT_BUSINESS_WORKFLOWS.md#rebates) under M3-T27 with T08–T10, T12–T14, T23/T24 and T32. Use a fresh fixture for each row and record the precise settings. For each financial result reconcile the source row, claim, approval, posting, balances, tax, allocations and contribution.
+
+| Scenario | Required observations |
+| --- | --- |
+| Validation and maintenance | Reject gaps, overlapping bands, wrong scheme or beneficiary and missing conversion. Remove validation with a reason. Preview bulk expiry, copy, update, revalidation and cash-discount policies. Freeze claimed terms. Copy and revise with dated selection changes. Separate ordinary, invoice-line and grant exclusions. |
+| Ownership | Represent one entitlement in both CRA and TIA. Earn once on the selected owner. Permit a separate valid entitlement. Hold conflicting owners. Test transfer in a spanning period, late approval and a return after transfer against the original claim. Preserve prior credits. |
+| Priorities and units | On €100, an in-priority 10% reduces the next group's base to €90. Its 5% earns €4.50. Reset the next line to €100. Test tied peers and an out-of-priority term. Two cases of six at €0.25 per unit earn €3. Test fixed award, signed reversal, exact unit refusal and both sides of each boundary. |
+| Threshold and return | Use 3% on the full monthly base from €1,500. The first €1,000 contributes with zero award. Another €1,000 raises total entitlement to €60. An unchanged retry adds zero. A valid €600 return reduces the base to €1,400. Reverse €60 once. If paid, show the recoverable amount and link it to settlement. Repeat boundary tests for every supported period. |
+| Period review | At €1,400, an authorised omitted €200 row makes €1,600 and a €48 award. Recalculate the entire month. Invalidate approval after a further change. With the original fixture restored, approve and record just the €48 difference once without posting. Refuse backdated prospective terms, direct account edits, stale statements and an unsupported history cutoff. |
+| Prior credit | Match an eligible standalone posted stock-neutral Sales Invoice return for €40 against an approved €100 statement. Require €60 available, unchanged GL, VAT and AR, and no new voucher. Deny wrong customer, date, tax, account or dimensions, partial row mapping, reuse, a free-text credit or a journal. Race AP and customer credit for the remainder. Consume at most €60. |
+| Taxable payable | With the source-rate policy, three taxable €10 claims at evidenced 0%, 5% and 18% give €0, €0.50 and €1.80 VAT. Verify €2.30 tax and €32.30 payable. Block missing tax evidence. Reconcile payment independently. No automatic loan reduction. |
+| Restart and disposal | Use two customer groups and fail the second. Preserve the first voucher. Do not dispose of balances yet. Add a new claim and resume only the failed group from the frozen set. Block changed selected inputs. Separately test turnover cap zero, partial cap, carry, forfeit and cancel with dates, accounts and no second disposal. |
+
+Compare ordinary explanations and restricted simulation traces. Deny self-approval, a revoked operator and cross-company inquiry. Retry after an unknown commit outcome. Check correct original and recovery links and one net financial effect.
 
 <a id="q15"></a>
 
@@ -252,6 +291,8 @@ For each enabled REP01–REP28 definition record formula, granularity, scope, re
 
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Place a matching row beyond 200. Compare full authorised grouped totals, selected cells, a later page, source navigation, full filtered export, print and PDF at one cutoff. Change the data concurrently and prove snapshot consistency.
 
+**[Finance pack](INSIGHT_BUSINESS_WORKFLOWS.md#finance).** Reconcile REP20 from eligible sales and exclusions to held, earned, accrued, credited, payable, paid, forfeited, cancelled and open amounts. Trace original source cost plus dated adjustment by invoice row as of two cutoffs. Show imported, booked and latest cost separately. Reconcile GL, customers, suppliers, stock, VAT, cost of sales, contribution, rebates and selected loans to independent controls. Assign each variance a document, value, owner and resolution. Test any enabled VAT approval by changing group, effective interval, direction and code.
+
 <a id="q16"></a>
 
 ## Q16 · Start trading after an import
@@ -264,6 +305,8 @@ Declare **per adapter** which routes are offered, supported history range, retai
 - Full history preserves supplied movements, allocations, voucher lines, costs, settlement and correction dates. Never replay new posting rules over old facts. Verify cutoff ownership between history and openings with a deliberately overlapping input.
 - For every advertised route use two differently mapped synthetic businesses plus a fresh book. Interrupt staging and commit, retry and compare source counts and totals by entity, account, currency, period, party, item and valuation scope. Reconcile debits and credits separately, taxes, remaining layers, allocations and adjustments. No unexplained differences or historical sends.
 - Finish a partially billed order, collect the rest of a partially paid invoice, settle a credit, return an old item and close the period. Re-run after isolated restore. Keep actual customer data and cutover approval outside product acceptance.
+
+**[Owner transfer and history](INSIGHT_BUSINESS_WORKFLOWS.md#migration).** Reimport after a CRA default change. Retain the original key, effective owner and earlier history. Refuse a non-equivalent group, item or cash-discount conversion. Test a period across cutoff and a late return. Preserve an archived reference with no new earning. Import a separate €100 obligation already settled for €70 and prove exactly €30 remains after retry, upgrade and restore. Verify imported invoice copies retain provenance and are distinguishable from issued originals.
 
 <a id="q17"></a>
 
@@ -291,6 +334,8 @@ Record multiple roles and devices, timed reconnection and stock convergence, rev
 **Desktop check · [DT01–DT14](DESKTOP_WORKFLOWS.md).** Include the desktop journeys within the existing four weeks. Observe order entry, lookup beyond 200, Excel hand-off, month-end comparison, multi-window recovery and printing. Record errors, timings, assistance, operator and accountant decisions and signed-build retest evidence.
 
 **Transport pilot.** Include [Q13](#q13) within P1–P10 and the same four weeks through month-end. Observe a real route from sales lines to closure, warehouse scans, driver disconnection and handover. Use controlled exercises for failures and denied actions outside live postings. Sign off on the exact pair with the warehouse, route supervisor, cashier and accountant.
+
+**Insight business acceptance.** Include Q03, Q05 and Q11–Q16 under P1–P10 in the existing signed four-week pilot through month-end. Reconcile the free-text balance and Customer Rebates run with the accountant. Document the selected options and any controlled substitutes. For enabled POS compare the same published terms in grid, basket, checkout, offline receipt and return after a price change. Retain the original version on return. Run failure and recovery exercises on a controlled copy.
 
 <a id="q19"></a>
 
