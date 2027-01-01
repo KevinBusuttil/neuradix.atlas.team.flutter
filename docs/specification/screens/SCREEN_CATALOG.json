@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.1",
-  "date": "2026-12-31",
-  "baseline": "Published product specification v1.3; designs proposed, not implementation acceptance",
+  "edition": "1.2",
+  "date": "2027-01-01",
+  "baseline": "Product specification 1.4 and worked acceptance cases. Proposed designs awaiting implementation acceptance.",
   "screen_count": 82,
   "visual_design": "Revolut Business-inspired original Atlas design; light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -57,7 +57,10 @@
         "A01"
       ],
       "effects": "No business or accounting entries.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q10"
+      ]
     },
     {
       "id": "C02",
@@ -89,13 +92,15 @@
         "Review exception",
         "Open report",
         "Change workspace",
-        "Refresh"
+        "Refresh",
+        "Open ledger"
       ],
       "rules": [
         "Operators see actionable work before finance totals",
         "CFO tiles open reports with identical filters",
         "Restricted cost or margin is not exposed through totals or tooltips",
-        "Cached figures display their age and connection state"
+        "Cached figures display their age and connection state",
+        "Keep business, book, currency, due window, effective cutoff and refresh checkpoint in drill-down"
       ],
       "states": [
         "Loading",
@@ -104,7 +109,7 @@
         "Partly unavailable",
         "Offline read-only"
       ],
-      "acceptance": "Every tile drills to the same scoped totals and an operator completes a queued task without opening GL (A31/A35).",
+      "acceptance": "Cash, outstanding customer and due-bill tiles open totals with matching filters. General ledger opens a usable register or account picker (A31/A35).",
       "pattern": "dashboard",
       "scope": "Core",
       "edition": "Team",
@@ -115,7 +120,10 @@
         "F08"
       ],
       "effects": "Navigation only; task actions use the owning document command.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q02"
+      ]
     },
     {
       "id": "C03",
@@ -173,7 +181,11 @@
         "A02"
       ],
       "effects": "Read-only except explicit authorised bulk commands.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q02",
+        "Q10"
+      ]
     },
     {
       "id": "C04",
@@ -199,7 +211,10 @@
         "Billing progress [read-only]",
         "Money progress [read-only]",
         "Related documents [links]",
-        "Audit [read-only]"
+        "Audit [read-only]",
+        "Source line and attributed share [filter/detail]",
+        "This document or Related documents [choice]",
+        "Effective date and freshness [read-only]"
       ],
       "actions": [
         "Open source",
@@ -208,14 +223,20 @@
         "View accounting",
         "Attach",
         "Print",
-        "Request correction"
+        "Request correction",
+        "View transactions",
+        "Switch scope",
+        "Open exact voucher or movement"
       ],
       "rules": [
         "Posted fields are immutable",
         "Repeated item lines keep separate identities",
         "A zero or unknown source code does not hide a real event",
         "Cost/accounting tabs require permissions",
-        "Correction shows dependent documents before proceeding"
+        "Correction shows dependent documents before proceeding",
+        "Start with direct effects and separate related history",
+        "Only display permitted amounts and totals",
+        "Payments alone create no goods event"
       ],
       "states": [
         "Draft",
@@ -224,9 +245,15 @@
         "Part fulfilled",
         "Completed",
         "Reversed",
-        "Correction pending"
+        "Correction pending",
+        "No movement",
+        "No journal by policy",
+        "Waiting for confirmation",
+        "Restricted",
+        "Historical detail unavailable",
+        "Last confirmed offline"
       ],
-      "acceptance": "From one invoice line, navigate to exact deliveries, returns, allocations, adjustments and permitted GL entries (A05/A31).",
+      "acceptance": "Trace partial delivery, invoice and payment lines without duplicate stock or hidden cost leakage. Preserve filters on return (A05/A15/A27/A31/A35).",
       "pattern": "record",
       "scope": "Core",
       "edition": "Team",
@@ -235,10 +262,18 @@
         "W12",
         "F04",
         "M02",
-        "C06"
+        "C06",
+        "W13",
+        "M01",
+        "S07",
+        "P05"
       ],
       "effects": "Viewing creates no posting; corrections add linked authorised events.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q02",
+        "Q03"
+      ]
     },
     {
       "id": "C05",
@@ -277,7 +312,8 @@
         "Changes affecting approval invalidate it",
         "Maker/checker and amount limits apply at action time",
         "An alert acknowledgement is not financial approval",
-        "Rejection retains the draft and reason"
+        "Rejection retains the draft and reason",
+        "Invalidate protected approval on amount, allocation, payee, bank, currency or rule change"
       ],
       "states": [
         "Open",
@@ -297,7 +333,10 @@
         "A02"
       ],
       "effects": "Approval changes authority to proceed; posting remains an explicit owning operation.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q10"
+      ]
     },
     {
       "id": "C06",
@@ -330,14 +369,16 @@
         "Send approved output",
         "Check status",
         "Retry same operation",
-        "Download diagnostics"
+        "Download diagnostics",
+        "Check operation status"
       ],
       "rules": [
         "Sending is an explicit action with recipients visible",
         "Reprints identify version/copy according to document policy",
         "Uncertain timeout checks the original operation before retry",
         "Diagnostic export excludes credentials and unrelated records",
-        "File errors do not silently discard the saved document"
+        "File errors do not silently discard the saved document",
+        "Check operation before retry and reject changed intent under the same key"
       ],
       "states": [
         "Queued",
@@ -347,7 +388,7 @@
         "Outcome unknown",
         "Retry available"
       ],
-      "acceptance": "A timeout followed by status check/retry produces one document and one set of effects (A34/A37).",
+      "acceptance": "A lost reply recovers the first result. Reusing the key for €81 after €80 reports a conflict. Retain the original number and draft changes for review (A33/A34/A37).",
       "pattern": "record",
       "scope": "Core",
       "edition": "Team",
@@ -357,7 +398,11 @@
         "A07"
       ],
       "effects": "Output and recovery status do not independently repost the business document.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q08",
+        "Q10"
+      ]
     },
     {
       "id": "S01",
@@ -416,7 +461,10 @@
         "F03"
       ],
       "effects": "Master data only; credit limits do not create ledger entries.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q11"
+      ]
     },
     {
       "id": "S02",
@@ -463,7 +511,7 @@
         "Lost",
         "Reopened"
       ],
-      "acceptance": "Convert a won opportunity to one customer and a linked quotation while preserving its activity trail (F04).",
+      "acceptance": "Retry converting a won opportunity after losing the reply. One customer and one linked quotation retain the activity trail (F04/A34).",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
@@ -473,7 +521,10 @@
         "F08"
       ],
       "effects": "No stock, revenue or GL from prospects and forecasts.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q11"
+      ]
     },
     {
       "id": "S03",
@@ -533,7 +584,10 @@
         "C05"
       ],
       "effects": "Commercial commitment only; no actual stock or ordinary GL.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q11"
+      ]
     },
     {
       "id": "S04",
@@ -575,7 +629,8 @@
         "Expected returns cannot provide available stock",
         "Cancellation only closes unperformed portions",
         "Blanket releases, drop shipment and intercompany flows require activated policies",
-        "Mixed billing follows one configured invoice/credit representation"
+        "Mixed billing follows one configured invoice/credit representation",
+        "A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity"
       ],
       "states": [
         "Draft",
@@ -586,7 +641,7 @@
         "Completed",
         "Remainder cancelled"
       ],
-      "acceptance": "A same-item +10/-2 order retains a delivery of 10 and return of 2 even when net value or quantity is zero (J02/J04/A07).",
+      "acceptance": "Same-item +10 and −2 net to +8. The separate +3 and −3 exchange at equal prices nets to zero. Both retain independent delivery and return tasks and costs (J02/J04/A07).",
       "pattern": "mixed",
       "scope": "Core",
       "edition": "Team",
@@ -599,7 +654,11 @@
         "M02"
       ],
       "effects": "Order/reservation commitments stay distinct from actual goods and invoice effects.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q05",
+        "Q11"
+      ]
     },
     {
       "id": "S05",
@@ -623,7 +682,9 @@
         "Price/discount [decimal]",
         "Priority/combinability [policy]",
         "Exclusions [relations]",
-        "Approval limit [money]"
+        "Approval limit [money]",
+        "Agreement ceiling, released and available [quantities]",
+        "Valid dates and priority [policy]"
       ],
       "actions": [
         "Create version",
@@ -631,13 +692,16 @@
         "Review conflicts",
         "Approve",
         "Activate",
-        "Expire"
+        "Expire",
+        "Review blanket releases",
+        "Explain rejected price"
       ],
       "rules": [
         "Specific/group/default precedence is explicit",
         "Stacking and rounding have a declared policy",
         "Existing confirmed price commitments require explicit repricing",
-        "Rebate eligibility is separate from invoice discounting"
+        "Rebate eligibility is separate from invoice discounting",
+        "Resolve price and discount precedence, currency, validity and rounding before freezing the accepted revision"
       ],
       "states": [
         "Draft",
@@ -658,7 +722,10 @@
         "F03"
       ],
       "effects": "Configuration only until a document uses the resolved version.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q11"
+      ]
     },
     {
       "id": "S06",
@@ -699,7 +766,8 @@
         "Revalidate available-to-bill quantity at commit",
         "Consolidation preserves every original line",
         "Credit release is not stock allocation",
-        "Reminders show selected recipients and content"
+        "Reminders show selected recipients and content",
+        "When billing already exposed goods replace the corresponding unbilled exposure without counting it twice"
       ],
       "states": [
         "Ready",
@@ -720,7 +788,10 @@
         "S08"
       ],
       "effects": "Queue selection alone has no effect; invoice creation uses the canonical billing operation.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q11"
+      ]
     },
     {
       "id": "S07",
@@ -756,7 +827,8 @@
         "Post credit",
         "Record payment",
         "Print/send",
-        "Open correction"
+        "Open correction",
+        "View transactions"
       ],
       "rules": [
         "Already delivered goods are not issued again",
@@ -787,7 +859,11 @@
         "C04"
       ],
       "effects": "Authorised revenue/tax/AR and optional goods/payment operations, with distinct source links.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q03",
+        "Q05"
+      ]
     },
     {
       "id": "S08",
@@ -847,7 +923,10 @@
         "F08"
       ],
       "effects": "Statements are views; generated billing/payment/settlement effects use their owning commands.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q15"
+      ]
     },
     {
       "id": "P01",
@@ -885,7 +964,8 @@
         "Bank detail changes are audited and independently approved where configured",
         "Historical bills retain posted snapshots",
         "Blocked suppliers retain open balances",
-        "Duplicate supplier identities are reviewed"
+        "Duplicate supplier identities are reviewed",
+        "A change of bank details requires fresh approval of affected payments"
       ],
       "states": [
         "Draft",
@@ -904,7 +984,10 @@
         "M04"
       ],
       "effects": "No financial posting from master changes.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q10"
+      ]
     },
     {
       "id": "P02",
@@ -936,13 +1019,15 @@
         "Record quote",
         "Compare normalised offers",
         "Award",
-        "Create purchase order"
+        "Create purchase order",
+        "Open purchase demand"
       ],
       "rules": [
         "Comparison exposes currency/UOM assumptions",
         "Partial awards cannot exceed unfulfilled approved demand without authority",
         "Sending requests does not commit stock or payables",
-        "Supplier scores retain calculation basis"
+        "Supplier scores retain calculation basis",
+        "Transfer and issue demand uses W07. Planning and subcontract routes require their selected modes"
       ],
       "states": [
         "Draft",
@@ -953,17 +1038,22 @@
         "Part awarded",
         "Closed"
       ],
-      "acceptance": "Split an approved requirement between suppliers with traceable quantities and no duplicated commitment (F07/F12).",
+      "acceptance": "Compare converted offers, split approved demand and retry the award without duplicate commitments. Trace the winning supplier, amounts and units (F07/F12/A05/A34).",
       "pattern": "workbench",
       "scope": "Core",
       "edition": "Team",
       "related": [
         "P01",
         "P03",
-        "O01"
+        "O01",
+        "W07"
       ],
       "effects": "Demand/commitment only; actual GL depends on separately activated commitment policy.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q01",
+        "Q04"
+      ]
     },
     {
       "id": "P03",
@@ -987,7 +1077,8 @@
         "Receiving warehouse [conditional]",
         "Receipt/invoice tolerances [profile]",
         "Requested delivery [schedule]",
-        "Goods/billing/payment [read-only]"
+        "Goods/billing/payment [read-only]",
+        "Supplier agreement and unused limit [conditional]"
       ],
       "actions": [
         "Save",
@@ -996,13 +1087,15 @@
         "Receive",
         "Match bill",
         "Change remaining schedule",
-        "Cancel remainder"
+        "Cancel remainder",
+        "Release against supplier agreement"
       ],
       "rules": [
         "Received or billed portions cannot be erased by editing the order",
         "Service acceptance and asset destination are explicit",
         "Charge debit/credit treatment comes from configured policy",
-        "Excess receipts and price overrides require reason/authority"
+        "Excess receipts and price overrides require reason/authority",
+        "Check expiry, concurrent releases and original limit on release and cancellation"
       ],
       "states": [
         "Draft",
@@ -1024,7 +1117,11 @@
         "W01"
       ],
       "effects": "Purchase commitments stay separate from actual receipt, cost, payable and payment events.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q04",
+        "Q11"
+      ]
     },
     {
       "id": "P04",
@@ -1058,13 +1155,15 @@
         "Record receipt",
         "Create inspection",
         "Print receipt",
-        "Open matching bill"
+        "Open matching bill",
+        "View transactions"
       ],
       "rules": [
         "Rejected goods remain physically traceable in an ineligible location/status",
         "Receipt can create configured accounting before an invoice",
         "Received quantities are revalidated concurrently",
-        "Service acceptance creates no fictitious item stock"
+        "Service acceptance creates no fictitious item stock",
+        "Record the original provisional amount against each accepted receipt line independently of the bill"
       ],
       "states": [
         "Draft",
@@ -1082,10 +1181,14 @@
         "P05",
         "W02",
         "W10",
-        "O08"
+        "O08",
+        "C04"
       ],
       "effects": "Actual stock/acceptance once, plus configured provisional valuation and accrual entries.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q04"
+      ]
     },
     {
       "id": "P05",
@@ -1119,14 +1222,17 @@
         "Preview accounting",
         "Post",
         "Schedule payment",
-        "Link cost source"
+        "Link cost source",
+        "View transactions"
       ],
       "rules": [
         "Supplier/reference duplicate checks allow explicit reviewed exceptions",
         "Matching goods does not receive them twice",
         "Only billed portions relieve receipt accrual",
         "Invoice-before-goods uses an explicitly enabled policy",
-        "Separate recoverable tax from inventory cost"
+        "Separate recoverable tax from inventory cost",
+        "Match supplier identity and reference across both imports and entry",
+        "Separate amount cleared from bill value, variance, tolerance, residual and exceptional approval"
       ],
       "states": [
         "Draft",
@@ -1147,10 +1253,14 @@
         "P06",
         "M01",
         "M04",
-        "W12"
+        "W12",
+        "C04"
       ],
       "effects": "Payable/tax and configured expense, accrual relief or value adjustments with receipt allocations.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q04"
+      ]
     },
     {
       "id": "P06",
@@ -1183,7 +1293,8 @@
         "Allocate credit/refund",
         "Allocate landed cost",
         "Preview differences",
-        "Post authorised action"
+        "Post authorised action",
+        "View transactions"
       ],
       "rules": [
         "Return carrying value can differ from supplier credit",
@@ -1208,10 +1319,15 @@
         "P05",
         "W06",
         "W12",
-        "M02"
+        "M02",
+        "C04"
       ],
       "effects": "Separate authorised goods, credit, settlement/refund and value-only cost events.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q04",
+        "Q05"
+      ]
     },
     {
       "id": "M01",
@@ -1244,14 +1360,16 @@
         "Record advance",
         "Refund available credit",
         "Preview",
-        "Print acknowledgement"
+        "Print acknowledgement",
+        "View transactions"
       ],
       "rules": [
         "Money movement and allocation are separate",
         "Overpayments remain unapplied unless allocated explicitly",
         "Refund limits consider prior refunds and credits under concurrency",
         "A credit note alone is not a bank payment",
-        "Split tenders sum to the confirmed amount"
+        "Split tenders sum to the confirmed amount",
+        "A receipt and a later bank match cannot create a second collection"
       ],
       "states": [
         "Draft",
@@ -1271,10 +1389,14 @@
         "M03",
         "S08",
         "P05",
-        "D03"
+        "D03",
+        "C04"
       ],
       "effects": "Cash/bank/clearing and party/account entries, plus only explicitly selected settlement effects.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q03"
+      ]
     },
     {
       "id": "M02",
@@ -1313,7 +1435,8 @@
         "Allocation has no stock effect",
         "Different currencies require the configured conversion/FX policy",
         "Undo respects dependent allocations and period restrictions",
-        "Historic balances include settlements only when effective"
+        "Historic balances include settlements only when effective",
+        "Include only allocations and reversals effective at the selected cutoff, with separate unapplied amounts"
       ],
       "states": [
         "Unallocated",
@@ -1333,7 +1456,11 @@
         "F06"
       ],
       "effects": "Dated settlement links and applicable FX/discount/tax/write-off entries; no duplicate cash posting.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q03",
+        "Q15"
+      ]
     },
     {
       "id": "M03",
@@ -1393,7 +1520,10 @@
         "F08"
       ],
       "effects": "Match links only unless a distinct authorised missing-transaction command is selected.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q13"
+      ]
     },
     {
       "id": "M04",
@@ -1416,7 +1546,9 @@
         "*Amount/currency [decimal]",
         "Method/bank details [restricted]",
         "Approval [status]",
-        "Instrument/reference [conditional]"
+        "Instrument/reference [conditional]",
+        "Guarantee issuer, beneficiary and reference [conditional]",
+        "Amount, currency, dates, reminder and release evidence [conditional]"
       ],
       "actions": [
         "Propose payments",
@@ -1426,13 +1558,18 @@
         "Confirm execution",
         "Deposit",
         "Transfer",
-        "Cancel unexecuted instruction"
+        "Cancel unexecuted instruction",
+        "Register guarantee",
+        "Review expiry",
+        "Release guarantee"
       ],
       "rules": [
         "A payment instruction/file is not confirmation of bank execution",
         "Maker/checker and bank-detail controls apply",
         "Deposit clears the selected cash/driver balance without recollecting it",
-        "Cross-company central settlement and specialist negotiable instruments are deferred"
+        "Cross-company central settlement and specialist negotiable instruments are deferred",
+        "Guarantee reference is unique in the business",
+        "Tracking and authorised release have no cash or journal effect"
       ],
       "states": [
         "Proposed",
@@ -1441,7 +1578,11 @@
         "Execution uncertain",
         "Executed",
         "Rejected",
-        "Reversed"
+        "Reversed",
+        "Active guarantee",
+        "Expiring guarantee",
+        "Expired guarantee",
+        "Released guarantee"
       ],
       "acceptance": "A failed/retried batch and a later bank import reconcile to one payment per intended instruction (A28/A34).",
       "pattern": "workbench",
@@ -1454,7 +1595,11 @@
         "D03"
       ],
       "effects": "Approved execution posts cash/bank/clearing once; proposals and files alone do not.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q01",
+        "Q13"
+      ]
     },
     {
       "id": "W01",
@@ -1515,7 +1660,10 @@
         "F03"
       ],
       "effects": "Configuration only; revaluation is a separate authorised process.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "W02",
@@ -1572,7 +1720,10 @@
         "F03"
       ],
       "effects": "Setup only; actual moves occur through stock commands.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "W03",
@@ -1631,7 +1782,10 @@
         "O06"
       ],
       "effects": "Commitment/availability allocation only; no artificial value or GL row.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "W04",
@@ -1690,7 +1844,10 @@
         "D01"
       ],
       "effects": "Operational location/status events; valuation only where a distinct qualified economic event applies.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "W05",
@@ -1722,14 +1879,16 @@
         "Print delivery note",
         "Assign load",
         "Invoice delivered portion",
-        "Request reversal"
+        "Request reversal",
+        "View transactions"
       ],
       "rules": [
         "Revalidate remaining quantity and stock at commit",
         "Dispatch and invoice dates remain distinct",
         "Direct invoice may combine goods and billing through the same rules",
         "Cost visibility is role-based",
-        "A printed note alone is not a second dispatch"
+        "A printed note alone is not a second dispatch",
+        "Expose the original movement and the precise delivered share billed by each invoice"
       ],
       "states": [
         "Draft",
@@ -1749,10 +1908,15 @@
         "S06",
         "S07",
         "D01",
-        "W11"
+        "W11",
+        "C04"
       ],
       "effects": "Actual issue and configured inventory/interim accounting; invoicing remains separately linked.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q03",
+        "Q12"
+      ]
     },
     {
       "id": "W06",
@@ -1790,14 +1954,16 @@
         "Issue/request credit",
         "Allocate credit",
         "Refund",
-        "Open dependent history"
+        "Open dependent history",
+        "View transactions"
       ],
       "rules": [
         "Separate returnable quantity, creditable amount and refundable balance limits",
         "Damaged goods do not become saleable automatically",
         "Price-only credit creates no stock",
         "Source-linked return cost is distinct from credit price",
-        "Unreferenced returns require permitted valuation/tax basis"
+        "Unreferenced returns require permitted valuation/tax basis",
+        "Return against the exact eligible original movement and allocation. Reject ambiguity even for the same item and warehouse"
       ],
       "states": [
         "Requested",
@@ -1819,10 +1985,14 @@
         "M01",
         "M02",
         "W10",
-        "W12"
+        "W12",
+        "C04"
       ],
       "effects": "Explicit linked goods, billing and money commands; no automatic inference that all three happened.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q05"
+      ]
     },
     {
       "id": "W07",
@@ -1853,7 +2023,8 @@
         "Receive transfer",
         "Record gain/loss",
         "Report transit difference",
-        "Reverse eligible portion"
+        "Reverse eligible portion",
+        "View transactions"
       ],
       "rules": [
         "Transfer shipment and receipt are separate where transit is enabled",
@@ -1880,10 +2051,14 @@
         "W02",
         "W03",
         "W11",
-        "F03"
+        "F03",
+        "C04"
       ],
       "effects": "Actual movements and applicable transfer/interunit or gain/loss accounting.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "W08",
@@ -1916,7 +2091,8 @@
         "Recount",
         "Reconcile movements",
         "Review difference",
-        "Post adjustment"
+        "Post adjustment",
+        "View transactions"
       ],
       "rules": [
         "Blind count does not leak book quantity to counters",
@@ -1942,10 +2118,14 @@
         "W03",
         "W07",
         "W11",
-        "F04"
+        "F04",
+        "C04"
       ],
       "effects": "Approved quantity difference and corresponding valuation/GL, not whole-stock replacement.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "W09",
@@ -1978,7 +2158,8 @@
         "Record actuals",
         "Preview cost",
         "Confirm conversion",
-        "Reverse eligible conversion"
+        "Reverse eligible conversion",
+        "View transactions"
       ],
       "rules": [
         "No fictitious raw-material cost item is required for monetary charges",
@@ -1995,7 +2176,7 @@
         "Part reversed",
         "Reversal blocked"
       ],
-      "acceptance": "Component consumption and output post once; reversal preserves links and does not restore already consumed output blindly (A19–A21).",
+      "acceptance": "With production off consume €12 components and €3 charges once into €15 output. Retry and reverse, blocking a blind reversal after sale (A11/A20/A34).",
       "pattern": "document",
       "scope": "Core",
       "edition": "Team",
@@ -2003,10 +2184,14 @@
         "W01",
         "W03",
         "O03",
-        "W12"
+        "W12",
+        "C04"
       ],
       "effects": "Linked input/output quantity/value and applicable conversion/variance accounting.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "W10",
@@ -2068,7 +2253,10 @@
         "W13"
       ],
       "effects": "Trace/status changes plus only explicit movement/disposal/value commands.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "W11",
@@ -2129,7 +2317,11 @@
         "F08"
       ],
       "effects": "Read-only view of canonical stock/value entries and exact source/GL allocations.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q02",
+        "Q06"
+      ]
     },
     {
       "id": "W12",
@@ -2168,7 +2360,8 @@
         "Invoice replaces provisional basis for its allocated portion",
         "Late costs can reach COGS after all units sell",
         "Source-linked older returns do not inherit unrelated new-receipt freight",
-        "Imported AX cost is labelled separately"
+        "Imported AX cost is labelled separately",
+        "Relieve original interim amounts by quantity and show separately allocated price changes and residuals"
       ],
       "states": [
         "Provisional",
@@ -2190,7 +2383,12 @@
         "W13"
       ],
       "effects": "Analysis only; adjustments are posted through the declared cost-source or close command.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q04",
+        "Q05",
+        "Q06"
+      ]
     },
     {
       "id": "W13",
@@ -2231,7 +2429,8 @@
         "Posted/cancelled settlement flags alone do not prove GL",
         "Standard-cost change and rounding roles stay distinct pending exact mapping",
         "Reversal adds dated entries",
-        "Write-down/limited reversal tracks allowance and later disposal"
+        "Write-down/limited reversal tracks allowance and later disposal",
+        "Reconcile every consumed cost across runs and recovery. No partial batch balance may be presented as confirmed"
       ],
       "states": [
         "Draft",
@@ -2255,7 +2454,10 @@
         "F07"
       ],
       "effects": "Atomic value-only entries with exact allocations/GL links; quantity remains unchanged for cost adjustments.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q06"
+      ]
     },
     {
       "id": "D01",
@@ -2317,7 +2519,11 @@
         "D03"
       ],
       "effects": "Planning and assignment; actual goods, invoices and money use their owning commands.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q10",
+        "Q13"
+      ]
     },
     {
       "id": "D02",
@@ -2358,7 +2564,8 @@
         "Offline capture is pending evidence, never server-confirmed stock/payment/settlement",
         "Goods, returnables and tenders remain gross facts",
         "Duplicate submission uses original operation identity",
-        "Driver cannot silently write off differences"
+        "Driver cannot silently write off differences",
+        "Reassignment removes protected route access and requires offline submissions to be checked again"
       ],
       "states": [
         "Assigned",
@@ -2380,7 +2587,11 @@
         "M01"
       ],
       "effects": "Server-authorised child operations after validation; local evidence does not grant financial authority.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q10",
+        "Q13"
+      ]
     },
     {
       "id": "D03",
@@ -2421,7 +2632,8 @@
         "Collected cash is distinct from bank settlement",
         "A partially failed load remains incomplete with successful children retained",
         "Completion blocks unexplained differences",
-        "No fictitious settlement clears an exception"
+        "No fictitious settlement clears an exception",
+        "A cash deposit shortfall stays in driver clearing and never creates another customer receipt"
       ],
       "states": [
         "Open",
@@ -2445,7 +2657,10 @@
         "M04"
       ],
       "effects": "Orchestrates canonical return/credit/payment/allocation operations and clearing; no second posting engine.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q13"
+      ]
     },
     {
       "id": "D04",
@@ -2484,7 +2699,8 @@
         "Container quantity, commercial charge and monetary advance are distinct",
         "Value derives from the item model, not the word deposit",
         "Charge price is not the container cost",
-        "Returns cannot exceed applicable custody/credit limits without authorised exception"
+        "Returns cannot exceed applicable custody/credit limits without authorised exception",
+        "Distinguish good stock, custody, credit eligibility, charge balance and actual refund"
       ],
       "states": [
         "With customer",
@@ -2506,7 +2722,10 @@
         "D03"
       ],
       "effects": "Explicit stock and commercial charge/credit operations with configured valuation.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q13"
+      ]
     },
     {
       "id": "R01",
@@ -2571,7 +2790,10 @@
         "C05"
       ],
       "effects": "Agreement configuration only; no accrual, credit or payable from activation alone.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q14"
+      ]
     },
     {
       "id": "R02",
@@ -2610,7 +2832,8 @@
         "Source invoice lines cannot be consumed twice",
         "Input revisions and agreement version are checked before posting",
         "Adjustment history is retained",
-        "Invoice discount and rebate are not counted twice"
+        "Invoice discount and rebate are not counted twice",
+        "Version overlap and tier choices. Recompute only the entitlement difference after a linked return"
       ],
       "states": [
         "Draft",
@@ -2634,7 +2857,10 @@
         "F08"
       ],
       "effects": "Approved accrual/adjustment entries only; calculation itself is non-posting.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q14"
+      ]
     },
     {
       "id": "R03",
@@ -2672,7 +2898,8 @@
         "A rebate does not create returned goods",
         "Recipient and account mapping are configurable",
         "A payable transfer is not proof cash was paid",
-        "Reversal checks downstream credit allocation/payment and periods"
+        "Reversal checks downstream credit allocation/payment and periods",
+        "One entitlement share cannot support both a credit and payable. Link corrections after payment to the original settlement"
       ],
       "states": [
         "Approved entitlement",
@@ -2694,7 +2921,10 @@
         "M04"
       ],
       "effects": "One authorised commercial outcome plus distinct allocation/payment operations.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q14"
+      ]
     },
     {
       "id": "F01",
@@ -2751,7 +2981,10 @@
         "M03"
       ],
       "effects": "Navigation/checklist only; close and posting remain explicit commands.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q15"
+      ]
     },
     {
       "id": "F02",
@@ -2808,7 +3041,10 @@
         "A04"
       ],
       "effects": "Configuration only; reclassification requires a dated authorised journal.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q07"
+      ]
     },
     {
       "id": "F03",
@@ -2849,7 +3085,8 @@
         "Source category, stock origin and posting role are distinct",
         "Previews bind to input/profile revisions",
         "Old postings retain their resolution snapshot",
-        "Role 225 is not automatically converted to 210"
+        "Role 225 is not automatically converted to 210",
+        "Preserve source sign, debit or credit side and correction flag independently in every applicable currency"
       ],
       "states": [
         "Draft",
@@ -2870,7 +3107,12 @@
         "A08"
       ],
       "effects": "Configuration/preview only until a source command posts under the activated version.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q07",
+        "Q08",
+        "Q09"
+      ]
     },
     {
       "id": "F04",
@@ -2904,7 +3146,8 @@
         "Generate recurring/accrual",
         "Allocate",
         "Reverse",
-        "Drill to source"
+        "Drill to source",
+        "View transactions"
       ],
       "rules": [
         "Balanced journals and open-period rules apply",
@@ -2934,7 +3177,11 @@
         "C04"
       ],
       "effects": "Authorised GL only with explicit links to any relevant subledger; never silent balancing plugs.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q02",
+        "Q07"
+      ]
     },
     {
       "id": "F05",
@@ -2994,7 +3241,10 @@
         "P05"
       ],
       "effects": "Setup/report only except explicit qualified tax adjustment/settlement commands.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q09"
+      ]
     },
     {
       "id": "F06",
@@ -3031,7 +3281,8 @@
         "Transaction, accounting and reporting currency are separate",
         "Revaluation does not settle party balances or change stock quantity",
         "Duplicate valuation is prevented by source/cutoff identity",
-        "A foreign-currency invoice alone is not evidence that FX gain/loss is qualified"
+        "A foreign-currency invoice alone is not evidence that FX gain/loss is qualified",
+        "Separate realised gain and prior revaluation. Retain rate date and frozen document rate"
       ],
       "states": [
         "Missing rate",
@@ -3052,7 +3303,11 @@
         "F08"
       ],
       "effects": "Configured gain/loss and reversal entries; rates alone create no postings.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q07",
+        "Q15"
+      ]
     },
     {
       "id": "F07",
@@ -3090,7 +3345,8 @@
         "Backdating requires permitted period and recorded-time history",
         "Opening/closing classification comes from fiscal/source facts, not source-category zero alone",
         "Reopening requires authority and audit",
-        "Unfinished work remains visible"
+        "Unfinished work remains visible",
+        "Reopen requires an explicit grant separate from locking, an expected prior lock and a recorded reason"
       ],
       "states": [
         "Open",
@@ -3113,7 +3369,11 @@
         "A04"
       ],
       "effects": "Period controls and explicit year-end/opening entries; no forced monthly inventory posting.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q10",
+        "Q18"
+      ]
     },
     {
       "id": "F08",
@@ -3151,7 +3411,9 @@
         "Dimensions/party/item [filters]",
         "Original/as-of/latest cost [choice]",
         "Comparative/budget [optional]",
-        "Detail/subtotals [options]"
+        "Detail/subtotals [options]",
+        "Projection horizon, scenario and opening checkpoint [conditional]",
+        "Working capital mapping and cost basis [conditional]"
       ],
       "actions": [
         "Run",
@@ -3160,15 +3422,18 @@
         "Save view",
         "Export PDF/CSV",
         "Issue versioned report",
-        "Compare periods"
+        "Compare periods",
+        "Compare actual cash and forecast",
+        "Explain working capital"
       ],
       "rules": [
         "Report headers declare basis and exclusions",
-        "As-of outstanding includes later settlements correctly",
+        "Use only settlement and undo effects through the cutoff. Show later settlements separately",
         "Latest-attributed cost is labelled and does not rewrite issued financial reports",
         "Legacy profitability remains labelled evidence",
         "Every export obeys field/record permissions",
-        "Group views cannot overwrite subsidiary books"
+        "Group views cannot overwrite subsidiary books",
+        "Include earned rebates once in contribution and keep imported profitability separate from posted values"
       ],
       "states": [
         "Parameters",
@@ -3191,7 +3456,10 @@
         "A03"
       ],
       "effects": "Read-only reports; drill-down never posts another adjustment.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q15"
+      ]
     },
     {
       "id": "O01",
@@ -3670,7 +3938,10 @@
         "O10"
       ],
       "effects": "Quality/eligibility records; stock/value changes only through explicit linked commands.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "O09",
@@ -3794,7 +4065,10 @@
         "W06"
       ],
       "effects": "Service records plus explicitly linked stock/billing events.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q12"
+      ]
     },
     {
       "id": "O11",
@@ -3857,7 +4131,10 @@
         "C06"
       ],
       "effects": "Canonical sale/payment/return under the enabled offline POS contract; no unrestricted Team fallback.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q18"
+      ]
     },
     {
       "id": "O12",
@@ -3919,7 +4196,10 @@
         "F08"
       ],
       "effects": "Shift evidence and authorised cash difference/deposit entries, not duplicate sales.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q18"
+      ]
     },
     {
       "id": "A01",
@@ -3958,7 +4238,8 @@
         "Administrative access does not automatically grant posting/approval",
         "Revocation applies on the next protected request",
         "Offline POS has bounded permitted behaviour",
-        "Audit captures who changed access and when"
+        "Audit captures who changed access and when",
+        "Separate administration, financial posting, approval, cancellation, lock, reopen and sensitive export grants"
       ],
       "states": [
         "Invited",
@@ -3979,7 +4260,10 @@
         "A07"
       ],
       "effects": "Access and device policy only.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q10"
+      ]
     },
     {
       "id": "A02",
@@ -4039,7 +4323,10 @@
         "A04"
       ],
       "effects": "Versioned presentation/data definitions; financial commands remain protected.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q10"
+      ]
     },
     {
       "id": "A03",
@@ -4096,7 +4383,10 @@
         "A02"
       ],
       "effects": "Presentation/configuration only.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q10"
+      ]
     },
     {
       "id": "A04",
@@ -4136,7 +4426,8 @@
         "Imported IDs/dates and unknown fields retain provenance",
         "Import does not send historical messages, collect money or dispatch goods",
         "External payroll import is not native payroll",
-        "Cutover is separately authorised"
+        "Cutover is separately authorised",
+        "Show available history, reversible actions and the approved continuation basis for each opening or full-history route"
       ],
       "states": [
         "Setup",
@@ -4160,7 +4451,10 @@
         "F08"
       ],
       "effects": "Reconciled master/history/opening commands under one declared authority and scope.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q16"
+      ]
     },
     {
       "id": "A05",
@@ -4222,7 +4516,11 @@
         "A07"
       ],
       "effects": "Only declared adapter-owned commands; job delivery itself is not a new business event.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q08",
+        "Q17"
+      ]
     },
     {
       "id": "A06",
@@ -4284,7 +4582,10 @@
         "F08"
       ],
       "effects": "Recovery/upgrade of existing facts; no replayed business effects or duplicate integrations.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q17"
+      ]
     },
     {
       "id": "A07",
@@ -4343,7 +4644,10 @@
         "F04"
       ],
       "effects": "Read-only diagnostics except explicit authorised operational actions.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q17"
+      ]
     },
     {
       "id": "A08",
@@ -4412,7 +4716,11 @@
         "R01"
       ],
       "effects": "Declared capability and configuration scope; no financial events from toggling a module.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q01",
+        "Q18"
+      ]
     },
     {
       "id": "L01",
@@ -4468,7 +4776,10 @@
         "L10"
       ],
       "effects": "Local supported setup/opening commands; Solo remains a separate standalone edition.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     },
     {
       "id": "L02",
@@ -4528,7 +4839,10 @@
         "L10"
       ],
       "effects": "Local navigation and truthful views; no extra postings from dashboard totals.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     },
     {
       "id": "L03",
@@ -4587,7 +4901,10 @@
         "L09"
       ],
       "effects": "Local qualified sale/goods/payment commands with the same accounting and history rules.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     },
     {
       "id": "L04",
@@ -4645,7 +4962,10 @@
         "L09"
       ],
       "effects": "Local receipt/bill/payment as selected; no accounting terminology required for ordinary supported work.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     },
     {
       "id": "L05",
@@ -4703,7 +5023,10 @@
         "L08"
       ],
       "effects": "Local cash/party and explicit allocation/refund commands with preserved dates.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     },
     {
       "id": "L06",
@@ -4762,7 +5085,10 @@
         "L08"
       ],
       "effects": "Local supported receipt/count/movement commands; original and dated cost history remains intact.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     },
     {
       "id": "L07",
@@ -4821,7 +5147,10 @@
         "L06"
       ],
       "effects": "Local linked corrections; posted history is preserved rather than edited away.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     },
     {
       "id": "L08",
@@ -4859,7 +5188,8 @@
         "Export includes corrections, credits, unpaid items and applicable stock/tax basis",
         "Owner does not choose debit/credit accounts",
         "Sharing shows exact files and recipient",
-        "Detailed accountant terminology is in the review pack, not the owner journey"
+        "Detailed accountant terminology is in the review pack, not the owner journey",
+        "Save a complete offline period pack and name missing items in plain language. A backup does not count as a pack"
       ],
       "states": [
         "Choose period",
@@ -4880,7 +5210,10 @@
         "L10"
       ],
       "effects": "Read-only export of local canonical facts; no postings or automatic sending.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     },
     {
       "id": "L09",
@@ -4936,7 +5269,10 @@
         "L06"
       ],
       "effects": "Local master data only.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     },
     {
       "id": "L10",
@@ -4993,7 +5329,10 @@
         "L08"
       ],
       "effects": "Local protection/recovery; no replayed invoices, payments or automatic external sends.",
-      "design_status": "Proposed functional design; implementation acceptance pending"
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "worked_cases": [
+        "Q19"
+      ]
     }
   ]
 }

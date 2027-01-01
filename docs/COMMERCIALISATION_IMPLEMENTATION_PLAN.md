@@ -18,7 +18,7 @@
 
 ---
 
-> **Current functional scope — 31 December 2026:** [specification v1.3](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common AX posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
+> **Current functional scope — 1 January 2027:** [specification v1.4](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common AX posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
 >
 > Keep product code, schemas, flags, tests and labels customer-neutral. The first live customer uses the commercial Team build with separately controlled configuration, source mappings and deployment acceptance. M3/M4 are product milestones, not an instruction to cut over a customer. Team holds canonical shared product documents and Solo carries identical copies. CI stays manual under [the existing policy](CI_POLICY.md).
 
@@ -1036,7 +1036,7 @@ Retained authority gates:
 - [x] Tenant-isolation/security tests have no unresolved critical finding. *(all 25 company routes attacked)*
 - [ ] Two-user/two-device acceptance with forced concurrency and intermittent connectivity, run by real users on real devices. *(automated equivalent passes; the human run is still to do)*
 
-- [ ] Specification v1.3 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
+- [ ] Specification v1.4 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
 - [ ] Stock before/after closing, mixed returns, delivery/collection and selected rebate cases pass with exact source/GL links.
 - [ ] Independent synthetic companies with different identities/mappings use the same build; optional/deferred scope is explicit.
 

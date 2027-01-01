@@ -1,6 +1,8 @@
 # Initial common posting profile
 
-31 December 2026 · Qualification addendum to specification v1.3.
+1 January 2027 · Qualification addendum to specification v1.4.
+
+Follow [Q07](WORKED_ACCEPTANCE_CASES.md#q07) for the comparison required in M3-T08. The nine source categories and 39 posting roles share vouchers. The 41 output-reviewed and seven aggregate-only rows still require approved source cases and an Atlas run. Reconcile side, signed amount and correction independently. A row is never qualified by matching an enum or by a balancing total. Retain the original evidence states in the CSV.
 
 This profile refines implementation order using a private configuration and
 posting-usage review. It contains generic product requirements and standard AX

@@ -29,6 +29,10 @@ missing source facts for the bounded case being implemented.
 | Corrections and currency | Preserve stored signed amounts independently of debit/credit and correction flags. Negative debit corrections and positive credit corrections must not be normalised into different postings. A foreign-currency voucher does not alone qualify exchange gain/loss. | F10/F11; G01/G06/G07; J01/J05/J09; A03/A27/A29/A30 |
 | Journal provenance | An empty entry-journal owning-company field or an absent entry-journal reference does not invalidate a complete GL voucher. Report source-specific linkage gaps. Exact-number candidates must carry partition, candidate owner, match count and provenance; do not silently substitute the accounting company or choose among ambiguous matches. | F11/F25; G21; A02/A30/A36 |
 
+## Qualification under specification 1.4
+
+The December findings below retain their original evidence date. Apply [Q07](WORKED_ACCEPTANCE_CASES.md#q07), [the changed retry checks](WORKED_ACCEPTANCE_CASES.md#q08) and [rounding controls](WORKED_ACCEPTANCE_CASES.md#q09) to each applicable enabled case. Link approved expectations to the matching pinned result before claiming compatibility.
+
 ## Evidence states and remaining cases
 
 The role-selection CSV distinguishes complete-voucher output reviewed from

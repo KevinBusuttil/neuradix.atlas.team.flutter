@@ -39,7 +39,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.3](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.4](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying AX-compatible GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -121,6 +121,12 @@ navigation now use the new visual system in Flutter. The
 [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md)
 records the implemented subset, local checks and remaining screen/release gates.
 This is work inside M3; it does not complete SCR-C02, M3 or the live pilot.
+
+### Implementation order after the specification review
+
+[Q01–Q19](../specification/WORKED_ACCEPTANCE_CASES.md) are repeatable acceptance cases under the existing tasks. Start with **M3-T23 and T07**, including correct ledger navigation, exact line allocations and restricted fields. Prove Q03–Q05 and Q07–Q10 on the current paired backend before expanding common transaction modes. Complete stock conversion, cost close and reports, then the selected route, returnable and rebate cases. Continue setup, migration, operations and tested screen work in their owning tasks.
+
+Record P3 separately from customer POS activation. M3-T35/T36 require the exact candidate and people using real devices. M4-T07 retains four weeks, P1–P10 and one real month-end. Requalify relevant changes before commercial acceptance. Q19 belongs to later Solo owner trials. Preserve focused local tests and the two manual candidate rounds.
 
 ### One candidate scope and evidence record
 

@@ -1,6 +1,6 @@
 # Atlas Team acceptance baseline and M3/M4 task register
 
-Updated: **31 December 2026**. **M3 Team RC is in progress. M4 Team 1.0 is incomplete.**
+Updated **1 January 2027**. **M3 Team RC is in progress. M4 Team 1.0 is incomplete.**
 There are exactly **two active delivery milestones**. Tasks and evidence reviews
 inside them are not additional milestones. Dedicated Solo delivery remains deferred.
 
@@ -24,6 +24,30 @@ the existing M3/M4 delivery milestones; GitHub's native Milestone field is separ
 administrative metadata. At publication, native milestone records are not created:
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
+
+## Specification 1.4 · scope and acceptance
+
+[Product contract](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) · [Screen edition 1.2](../../specification/USER_FUNCTIONAL_SPECIFICATION.md) · [Worked checks](../../specification/WORKED_ACCEPTANCE_CASES.md)
+
+The 1 January review changes acceptance requirements. **No new runtime pass or task closure.** The 47 tasks below retain their implementation status. Each open issue carries its specific new checks and direct links. Completed tasks keep their original boundary. Q01–Q18 refine Team acceptance. [Q19](../../specification/WORKED_ACCEPTANCE_CASES.md#q19) preserves later Solo A39.
+
+| Review area | Work and evidence |
+| --- | --- |
+| Coverage and scope, pages 1–2 | M3-T04/T29/T30 own [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01). Verify the primary route for each enabled operation. The 475 references include 334 common rows, 122 optional modules, seven adapters, three ancillary rows and nine country deferrals. |
+| Source inquiry and stock, pages 3–4 | Start M3-T23/T07 now. Follow [Q02–Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) through the trading and cost tasks. Bind returns to exact movements. Reconcile price differences independently of receipt relief. |
+| Posting, retries and permissions, pages 5–7 | M3-T06/T07/T08/T14/T15/T28 own [Q07–Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q07). Resolve changed input under a reused key, exact arithmetic, voucher output and administration rights before acceptance. |
+| Commercial and reporting, pages 8–9 | M3-T09/T11/T19/T24–T27/T32 own [Q11–Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q11). Keep conversion independent of optional manufacturing and contribution separate from imported evidence. |
+| Release and recovery, page 10 | M3-T30–T36 and M4 own [Q17–Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q17). Require real use, declared workloads, signed versions, recovery, P3 in a POS-enabled environment and month-end. |
+
+**Candidate record for M3-T04.** Extend the owning task below for each selected outcome. List its versioned mode, source row, F/G/BP identifiers, screen or background process, fields and rules, command/report, assigned reviewer and deferrals. Record a named independent expectation, negative test, fixture reference, exact client/backend revisions and pin, profile and data version, device or database, command/date, observed result and remaining discrepancy. Keep private mappings and approvals outside product repositories.
+
+| Decision | Current position | Evidence to record before claiming the mode |
+| --- | --- | --- |
+| Trading, finance and stock | Required common scope. Bounded W09 required even with production off. | Actual command pairs and postings under the declared tax, valuation, summarisation and physical GL settings. Q03–Q12. |
+| Posting profile | 41 reviewed output classifications and seven aggregate-only. No approved Atlas comparison established by this review. | Approved inputs and exact sides, signed values, currencies and source shares for every applicable event. |
+| Distribution and optional modules | Preserve priority routes. Individual enabled modes and exclusions await candidate declaration. | Q13–Q15 and relevant module cases. Declare POS deployment and P3 environment separately. |
+| Take-on | Opening and history are distinct product requirements. Per-source offering and limits await selection. | Q16 for every advertised route including resumed operations, continuation and reconciliation. |
+| Release | No new device, signed build, performance or pilot result. | Numeric workload and recovery budgets, exact pair, P1–P10, four-week pilot through month-end and acceptance. |
 
 ## Status definitions
 
@@ -76,7 +100,7 @@ extract before useful implementation. Collect missing source facts per case.
 
 ## Evidence ledger
 
-The implementation inspected for this status snapshot is Team
+The implementation inspected for the 31 December status snapshot was Team
 `bb80a3160b68bdbe43681f83dc2cf607fd307e91`, Solo
 `0f8a8cb83d94ff4ee871bb713843c217008962fb`, backend
 `5367ea843ad9d7b49c2707238f8cefcf592a9880`. The client backend pin remains
@@ -91,7 +115,13 @@ inspection does not replace execution against the actual pin.
 | **E03 — historical multi-device/restore foundation** | 23 Oct 2026: three app stores in one Linux development container against PostgreSQL/HTTP; one multi-device E2E scenario passed. A development backup/restore drill is recorded separately. | [Multi-device record](../../team/evidence/team-e2e-2026-10-23.md), [backend restore record](https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/5367ea843ad9d7b49c2707238f8cefcf592a9880/docs/evidence/restore-drill-2026-10-23-local.md). The E2E record names a historical branch, not an immutable SHA. It is not current-pairing, physical-device, production-backup or pilot evidence. |
 | **E04 — historical authority/recovery corrections** | November correction record reports backend MemStore/PostgreSQL tests, shared accounting fixtures and Team E2E for migration/history, journals/expenses/deposits, period lock and protocol. | [Dated correction evidence](../../release/COMMERCIALISATION_STATUS.md). Recorded totals at C6: 155 backend tests, 936 Hub unit tests and 16 fixtures. The document contains historical merge-state notes; none is adopted as a current status claim. Exact current pairing and affected cases require T35 revalidation. |
 | **E05 — inspection/specification only** | Current source/test files, feature/screen registers and source-output qualification findings inspected. | Paths linked in each task are anchored to inspected SHAs. This proves code/design/test presence, **not execution or AX numerical equivalence**. No new complete closing, rebate or returnable lifecycle was evidenced. |
-| **E06 — this task publication** | Unique task IDs/counts; all 28 requirement families, all 72 Team screen families and 42 Team acceptance cases assigned; referenced paths/links checked; 9 workflow files inspected for manual/reusable-only triggers; document diffs and companion copies checked. | Documentation/issue changes only. **No ERP test suite, native build, backend acceptance, hosted CI or production action was run for this publication.** Runtime files, dependency locks and backend pin remain unchanged. |
+| **E06 — 31 December task publication** | Unique task IDs/counts; all 28 requirement families, all 72 Team screen families and 42 Team acceptance cases assigned; referenced paths/links checked; 9 workflow files inspected for manual/reusable-only triggers; document diffs and companion copies checked. | Documentation/issue changes only. **No ERP test suite, native build, backend acceptance, hosted CI or production action was run for this publication.** Runtime files, dependency locks and backend pin remain unchanged. |
+
+### 1 January 2027 review evidence
+
+**E07 · Static review and specification checks only.** Reviewed Team d2e0f73, Solo 0f3dc99 and backend d169089 with the client pin 3cf978c unchanged. Inspected selected source paths for return selection, receipt clearance, administrative rights, numeric conversion, replay and dashboard routing. Compared the 475 pinned ERPNext object identities and AX enum references. Recalculated the example expectations independently. These findings do not establish live failure, AX equivalence or application acceptance.
+
+For this revision, local checks cover matching Team/Solo copies, CSV and screen relationships, 82 screen definitions and wireframes, 43 acceptance descriptions, 47 task/issue pairs and the two checklists, case links, numerical examples, manual workflow triggers and documentation diffs. The same checks apply to both editions. **No ERP execution, hosted CI, device trial or pilot was performed.** Keep E01–E06 as dated prior evidence.
 
 Historical passed/skipped counts are not added to current test counts. The 13
 companion tests overlap edition coverage and are not 13 new independent features.
@@ -199,6 +229,12 @@ not an extra hosted round or an early dedicated release.
 
 - [x] Bounded deliverable completed; broader release/screen acceptance remains in its named open tasks.
 
+**Completed scope retained**
+
+The two application packages remain the completed scope. Check future shared changes in both editions. Keep owner observations and offline accountant handover in deferred Solo A39.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q19](../../specification/WORKED_ACCEPTANCE_CASES.md#q19)
+
 **Actual evidence:** E01, E02; use the ledger above for revision and execution limits.
 
 **Verification to close:** Bounded consolidation is complete. Future shared changes still require source comparison and affected regressions; this does not complete the Rust evolution or M3.
@@ -225,6 +261,12 @@ not an extra hosted round or an early dedicated release.
 **Remaining work / completion conditions:**
 
 - [x] Bounded deliverable completed; broader release/screen acceptance remains in its named open tasks.
+
+**Completed scope retained**
+
+The completed scope is the first dashboard and responsive navigation. Financial drill-down, filtered totals and restricted access remain open under M3-T23 and M3-T07.
+
+**Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
 
 **Actual evidence:** E02; use the ledger above for revision and execution limits.
 
@@ -253,6 +295,12 @@ not an extra hosted round or an early dedicated release.
 
 - [x] Bounded deliverable completed; broader release/screen acceptance remains in its named open tasks.
 
+**Completed scope retained**
+
+The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual candidate runs. The revised performance note no longer implies per-push measurement.
+
+**Worked checks** · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
 **Actual evidence:** E06; use the ledger above for revision and execution limits.
 
 **Verification to close:** Configuration checks are complete; running and accepting the M3/M4 candidates are separate open tasks. No hosted run is required for this documentation/issue update.
@@ -275,13 +323,20 @@ not an extra hosted round or an early dedicated release.
 
 **Requirements:** F01, F03, F25, F27, F28. **Acceptance:** A01, A02, A03, A43. **Screens:** SCR-A08.
 
-**What exists:** Specification v1.3, the ERPNext retention register, common AX role register and usage/voucher qualification findings exist. They describe scope and source evidence, not completed Atlas features.
+**What exists:** Specification v1.4, the ERPNext retention register, common AX role register and usage/voucher qualification findings exist. They describe scope and source evidence, not completed Atlas features.
 
 **Remaining work / completion conditions:**
 
 - [ ] Record enabled common profiles, optional-module decisions and explicit deferred/history-only paths; do not activate every AX enum or country branch.
 - [ ] Map approved source fixtures, independent expected results, current commands/reports and exact client/backend revisions for each enabled path.
 - [ ] Qualify two synthetic company profiles with different identities/accounts and a fresh book; keep real deployment mappings private.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Freeze each enabled outcome with source row, flags, owner, primary screen or background process, fields, negative case, command, report, expected values and named reviewer. Confirm the nine revised mappings and record explicit deferrals.
+- [ ] Separate approved posting evidence from output review. Record the import modes, P3 environment and two distinct synthetic profiles plus a fresh book. No customer identifiers in product artefacts.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -312,6 +367,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Verify the current Team connection and company/cache boundary, member roles, lost-device replacement and invitation/revocation journeys.
 - [ ] Prove setup works with both independent synthetic profiles without hard-coded business identity.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Set up a fresh company and two differently mapped businesses. Invite, restrict, revoke and replace users and devices. Check a company switch cannot retain another business’s accessible records or implied finance grants.
+
+**Worked checks** · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current pinned-backend onboarding/revocation tests plus real-device setup; no production onboarding acceptance is recorded.
@@ -333,7 +394,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T06 #8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F03, F11, F14, F26. **Acceptance:** A09, A34, A37, A38. **Screens:** SCR-C06, SCR-A05, SCR-A07.
+**Requirements:** F03, F11, F14, F26. **Acceptance:** A09, A33, A34, A37, A38. **Screens:** SCR-C06, SCR-A05, SCR-A07.
 
 **What exists:** Team sync, conflict handling, official numbering, idempotent submission and offline-till confirmation exist. Historical multi-device tests exercised conflicts, lost responses and stock convergence.
 
@@ -342,6 +403,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Re-run current pairing for partial pulls, duplicate/different-key commands, concurrent last-stock consumption and lost responses.
 - [ ] Verify master/draft conflicts, immutable server-derived rows, atomic GL/stock/party effects and visible pending/rejected work.
 - [ ] Preserve the bounded offline POS exception; disconnection must never enable general local Team financial authority.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Bind the operation and retry key to canonical intent, schema, policy, source revision and allocations. Commit an €80 invoice, lose the reply, recover it, then reject €81 under the same key. Verify one original number and unchanged entries.
+- [ ] Race different keys, interrupt each commit boundary, query status after restore and test old and incompatible clients. Preserve drafts and reject invalid numeric inputs before coercion.
+
+**Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
 
 **Actual evidence:** E02, E03, E04; use the ledger above for revision and execution limits.
 
@@ -364,7 +432,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F02, F03, F24. **Acceptance:** A35, A38. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-A01, SCR-A07.
+**Requirements:** F02, F03, F24. **Acceptance:** A34, A35, A38. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-A01, SCR-A07.
 
 **What exists:** Server role/company checks and dashboard document/field filtering exist. Existing generic search/list/form paths still need complete current-user scope qualification.
 
@@ -373,6 +441,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Review and remove privileged default/hard-coded-role paths where inappropriate; enforce record, field, company and export scope end to end.
 - [ ] Verify approvals, segregation of duties, session revocation and forbidden actions after stale/offline sessions.
 - [ ] Cover attachments, portal/report lookups and all navigation/deep links; presentation preferences must not grant permissions.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Deny financial submit, cancel, period changes and protected self-approval to an administrator without separate grants. Test the positive grant and its removal at the server.
+- [ ] Exercise a cost-restricted warehouse user, reassigned driver and read-only reviewer across direct links, history, cached results, exports, attachments, operation lookup and both UI and API.
+
+**Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
 
 **Actual evidence:** E02, E03, E04, E05; use the ledger above for revision and execution limits.
 
@@ -395,7 +470,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T08 #10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/10). **Owner area:** Backend + Flutter finance. **Dependencies:** M3-T04.
 
-**Requirements:** F01, F10, F11, F15. **Acceptance:** A02, A03, A32, A33. **Screens:** SCR-F03.
+**Requirements:** F01, F10, F11, F15. **Acceptance:** A02, A03, A32, A33, A34. **Screens:** SCR-F03.
 
 **What exists:** The posting engine, default account resolution and 16 shared legacy accounting fixtures exist. The selected AX-compatible account/dimension/posting-role profiles and full preview contract are not qualified.
 
@@ -404,6 +479,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Implement versioned posting configuration for enabled common source/event families with account, dimension, date, currency and posting-role attribution.
 - [ ] Show an explanatory preview with source line and resolution rule; revalidate source/configuration revisions atomically at commit.
 - [ ] Preserve correction signs and historical profile snapshots; reject unknown enabled events, invalid decimals and missing accounts before effects.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Freeze policy versions and the independent source-to-voucher expectation per enabled mode. The 41 output-reviewed and seven aggregate-only rows still need approved comparisons. Obtain complete sources and vouchers for roles 1, 2, 32, 55, 74, 79 and 201.
+- [ ] Compare each side, original signs, correction flag, role, dimensions, three currency bases and exact allocations. Exercise missing and ambiguous rules, zero classification, 210 versus 225, changed preview and different posting stages.
+
+**Worked checks** · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -425,7 +507,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T09 #11](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/11). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F04, F05. **Acceptance:** A04, A05, A07, A33. **Screens:** SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06.
+**Requirements:** F04, F05. **Acceptance:** A04, A05, A07, A32, A33, A34. **Screens:** SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06.
 
 **What exists:** CRM/selling metadata, conversion actions, quotation status, pricing and fulfilment helpers exist.
 
@@ -434,6 +516,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Complete leads/opportunities/activities and quote-to-order history; forecasting must not post GL.
 - [ ] Qualify prices, discounts, promotions, charges, credit limits, payment terms and schedules, preserving explicit zero prices.
 - [ ] Handle repeated item lines, mixed positive/negative exchanges and stable line-level fulfilment/billing references.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Prove one customer and quotation after a lost reply. Verify agreement limits, expiry, cancellation and dated price and discount precedence. Retain the frozen price after confirmation.
+- [ ] Hold €1,050 exposure against a €1,000 limit without recounting invoiced deliveries. Verify +10/−2 gives +8 and N4 +3/−3 preserves two warehouse tasks at zero net.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -455,7 +544,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T10 #12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12). **Owner area:** Flutter + backend. **Dependencies:** M3-T08 M3-T09 M3-T17.
 
-**Requirements:** F05, F06, F10, F14. **Acceptance:** A04, A05, A06, A07, A26. **Screens:** SCR-S07, SCR-S08, SCR-W05.
+**Requirements:** F05, F06, F10, F14. **Acceptance:** A04, A05, A06, A07, A26, A27. **Screens:** SCR-S07, SCR-S08, SCR-W05.
 
 **What exists:** Sales Invoice and Delivery Note server posting, existing forms, conversion and recurring-invoice helpers are present; broader lifecycle and automated Team routes remain incomplete.
 
@@ -464,6 +553,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Qualify direct and staged sales, partial deliveries/invoices, repeated lines, goods-before-billing and permitted billing-before-goods.
 - [ ] Complete cash/service/free-text billing, instalments, dunning and recurring generation through official Team commands.
 - [ ] Reconcile quantity, revenue, tax, COGS, receivables and source links without duplicate goods or billing effects.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Deliver six, invoice four and collect €50. Show four units on hand, €20 interim and €30 open under the sample policy. Compare direct, staged and early billing and the physical-GL switch. Retry and reverse without duplicate goods.
+
+**Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -485,7 +580,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T11 #13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/13). **Owner area:** Flutter + backend. **Dependencies:** M3-T08 M3-T17.
 
-**Requirements:** F07, F08, F14, F15. **Acceptance:** A04, A05, A06, A11. **Screens:** SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05.
+**Requirements:** F07, F08, F14, F15. **Acceptance:** A04, A05, A06, A11, A34. **Screens:** SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05.
 
 **What exists:** Purchase documents, receipt/invoice server posting, conversion and duplicate-bill checks exist.
 
@@ -494,6 +589,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Complete requests/RFQs/comparison, supplier defaults/scorecards, approvals, tolerances and service acceptance.
 - [ ] Support many receipts per invoice and partial/cross-period invoices with exact allocated interim amounts.
 - [ ] Reconcile received-not-billed, tax, stock cost, expenses and payables; invoicing must not receive the same goods again.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Route purchase demand to P02. Compare equivalent units and currencies, split awards once, control supplier call-offs, duplicate references and service evidence. With zero tolerance block a bill for 90 against 80 received.
+- [ ] Receive 100 at €10, bill 40 at €12. Under immediate capitalisation clear €400, add €80 value and post €480 payable. Check €600 remaining accrual, €1,080 inventory and no duplicate receipt.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -525,6 +627,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Preserve original price/tax/discount/cost, return reasons, quarantine/damage, warehouse/UOM/batch/serial provenance.
 - [ ] Enforce separate return, credit and settlement limits under concurrent requests, including zero-net mixed exchanges.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Choose the second of two same-item, same-warehouse lines at €8 and €12. Restore €12 even after reordering. Reject ambiguity, excess and competing returns. Prove N4 and the independent €10 price credit and refund without stock movement.
+
+**Worked checks** · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Original-source return fixtures, partial/over-return rejection, credit without goods and goods without refund; compare each ledger independently.
@@ -544,7 +652,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T13 #15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15). **Owner area:** Flutter + backend. **Dependencies:** M3-T08.
 
-**Requirements:** F06, F08, F09. **Acceptance:** A08, A09, A27, A28. **Screens:** SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-S08.
+**Requirements:** F06, F08, F09. **Acceptance:** A08, A09, A27, A28, A35. **Screens:** SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-S08.
 
 **What exists:** Payment Entry, settlement, deposits, guided payments, bank import/matching and statements exist; some foreign-currency deposit and refund paths remain restricted.
 
@@ -553,6 +661,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Separate money movement from allocation, with settlement/undo history, split tenders, overpayment, write-off, cash discounts and partial refund.
 - [ ] Qualify customer/supplier advances, cash/bank transfers, fees, ordinary cheques and posting-versus-clearing dates.
 - [ ] Reconcile bank imports/rules and historical AR/AP cutoffs without double-booking cash or allocating twice.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Reconcile €80 invoice, €50 receipt and allocation undo with no second bank entry. Repeat dated partial undo for customer and supplier, distinguishing €60 open from €40 net.
+- [ ] Record, monitor, expire and release a bank guarantee under authority. Reject duplicates and verify no automatic cash or GL entry from tracking.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -575,7 +690,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T14 #16](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/16). **Owner area:** Backend + Flutter finance. **Dependencies:** M3-T08.
 
-**Requirements:** F10, F06, F08. **Acceptance:** A03, A27, A29. **Screens:** SCR-F05, SCR-S07, SCR-P05.
+**Requirements:** F10, F06, F08. **Acceptance:** A03, A27, A29, A33. **Screens:** SCR-F05, SCR-S07, SCR-P05.
 
 **What exists:** Tax templates/calculation, inclusive pricing and tax transactions exist. The revised common configuration/role matrix remains to be qualified.
 
@@ -584,6 +699,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Qualify inclusive/exclusive, exempt, recoverable/nonrecoverable tax, rounding and selected configurable withholding.
 - [ ] Trace discounts/charges and tax recognition to original sources and corrections; preserve signed debit/credit correction conventions.
 - [ ] Keep country returns, fiscal certification and specialist tax branches deferred.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Compare signed corrections, independent side and tax basis. For three €0.05 lines at 10% half-up expect €0.03 by line or €0.02 by invoice. Freeze the selected rule, reverse exactly and reject malformed amounts.
+- [ ] Qualify sales and purchase freight and charge treatments separately, including tax and capitalisation with one liability.
+
+**Worked checks** · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -605,7 +727,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T15 #17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/17). **Owner area:** Backend + Flutter finance. **Dependencies:** M3-T08 M3-T13.
 
-**Requirements:** F11, F09, F12. **Acceptance:** A27, A30, A32, A33. **Screens:** SCR-F01, SCR-F02, SCR-F04, SCR-F06, SCR-F07.
+**Requirements:** F11, F09, F12. **Acceptance:** A27, A30, A32, A33, A35. **Screens:** SCR-F01, SCR-F02, SCR-F04, SCR-F06, SCR-F07.
 
 **What exists:** Server journals/expenses/deposits, base-currency stamping and one authoritative period lock exist. Several automatic journal-generating paths still submit locally and are refused in Team.
 
@@ -614,6 +736,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Route enabled recurring/accrual/deferral, year-end and other generated journals through official commands.
 - [ ] Qualify dimensions, allocations, realised/unrealised FX, reporting currencies where selected and controlled period reopening.
 - [ ] Distinguish fiscal opening/closing from ordinary category-zero journals/settlements; activate optional books/group reporting only with explicit evidence.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Prove USD 100 at €0.90, €0.92 and €0.95 gives €2 revaluation and €3 additional net gain. Inspect realised and reversal entries and all signed correction fields.
+- [ ] Reject reopening by lock or administration rights alone. Require a separate grant, previous lock, reason and audit. Test a stale client at period close.
+
+**Worked checks** · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -645,6 +774,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Separate tracking dimensions from financial cost pools; preserve immutable posted dimension facts.
 - [ ] Qualify reservations, picking/putaway and quality holds; expected returns and reservations must not create physical stock.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Reserve six, dispatch four and explain the two remaining. Verify item, unit, bin, lot, serial, warehouse and ownership constraints. Deny duplicate serial use and disclosure of restricted cost.
+
+**Worked checks** · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Quantity/UOM/dimension/ownership fixtures, concurrent availability and blocked-stock selection, including traceability from source line to movement.
@@ -674,6 +809,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Introduce/preserve stable source-line and movement identities, quantities/UOMs, ownership and physical/financial dates.
 - [ ] Track expected/reserved/registered/received/delivered versus invoiced/credited/settled progress independently.
 - [ ] Retain immutable original movements and cost facts with exact source and GL allocations; keep ordinary receipts/deliveries/invoices as user workflows.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Persist exact source-line, movement and quantity allocations through staged sales, repeated items, receipt accruals, returned costs and late adjustments. Reconcile physical, financial and recorded dates without a second goods event.
+
+**Worked checks** · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -705,6 +846,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Qualify warehouse/transit events, internal warehouse work, interunit balances and explicitly enabled intercompany ownership changes.
 - [ ] Keep gross receipt/issue operations and source lineage even when financial net movement is zero.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Ship six via transit and receive four. Reconcile two in transit, ownership, valuation and unit dimensions. Retry after failure, complete the remaining transfer once and retain the count and difference history.
+
+**Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
+
 **Actual evidence:** E01, E03; use the ledger above for revision and execution limits.
 
 **Verification to close:** 100-to-98 count at cost 10, concurrent movement, transfer/transit cancellation and interunit stock-to-GL tie-outs.
@@ -724,7 +871,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T19 #21](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/21). **Owner area:** Backend + Flutter stock. **Dependencies:** M3-T17 M3-T20.
 
-**Requirements:** F14, F15, F16. **Acceptance:** A19, A20, A21. **Screens:** SCR-W09.
+**Requirements:** F14, F15, F16. **Acceptance:** A11, A19, A20, A34. **Screens:** SCR-W09.
 
 **What exists:** BOM/manufacturing and Stock Entry costing components exist; the agreed bounded conversion/reverse workflow is not fully qualified for Team.
 
@@ -733,6 +880,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Connect component consumption, finished output and additional costs to stable source quantities and cost lineage.
 - [ ] Support reverse conversion, partials, UOMs and corrections without duplicating consumed materials or output.
 - [ ] Keep this common stock workflow independent of enabling the full manufacturing/MRP/WIP module.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] With full production disabled consume €12 components and €3 additional cost into one €15 output. Prove partials, retry, reversal and refusal after downstream use. Bounded W09 acceptance is independent of optional manufacturing A21.
+
+**Worked checks** · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -753,7 +906,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T20 #22](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/22). **Owner area:** Backend + Flutter stock. **Dependencies:** M3-T08 M3-T17.
 
-**Requirements:** F13, F14, F15. **Acceptance:** A09, A11, A12, A20, A34. **Screens:** SCR-W01, SCR-W12.
+**Requirements:** F13, F14, F15. **Acceptance:** A07, A09, A11, A12, A20, A34. **Screens:** SCR-W01, SCR-W12.
 
 **What exists:** FIFO/moving-average behaviour and existing stock-cost tests are present. Standard-cost returnables, additional selected methods and profile-specific physical/financial policies are not qualified.
 
@@ -762,6 +915,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Preserve FIFO/moving average; qualify each additional enabled method, including bounded standard-cost returnables and LIFO only when selected.
 - [ ] Separate physical and financial negative-stock rules, physical GL posting on/off, purchase accrual/expenditure and enabled physical-revenue/tax options.
 - [ ] Resolve exact source/variance/settlement/GL roles; keep standard-cost change variance and rounding variance distinct.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Select return cost from an exact eligible issue, even for repeated lines. Test later adjustments, physical and financial negative-stock rules, backdating and distinct FIFO and moving-average results. Trace 210 and 225 independently where enabled.
+
+**Worked checks** · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07)
 
 **Actual evidence:** E01, E03, E05; use the ledger above for revision and execution limits.
 
@@ -793,6 +952,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Handle partial consumption and fully sold stock with correct inventory/expense destinations and no repeated allocation.
 - [ ] Expose original, dated adjustment and latest attributed costs with exact movement and GL links.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Relieve each receipt’s original provisional amount. Allocate the separate price or freight difference to remaining and sold goods under the selected model. Preserve layer and residual attribution and post the supplier liability only once.
+
+**Worked checks** · [Q04](../../specification/WORKED_ACCEPTANCE_CASES.md#q04) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Late-charge fixtures after partial sale/all goods sold, replay adds zero, stock/COGS/GL agree with independent expected allocations.
@@ -812,7 +977,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T22 #24](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/24). **Owner area:** Backend + Flutter stock/finance. **Dependencies:** M3-T17 M3-T20 M3-T21.
 
-**Requirements:** F15, F23. **Acceptance:** A12, A13, A14, A15, A16, A18, A31. **Screens:** SCR-W13, SCR-W11, SCR-W12.
+**Requirements:** F15, F23. **Acceptance:** A12, A13, A14, A15, A16, A18, A31, A34, A37. **Screens:** SCR-W13, SCR-W11, SCR-W12.
 
 **What exists:** The agreed model and independent accounting cases are specified. No completed current Team close/recalculation lifecycle or before/after execution evidence was found.
 
@@ -821,6 +986,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Implement atomic zero-quantity adjustment batches with blank movement unit cost, before/delta/after values and exact source/value/GL allocations.
 - [ ] Keep physical/original financial/adjusted costs, as-of reports, prior closes and previously issued reports distinguishable.
 - [ ] Support close versus recalculation identity, cancellation/restart after subsequent activity, period policy, write-down and limited reversal without double expense.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Freeze source revisions, eligible cost, method and lock scope. Verify 12 units and inventory/COGS €116/€84 → €136/€104 → unchanged on replay → €146/€114. Never expose the €156 intermediate balance.
+- [ ] Restart and restore across commit boundaries. Reverse the second charge once, then test dependent issues, returns, bills, locks and changed inputs. Retain earlier issued and as-of reports.
+
+**Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -841,7 +1013,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T23 #25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/25). **Owner area:** Flutter + backend projections. **Dependencies:** M3-T07 M3-T17; adjustment tab depends on M3-T22.
 
-**Requirements:** F03, F11, F14, F15, F23. **Acceptance:** A15, A31, A35. **Screens:** SCR-C04, SCR-F04, SCR-W11, SCR-W12.
+**Requirements:** F03, F11, F14, F15, F23. **Acceptance:** A05, A15, A27, A31, A35. **Screens:** SCR-C04, SCR-F04, SCR-W11, SCR-W12.
 
 **What exists:** Account ledgers, GL/stock registers, voucher references and Related document lineage exist. A consistent document-to-GL/stock/settlement view is missing. Dashboard Open ledger currently lacks an account selection.
 
@@ -850,6 +1022,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Add View transactions to posted deliveries, receipts, invoices/credits, payments, stock documents and journals, filtered by company and exact source identity.
 - [ ] Show GL, relevant stock, party/tax and allocation/settlement entries, reversals and linked adjustments; payments must not invent stock movements.
 - [ ] Fix Open ledger to select an account or open a meaningful ledger register; support source-line drill-through and report-filter equivalence.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Start with the paired delivery, partial invoice and receipt. Default to This document. Separate related goods and amounts, exact source lines, voucher allocations, reversals, adjustments and settlement undo. Prove no stock on payment.
+- [ ] Correct the cash, outstanding and bill tiles and general ledger entry point. Preserve scope on return. Test restricted, no-effect, missing-history, pending and stale results separately on desktop and handheld.
+
+**Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -871,7 +1050,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26). **Owner area:** Flutter + backend reporting. **Dependencies:** M3-T07 M3-T13 M3-T15 M3-T22 M3-T23.
 
-**Requirements:** F06, F08, F09, F10, F11, F12, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23. **Acceptance:** A15, A27, A30, A31, A35. **Screens:** SCR-F08, SCR-S08, SCR-F01.
+**Requirements:** F06, F08, F09, F10, F11, F12, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23. **Acceptance:** A15, A27, A30, A31, A35, A40. **Screens:** SCR-F08, SCR-S08, SCR-F01.
 
 **What exists:** Financial statements, GL/stock/party registers, report builder, customer statements and accountant exports exist. Full cutoff/currency/filter and revised cost/contribution equivalence is incomplete.
 
@@ -880,6 +1059,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Reconcile GL, stock, AR/AP, tax and every enabled module at declared date/currency/book bases; show exact source allocations.
 - [ ] Complete reusable financial report templates and original/as-of/latest cost/contribution views without changing issued historical reports.
 - [ ] Make filtered exports match visible queries and enforce the same permissions; close historical cutoff and export coverage gaps.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] For every enabled report record the formula, cutoff, currency, exclusions, source, permission, export and independent control total. Verify dated AR/AP, earned rebates, original/as-of/latest cost and labelled imported profitability.
+- [ ] Add REP04 working capital and a separate REP05 forecast. Verify €700 and €575 in the sample cases. Identify the source of a €20 stock-to-GL difference and block a false reconciliation.
+
+**Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -911,6 +1097,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Generate linked goods returns, credits, tenders, driver clearing and allocations using ordinary authoritative commands.
 - [ ] Track durable child progress/retry and unresolved discrepancies; load completion must not fabricate settlement or conceal failed child operations.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Dispatch ten, record one undelivered and one returned, credit €40 and collect €120 cash plus €40 card. Fail and retry the credit only. Keep the €2 deposit shortfall in driver clearing and the customer at zero. Test reassignment.
+
+**Worked checks** · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** J12/A41 fixtures with partial deliveries, damaged/undelivered goods, existing credits, split collections and retries; all gross effects reconcile.
@@ -941,6 +1133,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Qualify bounded standard-cost and variance treatment, partial returns, damaged/lost containers and corrections.
 - [ ] Reconcile quantity/cost, refundable charges, tax, payment and driver-load history without treating every deposit item as zero-cost stock.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Return four of ten containers at €3 cost and €5 charge. Restore €12 of value, leave six in custody and show €20 eligible credit. Prove separate charge, credit, refund, loss and over-return controls.
+
+**Worked checks** · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13)
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent returnable fixtures through sale/delivery/return/credit/payment and load reconciliation; no current executed result recorded.
@@ -968,6 +1166,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Implement versioned agreements, eligible sales, exclusions, periods, calculation, approval and entitlement ownership.
 - [ ] Qualify the selected customer credit/deduction and transfer-to-payables/payment routes, including tax and correction policy.
 - [ ] Link source sales, agreement version, accrual, credit/payable, payment and contribution; prevent duplicate consumption across changes and retries.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Version eligibility, exclusions, competing tiers, tax and accrual date. Verify €800 eligible earns €40, then a linked return leads to €35 and just a €5 reduction. Correct after payment without consuming a share through both credit and payable or deducting it twice in contribution.
+
+**Worked checks** · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -997,6 +1201,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Complete approval limits, actionable notifications, saved views and safe bulk-action preview/retry.
 - [ ] Qualify attachment permissions/retention, printing/export fidelity and durable send/job status; backend email delivery is M4-T01.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Enforce approval by company, delegated scope, period, amount and currency. Invalidate approval after material or beneficiary changes. Verify protected self-approval denial and the same restrictions on metadata, print, attachments, exports and cached results.
+
+**Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Metadata/customisation upgrade, role-specific approvals, attachment and bulk retry tests; print/export output agrees with source documents.
@@ -1017,7 +1227,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31). **Owner area:** Flutter / Team UI. **Dependencies:** M3-T02; each owning business task below.
 
-**Requirements:** F02, F03, F23, F26. **Acceptance:** A31, A35, A38, A40. **Screens:** SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06.
+**Requirements:** F02, F03, F23, F26. **Acceptance:** A31, A34, A35, A38, A40. **Screens:** SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06.
 
 **What exists:** The first dashboard/nav slice uses the new design. The 72 Team screen families remain a design/functional target; existing generic screens are not completion of their revised contracts.
 
@@ -1026,6 +1236,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Complete dashboard queues/date filters/report scope and apply the visual system to each enabled operational and finance screen mapped below.
 - [ ] Wire real commands, source drill-through and correct loading/empty/error/offline/retry states; keep actions and financial detail role-appropriate.
 - [ ] Record keyboard, screen-reader, 200% text, compact layouts and real operator/accountant task completion on selected native platforms.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Trace all 72 Team screens to both acceptance and task ownership. Exercise P02 and S02 retry checks. Verify keyboard focus and return, 44 px touch targets, text scaling, both themes, reduced motion and a handheld partial scan through reconnection.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -1047,7 +1263,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32). **Owner area:** Product scope + Flutter + backend. **Dependencies:** M3-T04 M3-T08 M3-T17 M3-T31.
 
-**Requirements:** F12, F16, F17, F18, F19, F20, F21, F22, F27. **Acceptance:** A21, A22, A23, A24, A25, A28, A30. **Screens:** SCR-O01, SCR-O02, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O09, SCR-O10, SCR-O11, SCR-O12.
+**Requirements:** F12, F16, F17, F18, F19, F20, F21, F22, F27. **Acceptance:** A21, A22, A23, A24, A25, A28, A30, A38. **Screens:** SCR-O01, SCR-O02, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O09, SCR-O10, SCR-O11, SCR-O12.
 
 **What exists:** Existing manufacturing, assets, projects, service and POS components/tests are present. They are not blanket acceptance of all optional ERPNext modules.
 
@@ -1059,6 +1275,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] If selected: asset acquisition/depreciation/adjustment/disposal and basic projects/time/service/warranty/maintenance with authoritative automation.
 - [ ] If selected: POS returns/tenders/loyalty/shifts/cash-up; preserve offline till authority but do not claim server cash-up completion.
 - [ ] Retain employee references and controlled external payroll/expense journal import; native payroll and country/specialist engines remain deferred.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Record enabled and deferred modes separately. Sales call-offs and W09 remain independent of full production. Check quality hold and warranty versus paid service when selected. Keep customer POS activation separate from mandatory product P3 proof.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
@@ -1092,6 +1314,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Route every enabled automatic financial workflow through official server commands, with durable per-operation retry/status.
 - [ ] Keep integration failure separate from committed invoices; redact secrets from business exports and support bundles. External delivery/provider acceptance remains in M4.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Prove version negotiation, typed amounts and durable delivery identity. Interrupt after commit and before acknowledgement. Resume each child once and reconcile an unknown external result before sending again, including after restore.
+
+**Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q09](../../specification/WORKED_ACCEPTANCE_CASES.md#q09) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
 **Actual evidence:** E01, E02, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Negative local-authority checks plus end-to-end recurring, channel, manufacturing, depreciation and other enabled automation; timeout replay produces one effect.
@@ -1123,6 +1351,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Preserve IDs, dates, cost layers, GL/tax/party history and pending order/receipt/return/credit/payment progress; no historical sends.
 - [ ] Make import resumable/idempotent; avoid opening-plus-history double counting and reconcile private deployment mappings separately.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Declare opening-only and full-history support per source, action limits and missing-cost policy. Interrupt and resume both advertised routes on differently mapped companies. Reconcile a fresh book independently.
+- [ ] Complete partially billed and paid items, a historic return and close. Verify counts, periods, signed voucher sides, tax, settlements, stock layers and no overlap or historical sends.
+
+**Worked checks** · [Q05](../../specification/WORKED_ACCEPTANCE_CASES.md#q05) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
+
 **Actual evidence:** E01, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Two synthetic imported profiles plus fresh book, interrupted import/resume, post-take-on business continuation and accountant reconciliation.
@@ -1152,6 +1387,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Verify upgrades/rollback and old-book preservation, including custom data, IDs, financial history, cost allocations and attachments.
 - [ ] Restore server/device state with pending work, numbering floors and report checkpoints; pause integrations until explicitly resumed.
 - [ ] Complete current protocol/contract drift and restore/fault evidence without requiring deferred Solo UX or a production cutover.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Restore a checkpoint with pending work, cost batches, attachments, issued reports and settlement history. Keep external sends paused. Prove original operation IDs, no replay duplication, mixed-version upgrade and measured loss and recovery windows.
+
+**Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
@@ -1184,6 +1425,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Measure realistic large lists/reports/imports, posting concurrency, memory, attachments, backup/restore and job resumption.
 - [ ] Fix measured bottlenecks while preserving financial/recovery contracts; host timing is not device performance.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Agree device, server, network, concurrency, volume and numeric budgets before running. Measure authoritative five-line posting p95, concurrent edits, report p95, import throughput, close duration and resume time. Record observed values and failures. The 1.5 s device proposal remains provisional.
+
+**Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Installable exact-SHA native artifacts and physical device measurements; use local builds first and one selected candidate build round.
@@ -1213,6 +1460,13 @@ not an extra hosted round or an early dedicated release.
 - [ ] Capture exact client/Solo/backend SHAs and matching backend pin; finish affected local financial, permission, storage, protocol and recovery suites.
 - [ ] Run independent profiles/fresh book and all enabled common/priority scenarios against the actual backend/PostgreSQL; record expected/actual results and unresolved blockers.
 - [ ] Perform one coordinated manual hosted candidate round when ready, reusing unchanged exact-revision evidence and avoiding duplicate unit runs.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Require evidence per enabled Q01–Q18 outcome on the exact client, backend pin, schema and profile. Distinguish refused and successful paths. Retain independent expected versus actual outputs and all outstanding differences.
+- [ ] Run the relevant suites locally and coordinate the planned manual M3 validation round. Do not equate example arithmetic or a passing dashboard subset with paired acceptance.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Actual evidence:** E01, E02, E03, E04; current full run NOT EXECUTED; use the ledger above for revision and execution limits.
 
@@ -1244,6 +1498,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Reconcile goods/billing/money/GL, returns and all enabled priority flows; record accessibility, native installation and recovery outcomes.
 - [ ] Resolve blocking defects and record owner acceptance of the declared Team RC scope. RC sign-off is not production cutover approval.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] With two real users on two devices follow delivery, invoice and payment to their authorised results. Check restricted costs, cached access after revocation, conflict, interrupted work and role-specific keyboard and touch navigation. Record dated observations and sign-off.
+
+**Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
 **Actual evidence:** No real-device RC acceptance recorded; use the ledger above for revision and execution limits.
 
 **Verification to close:** Dated users/devices/builds/scenarios/results and sign-off after T35; developer tests or screenshots do not substitute.
@@ -1271,6 +1531,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Implement durable sends for the selected quotes, invoices, statements, reminders and purchase orders.
 - [ ] Track queued/sent/provider-accepted/failed states and replay-safe retries; claim only status actually supplied by the provider.
 - [ ] Preserve posting when delivery fails and qualify recipient permissions/templates and attachment output.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Interrupt transactional mail after dispatch and before acknowledgment. Reconcile a provider result by durable delivery identity, recheck recipient and attachment access, and prove no duplicate after restart or restore.
+
+**Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
@@ -1300,6 +1566,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Reconcile provider and bank totals with ordinary GL/settlement without merely setting an invoice Paid.
 - [ ] Document enabled/disabled marketing scope; do not advertise payment links before provider-backed accounting acceptance.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Replay a provider notification after a timeout and restore. Reconcile gross receipt, fees, payout, settlement and dated undo separately. A payout or imported statement must not recollect the customer balance or move goods.
+
+**Worked checks** · [Q03](../../specification/WORKED_ACCEPTANCE_CASES.md#q03) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15)
+
 **Actual evidence:** E04, E05; provider end-to-end NOT VERIFIED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Provider sandbox/live-approved test evidence for success, duplicate/reordered callbacks, refund, fees and payout-to-bank matching.
@@ -1328,6 +1600,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Select the supported commerce, banking/shipping, scheduled-job and customer/accountant-portal scope; explicitly defer unused adapters.
 - [ ] Complete authentication, ownership, replay/resumption, status/diagnostics and financial reconciliation for enabled connectors.
 - [ ] Verify portal restrictions and production monitoring; integrations must not become prerequisites for Solo operation.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Test each selected job, portal or integration after access revocation, unsupported schema, timeout and restore. Prove no repeated external action, no stale disclosure and visible progress for every failed child.
+
+**Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
 **Actual evidence:** E01, E04, E05; use the ledger above for revision and execution limits.
 
@@ -1359,6 +1637,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Configure external uptime, backup-age and job/error monitoring and prove representative alerts fire.
 - [ ] Record support diagnostics, incident response and operational ownership; no production deployment is authorised by this task-register update.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Measure outage and recovery, demonstrate stale-backup and service alerts, isolate pending external work and verify rollback retains supported clients, operation identities, report checkpoints and reconciled totals.
+
+**Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
+
 **Actual evidence:** E03, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Deployment/rollback rehearsal, forced outage/stale-backup alerts, readiness/log redaction and measured operational limits.
@@ -1387,6 +1671,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Declare acceptable RPO/RTO and retention; accept the documented 24-hour RPO or implement/qualify tighter recovery when required.
 - [ ] Run a clean-host restore from the actual off-site production backup and reconcile documents, stock/cost/GL links and pending work.
 - [ ] Establish the operational drill schedule and record device recovery, lost-history reporting and controlled integration resumption.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Prove the documented maximum 24-hour loss and four-hour service restoration against timed clean-host drills. Record the last recovered posting, lost-record report, reconciled attachments and pending work. Obtain business acceptance of actual exposure or meet stricter approved objectives.
+
+**Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17)
 
 **Actual evidence:** E03, E04; production drill NOT RECORDED; use the ledger above for revision and execution limits.
 
@@ -1417,6 +1707,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Qualify attachment handling, provider/webhook replay, rate abuse, secret/token storage/redaction and selected public endpoints.
 - [ ] Run dependency/security checks and resolve critical/high release findings; record scope and residual decisions.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Repeat the effective permission matrix on the signed release, including administrators without financial grants, protected bank changes, device revocation, related documents, attachments, exports, cached aggregates, operation lookup and tenant isolation.
+
+**Worked checks** · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](../../specification/WORKED_ACCEPTANCE_CASES.md#q10)
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current negative-test results and reviewed findings for actual release SHAs and selected endpoints; historical checks are not a full release assessment.
@@ -1437,15 +1733,22 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45). **Owner area:** Product owner + pilot users + implementation team. **Dependencies:** M3-T36 M4-T04 M4-T05 M4-T06; enabled integrations qualified.
 
-**Requirements:** F05, F06, F07, F08, F09, F11, F14, F15, F23, F25, F28. **Acceptance:** A31, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate.
+**Requirements:** F05, F06, F07, F08, F09, F11, F14, F15, F23, F25, F28. **Acceptance:** A28, A31, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate.
 
 **What exists:** A four-week pilot including one month-end and forced scenarios is documented. No completed real-business pilot evidence is recorded.
 
 **Remaining work / completion conditions:**
 
 - [ ] Approve the private deployment/take-on plan separately from product acceptance; use the standard commercial build and the qualified scope.
-- [ ] Run P1-P10 with multiple roles/devices: concurrency, offline till, revocation/replacement, restore, alerts, journals/expenses/deposits and period lock.
+- [ ] Run P1–P10 with multiple roles and devices. Include concurrency, the declared P3 environment, revocation/replacement, restore, alerts, journals/expenses/deposits and period lock.
 - [ ] Reconcile ordinary trading plus enabled delivery collections, returns/returnables, rebates, contribution and stock close through month-end; obtain written acceptance.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Retain four weeks including real month-end and all P1–P10 records. Prove one hour offline POS in the pilot or a separate POS-enabled setup on the same candidate. For a non-POS deployment also run the agreed disconnected draft recovery test there.
+- [ ] Reconcile selected collections, returns, rebates, working capital, contribution and stock close with the accountant. Retain dated evidence and written approval separately from cutover.
+
+**Worked checks** · [Q06](../../specification/WORKED_ACCEPTANCE_CASES.md#q06) · [Q13](../../specification/WORKED_ACCEPTANCE_CASES.md#q13) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Actual evidence:** Pilot NOT STARTED in available records; use the ledger above for revision and execution limits.
 
@@ -1474,6 +1777,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Fix root causes, add necessary regressions and repeat affected business/device scenarios on exact revised candidates.
 - [ ] Close critical defects with evidence; retain explicit lower-severity release decisions and avoid re-running unchanged full matrices.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Link each pilot finding to its affected Q and A cases, data impact, corrective revision and regression evidence. Repeat affected operating and real-user checks. Leave unexplained financial, privacy or recovery differences blocking.
+
+**Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
 **Actual evidence:** No pilot defect/retest evidence yet; use the ledger above for revision and execution limits.
 
 **Verification to close:** Issue-to-fix-to-regression-to-pilot retest links; final accounting and recovery reconciliation remains valid for the release.
@@ -1501,6 +1810,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Build/sign every platform actually claimed, verify clean install and supported upgrades with the qualified backend pairing.
 - [ ] Retain accepted binaries/evidence beyond temporary CI artifact expiry and document distribution, rollback and supported versions.
 - [ ] Prove safe update/restore and data preservation on representative devices; store publication is a separate authorised action.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Verify signed packages and upgrade/rollback on every claimed platform. Exercise a queued draft, unsupported command version, offline status and resumed operation without loss or duplicate posting. Retain exact client and server identities.
+
+**Worked checks** · [Q08](../../specification/WORKED_ACCEPTANCE_CASES.md#q08) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
@@ -1531,6 +1846,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Complete operator/accountant onboarding guides, training and administrative recovery documentation.
 - [ ] Record owner-approved licensing, privacy/data handling, recovery objectives and service commitments; do not claim country certification or unqualified optional features.
 
+**Specification 1.4 · awaiting verification**
+
+- [ ] Publish only qualified modes and migration routes. Explain direct versus related transactions, missing history, restricted access, cutoff dates, forecast versus cash, recovery exposure and support steps. State optional POS boundaries and keep dedicated Solo work deferred.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
+
 **Actual evidence:** E05; commercial approval NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Review guidance against the final executable and pilot experience; commercial/owner decisions require recorded approval, not automated tests.
@@ -1550,7 +1871,7 @@ not an extra hosted round or an early dedicated release.
 
 **Issue:** [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49). **Owner area:** Product owner + Flutter + backend release. **Dependencies:** All enabled M4 tasks; accepted M3.
 
-**Requirements:** F03, F11, F14, F15, F23, F25, F26. **Acceptance:** A31, A34, A35, A36, A37, A38, A41, A42. **Screens:** Cross-cutting / candidate gate.
+**Requirements:** F03, F11, F14, F15, F23, F25, F26. **Acceptance:** A31, A34, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate.
 
 **What exists:** The GA gate is documented. No accepted Team 1.0 candidate or final pilot/release sign-off is recorded.
 
@@ -1559,6 +1880,12 @@ not an extra hosted round or an early dedicated release.
 - [ ] Record final exact client/backend/pin/platform revisions and all declared scope dispositions; retain valid unchanged evidence.
 - [ ] Run the one coordinated manual M4 candidate validation round and any justified changed/failing checks, without duplicate unit or deferred Solo runs.
 - [ ] Close required pilot, security, accounting, recovery, migration and packaging gates and record product-owner sign-off separately from customer cutover approval.
+
+**Specification 1.4 · awaiting verification**
+
+- [ ] Require accepted M3, versioned profile, resolved blockers, signed packages, P1–P10, accountant reconciliation, recovery evidence and final owner approval on the release pair. Coordinate the manual M4 round and revalidate changed evidence only where affected. No automatic CI or implicit customer cutover.
+
+**Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q07](../../specification/WORKED_ACCEPTANCE_CASES.md#q07) · [Q17](../../specification/WORKED_ACCEPTANCE_CASES.md#q17) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
 **Actual evidence:** Final GA acceptance NOT RECORDED; use the ledger above for revision and execution limits.
 
@@ -1692,13 +2019,13 @@ All A01-A43 acceptance cases have task references except A39, which remains expl
 | A02 | [M3-T04](#task-m3-t04), [M3-T08](#task-m3-t08), [M3-T35](#task-m3-t35) |
 | A03 | [M3-T04](#task-m3-t04), [M3-T08](#task-m3-t08), [M3-T14](#task-m3-t14), [M3-T35](#task-m3-t35) |
 | A04 | [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T17](#task-m3-t17) |
-| A05 | [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T17](#task-m3-t17) |
+| A05 | [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T17](#task-m3-t17), [M3-T23](#task-m3-t23) |
 | A06 | [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T17](#task-m3-t17) |
-| A07 | [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T17](#task-m3-t17) |
+| A07 | [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20) |
 | A08 | [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T25](#task-m3-t25) |
 | A09 | [M3-T06](#task-m3-t06), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T16](#task-m3-t16), [M3-T20](#task-m3-t20), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26) |
 | A10 | [M3-T12](#task-m3-t12), [M3-T16](#task-m3-t16) |
-| A11 | [M3-T11](#task-m3-t11), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21) |
+| A11 | [M3-T11](#task-m3-t11), [M3-T17](#task-m3-t17), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21) |
 | A12 | [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T26](#task-m3-t26) |
 | A13 | [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22) |
 | A14 | [M3-T22](#task-m3-t22) |
@@ -1708,29 +2035,29 @@ All A01-A43 acceptance cases have task references except A39, which remains expl
 | A18 | [M3-T22](#task-m3-t22) |
 | A19 | [M3-T16](#task-m3-t16), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19) |
 | A20 | [M3-T16](#task-m3-t16), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T26](#task-m3-t26) |
-| A21 | [M3-T19](#task-m3-t19), [M3-T30](#task-m3-t30) |
+| A21 | [M3-T30](#task-m3-t30) |
 | A22 | [M3-T30](#task-m3-t30) |
 | A23 | [M3-T30](#task-m3-t30) |
 | A24 | [M3-T30](#task-m3-t30) |
 | A25 | [M3-T30](#task-m3-t30) |
 | A26 | [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T31](#task-m3-t31), [M4-T03](#task-m4-t03) |
-| A27 | [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M4-T02](#task-m4-t02) |
-| A28 | [M3-T13](#task-m3-t13), [M3-T25](#task-m3-t25), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M4-T02](#task-m4-t02) |
+| A27 | [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M4-T02](#task-m4-t02) |
+| A28 | [M3-T13](#task-m3-t13), [M3-T25](#task-m3-t25), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M4-T02](#task-m4-t02), [M4-T07](#task-m4-t07) |
 | A29 | [M3-T14](#task-m3-t14) |
 | A30 | [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31) |
 | A31 | [M3-T02](#task-m3-t02), [M3-T17](#task-m3-t17), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T11](#task-m4-t11) |
-| A32 | [M3-T08](#task-m3-t08), [M3-T15](#task-m3-t15) |
-| A33 | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28), [M3-T31](#task-m3-t31), [M4-T06](#task-m4-t06) |
-| A34 | [M3-T06](#task-m3-t06), [M3-T18](#task-m3-t18), [M3-T20](#task-m3-t20), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T31](#task-m3-t31), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T06](#task-m4-t06), [M4-T08](#task-m4-t08), [M4-T11](#task-m4-t11) |
-| A35 | [M3-T02](#task-m3-t02), [M3-T05](#task-m3-t05), [M3-T07](#task-m3-t07), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03), [M4-T06](#task-m4-t06), [M4-T08](#task-m4-t08), [M4-T11](#task-m4-t11) |
+| A32 | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T15](#task-m3-t15) |
+| A33 | [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28), [M3-T31](#task-m3-t31), [M4-T06](#task-m4-t06) |
+| A34 | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T11](#task-m3-t11), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T06](#task-m4-t06), [M4-T08](#task-m4-t08), [M4-T11](#task-m4-t11) |
+| A35 | [M3-T02](#task-m3-t02), [M3-T05](#task-m3-t05), [M3-T07](#task-m3-t07), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T11](#task-m4-t11) |
 | A36 | [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35), [M4-T05](#task-m4-t05), [M4-T07](#task-m4-t07), [M4-T11](#task-m4-t11) |
-| A37 | [M3-T06](#task-m3-t06), [M3-T28](#task-m3-t28), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T11](#task-m4-t11) |
-| A38 | [M3-T03](#task-m3-t03), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T29](#task-m3-t29), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
+| A37 | [M3-T06](#task-m3-t06), [M3-T22](#task-m3-t22), [M3-T28](#task-m3-t28), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T11](#task-m4-t11) |
+| A38 | [M3-T03](#task-m3-t03), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | A39 | Deferred Solo; not a Team milestone gate |
-| A40 | [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04) |
+| A40 | [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04) |
 | A41 | [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M4-T07](#task-m4-t07), [M4-T11](#task-m4-t11) |
 | A42 | [M3-T27](#task-m3-t27), [M4-T07](#task-m4-t07), [M4-T11](#task-m4-t11) |
-| A43 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T07](#task-m4-t07) |
+| A43 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T07](#task-m4-t07), [M4-T11](#task-m4-t11) |
 ## Dashboard navigation execution record
 
 Preserved bounded UI evidence from the prior increment. Its open conditions are now tracked by the tasks above. This section does not claim that later documentation edits reran the application tests.

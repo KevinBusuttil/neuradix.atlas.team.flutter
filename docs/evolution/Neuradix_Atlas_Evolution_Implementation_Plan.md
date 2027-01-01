@@ -119,11 +119,13 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.3](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.4](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and
 **M4 Team 1.0**; dedicated Solo work is deferred.
+
+Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) with the [existing task register](phase-0/TEAM_ACCEPTANCE_BASELINE.md). Begin with M3-T23/T07 for permission-controlled document inquiry, then the paired purchase and sale chains, valuation and reporting, distribution and release gates. Bounded W09 conversion applies even without production. Separate P3 product evidence from optional POS deployment. Only actual execution can promote a task. Q19 remains a later Solo gate.
 
 Map the included trading/finance/stock core first, then distribution returns,
 returnables/deposits, delivery reconciliation/driver collections and rebates.

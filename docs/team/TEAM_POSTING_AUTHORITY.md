@@ -74,7 +74,8 @@ In Team the period lock lives on the server (`company_settings.books_lock_date`)
 | Rule | How |
 |---|---|
 | One way to change it | `POST /companies/{id}/commands/set-books-lock {lock_date, expected_current, reason?}`. `PUT settings` refuses to move it (409); repeating the current value is accepted |
-| Who | Owner, Admin, Accountant may lock or move the lock later. Reopening (an earlier date, or clearing) needs Owner or Admin. Other roles: 403 |
+| Existing C5 role rules | Owner, Admin and Accountant can move the lock later. Owner and Admin can reopen. This describes the earlier role implementation and remains a gap against the M3 target. |
+| M3 acceptance target | Separate lock and reopen grants by company and book. Require the previous lock, reason and audit. Administration or locking alone grants neither financial posting nor reopen. Exercise [Q10](../specification/WORKED_ACCEPTANCE_CASES.md#q10) for grants, revocation and denial, including submit and cancel. |
 | Stale devices | Compare-and-set on `expected_current`: a device whose view is out of date gets 409 and the current lock, and never silently undoes a newer change. A retried command whose target is already in place is a no-op (`changed: false`) |
 | Atomic with postings | The change takes the same per-company lock as every posting commit, and every commit re-checks its posting date against the lock inside the transaction. A submit validated just before a lock landed is refused, never committed into the closed period |
 | Every device | The hub copies the server's lock onto its Company row after every Team sync (`lib/team/team_books_lock.dart`). The copy is the server's value and is not queued back |

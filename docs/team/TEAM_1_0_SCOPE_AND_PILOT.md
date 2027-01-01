@@ -6,7 +6,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 31 December 2026:** the product owner's requested
-[specification v1.3](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.4](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -55,7 +55,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.3 are implementation gaps to
+The common capabilities required by specification v1.4 are implementation gaps to
 resolve inside M3/M4, even when listed above. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
@@ -105,10 +105,12 @@ capability is neither implemented nor certified by this pilot.
   the chosen business, record and resolve that Team delivery gap first. Retain
   transfer/recovery acceptance for every migration route still advertised.
 - Create members with their real roles, register their devices, and set a
-  till series for every register.
+  till series for every register in the POS-enabled environment only.
 - Configure the nightly encrypted backup, the monitor and the external
   uptime check. Run `restore_drill.sh` on the first production backup and
   file the report.
+
+**POS selection and P3.** Declare the deployment scope and P3 test environment in M3-T04/T30. When the commercial pilot enables POS, run P3 there. Otherwise qualify P3 in a separate POS-enabled setup on the same candidate, with its own device, series and records. Also agree and run a one-hour offline draft and recovery exercise in the actual pilot. Preserve the draft, reject stale or locked posting and show one confirmed result after authorised retry. Record the two results separately. The draft exercise cannot replace P3. Never enable a till in a business solely to meet this test. Keep P3 open until its evidence is recorded.
 
 **Forced scenarios.** Each is done deliberately at least once, and recorded
 with date, users, devices and outcome.
@@ -124,7 +126,9 @@ with date, users, devices and outcome.
 | P7 | Month-end | Trial balance, VAT and stock valuation on two devices equal the server's, and match the accountant's own check |
 | P8 | Monitoring | A forced backend stop and a stale backup each raise an alert |
 | P9 | Journals, expenses and deposits | An accountant posts a journal, a purchasing user an expense, a sales user takes a deposit that is later applied to an invoice. Every device shows the same ledger, and a second application beyond the deposit is refused |
-| P10 | Period close | The accountant locks the month on one device. A device that was offline then tries to post into it and is refused. Reopening needs the owner or an admin, and the audit log shows who did what |
+| P10 | Period close | The accountant locks the month on one device. A device that was offline then tries to post into it and is refused. Deny reopening for administration or lock rights alone. A separately authorised user reopens with expected lock and reason. Verify the audit trail |
+
+[Q17 and Q18](../specification/WORKED_ACCEPTANCE_CASES.md#q17) specify workloads, checkpoints and evidence. Use the same signed candidate throughout or record changed revisions and repeat affected checks. Retain the four-week pilot through month-end and independent accountant reconciliation.
 
 **Additional profile scenarios.** For enabled distribution/commercial modes,
 record J12/A41 delivery reconciliation (undelivered/returned goods, returnables,

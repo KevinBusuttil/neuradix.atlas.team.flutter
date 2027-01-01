@@ -21,6 +21,10 @@ This release: the app speaks **3** and needs a server at **3** or later.
 The server speaks **3** and accepts apps from `ATLAS_MIN_CLIENT_PROTOCOL`
 (default 0, which includes apps built before the contract).
 
+## Target command contract for M3
+
+The current level 3 handshake above does not by itself qualify posting semantics. Before enabling the revised financial commands, agree versioned schemas with the server and pin matching fixtures. Follow [binding, recovery and numeric policy](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#111-command-and-response-contract), [Q08](../specification/WORKED_ACCEPTANCE_CASES.md#q08) and [Q09](../specification/WORKED_ACCEPTANCE_CASES.md#q09). Verify unsupported versions fail before mutation and preserve drafts. A protocol bump requires paired implementation and testing. This specification revision changes no runtime version.
+
 ## How it is enforced
 
 - **App to server.** Every Team request carries `X-Atlas-Protocol: 3`

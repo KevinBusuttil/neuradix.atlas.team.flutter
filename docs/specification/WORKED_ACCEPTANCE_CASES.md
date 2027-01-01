@@ -1,0 +1,259 @@
+# Atlas Team · Worked acceptance cases
+
+**1 January 2027 · Product specification 1.4 · Screen edition 1.2**
+
+These cases refine [A01–A43](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#132-acceptance-catalogue) and the [screen contracts](USER_FUNCTIONAL_SPECIFICATION.md). Q identifiers name reusable scenarios. They add no tasks or milestones. Record results only in the [Team acceptance baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) and its owning issues.
+
+**How to use these cases.** The rules about identity, conservation, authority, history and recovery apply to every supported path. Monetary examples use synthetic data, EUR and no tax unless specified. The stated policy is a test input. It cannot establish a customer's configuration or AX parity. Run a separately approved expectation for each enabled variation. Record differences explicitly. All new tests below await execution.
+
+[Scope](#q01) · [Navigation](#q02) · [Sales](#q03) · [Purchasing](#q04) · [Returns](#q05) · [Cost close](#q06) · [Vouchers](#q07) · [Commands](#q08) · [Decimals](#q09) · [Access](#q10) · [Commercial rules](#q11) · [Stock](#q12) · [Routes](#q13) · [Rebates](#q14) · [Reports](#q15) · [Imports](#q16) · [Operations](#q17) · [Pilot](#q18) · [Solo later](#q19)
+
+<a id="q01"></a>
+
+## Q01 · Decide what each retained feature does
+
+**M3-T04, T29, T30 · A01–A03, A43 · Review pages 1–2**
+
+For each enabled outcome record its source row or business requirement, edition and mode, primary screen or background process, fields and child records, validation, permissions, state changes, command or report, expected calculation and source links. Include a negative case, owner, evidence and any deferred variants with reasons. A list of screens is an index. The test must follow the actual operation.
+
+| ERPNext reference | Atlas owner and boundary | Required observation |
+| --- | --- | --- |
+| Material Request | P02 purchase demand, W07 transfer/issue, O04 or O07 only when selected | A request creates no physical movement. Follow only the chosen route. Rejected demand releases the commitment. |
+| Blanket Order | S05 agreement → S04 releases. P03 owns selected supplier releases independently of manufacturing | Q11 proves the consumed quantity and controls. |
+| Price List, Item Price, Currency Exchange | S05 prices, F06 exchange rates | Show competing rules, currency and effective dates. A later rate or price change leaves issued documents reproducible. |
+| Authorization Rule, Driver | A01 → C05 approval, D01 → D02 route assignment | Prove effective access on the client and server, including removal and reassignment. |
+| Bank Guarantee | M04 register under F09 | Capture issuer, beneficiary, unique business/reference, amount, currency, start, expiry, reminder, status, release authority and evidence. Show active, expiring, expired and released records. Reject duplicate registration and a second release. Tracking alone posts no cash or GL. Fees or claims require a separately enabled financial command. |
+| Stock Ledger | W11 / REP11 → W12 cost, W13 close and F04 voucher | Reproduce movement, value and source totals in Q06. |
+
+<a id="q02"></a>
+
+## Q02 · Follow a transaction from the dashboard or a document
+
+**M3-T07, T23, T24, T29 · C02, C04, F04, W11–W13 · A05, A15, A31, A35 · Review page 3**
+
+- Select a cash tile. The same authorised cash and bank entries must sum to the tile at its company, book, currency, cutoff and refresh checkpoint. Open ledger outside a tile starts with account selection or a usable register. Outstanding customers and bills due must preserve the amount filters, unpaid state and due window, including overdue items.
+- Open **View transactions** from every posted receipt, delivery, invoice, credit, payment, stock document and journal. Default to **This document**. Offer **Related documents** as a separate view. Follow one source line through goods, financial value, vouchers, party, tax, allocations, payments, settlement undo, later adjustments and reversals. Show the attributed amount of a summarised entry and its permitted full voucher separately. Never sum the same event twice.
+- Keep the company, book, source revision, dates, currency, valuation basis, selection and position when navigating back. Sharing a document number, item or warehouse is insufficient to identify a row. A deep link must recheck access.
+- Show a reason for no movement, policy with no journal, operation pending, historical detail unavailable, stale/offline results and access withheld. Show the last confirmed time when appropriate. Suppress restricted values and derived totals. Never substitute zero for unknown or withheld detail.
+- Repeat on desktop with keyboard and focus return, handheld with a partial scan and reconnection, large text, light/dark themes and reduced motion. Check 44 px touch targets, readable signs, labels, contrast and focus. A user must see confirmation controls and understand status without colour.
+
+<a id="q03"></a>
+
+## Q03 · Deliver six, bill four and collect part
+
+**M3-T10, T13, T17, T23 · W05, S07, M01, M02 · A04–A06, A27, A31 · Review page 3**
+
+Start with ten units at €10. Under the sample interim-issue policy, invoice at €20. Inspect each document directly and through links in both directions.
+
+| Step | Direct stock and journal effects | After the step |
+| --- | --- | --- |
+| Deliver 6 | Issue 6. Debit interim issue €60, credit inventory €60 | Four on hand worth €40. Six await billing. |
+| Invoice 4 | Debit receivable €80, credit sales €80. Debit cost of sales €40, credit interim issue €40. No new movement | Four allocated to this invoice. Two delivered but unbilled leave €20 interim. |
+| Receive and apply €50 | Debit bank €50, credit receivable €50. No stock or cost event | Invoice open €30. Related goods remain six delivered and four billed. |
+| Undo the match only | Reverse the dated €50 allocation. No new bank, goods or journal entry in this policy | Invoice open €80 and unapplied receipt €50. Net amount due €30. |
+
+Then reapply and finish the order. Re-run direct sale, same-day staged, physical GL off and permitted billing before goods with their own expected journals. Where prohibited, early billing fails before posting. Verify exactly one inventory issue per fulfilled quantity, correct interim relief and a traceable remaining balance at every cutoff. Include one reversal and one failed retry.
+
+<a id="q04"></a>
+
+## Q04 · Match receipts, bills and price differences
+
+**M3-T11, T17, T21 · P02–P06 · A04–A06, A12, A31 · Review pages 4 and 8**
+
+1. Compare supplier offers in one currency and stocking unit. Ten boxes of ten at €90 per box cost €900. One hundred singles at €9.20 cost €920 before other charges. Show original units, conversion, rate, ranking, award reason and quantities. A split award cannot exceed approved demand. Retrying creates no second commitment.
+2. Order 100, receive 80, bill 90. The zero-tolerance test blocks posting until the extra ten are received or the bill is corrected. If approved exceptions are supported, test an authorised variance, reason, limit and residual quantity separately. Require accepted service evidence for a service line. Enforce the supplier/company document identity across concurrent imports and manual entry. A repeated number for a different supplier is a separate check.
+3. On a fresh receipt, receive 100 at €10. Debit inventory €1,000 and credit the receipt accrual €1,000. Bill 40 at €12 before any issue. Under immediate capitalisation debit the original accrual €400, debit inventory €80 and credit payable €480. Inventory is €1,080 and unbilled accrual €600 for 60 units. No second receipt. Never substitute the billed €480 for the original accrual consumed.
+4. Repeat with multiple receipts, identical items on distinct lines, a partial issue before billing, services and a final rounding residual. Prove sum of relieved amounts plus open accrual equals the original. Allocate differences to remaining stock, sold goods or variance under the selected method. Reverse exactly the attributed amounts or report the dependency that blocks reversal.
+
+<a id="q05"></a>
+
+## Q05 · Return the correct goods at the correct cost
+
+**M3-T09, T12, T17, T20 · S04, S07, W06, W12 · A05, A07–A10, A20 · Review page 4**
+
+Use one voucher, the same item and warehouse, with two distinct issue lines costing €8 and €12. Return one unit against the second line. Restore €12 before any later adjustment. Reverse the stored row order and repeat. Neither €8 nor the current average is an acceptable substitute. Where the original spans layers, allocate by the selected movement and attributable quantity. Reject excess, ambiguous and concurrent double returns. Imported history without detail follows Q16.
+
+- A separate €20 credit changes the customer account. Neither credit nor refund restores quantity. A price-only €10 credit on a paid invoice leaves €10 available, unchanged quantity and cost. A later €10 refund consumes it exactly once.
+- For +10 and −2 keep gross tasks and net +8 units. For [N4](../evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md#62-independently-calculated-return-fixtures) use +3 and −3 at €20. Start with three worth €36, issue them and restore three at €8 from a prior sale. Net ordered quantity and commercial value are zero. End with three worth €24 and €12 net cost of sales. Preserve progress on both lines even at zero header value. Never settle the prior paid invoice again.
+- Repeat partial execution, rejected disposition, reversal and an attributable later cost. Track the goods, credit limit, settlement and refund independently.
+
+<a id="q06"></a>
+
+## Q06 · Close, restart and compare inventory
+
+**M3-T20–T24 · W11–W13, F04, F08 · A12–A16, A20, A31, A34, A37 · Review pages 4 and 9**
+
+Use [N5 and its source relationships](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#71-agreed-numeric-fixture). The ten remaining new units carry half each new cost. Two older returned units retain €16. Net sales stay €160.
+
+| Step | Units | Inventory | Net cost of sales | Gross profit |
+| --- | ---: | ---: | ---: | ---: |
+| Sale and return | 12 | €116 | €84 | €76 |
+| New €40 freight | 12 | €136 | €104 | €56 |
+| Replay under another run ID | 12 | €136 | €104 | €56 |
+| A further €20 cost | 12 | €146 | €114 | €46 |
+
+Freeze scope, model, eligible source identities and revisions, cutoff, period and policy. Show original, change, after, prior run, reversal and cancellation links. First close commits +€40 and −€20 with zero quantity, blank movement unit cost and one atomic batch. No reader may see €156 as the committed balance. Do not book the supplier charge twice. Recalculation and close identify their own effect on period locks and consume only eligible residuals.
+
+Interrupt before and after each commit, restart and restore. Verify unchanged results on replay even after a new run ID. A changed input requires a new preview. Reverse the second run without dependencies to return to €136 and €104. With later consumption, returns, invoice or period lock, require a valid authorised dependency sequence or block with the affected IDs. Preserve previously issued, as-of and latest views independently. REP11/13/17 must identify the exact batch and accounts behind a discrepancy. Inject €156 into a comparison against €136 and require a €20 exception. Test each other valuation method on its own approved policy.
+
+<a id="q07"></a>
+
+## Q07 · Qualify a posting profile against source evidence
+
+**M3-T04, T08, T14, T15, T20 · F02–F06 · A02–A06, A20, A26–A33 · Review page 5**
+
+The [initial register](Initial_Common_Posting_Profile.csv) contains nine source categories and 39 posting roles. The 41 selected voucher-output reviews lack accepted source-to-Atlas comparisons. The other seven roles require complete originating transactions **and** voucher output. Obtain gains and losses (1, 2), customer revenue (32, distinguish from ordinary sales), sales/purchase freight and charges (55, 74, 79, 201). For the latter identify the billing party, eligible receipts, tax, capitalisation and subsequent cost attribution. All 48 await qualification, including the two zero classifications. Restrict development to selected common events. Request only missing evidence for the specific case.
+
+| Capture before executing | Compare on the selected build |
+| --- | --- |
+| Company, book/layer, event and accounting date, settings version, inventory model, physical posting switches, summarisation, tax point, currencies/rates, precision and rounding | Selected account, full dimensions, posting role, resolved rule and source allocation. Exercise a specific relation, group and permitted fallback. Missing or tied required rules stop before issuing a number. |
+| Source document and line, earlier goods and invoice allocations, due dates, original costs, matched quantities and expected voucher groups | Direct and staged flows, GL on/off, pre-billing where allowed, interim, relief, final, corrections, settlement and period effects. Classifications of zero require the real context. Only an explicit no-GL rule may produce that outcome. |
+| Independent signed transaction, accounting and reporting amounts, debit/credit side, correction flag, tax, subledger and settlement | Compare debit and credit separately at each cutoff per account, dimension, currency, layer, event and role. Preserve negative debit and positive credit corrections. A balanced €100 debit and credit on the wrong account fails. Summarisation requires a lossless line allocation. |
+| Movement, cost source, variance, settlement and actual voucher chain | Keep standard cost change 210 distinct from rounding 225. Never infer the emitted GL role from a settlement role. Test the enabled model's late-cost and negative-stock behaviour independently. |
+
+Repeat with different identities, account maps and dimensions in two synthetic companies and a fresh book. Store source evidence privately. Publish only opaque case references and synthetic expectations. Keep review, approval, execution and reconciliation separate.
+
+<a id="q08"></a>
+
+## Q08 · Recover exactly one authoritative result
+
+**M3-T06, T08, T31, T33, T35 · C06, F03, A05 · A32–A35, A37–A38 · Review page 6**
+
+Use the [command contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#111-command-and-response-contract) on the paired Team client and backend.
+
+1. Preview an €80 invoice. Record the request, versions and baseline number, rows, allocations, audit and pending external work. Commit and lose the reply. Recover the result by operation identity. Retrying identical input, including a change only to transport timing, must return the original result without another number or event.
+2. Keep the company, document and key. Change €80 to €81, change one line allocation, or substitute a cancel action. Each must conflict. Check the original €80 voucher, sequence, stock, tax, allocation and pending work remain intact. A different key racing for the same economic operation also cannot post twice.
+3. Separately change approval, profile, period, rate, available stock or revision between preview and commit. Reject a stale material decision and show the affected line and recovery action. Revoke permissions and retry. Prior access cannot authorise disclosing the result.
+4. Interrupt before commit, after commit, before acknowledgment and during external delivery. Restore from a checkpoint. Look up the result before resubmission. Reconcile uncertain external deliveries before another send. Confirm no duplicate email, payment, webhook, expiry job, serial issue or posting.
+5. Exercise a supported older client, unsupported command version and queued draft after upgrade. Either execute the agreed capability or refuse before mutation, preserve input and explain recovery. Team must never switch to local financial authority.
+
+<a id="q09"></a>
+
+## Q09 · Decimal boundaries and residuals
+
+**M3-T06, T08, T14, T21 · F03, F05 · A03, A12, A29, A33 · Review page 6**
+
+Use an explicit synthetic EUR policy with two money places, six quantity and price places, eight rate places and half-up rounding. Keep full precision until the defined rounding boundary. Include zero- and three-place currency profiles and negative corrections. Test maximum magnitude, one step beyond, excess scale, required blank, invalid separators, non-finite text and overflow through UI, API and import. Invalid input must identify the line and leave balances, number and batch unchanged.
+
+- Allocate €10 equally across three stable line IDs. Under a last-line residual policy allocate €3.33, €3.33 and €3.34. Changing display sort must preserve the allocation. Reversals restore each amount.
+- At a synthetic 10% tax on three €0.05 lines, a per-line policy gives €0.03 and an invoice-level policy gives €0.02. Freeze the selected rule. A later policy change must not alter a posted invoice or its exact correction.
+- Compare decimal input, persisted values, API results and exported totals across Flutter, Rust and applicable local/import paths. Parse errors must never become zero.
+
+<a id="q10"></a>
+
+## Q10 · Prove access in both directions
+
+**M3-T05, T07, T15, T28, T29 · A01–A03, C05, C06, F07 · A32–A35, A38 · Review page 7**
+
+Test positive and negative results via UI and direct commands. Repeat against search, linked history, exports, attachments, previews, cached data, notifications, saved views and recovery of a previously authorised result. Scope by tenant, company, book, record, field, location or route, action, amount/currency, delegation period and device. An unsupported combination denies access.
+
+| Acting user | Allow within scope | Refuse or invalidate |
+| --- | --- | --- |
+| Administrator only | Manage permitted users, devices and settings | No automatic financial submit, cancel, period change, approval or self-granted financial privilege. Repeat with explicit grants and then remove them. |
+| Warehouse operator | Pick, scan, put away and open assigned deliveries | No restricted cost, inferred margin, restricted aggregate or other warehouse. |
+| Driver | Assigned stop, actual quantities, evidence and tender | No other route, global accounts or unrestricted credit. Reassignment prevents further protected use. |
+| Read-only finance reviewer | Reports through authorised vouchers, allocations and sources | No posting, reversal, payment approval or policy changes. |
+| Buyer and approver | Independent approvals within company, currency, date and limit | Block protected self-approval. A material amount, beneficiary, bank detail, currency, allocation or applicable rule change voids the old approval. |
+| Period controller | Independently granted lock or reopen command with reason and expected prior lock | Lock alone cannot reopen. Deny stale devices and unauthorised reopening. Retain the old lock and audit a successful change. |
+
+Exercise session removal and company switch. Clear sensitive selections and inaccessible cached payloads on loss of authority. Revalidate offline work on reconnect and explain rejected changes. Preserve audit history under restricted access.
+
+<a id="q11"></a>
+
+## Q11 · Keep sales decisions reproducible
+
+**M3-T09–T11 · S01–S06, P03 · A04, A05, A32–A35 · Review pages 2, 7 and 8**
+
+- Retry conversion of a won opportunity after losing the reply. Require one customer, one quotation and the original activity trail. An accepted quote creates a linked order once. No quotation moves stock.
+- Set one dated negotiated price and one general price. For this fixture use specific before general, prohibit stacking unless explicitly enabled and freeze at confirmation. Show rejected competitors, unit/currency conversion, discount basis, rounding, expiry and reason. A deliberate reprice creates a new revision and invalidates affected approvals. Old invoices keep their values.
+- Release 60 of an agreement for 100. Reject another 41, release the last 40 within validity, then cancel 10 unfulfilled units. Restore exactly 10 available. Reject expired, excessive and duplicate releases. Test the same controls for each enabled supplier call-off.
+- With a €1,000 limit, €750 outstanding, €200 delivered and unbilled and €100 new exposure, hold the €50 excess for authorised release. Recheck at commitment. Billing that delivery shifts €200 into receivables and never counts it twice.
+
+<a id="q12"></a>
+
+## Q12 · Preserve stock through warehouse work and conversion
+
+**M3-T16–T20 · W01–W10 · A11, A17, A19, A20, A34 · Review page 8**
+
+Pick six reserved units and dispatch four. Only four leave economic stock. Preserve the two open reservations until dispatched or released. Prevent duplicate serial ownership or spending the same reservation twice. Transfer six via transit and receive four. Reconcile two still in transit, source, destination, ownership, dimensions, cost and approved differences before completion.
+
+Run W09 with full manufacturing disabled. Consume two components at €6 each and capitalise €3 additional cost once. Produce one output worth €15 with links to both inputs, unit conversions and cost. Prove partial conversion, retry and reversal. After sale of the output, block a blind reversal and identify the dependent issue. Test approved recovery separately. **This bounded case is required independently of optional A21 production and WIP.** If quality is selected, keep rejected goods traceable and unavailable until authorised disposition. If service is selected, distinguish a warranty replacement from a paid repair.
+
+<a id="q13"></a>
+
+## Q13 · Reconcile a route without inventing receipts
+
+**M3-T25, T26 · D01–D04, M01–M04 · A09, A26, A28, A41 · Review page 8**
+
+1. Dispatch and invoice ten at €20. Record one undelivered and one returned after delivery as distinct events. Restore two good units once to their actual locations. Net delivered and retained is eight. Credit €40 once against the €200 invoice.
+2. Collect €120 cash and €40 card. Fail the credit after successful collection. The interim €40 due and pending credit must remain visible. Retry only the failed child. The customer is settled. A bank deposit of €118 leaves €2 with the driver for investigation. Keep the route incomplete until resolved under authority. Never create a compensating customer payment. Reconcile card clearing separately.
+3. Issue ten returnables at €3 cost and €5 refundable charge. Receive four in good condition under a stock-return policy. Restore €12 of cost, leave six in custody and show €20 eligible for credit against €50 charged. After issuing that credit €30 of charges remain on the six units. A paid charge still requires a separate refund or allocation. Test loss, damage and an excessive return. No automatic cash movement.
+
+<a id="q14"></a>
+
+## Q14 · Correct a rebate only once
+
+**M3-T27 · R01–R03, S07, F08 · A26, A31, A42 · Review page 8**
+
+Apply a flat 5% to €1,000 net-of-tax sales less €100 excluded goods and €100 eligible returns. The €800 basis earns €40. A linked €100 later return makes €700 eligible and €35 earned. Post only the €5 reduction. A rerun creates no additional entitlement. An excluded return changes nothing.
+
+Freeze the agreement and version, source line shares, eligibility, exclusions, tier boundaries, overlap priority, tax treatment and accrual recognition date. Exercise both sides of a tier, competing agreements, stale inputs, approval and correction after payment. Link a recoverable difference or offset to the original settlement under the selected rule. The same share may fund a customer credit **or** a payable exactly once. Distinguish accrual, deduction, payment, tax and correction in contribution and GL.
+
+<a id="q15"></a>
+
+## Q15 · Reproduce month-end and management reports
+
+**M3-T13, T15, T23, T24 · M02, F01, F06–F08 · A15, A27–A31 · Review page 9**
+
+For each enabled REP01–REP28 definition record formula, granularity, scope, recognised dates, effective and recorded cutoffs, timezone, currency and rate, exclusions, authority, drill path, independent expectation and control total. Export and screen must apply the same filters and permissions. Store issued versions so late postings never silently rewrite them.
+
+| Check | Expected outcome |
+| --- | --- |
+| Customer and supplier history, REP06–07 | Invoice €100 on 20 December, receive and apply €60 on 5 January, undo €20 of the allocation on 8 January. At those day ends show open amounts €100, €40 and €60. On 8 January show €20 unapplied, net €40 due. Mirror for suppliers. Later settlements may appear in linked history only at the earlier cutoff. |
+| Contribution, REP15 | Gross €180 less discount €20, return €10 and earned rebate €25 gives €125 revenue before €100 cost. Contribution €25. State recognition and attribution dates. Do not deduct rebate payment again. Show original, as-of, latest attributed and labelled imported legacy profitability separately. Only booked facts drive GL. |
+| FX, F06 and REP01 | USD 100 at €0.90 starts at €90. Revaluation at €0.92 gives €92 carrying amount and €2 gain. Settle at €0.95 for €95. Incremental net gain €3, cumulative €5. Show separate reversal, realised/unrealised and reporting currency entries as configured. |
+| Cash outlook, REP05 | Show actual historical cash movements separately from the forward projection. Choose horizon, bank accounts, opening checkpoint, expected collection dates, planned payments and scenario exclusions. €500 confirmed plus €200 expected less €125 planned gives €575 forecast. Exclude settled items and avoid counting commitments converted to actuals. |
+| Working capital, REP04 | On one cutoff and currency basis subtract mapped current liabilities from mapped current assets. Show included accounts and exceptions. €1,200 less €500 gives €700. Drill each side to the trial balance. No forecast writes to GL. |
+| Stock and open stages, REP11–14 and REP17 | Use Q03, Q04 and Q06. Attribute every difference to a source, date and account. Require zero unexplained differences. Never hide a pending receipt, bill, return, credit or cost batch with netting. |
+
+<a id="q16"></a>
+
+## Q16 · Start trading after an import
+
+**M3-T04, T32, T33 · A04, W10, M02 · A36, A37, A43 · Review page 9**
+
+Declare **per adapter** which routes are offered, supported history range, retained source IDs, continuation rules and which actions are view-only, reversible or eligible for a new return. Preserve both product requirements across releases. Explicitly defer any unqualified route and exclude it from claims.
+
+- Opening only loads approved balances, open obligations, reservations, age and residual layers. Keep unavailable history visibly unavailable. An approved continuation basis is required for a return without attributable historical cost. Otherwise block it for review.
+- Full history preserves supplied movements, allocations, voucher lines, costs, settlement and correction dates. Never replay new posting rules over old facts. Verify cutoff ownership between history and openings with a deliberately overlapping input.
+- For every advertised route use two differently mapped synthetic businesses plus a fresh book. Interrupt staging and commit, retry and compare source counts and totals by entity, account, currency, period, party, item and valuation scope. Reconcile debits and credits separately, taxes, remaining layers, allocations and adjustments. No unexplained differences or historical sends.
+- Finish a partially billed order, collect the rest of a partially paid invoice, settle a credit, return an old item and close the period. Re-run after isolated restore. Keep actual customer data and cutover approval outside product acceptance.
+
+<a id="q17"></a>
+
+## Q17 · Qualify operations on the actual candidate
+
+**M3-T31–T36, M4-T01–T06, T08–T11 · A34–A38, A40, A43 · Review pages 6 and 10**
+
+- Before measurement record client, server, pin, schema, hardware, network, concurrency, dataset, cold/warm state, repetitions, thresholds and owner in the baseline. The existing five-line invoice target of 1.5 s at p95 remains provisional pending real-device confirmation. Measure submit to authoritative confirmation end to end.
+- Agree and measure numeric budgets for simultaneous posting and conflicting edits, report p95, import rows/minute, close duration, resource peaks and interrupted-job recovery at declared volumes. Report error and retry counts, exclusions, tail latency and raw observations. Unset or missed thresholds keep the affected claim open.
+- Test total host loss with the documented objectives of at most 24 hours data loss and four hours to restored service. Obtain business acceptance of actual exposure or agree stricter targets and prove them. Measure last recoverable committed event through failure, and outage to verified availability. Include attachments, credentials and mappings, pending work, audit, devices and report checkpoints. Keep integrations paused until the restoration and lost-record report are reconciled. Revoke a device and test alerts, rollback, mixed-version clients and resumption without duplicate external effects.
+- Require the exact signed build, backend and configuration for platform, privacy and release claims. Preserve release evidence, regression case, changed revisions and sign-off on retest. Use focused local tests and the existing [manual CI policy](../CI_POLICY.md). One coordinated hosted round at each candidate, additional runs for changed candidates, failures or required evidence unavailable locally.
+
+<a id="q18"></a>
+
+## Q18 · Pilot and optional POS
+
+**M3-T04, T30, T35, T36 and M4-T07, T08, T11 · A28, A31, A38, A41–A43 · Review page 10**
+
+Keep the [P1–P10 pilot](../team/TEAM_1_0_SCOPE_AND_PILOT.md) and four weeks including a real month-end. At M3 selection, record the pilot's enabled modes and P3 environment. If the deployment uses POS, run the one-hour offline till scenario there. Otherwise qualify P3 in a separate POS-enabled setup on the same candidate and run a separately agreed disconnected draft/recovery scenario in the actual deployment. Keep the two records distinct. Never enable a till for the customer just to pass the test. P3 stays open until proved.
+
+Record multiple roles and devices, timed reconnection and stock convergence, revocation, lock/reopen denial, recovery and alerts. Reconcile normal trade, contribution, inventory close, tax, allocations and selected route, returnable and rebate cases with the accountant. Obtain dated written pilot approval. Unresolved posting, privacy, history or recovery blockers and missing real-user evidence prevent acceptance.
+
+<a id="q19"></a>
+
+## Q19 · Solo after Team
+
+**Deferred Solo A39, J10 · L01–L10 · Review page 10**
+
+Use the [owner usability protocol](../release/USABILITY_TEST_PROTOCOL.md). Begin with a blank business offline and include trading and service examples. Require plain-language setup, customer and product creation, immediate and later payment, expenses and bills, unpaid work, return versus refund, counting and offline accountant handover. Have owners explain sales versus cash and returned goods versus refunded money. Reconcile the saved pack to source documents and disclose missing items. File backup is a separate task. No financial vocabulary, account selection or outside help should be necessary. No dedicated Solo delivery or observation gate enters M3 or M4.

@@ -129,7 +129,19 @@ These are **proposals**, derived from the host results with a 5× allowance for 
 | Memory (TOTAL PSS) after customers + P&L at 10k customers | ≤ 350 MB | Typical Flutter app with a 20 MB SQLite book |
 | Scroll jank in customer list | < 1 % frames over 16 ms | Smoothness |
 
-**CI guard:** the host baseline is recorded on every push, but does not yet fail the build on a regression (host runner speed varies). Proposed next step: fail when a host metric is more than 3× the committed baseline.
+**Validation policy.** Measure locally during development. Follow the [manual candidate policy](../CI_POLICY.md) for a coordinated M3 round and M4 revalidation. No per-push, PR, schedule or per-task run. Additional runs require a change, failure or evidence unavailable locally.
+
+### Team workloads
+
+Record a numeric budget and approval for each enabled workload **before** testing. Bind hardware, volume, concurrency, network, OS, cache state, repetitions, client/server commits and profile to the results in [M3-T34](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#task-m3-t34). Unmeasured thresholds remain open. The 1.5 s device proposal above is provisional.
+
+| Operation | Measurement and controls |
+| --- | --- |
+| Concurrent posting | Submit to authoritative result, p95 and throughput. Record retries, failures, duplicate effects and number continuity. |
+| Reports | p95 to usable statement, contribution and stock bridge at declared row and period counts. Check export and source totals. |
+| Bulk take-on | Committed rows per minute, peak memory and time to resume after failure. Compare totals, rejects and duplicate counts. |
+| Cost close | End-to-end duration, resource peaks and interruption recovery for the declared movement, layer and adjustment counts. Show no partial committed balance. |
+| Disaster recovery | Measure last recoverable posting and time to verified service. Require the [Q17](../specification/WORKED_ACCEPTANCE_CASES.md#q17) drill and business acceptance of actual exposure. |
 
 ## 6. Device results
 
