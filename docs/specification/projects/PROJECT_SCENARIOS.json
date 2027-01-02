@@ -1,0 +1,17 @@
+{
+  "scope": "Invented EUR cases. Reporting dates are fixture dates. Tax rates and recognition are assumptions for these examples only. Unrelated examples start with separate books.",
+  "job": {
+    "opening_bank": 2000, "opening_units": 10, "unit_cost": 30, "opening_equity": 2300,
+    "approved_hours": 10, "billable_hours": 8, "billed_hours": 6, "cost_rate": 32, "sale_rate": 75,
+    "claim": 100, "issue": 4, "return": 1, "unit_price": 50, "order": 400, "accepted": 240,
+    "supplier_match": 200, "tax": "0.20", "received": 600, "budget": 1200, "extra_forecast": 90,
+    "final_supplier": 44, "final_cash": 420, "cancel_order": 160
+  },
+  "fixed": {
+    "price": 12000, "eligible": 3200, "excluded": 200, "estimate": 8000, "revised": 10000,
+    "invoiced": 3000, "new_bill": 2000
+  },
+  "retention": {"contract": 10000, "certificates": ["0.40","0.80"], "rate": "0.10", "cap": "0.05"},
+  "other": {"fx": ["0.90","0.93","0.95"], "group": [300,400,650], "shares": [1,1,1], "duration": [2,3,1,1]},
+  "rights": {"eligible": 8, "first": 6, "competing": 6, "remaining": 2}
+}

@@ -1,5 +1,7 @@
 # Atlas Team · Sales and purchasing
 
+**M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11)** — Bind accepted quote shares to project change orders. Relieve procurement commitments once and preserve accepted accruals. Reserve partial work until official billing. Reopen only authorised credited units.
+
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-6)** — Share the approved source line across matched receipts, direct purchases, credits and acquisition. For disposal use the authorised sale, output tax, proceeds and settlement once. Trace every adjusted share back to the component.
 
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Feed dated demand, eligible receipts and amendments into the plan. Prove both subcontract directions, supplier cost changes, customer-owned inputs and service billing. Keep blanket releases separate from production orders.

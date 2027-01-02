@@ -1,5 +1,7 @@
 # Atlas Team · Rust and Flutter application extensions
 
+**M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18)** — Use authorised project commands for integrations, generated workflows and delivery. Enforce principal and project scope on every retry. Prevent extensions reading restricted pay data or inventing a second right.
+
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-18)** — Use authorised asset commands for extensions and scheduled work. Enforce scoped capabilities, expected versions and economic uniqueness. Revalidate access on retry and retain host-owned evidence even after disabling a package.
 
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** All extensions must submit production declarations through the same authority as native Flutter. Enforce ownership, replay and receipt rules, including a duplicate across channels. Keep the standard factory functional without extensions.

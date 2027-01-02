@@ -1,5 +1,7 @@
 # Atlas Team · Manufacturing and production planning
 
+**M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10)** — Share resource capacity and project demand with planning. Trace eligible work and outside processing to one authorised destination. Never consume a finished issue and its components twice.
+
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-15)** — Trace a single €240 machine charge into €180 absorbed by WIP and €60 unabsorbed. Reconcile the clearing account, capacity basis and reversal. Prevent charging both the complete expense and the absorbed amount. Keep factory resource identity distinct from asset component identity.
 
 **Specification 1.15 · 2 January 2027 · Required for M3.** Implementation and qualification remain open.

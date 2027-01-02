@@ -1,5 +1,7 @@
 # Atlas Team · Multi-company operations and group reporting
 
+**M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-16)** — Match separately authorised internal service legs and reciprocal balances. In the independent staffing example eliminate €400 internal charges once and reconcile group margin €350. Preserve each local company and currency basis.
+
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-15)** — Distinguish a location move from legal sale and acquisition. Link separately authorised legs and reconcile each company, the group basis, internal gain, excess depreciation, exchange differences and reversals. Keep other books and costs private.
 
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Configure manufacturing per company and site. Cross-company fulfilment requires linked commercial legs. No direct use of another company’s stock, capacity or cost book is implied by visibility.

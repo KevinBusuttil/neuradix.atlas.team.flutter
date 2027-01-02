@@ -1,6 +1,6 @@
 # Initial common posting profile
 
-2 January 2027 · Qualification addendum to specification 1.16.
+2 January 2027 · Qualification addendum to specification 1.17.
 
 **Financial completeness for M3.** Apply [specification 1.9](CORE_FINANCE.md#gates) alongside Q07. Reconcile the approved signed distributions and subledgers for every selected profile through the issued statements, recovery and fiscal close. The synthetic month tests common invariants. It cannot replace an approved comparison fixture for a selected source or promote a prior review status.
 
@@ -16,6 +16,7 @@ The [engineering policy](INDEPENDENT_ENGINEERING.md) supersedes previous instruc
 
 | Work inside M3 | Required qualification | Existing requirement/case mapping |
 | --- | --- | --- |
+| Standard projects and costing | Prove [PV01–32](projects/PROJECT_POSTING.csv), time, cost allocation, procurement relief, WIP, billing, recognition, retention, reversals and settlement. Reconcile partial and restored work to REP23 and REP24. | F12/F20/F23, J16, G12/G15, A25/A30/A31, FC32 |
 | Standard fixed assets | Trace [AV01–28](assets/ASSET_POSTING.csv), matched and direct acquisition, construction, book charges, movements, measurement, disposal and settlement to independent balances. Include physical custody, a non-posting book and a factory absorption bridge. | F19, J15, G13, A24, FC32, REP22 |
 | Trading, money and finance | Direct/staged sales and purchases, ordinary customer/vendor journals, cash/bank and explicit settlement, discounts/charges, generic tax, rounding and realised FX. Qualify transaction currencies independently of accounting currency and preserve correction flags/signs. Start with the current posting layer; other supported layers retain their declared status. | F05–F11; G01–G08/G14; A03–A10/A27–A35 |
 | Ordinary returns | Sales return revenue/cost roles, including separate revenue reversal and returned cost where selected. They belong to the trading/stock flow; retail or call-centre product activation is not a prerequisite for ordinary return compatibility. Exact account and source-cost treatment still needs approved fixtures. | F06/F14/F15; G02/G09; A07–A10/A26/A41 |
@@ -37,7 +38,7 @@ balance does not establish those behaviours.
 ## Scope boundaries
 
 Existing moving-average, currency, module and history support stays available.
-Lack of use in one reference dataset does not justify deleting it. Require [factory posting and settlement](production/PRODUCTION_POSTING.csv) including subcontracting, quality and separate actual and standard examples in M3. Require [asset recognition through disposal](CORE_FIXED_ASSETS.md#gates) in M3. Projects, budgets and POS remain subject to selection. Bounded conversion remains independent.
+Lack of use in one reference dataset does not justify deleting it. Require [factory posting and settlement](production/PRODUCTION_POSTING.csv) including subcontracting, quality and separate actual and standard examples in M3. Require [asset recognition through disposal](CORE_FIXED_ASSETS.md#gates) in M3. Require [project controls through close](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) in M3. Wider budgeting and POS remain subject to selection. Bounded conversion remains independent.
 
 Country implementations and unrelated specialist handlers remain deferred.
 Installed country-named fields and configuration keys are not evidence of live

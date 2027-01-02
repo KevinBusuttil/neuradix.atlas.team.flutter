@@ -1,5 +1,7 @@
 # Atlas Studio · Native application designer
 
+**M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17)** — Retain permission-scoped budget, task and margin views. Prevent metadata edits from bypassing signed rates, costing, availability, holds or approval. Keep the native accessible schedule and offline conflict workflow.
+
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-19)** — Keep O02, REP22, mobile verification and related drill-through in the native permissions model. Preview field and view changes without revealing restricted values or allowing metadata to override posting, approvals, book identity or audit controls.
 
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Require MP50. Preview and publish a scoped inspection field and a conditional review. Demonstrate rollback with no live posting from preview and no bypass of stock, inspection or fiscal controls.

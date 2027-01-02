@@ -1,5 +1,7 @@
 # Historical import and continuity
 
+**M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-19)** — Include a partially billed job in the shared linked week. Test both import modes, reconcile legacy flags and preserve the remaining two hours, €40 accrual and €160 commitment. Resume without duplicating April earnings. Retain migration priorities and throughput evidence.
+
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-17)** — Qualify both opening-only and full-history modes through the first charge, replacement and close. Preserve original cost, component links, accumulated movements, lives, next due rights and source history. Quarantine ambiguous local journals and avoid loading the same opening twice.
 
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Test portable opening work and complete production history with operations, original receipts, lot allocations, retained ownership, WIP by book and resumable partials. Reconcile at cutoff before resuming execution.
@@ -73,7 +75,7 @@ M3-T32 and T33. Interrupt staging and lose an acknowledgement after commit. Repl
 <a id="hi05"></a>
 ### HI05 · Independent reconciliation
 
-M3-T32. Reconcile every company and period against controls generated independently of the importer. Check source identities and totals, debits and credits separately by account and dimension, trial balance, financial statements, tax, bank, open items by currency, stock by physical position, valuation by pool, remaining layers, interim accounts, margin, assets and enabled production and project balances. Check paired trades, eliminations and consolidation separately. Seed offsetting errors. Require detection and zero unexplained differences or balancing plugs.
+M3-T32. Reconcile every company and period against controls generated independently of the importer. Check source identities and totals, debits and credits separately by account and dimension, trial balance, financial statements, tax, bank, open items by currency, stock by physical position, valuation by pool, remaining layers, interim accounts, margin, assets, production and project balances. Include the standard active profiles and the inactive-company control. Check paired trades, eliminations and consolidation separately. Seed offsetting errors. Require detection and zero unexplained differences or balancing plugs.
 
 <a id="hi06"></a>
 ### HI06 · Continue after restore

@@ -1,5 +1,7 @@
 # Inventory Profiles
 
+**M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10)** — Preserve the authorised owner, physical position, serial or lot and original per-book cost layers on project reservation, issue, return and late cost. Protect competing same-location reservations.
+
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-6)** — Keep physical position, selected entitlement, ownership and per-book cost layers on each stock-to-asset issue and return. Protect same-location reservations and other owners. An asset tag alone never establishes sellable stock.
 
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Carry the position and order claim through staging, consumption, inspection, rework and output. Resolve each book’s pool and layers separately. A same-position stage cannot create extra supply.

@@ -287,6 +287,23 @@ Verify 11 owned at €146, six free, four held and one in transit. Identify each
 
 On a separate synthetic book prove SW08 and [XF06](EXTENSION_FRAMEWORK.md#acceptance). A failed inspection preserves the claim and all five units at €20. After approval, issue two to leave €12 and reverse to €20. Revoke authority during a pending scan and preserve the original evidence. Repeat the native hold without the application.
 
+<a id="project-run"></a>
+
+## A25 · A partially billed project through close and continuation
+
+Use [J16 and the worked ledger](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-14), [synthetic inputs](projects/PROJECT_SCENARIOS.json) and [PV01–32](projects/PROJECT_POSTING.csv). March and April are dates inside the fixture. The example uses 20% tax, full input recovery and separately approved performance evidence. Run in a clean book and compare the two takeover modes independently of the earlier suites.
+
+| Decision | Expected outcome |
+| --- | --- |
+| Open and plan | Open €2,000 bank and ten units at €30 against €2,300 equity. Approve a €1,200 cost budget. A €400 service order becomes €240 accepted and €160 open. Matching €200 leaves €40 accrued. |
+| Price and cost | Ten approved hours at €32 cost €320. Eight are chargeable at €75. Add a €100 reimbursable expense, issue four units and return one at €30. Sell three at €50 each. Expense plus labour, materials and outside work equals €750. With €90 additional forecast and €160 committed, forecast €1,000 and show €290 free to commit. |
+| Partial billing | Reserve six hours plus the expense and materials. Abandon once, reselect, contend and recover a lost reply. One €700 net invoice, €140 tax, €600 receipt, €240 AR. Two hours remain eligible. For this approved case recognise €150 conditional earned value. |
+| March close | Reconcile €850 earned less €750 to €100 margin. Without evidence for the last €150 show a €50 loss on a separate fixture. Reject the old €740 gross-billing-minus-expense result. Reconcile €210 stock, €360 payable, €40 accrued and €4,010 on each side of the trial balance. |
+| April continuation | Invoice €150 plus €30 tax against the conditional right, collect €420. Match €40 at €44 plus €8.80 tax. Cancel unused €160. No second earning. Reconcile €96 total margin, €412.80 payable, zero open billing rights, AR, contract asset and unmatched receipt, and €4,052.80 per side. Retain the March report. |
+| Fixed fee | Separately test a qualifying €12,000 obligation at 40% then 32%. Earn €4,800 then €3,840. Approve the €960 reduction. Net billing rising from €3,000 to €5,000 moves the remaining €840 contract asset to a €1,160 liability. Require milestone, retention, reversal and point-in-time counterexamples. |
+
+Produce REP23 and REP24 with drill-through to the approved activity, original cost, official posting, application, correction and settlement. Prove the same next period after restore. A local reference calculation cannot substitute for application and device evidence.
+
 <a id="asset-run"></a>
 
 ## A24 · Acquire, operate, replace and sell a machine

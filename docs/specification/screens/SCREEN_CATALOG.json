@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.14",
+  "edition": "1.15",
   "date": "2027-01-02",
-  "baseline": "Product specification 1.16. Mandatory M3 fixed assets, manufacturing and production planning, independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
+  "baseline": "Product specification 1.17. Mandatory M3 project management and costing, fixed assets, manufacturing and production planning, independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
   "screen_count": 82,
   "visual_design": "Original Atlas native Flutter design with light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -89,7 +89,13 @@
         "FA02",
         "FA48"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-5"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-5",
+      "project_checks": [
+        "PJ01",
+        "PJ41",
+        "PJ48"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-6"
     },
     {
       "id": "C02",
@@ -235,7 +241,12 @@
       "asset_checks": [
         "FA49"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-19"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-19",
+      "project_checks": [
+        "PJ04",
+        "PJ49"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-7"
     },
     {
       "id": "C04",
@@ -370,7 +381,12 @@
         "FA46",
         "FA49"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16",
+      "project_checks": [
+        "PJ26",
+        "PJ42"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-20"
     },
     {
       "id": "C05",
@@ -478,7 +494,22 @@
         "FA50",
         "FA57"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-9"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-9",
+      "project_checks": [
+        "PJ02",
+        "PJ03",
+        "PJ05",
+        "PJ08",
+        "PJ10",
+        "PJ13",
+        "PJ14",
+        "PJ25",
+        "PJ28",
+        "PJ31",
+        "PJ51",
+        "PJ57"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-9"
     },
     {
       "id": "C06",
@@ -577,7 +608,13 @@
         "SP33",
         "SP58"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11",
+      "project_checks": [
+        "PJ08",
+        "PJ33",
+        "PJ52"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11"
     },
     {
       "id": "S01",
@@ -811,7 +848,13 @@
         "SP09",
         "SP10"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-6"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-6",
+      "project_checks": [
+        "PJ02",
+        "PJ05",
+        "PJ09"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-3"
     },
     {
       "id": "S04",
@@ -1055,7 +1098,11 @@
       "production_checks": [
         "MP16"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "project_checks": [
+        "PJ15"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-9"
     },
     {
       "id": "S06",
@@ -1315,7 +1362,23 @@
         "FA39",
         "FA56"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-13"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-13",
+      "project_checks": [
+        "PJ25",
+        "PJ26",
+        "PJ27",
+        "PJ28",
+        "PJ29",
+        "PJ30",
+        "PJ31",
+        "PJ32",
+        "PJ33",
+        "PJ39",
+        "PJ41",
+        "PJ54",
+        "PJ56"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11"
     },
     {
       "id": "S08",
@@ -1586,7 +1649,12 @@
       "asset_checks": [
         "FA05"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6",
+      "project_checks": [
+        "PJ10",
+        "PJ11"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "P03",
@@ -1691,7 +1759,13 @@
       "asset_checks": [
         "FA05"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6",
+      "project_checks": [
+        "PJ10",
+        "PJ11",
+        "PJ20"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "P04",
@@ -1798,7 +1872,12 @@
         "FA06",
         "FA08"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6",
+      "project_checks": [
+        "PJ11",
+        "PJ20"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "P05",
@@ -1949,7 +2028,18 @@
         "FA40",
         "FA56"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6",
+      "project_checks": [
+        "PJ11",
+        "PJ17",
+        "PJ20",
+        "PJ22",
+        "PJ39",
+        "PJ40",
+        "PJ41",
+        "PJ56"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "P06",
@@ -2054,7 +2144,11 @@
       "asset_checks": [
         "FA09"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6",
+      "project_checks": [
+        "PJ20"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "M01",
@@ -2153,7 +2247,11 @@
         "FA33",
         "FA36"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-13"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-13",
+      "project_checks": [
+        "PJ32"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11"
     },
     {
       "id": "M02",
@@ -2263,7 +2361,14 @@
       "asset_checks": [
         "FA38"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-13"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-13",
+      "project_checks": [
+        "PJ17",
+        "PJ30",
+        "PJ32",
+        "PJ40"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11"
     },
     {
       "id": "M03",
@@ -2753,7 +2858,11 @@
         "MP21",
         "MP22"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-12"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-12",
+      "project_checks": [
+        "PJ18"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "W04",
@@ -3158,7 +3267,11 @@
       "asset_checks": [
         "FA10"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6",
+      "project_checks": [
+        "PJ18"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "W08",
@@ -3560,7 +3673,15 @@
         "FA42",
         "FA56"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6",
+      "project_checks": [
+        "PJ18",
+        "PJ19",
+        "PJ21",
+        "PJ22",
+        "PJ56"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "W12",
@@ -3666,7 +3787,11 @@
         "MP43",
         "MP44"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-19"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-19",
+      "project_checks": [
+        "PJ19"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "W13",
@@ -3772,7 +3897,11 @@
         "MP44",
         "MP46"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-18"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-18",
+      "project_checks": [
+        "PJ19"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "D01",
@@ -4582,7 +4711,12 @@
       "asset_checks": [
         "FA43"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16",
+      "project_checks": [
+        "PJ37",
+        "PJ43"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-20"
     },
     {
       "id": "F02",
@@ -4784,7 +4918,17 @@
         "FA34",
         "FA35"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-9"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-9",
+      "project_checks": [
+        "PJ15",
+        "PJ16",
+        "PJ23",
+        "PJ34",
+        "PJ35",
+        "PJ36",
+        "PJ38"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-12"
     },
     {
       "id": "F04",
@@ -4918,7 +5062,20 @@
         "FA56",
         "FA57"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-18"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-18",
+      "project_checks": [
+        "PJ16",
+        "PJ24",
+        "PJ29",
+        "PJ34",
+        "PJ38",
+        "PJ39",
+        "PJ42",
+        "PJ47",
+        "PJ56",
+        "PJ57"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-15"
     },
     {
       "id": "F05",
@@ -5008,7 +5165,12 @@
         "SP25",
         "SP45"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19",
+      "project_checks": [
+        "PJ17",
+        "PJ30"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-14"
     },
     {
       "id": "F06",
@@ -5094,7 +5256,11 @@
       "asset_checks": [
         "FA40"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-15"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-15",
+      "project_checks": [
+        "PJ40"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-16"
     },
     {
       "id": "F07",
@@ -5191,7 +5357,15 @@
         "FA55",
         "FA59"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16",
+      "project_checks": [
+        "PJ03",
+        "PJ43",
+        "PJ44",
+        "PJ55",
+        "PJ59"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-20"
     },
     {
       "id": "F08",
@@ -5393,22 +5567,45 @@
         "FA59",
         "FA60"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16",
+      "project_checks": [
+        "PJ12",
+        "PJ19",
+        "PJ35",
+        "PJ36",
+        "PJ37",
+        "PJ41",
+        "PJ42",
+        "PJ43",
+        "PJ44",
+        "PJ45",
+        "PJ46",
+        "PJ48",
+        "PJ49",
+        "PJ53",
+        "PJ56",
+        "PJ57",
+        "PJ59",
+        "PJ60"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-20"
     },
     {
       "id": "O01",
       "title": "Budgets and commitments",
-      "module": "Optional modules",
+      "module": "Projects and costing",
       "requirements": [
         "F12",
+        "F20",
         "F23"
       ],
       "roles": [
         "Budget owner",
         "Controller",
-        "Approver"
+        "Approver",
+        "Project manager"
       ],
-      "goal": "Plan period/dimension budgets and compare commitments and actual spending.",
+      "goal": "Control mandatory project budgets, approved changes, commitments, actuals and remaining forecasts. Preserve wider optional budgets.",
       "fields": [
         "*Budget/version/year [identity]",
         "*Dimension/project/account [scope]",
@@ -5418,7 +5615,9 @@
         "Commitments [read-only]",
         "Actuals/variance [read-only]",
         "Revision reason [text]",
-        "Commitment released, remaining commitment and actual cost"
+        "Commitment released, remaining commitment and actual cost",
+        "Activity, original baseline and authorised changes",
+        "Available to commit and forecast basis"
       ],
       "actions": [
         "Create",
@@ -5428,14 +5627,20 @@
         "Review commitment",
         "Explain variance",
         "Trace replacement",
-        "Compare plan to actual"
+        "Compare plan to actual",
+        "Reserve funds",
+        "Examine concurrent requests",
+        "Transfer funding",
+        "Measure forecast headroom"
       ],
       "rules": [
         "Request, order and actual expenditure are not summed twice",
         "Warning versus stop policy is explicit",
         "Budget revision retains previous version",
         "Public-sector encumbrance engines remain deferred",
-        "Prevent duplicate consumption across commitment and expense"
+        "Prevent duplicate consumption across commitment and expense",
+        "Retain the original commitment through proportional relief",
+        "Include an existing order only once in the remaining forecast"
       ],
       "states": [
         "Draft",
@@ -5443,16 +5648,19 @@
         "Active",
         "Revised",
         "Closed",
-        "Unresolved allocation"
+        "Unresolved allocation",
+        "Blocked by limit",
+        "Override pending"
       ],
-      "acceptance": "Receiving/invoicing a committed order replaces the correct commitment measure rather than adding duplicate expenditure (A30). When active, billing 40 of a 100 commitment leaves 60 committed and 40 actual.",
+      "acceptance": "Require project controls in M3. A €100 commitment accepted and matched for €40 leaves €60 open and €40 actual. Prove simultaneous spend protection, €290 available and €200 forecast headroom in REP24 (A25/A30).",
       "pattern": "workbench",
-      "scope": "Selected",
+      "scope": "Core",
       "edition": "Team",
       "related": [
         "P02",
         "P03",
-        "F08"
+        "F08",
+        "O09"
       ],
       "effects": "Budget/commitment records; actual GL only under explicitly activated supported policy.",
       "design_status": "Proposed functional design; implementation acceptance pending",
@@ -5464,7 +5672,17 @@
       "trading_checks": [
         "SP32"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18",
+      "project_checks": [
+        "PJ05",
+        "PJ09",
+        "PJ10",
+        "PJ11",
+        "PJ12",
+        "PJ49",
+        "PJ55"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-8"
     },
     {
       "id": "O02",
@@ -5619,7 +5837,11 @@
         "FA58",
         "FA59"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-19"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-19",
+      "project_checks": [
+        "PJ22"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-13"
     },
     {
       "id": "O03",
@@ -5785,7 +6007,12 @@
         "MP57",
         "MP59"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-8"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-8",
+      "project_checks": [
+        "PJ06",
+        "PJ07"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-7"
     },
     {
       "id": "O05",
@@ -5889,7 +6116,13 @@
         "FA11",
         "FA41"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-15"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-15",
+      "project_checks": [
+        "PJ07",
+        "PJ21",
+        "PJ23"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "O06",
@@ -5980,7 +6213,11 @@
         "MP58",
         "MP59"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-14"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-14",
+      "project_checks": [
+        "PJ21"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "O07",
@@ -6057,7 +6294,11 @@
         "MP39",
         "MP56"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-16"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-16",
+      "project_checks": [
+        "PJ20"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "O08",
@@ -6140,61 +6381,81 @@
     {
       "id": "O09",
       "title": "Projects, tasks, time and service billing",
-      "module": "Optional modules",
+      "module": "Projects and costing",
       "requirements": [
+        "F12",
         "F20",
         "F23"
       ],
       "roles": [
         "Project manager",
         "Contributor",
-        "Finance"
+        "Finance",
+        "Billing"
       ],
-      "goal": "Track operational project work and supported actual-cost/billing outcomes.",
+      "goal": "Plan and cost work from award to close, with controlled partial billing and acceptance.",
       "fields": [
-        "*Project/customer [identity]",
-        "Tasks/milestones [schedule]",
-        "Budget/rates [policy]",
-        "Time entries [date/hours]",
-        "Expense/material source [links]",
-        "Billable/approved [separate]",
-        "Billing quantities [selection]",
-        "Actual cost/profit [read-only]"
+        "*Project, company, book, profile and owner",
+        "Customer and contract where required",
+        "Activity, baseline, dependency and capacity",
+        "Progress and change evidence",
+        "Time, expense, stock and service shares",
+        "Pricing and cost policy",
+        "Commitment, cost and forecast",
+        "Available, held, billed and reopened quantities",
+        "Recognition, retention and margin subject to access"
       ],
       "actions": [
-        "Plan task",
-        "Record time/expense",
-        "Approve",
-        "Allocate materials",
-        "Create linked invoice",
-        "Review profitability"
+        "Plan and baseline",
+        "Approve changes",
+        "Allocate resources and cost",
+        "Record and approve work",
+        "Reserve or release a proposal",
+        "Post through Team",
+        "Review performance",
+        "Issue linked correction",
+        "Reconcile, close and reopen"
       ],
       "rules": [
-        "Time recording alone is not a GL posting",
-        "Billing uses approved eligible entries once",
-        "Expenses/materials retain their original posting owners",
-        "Advanced WIP/accrued profit/retention recognition remains deferred"
+        "Preserve signed versions and actual scope",
+        "Time alone has no automatic GL effect",
+        "Cost belongs to one source share",
+        "Treat a waived fee separately from a missing rate",
+        "Only approved eligible work may be held",
+        "Consume rights on official posting",
+        "Keep earnings, billing, cash and cost separate",
+        "Require controlled retention and WIP decisions"
       ],
       "states": [
-        "Planned",
+        "Draft",
+        "Estimated",
+        "Approved",
         "Active",
-        "Time pending approval",
-        "Ready to bill",
+        "On hold",
+        "Pending approval",
+        "Reserved",
         "Part billed",
-        "Completed"
+        "Operationally complete",
+        "Financially closed",
+        "Reopened",
+        "Cancelled",
+        "Sync conflict"
       ],
-      "acceptance": "Approved time bills once and imported cost is not reposted when attached to a project (A25/A31).",
+      "acceptance": "Prove J16, PJ01–57 and A25/A31. Restore a partially billed project and charge only the remaining work. Reconcile REP23 to €100 March profit and €96 cumulative April profit.",
       "pattern": "workbench",
-      "scope": "Selected",
+      "scope": "Core",
       "edition": "Team",
       "related": [
         "S07",
         "P05",
         "W07",
         "O01",
-        "F08"
+        "F08",
+        "F04",
+        "O02",
+        "O05"
       ],
-      "effects": "Operational time/tasks and explicit supported cost/billing commands.",
+      "effects": "Authorised plan, allocation, billing right, contract position and referenced financial effects with immutable corrections.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "trading_checks": [
@@ -6204,7 +6465,66 @@
       "asset_checks": [
         "FA12"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-7"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-7",
+      "project_checks": [
+        "PJ01",
+        "PJ02",
+        "PJ03",
+        "PJ04",
+        "PJ05",
+        "PJ06",
+        "PJ07",
+        "PJ08",
+        "PJ09",
+        "PJ12",
+        "PJ13",
+        "PJ14",
+        "PJ15",
+        "PJ16",
+        "PJ17",
+        "PJ18",
+        "PJ21",
+        "PJ22",
+        "PJ23",
+        "PJ24",
+        "PJ25",
+        "PJ26",
+        "PJ27",
+        "PJ28",
+        "PJ29",
+        "PJ30",
+        "PJ31",
+        "PJ32",
+        "PJ33",
+        "PJ34",
+        "PJ35",
+        "PJ36",
+        "PJ37",
+        "PJ38",
+        "PJ39",
+        "PJ40",
+        "PJ41",
+        "PJ42",
+        "PJ43",
+        "PJ44",
+        "PJ45",
+        "PJ46",
+        "PJ47",
+        "PJ48",
+        "PJ49",
+        "PJ50",
+        "PJ51",
+        "PJ52",
+        "PJ53",
+        "PJ54",
+        "PJ55",
+        "PJ56",
+        "PJ57",
+        "PJ58",
+        "PJ59",
+        "PJ60"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17"
     },
     {
       "id": "O10",
@@ -6277,7 +6597,12 @@
         "FA26",
         "FA33"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-11"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-11",
+      "project_checks": [
+        "PJ21",
+        "PJ24"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
     },
     {
       "id": "O11",
@@ -6498,7 +6823,12 @@
       "asset_checks": [
         "FA48"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-18"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-18",
+      "project_checks": [
+        "PJ14",
+        "PJ48"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18"
     },
     {
       "id": "A02",
@@ -6611,7 +6941,11 @@
       "asset_checks": [
         "FA50"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-19"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-19",
+      "project_checks": [
+        "PJ50"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17"
     },
     {
       "id": "A03",
@@ -6799,7 +7133,13 @@
         "FA46",
         "FA47"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-17"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-17",
+      "project_checks": [
+        "PJ45",
+        "PJ46",
+        "PJ54"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-19"
     },
     {
       "id": "A05",
@@ -6910,7 +7250,16 @@
         "FA52",
         "FA58"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-9"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-9",
+      "project_checks": [
+        "PJ27",
+        "PJ47",
+        "PJ50",
+        "PJ51",
+        "PJ52",
+        "PJ58"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18"
     },
     {
       "id": "A06",
@@ -7012,7 +7361,12 @@
         "FA52",
         "FA58"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-17"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-17",
+      "project_checks": [
+        "PJ47",
+        "PJ58"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-19"
     },
     {
       "id": "A07",
@@ -7103,7 +7457,16 @@
         "FA58",
         "FA60"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-18"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-18",
+      "project_checks": [
+        "PJ29",
+        "PJ44",
+        "PJ53",
+        "PJ54",
+        "PJ58",
+        "PJ60"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18"
     },
     {
       "id": "A08",
@@ -7196,7 +7559,12 @@
         "FA01",
         "FA60"
       ],
-      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-1"
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-1",
+      "project_checks": [
+        "PJ01",
+        "PJ60"
+      ],
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-6"
     },
     {
       "id": "L01",
@@ -7951,6 +8319,19 @@
     "decision": "../CORE_FIXED_ASSETS.md#gates",
     "worked": "../WORKED_ACCEPTANCE_CASES.md#asset-run",
     "workstreams": "../assets/ASSET_WORKSTREAMS.csv",
+    "acceptance": "Pending"
+  },
+  "project_contract": {
+    "edition": "Team",
+    "source": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md",
+    "scope": "Mandatory standard project management, project budgets and costing in M3, enable per company",
+    "commands": "../projects/PROJECT_COMMANDS.md",
+    "procedures": "../projects/PROJECT_ACCEPTANCE.csv",
+    "findings": "../projects/PROJECT_FINDINGS.csv",
+    "posting": "../projects/PROJECT_POSTING.csv",
+    "decision": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates",
+    "worked": "../WORKED_ACCEPTANCE_CASES.md#project-run",
+    "workstreams": "../projects/PROJECT_WORKSTREAMS.csv",
     "acceptance": "Pending"
   }
 }

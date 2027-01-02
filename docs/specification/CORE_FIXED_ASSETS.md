@@ -1,5 +1,7 @@
 # Atlas Team · Fixed asset management
 
+**M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-13)** — Reconcile FA11–13 to eligible project distributions and phased readiness. Preserve direct construction when project management is disabled. A transfer to a component removes that share from open capital work.
+
 **Product specification 1.16 · User edition 1.14 · 2 January 2027**
 
 The standard fixed asset lifecycle is mandatory for the M3 Team release candidate. Company activation is configurable. Sections 2–4 describe the reviewed 1.15 implementation baseline and supply regression cases. All links to earlier commits identify evidence at review time. Follow the [current functional requirements](USER_FUNCTIONAL_SPECIFICATION.md#asset-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#asset-authority) and [release decisions](#gates). The requirements below supersede any earlier treatment of the standard profile as optional. All application results remain pending.

@@ -1,5 +1,7 @@
 # Atlas Team · Stock and warehouse management
 
+**M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10)** — Distinguish site staging, consumption, returns, customer property and equipment. Allocate original shares and late adjustments to the owning activity with exact quantity, layer and cutoff history.
+
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-6)** — Claim exact owned stock shares, identity, serial, layers and cost once on conversion to own use. Preserve Inventory Profile controls, separate custody from free stock, and return only the authorised original share on reversal.
 
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** W09 must still work without planning. Prove same-position claims, protected lots, partial use, returns, output genealogy, quality holds, custody and sold-layer corrections with the factory enabled.
