@@ -1,5 +1,14 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+<a id="production-pilot"></a>
+## Specification 1.15 · Factory pilot and release decision
+
+[MP01–57](../specification/CORE_MANUFACTURING_AND_PLANNING.md#gates) must already have passed on the accepted M3 pair. Retain P1–P10, the other product decisions and the [common candidate record](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#production-evidence). Keep commercial approval separate from deployment authority.
+
+- **MP58 · M4-T01–06.** Before entry, exercise signed services, scheduling, payment and message recovery, role revocation, release monitoring, equipment in scope and a restored queue. Reject duplicate output or cost. Record the approved configuration.
+- **MP59 · M4-T07.** Run the same three actual companies for four full weeks through a genuine month-end, including manufacturing at one operating site. Target completion on 30 April 2027. Follow demand changes, shortages, resource constraints, released work, partial declarations, inspection, custody, loss, sales and cost changes. Keep controlled exception rehearsals distinct from live use. Reconcile counted quantities and lots, outstanding claims, open orders, WIP by book, inventory, cost of sales, member ledgers and group reporting. Require Planning, Production, Quality, Warehouse, Sales, Purchasing and local and group Finance decisions. Preserve FC34, SW47, SP59, STU14, HI08 and IE04. Record restricted evidence outside the product.
+- **MP60 · M4-T08–11.** On the signed pair prove install, pending work after upgrade, support, recovery, changed-path retests and renewed approvals. Keep the 14 May review and conditional 17 May 2027 readiness target. Reforecast if factory entry or proof slips. Preserve the full duration, actual month-end and independent reviews.
+
 **Specification 1.14 · M4 evidence.** Verify the active [Inventory Profiles](../specification/INVENTORY_PROFILES.md) on real warehouse and trading work through April month-end. Reconcile held, reserved, staged and free units with cost history and group results. Include a release or refusal, trace and return. Keep pilot writes separate from any later production candidate. Use two isolated [HI08 rehearsals](../specification/HISTORICAL_IMPORT.md#hi08) for late changes, restart, restoration and the last safe decision time. Apply [IE04](../specification/INDEPENDENT_ENGINEERING.md#checks) to signed binaries, documentation and support materials. M4-T11 records release readiness by 14 May for the conditional 17 May 2027 target. No deployment approval follows from M4.
 
 <a id="trading-pilot"></a>
@@ -21,7 +30,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 1 January 2027.** The product owner's requested
-[specification v1.14](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.15](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -72,7 +81,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.14 are implementation gaps to
+The common capabilities required by specification v1.15 are implementation gaps to
 resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.

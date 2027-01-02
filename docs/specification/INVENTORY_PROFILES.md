@@ -1,5 +1,7 @@
 # Inventory Profiles
 
+**M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Carry the position and order claim through staging, consumption, inspection, rework and output. Resolve each book’s pool and layers separately. A same-position stage cannot create extra supply.
+
 **Atlas Team · Required for M3 · Verification pending**
 
 A warehouse can hold 100 units and offer only 55 for sale. A supervisor must be able to explain which units are held or promised, find the records behind that result and release stock safely. Finance must be able to explain the carrying value at the same instant, even when several locations share a cost.

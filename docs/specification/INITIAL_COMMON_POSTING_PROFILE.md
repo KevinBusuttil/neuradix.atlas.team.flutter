@@ -22,7 +22,8 @@ The [engineering policy](INDEPENDENT_ENGINEERING.md) supersedes previous instruc
 | Negative inventory policy | Qualify allowed/disallowed physical negative stock separately from financial negative inventory. Enforce the selected policy atomically under concurrency; expected returns still do not create available stock. Avoid one global policy for every item/book. | F14/F15; A09/A20/A34/A38 |
 | Standard-cost returnables | Include a bounded standard-cost profile for returnable/container items and relevant variance roles. Determine valuation from the configured model and source facts; never assume every deposit item has zero cost. Keep stock, refundable commercial charge and monetary advance separate. | F14/F15/F28; G09/G10/G22; A09/A12/A20/A26/A41 |
 | Rebate deduction and transfer to payables | Qualify the selected customer credit/deduction and payable settlement routes, including agreement/source-sales identity, accrual/credit/transfer/payment ownership, tax and correction rules. A payment-mode name is not proof of the eventual bank instrument. Do not select all rebate variants from a capped configuration sample. | F23/F28; G18; A26/A31/A42 |
-| Stock conversion and repacking | Qualify a bounded BOM/stock-conversion input/output flow and associated production issue/receipt roles. Their use in an inventory journal does not prove a full production-order, route-cost, WIP or advanced manufacturing requirement. | F14–F16; G09/G11; A21 at the selected conversion scope |
+| Stock conversion and repacking | Qualify bounded conversion and reversal while factory planning is disabled. Preserve input and output lineage and the exact charge share. | F14–F16, G09/G11, A11/A20, MP02 |
+| Standard factory | Require the [27 value and custody decisions](production/PRODUCTION_POSTING.csv), actual and standard settlement, independent end-of-period WIP and service processing in both directions. | F16–18, G11, A21–23, MP01–57 |
 | Interunit stock balances | Qualify the relevant transfer/interunit receivable/payable effects and period cutoffs. This does not enable central cross-company payment/settlement functionality. | F14/F15; G09/G16; A19/A31 |
 | Source/type zero and opening history | Preserve zero-valued source/posting classifications where they exist and resolve their actual source context. Zero is not synonymous with no GL. Native commands remain typed; any configured zero output requires explicit mapping/fixtures. Unknown input cannot silently become a generic no-effect posting. | F11/F25; G01/G14/G21; A02/A03/A30/A36 |
 
@@ -35,11 +36,7 @@ balance does not establish those behaviours.
 ## Scope boundaries
 
 Existing moving-average, currency, module and history support stays available.
-Lack of use in one reference dataset does not justify deleting it. Standard
-assets, wider manufacturing/subcontracting, projects, budgets, POS and quality
-remain in the broad product target and are explicitly selected for a candidate.
-The bounded conversion and returnable-cost paths above do not automatically
-activate every advanced manufacturing or standard-cost branch.
+Lack of use in one reference dataset does not justify deleting it. Require [factory posting and settlement](production/PRODUCTION_POSTING.csv) including subcontracting, quality and separate actual and standard examples in M3. Assets, projects, budgets and POS remain subject to selection. Bounded conversion remains independent.
 
 Country implementations and unrelated specialist handlers remain deferred.
 Installed country-named fields and configuration keys are not evidence of live

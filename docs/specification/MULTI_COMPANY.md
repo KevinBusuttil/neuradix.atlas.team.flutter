@@ -1,5 +1,7 @@
 # Atlas Team · Multi-company operations and group reporting
 
+**M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Configure manufacturing per company and site. Cross-company fulfilment requires linked commercial legs. No direct use of another company’s stock, capacity or cost book is implied by visibility.
+
 **Product specification 1.9 · 1 January 2027 · Required Team core · Implementation and acceptance pending**
 
 [Functional and technical specification](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#company-contract) · [Flutter workspaces](USER_FUNCTIONAL_SPECIFICATION.md#company-workspace) · [Worked checks](#examples) · [Evidence and task owners](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#company-evidence)

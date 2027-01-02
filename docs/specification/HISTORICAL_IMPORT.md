@@ -1,5 +1,7 @@
 # Historical import and continuity
 
+**M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Test portable opening work and complete production history with operations, original receipts, lot allocations, retained ownership, WIP by book and resumable partials. Reconcile at cutoff before resuming execution.
+
 **Team · Mandatory M3 contract and M4 evidence · Pending verification**
 
 Atlas must bring a business into normal operation with its posted history intact. A user can find a prior delivery from its invoice, inspect the original cost and subsequent adjustments, return the remaining eligible quantity and settle the balance. Existing [F25 and F26](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), [Q16](WORKED_ACCEPTANCE_CASES.md#q16) and [Q17](WORKED_ACCEPTANCE_CASES.md#q17) apply.

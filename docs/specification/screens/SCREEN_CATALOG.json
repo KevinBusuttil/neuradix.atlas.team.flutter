@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.12",
+  "edition": "1.13",
   "date": "2027-01-02",
-  "baseline": "Product specification 1.14. Mandatory M3 independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
+  "baseline": "Product specification 1.15. Mandatory M3 manufacturing and production planning, independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
   "screen_count": 82,
   "visual_design": "Original Atlas native Flutter design with light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -78,7 +78,12 @@
       "trading_checks": [
         "SP01"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-5"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-5",
+      "production_checks": [
+        "MP01",
+        "MP48"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "C02",
@@ -339,7 +344,15 @@
         "SP42",
         "SP51"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19",
+      "production_checks": [
+        "MP31",
+        "MP37",
+        "MP45",
+        "MP47",
+        "MP49"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "C05",
@@ -432,7 +445,12 @@
         "SP50",
         "SP54"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18",
+      "production_checks": [
+        "MP03",
+        "MP21"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "C06",
@@ -895,7 +913,15 @@
         "SP55",
         "SP59"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-8"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-8",
+      "production_checks": [
+        "MP10",
+        "MP11",
+        "MP12",
+        "MP16",
+        "MP18"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-7"
     },
     {
       "id": "S05",
@@ -997,7 +1023,11 @@
         "SP14",
         "SP36"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-7"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-7",
+      "production_checks": [
+        "MP16"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "S06",
@@ -1244,7 +1274,12 @@
         "SP56",
         "SP57"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10",
+      "production_checks": [
+        "MP37",
+        "MP39"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "S08",
@@ -1459,7 +1494,7 @@
         "Partial awards cannot exceed unfulfilled approved demand without authority",
         "Sending requests does not commit stock or payables",
         "Supplier scores retain calculation basis",
-        "Transfer and issue demand uses W07. Planning and subcontract routes require their selected modes",
+        "Transfer and issue demand uses W07. Planning and subcontract routes are required for factory qualification",
         "Protect sealed responses and recheck aggregate commitments and limits"
       ],
       "states": [
@@ -1504,7 +1539,14 @@
         "SP48",
         "SP57"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-12"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-12",
+      "production_checks": [
+        "MP14",
+        "MP15",
+        "MP17",
+        "MP26"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-8"
     },
     {
       "id": "P03",
@@ -1601,7 +1643,11 @@
         "SP52",
         "SP55"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-13"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-13",
+      "production_checks": [
+        "MP18"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "P04",
@@ -1698,7 +1744,12 @@
         "SP39",
         "SP44"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-14"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-14",
+      "production_checks": [
+        "MP15",
+        "MP38"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-16"
     },
     {
       "id": "P05",
@@ -1832,7 +1883,12 @@
         "SP57",
         "SP59"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-15"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-15",
+      "production_checks": [
+        "MP38",
+        "MP44"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-19"
     },
     {
       "id": "P06",
@@ -2411,7 +2467,12 @@
         "SP10",
         "SP34"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-7"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-7",
+      "production_checks": [
+        "MP05",
+        "MP06"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "W02",
@@ -2491,7 +2552,11 @@
       "trading_checks": [
         "SP38"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-14"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-14",
+      "production_checks": [
+        "MP48"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "W03",
@@ -2602,7 +2667,15 @@
         "SP19",
         "SP32"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-8"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-8",
+      "production_checks": [
+        "MP12",
+        "MP13",
+        "MP16",
+        "MP21",
+        "MP22"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-12"
     },
     {
       "id": "W04",
@@ -2699,7 +2772,11 @@
       "trading_checks": [
         "SP20"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10",
+      "production_checks": [
+        "MP23"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "W05",
@@ -2995,7 +3072,11 @@
         "SW24",
         "SW25"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-10"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-10",
+      "production_checks": [
+        "MP15"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "W08",
@@ -3164,7 +3245,12 @@
         "SW26",
         "SW49"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-12"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-12",
+      "production_checks": [
+        "MP02",
+        "MP25"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "W10",
@@ -3255,7 +3341,17 @@
         "SP38",
         "SP54"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-14"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-14",
+      "production_checks": [
+        "MP02",
+        "MP23",
+        "MP30",
+        "MP32",
+        "MP34",
+        "MP36",
+        "MP37"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-15"
     },
     {
       "id": "W11",
@@ -3353,7 +3449,21 @@
       "trading_checks": [
         "SP57"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-20"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-20",
+      "production_checks": [
+        "MP22",
+        "MP24",
+        "MP30",
+        "MP31",
+        "MP38",
+        "MP39",
+        "MP40",
+        "MP45",
+        "MP47",
+        "MP53",
+        "MP56"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-12"
     },
     {
       "id": "W12",
@@ -3451,7 +3561,15 @@
         "SP45",
         "SP56"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-15"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-15",
+      "production_checks": [
+        "MP02",
+        "MP09",
+        "MP33",
+        "MP43",
+        "MP44"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-19"
     },
     {
       "id": "W13",
@@ -3551,7 +3669,13 @@
       "trading_checks": [
         "SP45"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-16"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-16",
+      "production_checks": [
+        "MP42",
+        "MP44",
+        "MP46"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-18"
     },
     {
       "id": "D01",
@@ -4440,7 +4564,11 @@
       "trading_checks": [
         "SP01"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-17"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-17",
+      "production_checks": [
+        "MP48"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "F03",
@@ -4528,7 +4656,14 @@
         "SP44",
         "SP50"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-15"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-15",
+      "production_checks": [
+        "MP01",
+        "MP09",
+        "MP41",
+        "MP43"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-17"
     },
     {
       "id": "F04",
@@ -4637,7 +4772,12 @@
       "trading_checks": [
         "SP21"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10",
+      "production_checks": [
+        "MP40",
+        "MP42"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-18"
     },
     {
       "id": "F05",
@@ -5051,7 +5191,28 @@
         "SP59",
         "SP60"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19",
+      "production_checks": [
+        "MP10",
+        "MP24",
+        "MP27",
+        "MP28",
+        "MP34",
+        "MP35",
+        "MP39",
+        "MP40",
+        "MP43",
+        "MP46",
+        "MP47",
+        "MP51",
+        "MP52",
+        "MP53",
+        "MP56",
+        "MP57",
+        "MP59",
+        "MP60"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-22"
     },
     {
       "id": "O01",
@@ -5198,7 +5359,7 @@
     {
       "id": "O03",
       "title": "BOMs, routings and production resources",
-      "module": "Optional modules",
+      "module": "Manufacturing",
       "requirements": [
         "F16"
       ],
@@ -5215,7 +5376,8 @@
         "Planned time/rates [decimal]",
         "Scrap/co-output [qualified mode]",
         "Cost estimate [read-only]",
-        "Approval [status]"
+        "Approval [status]",
+        "Batch basis, effectivity, yield, scrap basis, approved substitutes, calendar, alternate capacity and rate revision"
       ],
       "actions": [
         "Create version",
@@ -5223,24 +5385,27 @@
         "Estimate cost",
         "Validate cycles/UOM",
         "Approve",
-        "Activate"
+        "Activate",
+        "Compare affected parents, simulate a revision and approve with an effective interval"
       ],
       "rules": [
         "A released work order keeps its BOM/route snapshot",
         "Cyclic BOM and invalid UOM block activation",
         "Bounded stock conversion can use a simple BOM without activating full routing/WIP",
-        "Specialist process/lean variants stay deferred"
+        "Specialist process/lean variants stay deferred",
+        "Reject ambiguous or cyclic methods and unavailable calendars. Freeze approved units, formulas, rates and operations at release"
       ],
       "states": [
         "Draft",
         "Invalid",
         "Approved",
         "Active",
-        "Superseded"
+        "Superseded",
+        "Change awaiting approval"
       ],
-      "acceptance": "A BOM revision changes future eligible work without rewriting an existing released order (A21/A32).",
+      "acceptance": "A BOM revision changes future eligible work without rewriting an existing released order (A21/A32). Show why a method applies and which released jobs retain the old revision. Prove a multi-level estimate with one yield adjustment.",
       "pattern": "document",
-      "scope": "Selected",
+      "scope": "Factory",
       "edition": "Team",
       "related": [
         "W09",
@@ -5249,12 +5414,29 @@
       ],
       "effects": "Production definitions and estimates only.",
       "design_status": "Proposed functional design; implementation acceptance pending",
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "production_checks": [
+        "MP03",
+        "MP04",
+        "MP05",
+        "MP06",
+        "MP07",
+        "MP08",
+        "MP09",
+        "MP14",
+        "MP19",
+        "MP26",
+        "MP27",
+        "MP28",
+        "MP41",
+        "MP56"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-5"
     },
     {
       "id": "O04",
       "title": "Demand, MRP and production planning",
-      "module": "Optional modules",
+      "module": "Manufacturing",
       "requirements": [
         "F16",
         "F07",
@@ -5273,7 +5455,8 @@
         "Lead times/calendars [settings]",
         "Capacity [constraints]",
         "Proposed orders [read-only]",
-        "Exception messages [read-only]"
+        "Exception messages [read-only]",
+        "Plan cutoff, forecast consumption, safety target, dated balances, demand links, lot rules, fences and finite resource load"
       ],
       "actions": [
         "Run plan",
@@ -5281,13 +5464,15 @@
         "Adjust proposal",
         "Approve selected proposals",
         "Create purchase/work orders",
-        "Replan"
+        "Replan",
+        "Compare simulations, trace a shortage, reschedule, split and firm a share"
       ],
       "rules": [
         "Forecast and plan suggestions do not create actual stock or GL",
         "Existing firm supply is not ordered twice",
         "Plan basis/revision is visible",
-        "Capacity conflicts and missing BOM/lead times are explicit"
+        "Capacity conflicts and missing BOM/lead times are explicit",
+        "Explain protected demand and any infeasible dates. Revalidate the source and capacity on approval. Reject a stale plan"
       ],
       "states": [
         "Draft inputs",
@@ -5295,11 +5480,12 @@
         "Exceptions",
         "Proposals ready",
         "Part released",
-        "Superseded"
+        "Superseded",
+        "Stale, frozen or capacity constrained"
       ],
-      "acceptance": "Rerunning unchanged demand does not duplicate released work/purchase orders (A21/A34/A40).",
+      "acceptance": "Rerunning unchanged demand does not duplicate released work/purchase orders (A21/A34/A40). Show how a late receipt changes the buy proposal and prevent two planners from booking the same interval.",
       "pattern": "workbench",
-      "scope": "Selected",
+      "scope": "Factory",
       "edition": "Team",
       "related": [
         "O03",
@@ -5310,12 +5496,36 @@
       ],
       "effects": "Proposals and explicitly released commitments only.",
       "design_status": "Proposed functional design; implementation acceptance pending",
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "production_checks": [
+        "MP05",
+        "MP07",
+        "MP08",
+        "MP10",
+        "MP11",
+        "MP12",
+        "MP13",
+        "MP14",
+        "MP15",
+        "MP16",
+        "MP17",
+        "MP18",
+        "MP19",
+        "MP20",
+        "MP28",
+        "MP51",
+        "MP52",
+        "MP55",
+        "MP56",
+        "MP57",
+        "MP59"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-8"
     },
     {
       "id": "O05",
       "title": "Work orders and WIP",
-      "module": "Optional modules",
+      "module": "Manufacturing",
       "requirements": [
         "F16",
         "F14",
@@ -5326,7 +5536,7 @@
         "Supervisor",
         "Cost accountant"
       ],
-      "goal": "Control material, work, partial/SFG/FG output and final costs for selected manufacturing.",
+      "goal": "Control material, work, partial/SFG/FG output and final costs for the standard factory.",
       "fields": [
         "*Work order/BOM/version [identity]",
         "*Target quantity/UOM [decimal]",
@@ -5335,7 +5545,8 @@
         "Materials/operations [progress]",
         "Partial outputs/scrap [lines]",
         "WIP/estimated/actual cost [permission]",
-        "Completion date [date]"
+        "Completion date [date]",
+        "Order snapshot, claimed lots, WIP by book, open input, scrap, held output, cost to complete and variance"
       ],
       "actions": [
         "Release",
@@ -5345,13 +5556,15 @@
         "Record partial output",
         "Review WIP",
         "Finish/settle",
-        "Correct"
+        "Correct",
+        "Release, stage, pause, return unused inputs, reverse a share, settle or close"
       ],
       "rules": [
         "Reservations remain owned by the correct work order even when source and WIP warehouse coincide",
         "Output does not duplicate earlier consumption",
         "Unused material and scrap have explicit disposition",
-        "Finishing checks unresolved quantities and cost sources"
+        "Finishing checks unresolved quantities and cost sources",
+        "Keep operational completion separate from financial settlement. Block closure on unprocessed events, unresolved holds or unexplained value"
       ],
       "states": [
         "Draft",
@@ -5360,11 +5573,12 @@
         "Part output",
         "Ready to finish",
         "Finished",
-        "Correction pending"
+        "Correction pending",
+        "On hold, completed awaiting settlement or settled"
       ],
-      "acceptance": "Material, labour, overhead, partial output and final variance reconcile without consuming another work order’s reservation (A21/A22).",
+      "acceptance": "Material, labour, overhead, partial output and final variance reconcile without consuming another work order’s reservation (A21/A22). Recover repeated partials, display before and after costs and follow the sold quantity into contribution.",
       "pattern": "workbench",
-      "scope": "Selected",
+      "scope": "Factory",
       "edition": "Team",
       "related": [
         "O03",
@@ -5375,12 +5589,42 @@
       ],
       "effects": "Qualified material/WIP/work/output/settlement operations with exact lineage.",
       "design_status": "Proposed functional design; implementation acceptance pending",
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "production_checks": [
+        "MP04",
+        "MP17",
+        "MP21",
+        "MP22",
+        "MP23",
+        "MP24",
+        "MP25",
+        "MP26",
+        "MP30",
+        "MP32",
+        "MP33",
+        "MP35",
+        "MP40",
+        "MP41",
+        "MP42",
+        "MP43",
+        "MP44",
+        "MP45",
+        "MP46",
+        "MP47",
+        "MP48",
+        "MP50",
+        "MP51",
+        "MP53",
+        "MP56",
+        "MP57",
+        "MP59"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-11"
     },
     {
       "id": "O06",
       "title": "Operator job and output tablet",
-      "module": "Optional modules",
+      "module": "Manufacturing",
       "requirements": [
         "F16",
         "F18"
@@ -5398,7 +5642,8 @@
         "Start/stop/time [capture]",
         "Scrap/rework reason [conditional]",
         "Inspection result [reference]",
-        "Server confirmation [read-only]"
+        "Server confirmation [read-only]",
+        "Operation, assignment, shift, accepted time, downtime, measured inputs, uncovered requirement, lot, output split and server receipt"
       ],
       "actions": [
         "Start/pause",
@@ -5407,14 +5652,16 @@
         "Record output",
         "Report scrap/rework",
         "Request help",
-        "Submit"
+        "Submit",
+        "Start, pause, resume, scan, submit a partial, query receipt and request correction"
       ],
       "rules": [
         "Large controls support gloves/tablets",
         "Permissions and work-order state revalidate at submit",
         "Pending local capture is not official Team posting",
         "Partial/SFG/FG output is explicitly identified",
-        "Failed submit preserves entered facts"
+        "Failed submit preserves entered facts",
+        "Show measured and automatic quantities before confirmation. Count only acknowledged output and preserve unacknowledged facts across restart"
       ],
       "states": [
         "Assigned",
@@ -5423,11 +5670,12 @@
         "Captured",
         "Awaiting confirmation",
         "Confirmed",
-        "Exception"
+        "Exception",
+        "Queued, awaiting receipt, conflict or rejected"
       ],
-      "acceptance": "Submitting the same partial output after a connection loss produces one accepted output event (A21/A34/A38).",
+      "acceptance": "Submitting the same partial output after a connection loss produces one accepted output event (A21/A34/A38). Enter five measured inputs and report four at two each. Apply three more once, even after losing the reply.",
       "pattern": "mobile",
-      "scope": "Selected",
+      "scope": "Factory",
       "edition": "Team",
       "related": [
         "O05",
@@ -5436,12 +5684,38 @@
       ],
       "effects": "Confirmed production/time/quality events under server authority; no local financial fallback.",
       "design_status": "Proposed functional design; implementation acceptance pending",
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "production_checks": [
+        "MP07",
+        "MP20",
+        "MP24",
+        "MP25",
+        "MP27",
+        "MP28",
+        "MP29",
+        "MP30",
+        "MP31",
+        "MP32",
+        "MP33",
+        "MP34",
+        "MP35",
+        "MP36",
+        "MP41",
+        "MP48",
+        "MP49",
+        "MP54",
+        "MP55",
+        "MP56",
+        "MP57",
+        "MP58",
+        "MP59"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-14"
     },
     {
       "id": "O07",
       "title": "Subcontract processing and custody",
-      "module": "Optional modules",
+      "module": "Manufacturing",
       "requirements": [
         "F17",
         "F14",
@@ -5462,7 +5736,8 @@
         "Service rate/charges [decimal]",
         "Partial outputs [lines]",
         "Custody locations [dimensions]",
-        "Billing source [links]"
+        "Billing source [links]",
+        "Direction, material owner, processor, issued lot, quantities with processor, returned, consumed and lost, service charge and linked receipt"
       ],
       "actions": [
         "Send/receive materials",
@@ -5470,13 +5745,15 @@
         "Receive/issue output",
         "Return unused materials",
         "Match service bill",
-        "Review custody"
+        "Review custody",
+        "Send, receive partially, compare custody, match service, bill, return or correct"
       ],
       "rules": [
         "Ownership is distinct from custody",
         "Customer-owned material is not company inventory value",
         "Service charges and output valuation link once",
-        "Partial processing and unused returns preserve source identity"
+        "Partial processing and unused returns preserve source identity",
+        "Block excess returns and reconcile remaining custody separately from owned value and billed quantities"
       ],
       "states": [
         "Ordered",
@@ -5484,11 +5761,12 @@
         "In process",
         "Part output",
         "Billing pending",
-        "Complete"
+        "Complete",
+        "With processor, partially returned or awaiting service match"
       ],
-      "acceptance": "Inward subcontract material remains customer-owned through processing while the service invoice is billed correctly (A23).",
+      "acceptance": "Inward subcontract material remains customer-owned through processing while the service invoice is billed correctly (A23). Reconcile output, scrap and unused material at the supplier. Credit a service once and confirm no duplicate inventory.",
       "pattern": "workbench",
-      "scope": "Selected",
+      "scope": "Factory",
       "edition": "Team",
       "related": [
         "P03",
@@ -5503,12 +5781,18 @@
       "trading_checks": [
         "SP55"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18",
+      "production_checks": [
+        "MP38",
+        "MP39",
+        "MP56"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-16"
     },
     {
       "id": "O08",
       "title": "Quality inspections and nonconformance",
-      "module": "Optional modules",
+      "module": "Manufacturing",
       "requirements": [
         "F18",
         "F14"
@@ -5526,7 +5810,8 @@
         "Accepted/rejected quantity [decimal]",
         "Nonconformance/cause [text]",
         "Corrective action/owner [task]",
-        "Disposition approval [status]"
+        "Disposition approval [status]",
+        "Sampling rule, reading, tolerance, held lot, nonconformance, supervisor, disposition, affected shipments and quality cost"
       ],
       "actions": [
         "Inspect",
@@ -5535,13 +5820,15 @@
         "Open nonconformance",
         "Assign action",
         "Approve release/disposal",
-        "Review trend"
+        "Review trend",
+        "Quarantine, release a share, reject, rework, start a recall and confirm corrective action"
       ],
       "rules": [
         "Required readings cannot be skipped",
         "Quality release requires authorised disposition",
         "Rejection does not delete quantity or automatically expense goods",
-        "Template changes preserve past result interpretation"
+        "Template changes preserve past result interpretation",
+        "Held balances cannot be promised, consumed or shipped. Preserve the genealogy of split and reworked lots"
       ],
       "states": [
         "Required",
@@ -5550,11 +5837,12 @@
         "Failed",
         "Quarantined",
         "Action open",
-        "Released/closed"
+        "Released/closed",
+        "Awaiting inspection, held, released in part, under recall or resolved"
       ],
-      "acceptance": "Rejected receipts remain traceable and unavailable until an approved disposition command completes (A10/A23).",
+      "acceptance": "Rejected receipts remain traceable and unavailable until an approved disposition command completes (A10/A23). Trace a suspect input to affected outputs, deliveries and returns. Prove that a different authorised user controls release.",
       "pattern": "workbench",
-      "scope": "Selected",
+      "scope": "Factory",
       "edition": "Team",
       "related": [
         "P04",
@@ -5567,7 +5855,17 @@
       "worked_cases": [
         "Q12"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "production_checks": [
+        "MP34",
+        "MP35",
+        "MP36",
+        "MP37",
+        "MP50",
+        "MP51",
+        "MP56"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-15"
     },
     {
       "id": "O09",
@@ -6022,7 +6320,11 @@
       "trading_checks": [
         "SP54"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18",
+      "production_checks": [
+        "MP50"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "A03",
@@ -6200,7 +6502,11 @@
       "trading_checks": [
         "SP52"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19",
+      "production_checks": [
+        "MP53"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-22"
     },
     {
       "id": "A05",
@@ -6293,7 +6599,15 @@
         "SP53",
         "SP58"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18",
+      "production_checks": [
+        "MP29",
+        "MP31",
+        "MP49",
+        "MP54",
+        "MP58"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "A06",
@@ -6384,7 +6698,12 @@
         "SP53",
         "SP58"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18",
+      "production_checks": [
+        "MP54",
+        "MP58"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "A07",
@@ -6463,7 +6782,13 @@
         "SP53",
         "SP60"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18",
+      "production_checks": [
+        "MP55",
+        "MP58",
+        "MP60"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "A08",
@@ -6546,7 +6871,12 @@
         "SP55",
         "SP60"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-22"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-22",
+      "production_checks": [
+        "MP01",
+        "MP60"
+      ],
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
     },
     {
       "id": "L01",
@@ -7275,6 +7605,19 @@
     "decision": "../CORE_SALES_AND_PURCHASING.md#gates",
     "worked": "../WORKED_ACCEPTANCE_CASES.md#trading-run",
     "workstreams": "../trading/TRADING_WORKSTREAMS.csv",
+    "acceptance": "Pending"
+  },
+  "production_contract": {
+    "edition": "Team",
+    "source": "../CORE_MANUFACTURING_AND_PLANNING.md",
+    "scope": "Mandatory standard factory in M3, enable per site",
+    "commands": "../production/PRODUCTION_COMMANDS.md",
+    "procedures": "../production/PRODUCTION_ACCEPTANCE.csv",
+    "reference_outcomes": "../production/PRODUCTION_COVERAGE.csv",
+    "posting": "../production/PRODUCTION_POSTING.csv",
+    "decision": "../CORE_MANUFACTURING_AND_PLANNING.md#gates",
+    "worked": "../WORKED_ACCEPTANCE_CASES.md#production-run",
+    "workstreams": "../production/PRODUCTION_WORKSTREAMS.csv",
     "acceptance": "Pending"
   }
 }

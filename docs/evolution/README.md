@@ -1,5 +1,7 @@
 # Atlas architecture and implementation
 
+**Team M3 · Specification 1.15 · 2 January 2027.** [Manufacturing and planning completeness](../specification/CORE_MANUFACTURING_AND_PLANNING.md#gates) is mandatory. [Commands](../specification/production/PRODUCTION_COMMANDS.md) · [Acceptance](../specification/production/README.md) · [Task mapping](../specification/production/PRODUCTION_WORKSTREAMS.csv). Qualify native Flutter against the pinned Rust host. Require MP01–57 before the RC and MP58–60 in M4. Retain five workstreams and minimal manual CI.
+
 **Required for Team 1.0 · Specification 1.14.** [Independent engineering](../specification/INDEPENDENT_ENGINEERING.md) · [Inventory Profiles](../specification/INVENTORY_PROFILES.md) · [Historical import](../specification/HISTORICAL_IMPORT.md). Protect independent design and private source boundaries. M3 qualifies both import modes, restart and reconciliation on the actual candidate. M4 proves live operation, two isolated rehearsals and cleared distribution. Keep the two milestones, five parallel streams, conditional 17 May 2027 target and existing manual CI only.
 
 Atlas now has two complete Flutter applications. Each integrates the former
@@ -8,7 +10,7 @@ Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
-| [Product specification](../specification/README.md) | Version 1.14 · functional/technical requirements, business priorities and source/acceptance registers |
+| [Product specification](../specification/README.md) | Version 1.15 · functional/technical requirements, business priorities and source/acceptance registers |
 | [Sales and purchasing completeness](../specification/CORE_SALES_AND_PURCHASING.md#gates) | Mandatory M3 journeys, [60 procedures](../specification/trading/README.md) and [approval evidence](phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence) |
 
 | [Stock and warehouse completeness](../specification/CORE_STOCK_AND_WAREHOUSE.md#gates) | Mandatory M3 physical and financial stock, [52 checks](../specification/stock/README.md) and [stock evidence](phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence) |

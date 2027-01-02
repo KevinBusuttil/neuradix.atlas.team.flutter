@@ -1,6 +1,6 @@
 # Atlas Team · Worked acceptance cases
 
-**Specification 1.14.** Apply [IE01–IE04](INDEPENDENT_ENGINEERING.md#checks), [IP01–IP12](INVENTORY_PROFILES.md#acceptance) and [HI01–HI08](HISTORICAL_IMPORT.md#acceptance-and-evidence) with the existing Q cases. Use independently prepared expectations. Preserve all earlier acceptance requirements.
+**Specification 1.15.** Apply [IE01–IE04](INDEPENDENT_ENGINEERING.md#checks), [IP01–IP12](INVENTORY_PROFILES.md#acceptance) and [HI01–HI08](HISTORICAL_IMPORT.md#acceptance-and-evidence) with the existing Q cases. Use independently prepared expectations. Preserve all earlier acceptance requirements.
 
 **1 January 2027 · Product specification 1.13 · Screen edition 1.11**
 
@@ -286,6 +286,20 @@ Run [15 ordered checkpoints](stock/STOCK_SCENARIOS.json) with [the declared two-
 Verify 11 owned at €146, six free, four held and one in transit. Identify each location and outstanding transfer. Resolve the transit discrepancy separately. Retry lost responses and reject changed intent. Never use a receiving-bin variance to clear missing transit. On another copy execute SW23 with moving counts. A snapshot of 100, issue of five, observation of 93 and later receipt of four give a variance of −2 and final 97.
 
 On a separate synthetic book prove SW08 and [XF06](EXTENSION_FRAMEWORK.md#acceptance). A failed inspection preserves the claim and all five units at €20. After approval, issue two to leave €12 and reverse to €20. Revoke authority during a pending scan and preserve the original evidence. Repeat the native hold without the application.
+
+<a id="production-run"></a>
+
+## MP56 · From demand to sold output
+
+Use the [connected sequence](production/PRODUCTION_COMMANDS.md#connected) on a fresh factory book. Firm ten once, protect 20 inputs at €6 and book 90 minutes. Replan with the firm order. There is no new purchase or work order. At the same position, staging leaves physical quantity unchanged. Enter five measured inputs and report four good. Recover the lost reply. The receipt adds exactly three automatic inputs and records four finished units only once. Measure four more inputs for remaining work.
+
+| Checkpoint | Expected reconciliation |
+| --- | --- |
+| First cutoff | 12 inputs × €6 + 54 minutes at €20/hour + €6 overhead = €96. Output €64 plus open WIP €32. Three sold cost €48. Raw €48 and one finished €16 remain. |
+| Second cutoff | Consume eight more. Add 45 minutes and €4 overhead. €32 opening WIP + €48 + €15 + €4 = €99 to clear. Finish six, sell one more and settle. |
+| Actual close | €120 material + €33 labour + €10 overhead = €163. Six remaining at €16.30 give €97.80, four sold cost €65.20, WIP zero. Actual labour exceeds plan by €3. |
+
+Reconcile lot and order facts, physical stock, each book and voucher. Test the [other settlement policy](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-18) and late charges on independent copies. A held output is ineligible until released. Reproduce the separate planning shortage and both subcontract directions. Confirm W09 independently with planning off.
 
 <a id="q13"></a>
 

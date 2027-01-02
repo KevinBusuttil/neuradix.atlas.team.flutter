@@ -1,5 +1,7 @@
 # Atlas Team · Core finance
 
+**M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Reconcile opening WIP plus new inputs and absorption less output, recoveries and expensed loss to closing WIP by order and book. Reconcile actual, standard and late-charge cases separately and retain FC31 and FC32.
+
 **Specification 1.14.** Require versioned native policy, independent expected results and exact historical reconciliation. [Inventory pools](INVENTORY_PROFILES.md#authority) govern costing. [Historical vouchers](HISTORICAL_IMPORT.md#hi03) own imported effects. Use [independent engineering](INDEPENDENT_ENGINEERING.md) for all examples.
 
 **1 January 2027 · Specification 1.9 · Required Team finance contract and acceptance criteria · Native Flutter, Rust and PostgreSQL**
@@ -310,7 +312,7 @@ The JSON ends before a fiscal-year transfer. Exercise the year-end and reopening
 
 ### Scope retained
 
-Core includes company finance, ordinary GL and subledgers, bank, generic tax, FX, stock accounting, reporting, intercompany operations and consolidation. Preserve the selected distribution workflows, including Customer Rebates. The existing module selection in [#32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) still applies. If enabled, reconcile each fixed-asset book from opening plus acquisitions and transfers to depreciation, disposal, gain or loss and closing net value. For budgets, release a commitment as actuals replace it, so a 100 order billed for 40 shows 60 committed and 40 actual. Reconcile selected POS, projects and production ledgers separately. Preserve the existing P3 product check. Country-specific filing, native payroll, specialist instruments and centralised cross-company cash settlement remain outside the core claim.
+Core includes company finance, ordinary GL and subledgers, bank, generic tax, FX, stock accounting, reporting, intercompany operations and consolidation. Preserve the selected distribution workflows, including Customer Rebates. For the remaining optional modules, selection in [#32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) still applies. If enabled, reconcile each fixed-asset book from opening plus acquisitions and transfers to depreciation, disposal, gain or loss and closing net value. For budgets, release a commitment as actuals replace it, so a 100 order billed for 40 shows 60 committed and 40 actual. Reconcile mandatory production ledgers separately from selected POS and project ledgers. Preserve the existing P3 product check. Country-specific filing, native payroll, specialist instruments and centralised cross-company cash settlement remain outside the core claim.
 
 <a id="retained"></a>
 

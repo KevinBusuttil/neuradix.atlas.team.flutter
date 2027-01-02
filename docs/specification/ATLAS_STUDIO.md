@@ -1,5 +1,7 @@
 # Atlas Studio · Native application designer
 
+**M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Require MP50. Preview and publish a scoped inspection field and a conditional review. Demonstrate rollback with no live posting from preview and no bypass of stock, inspection or fiscal controls.
+
 **Team specification 1.12 · 1 January 2027 · Mandatory for M3 Team RC · Implementation and acceptance pending**
 
 Open **Administration → Atlas Studio** or choose **Customise this form** on a supported record. Studio is the native Flutter workspace for [SCR-A02](USER_FUNCTIONAL_SPECIFICATION.md#scr-a02). It brings together application design, safe testing and release review. A sales user sees the resulting invoice and actions. A developer sees which application contributed each field, its server rules and where to change it.

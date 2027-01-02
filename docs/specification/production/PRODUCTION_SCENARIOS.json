@@ -1,0 +1,40 @@
+{
+  "scope": "Independent synthetic cases, not application results. Currency examples use EUR and the cost methods use separate books.",
+  "demand": {
+    "forecast": 100, "matching_orders": 70, "protected_orders": 15,
+    "previous_forecast": 80, "previous_actual": 100, "alpha": "0.30",
+    "physical": 50, "held": 8, "external_claim": 12, "firm_fg": 25, "buffer": 10, "multiple": 20,
+    "intermediate_per_fg": 2, "intermediate_stock": 30, "intermediate_ontime": 30, "intermediate_lot": 25,
+    "net_kg_per_intermediate": "1.8", "yield": "0.90", "raw_stock": 45, "firm_raw": 15, "buffer_raw": 20, "purchase_pack": 25,
+    "needed": "2027-03-16", "business_days": 2, "nonworking_dates": []
+  },
+  "capacity": {
+    "shift_minutes": 480, "unavailable": [[0,30],[120,180],[240,270]], "setup": 30, "run_per_unit": 4,
+    "runtime": 300, "ideal_minutes": 3, "pieces": 90, "good": 81
+  },
+  "materials": {
+    "initial": 24, "reserved_A": 14, "reserved_B": 10, "attempt_B": 11, "consumed_A": 8,
+    "staged": 20, "measured": 12, "returned": 3,
+    "target": 10, "component_per_good": 2, "consumed_before": 5,
+    "declarations": [
+      {"event":"D1","quantity":4,"snapshot":1,"expected":"committed"},
+      {"event":"D1","quantity":4,"snapshot":1,"expected":"replayed"},
+      {"event":"D1","quantity":5,"snapshot":1,"expected":"conflict"},
+      {"event":"D2","quantity":6,"snapshot":2,"expected":"committed"},
+      {"event":"D3","quantity":1,"snapshot":3,"expected":"overrun"}
+    ],
+    "minutes":90, "pause":15, "equivalents":100, "good":95, "normal_loss":3, "abnormal_loss":2, "rework":5, "restored":4, "scrap":1
+  },
+  "conversion": {"inputs":[6,6],"charge":3,"second_base":100,"second_charge":12},
+  "outbound":{"sent":100,"unit_rate":2,"consumed":80,"returned":10,"retained":10,"output":8,"service":40},
+  "inbound":{"received":50,"consumed":40,"returned":10,"output":8,"service":60,"company_material_value":0},
+  "joint":{"cost":230,"recovery":20,"shares":["0.70","0.30"]},
+  "cost": {
+    "rate":6, "planned_material":20, "planned_hours":"1.5", "hourly":20, "overhead":10, "provisional":16,
+    "periods":[
+      {"input":12,"labour":18,"overhead":6,"output":4,"sold":3},
+      {"input":8,"labour":15,"overhead":4,"output":6,"sold":1}
+    ],
+    "late_charge":10
+  }
+}

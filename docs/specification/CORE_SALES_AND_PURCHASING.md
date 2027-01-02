@@ -1,5 +1,7 @@
 # Atlas Team · Sales and purchasing
 
+**M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Feed dated demand, eligible receipts and amendments into the plan. Prove both subcontract directions, supplier cost changes, customer-owned inputs and service billing. Keep blanket releases separate from production orders.
+
 **Specification 1.13 · User edition 1.11 · 1 January 2027 · Mandatory for M3 Team RC.** Implementation and independent application acceptance remain pending.
 
 [User journeys](USER_FUNCTIONAL_SPECIFICATION.md#trading-workflows) · [Technical requirements](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#trading-authority) · [Commands](trading/TRADING_COMMANDS.md) · [M3 and M4 decisions](#gates) · [Evidence baseline](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence)
@@ -326,7 +328,7 @@ Keep an approved supplier site, purchasing currency, payee, payment terms, lead 
 
 | Stage | Required behaviour |
 | --- | --- |
-| Request | Identify source, including sales shortage, replenishment, manual or selected production demand. Record needed-by date, destination, requesting centre, project, quantity or approved amount, estimate and budget owner. Preserve purchase versus transfer choice. |
+| Request | Identify source, including sales shortage, replenishment, manual or approved production demand. Record needed-by date, destination, requesting centre, project, quantity or approved amount, estimate and budget owner. Preserve purchase versus transfer choice. |
 | Approve | Route by effective role, category and cumulative amount in approval currency. Include related requests when applying anti-split policy. Hold missing rates and invalid grants. If commitments are enabled, transfer the reservation rather than counting both request and order. |
 | Invite | Create a request revision and supplier-specific invitations with attachments, deadline, time zone and response channels. No supplier sees another offer. Record no-bid and expiry. A correction produces a new revision and a decision on responses already received. |
 | Respond | Store supplier reference and version, original unit, price basis, currency, discounts, minimum, delivery schedule, freight, tax, incoterm, validity, substitutions and exclusions. Preserve withdrawn and superseded responses. A late submission needs an explicit exception. |
@@ -465,7 +467,7 @@ Create a cross-reference between approved party roles, companies, counterpart do
 
 Prove ordinary sales and purchases on the vanilla book. Build the [Studio overlays](ATLAS_STUDIO.md#acceptance) under STU08–09. Test 100.00 and 100.01 with valid, wrong-book and revoked credit approvals. The sales user sees the credit panel without designer access. A buyer’s preview cannot receive goods. Return to the intact draft. Neither package can waive native rules.
 
-> Keep drop shipment, external marketplaces, POS and subcontracting subject to their existing selection rules. If chosen, qualify linked third-party delivery, responsibility for title, no invented warehouse move and one bill or issue per accepted share.
+> Keep drop shipment, external marketplaces, and POS subject to their existing selection rules. If chosen, qualify linked third-party delivery, responsibility for title, no invented warehouse move and one bill or issue per accepted share.
 
 *[Company pairing](MULTI_COMPANY.md#trade)    /    [Studio #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30)    /    [Selected workflows #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32)    /    [Integration #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33)*
 
