@@ -19,6 +19,24 @@ Use one versioned synthetic package with independent expectations, two unrelated
 
 **Validation budget.** Use [local checks and manual CI](../CI_POLICY.md). Run focused tests during delivery and relevant full suites before qualification. Coordinate one hosted round for the M3 candidate and one for M4. Additional runs require a failed check, a changed candidate or mandatory evidence unavailable locally. No automatic runs or separate rounds per stream, issue, import or assessment.
 
+<a id="rest-mcp-delivery"></a>
+
+## Specification 1.19 · REST API and MCP server required in M3
+
+Keep migration first. Implement the [integration contract](../specification/REST_AND_MCP.md) through the [current assignments](../specification/integrations/REST_MCP_WORKSTREAMS.csv). One lead edits each shared file. Post a versioned contract and fixture in the owning issue before dependants integrate. Coordinate proposed changes there and rerun affected local tests. Keep all other mandatory work and the existing manual CI budget.
+
+| Stream | First responsibility | Acceptance contribution |
+| --- | --- | --- |
+| A · Finance and multi-company | #6 and #9 freeze scopes, version rules, economic identity and independent expectations. | Company, field, approval and finance decisions. Chair #37 and #49. |
+| B · Inventory and costing | #18–24 specify position and movement fields, layers and cost restrictions. | Verify the HI03 reads and denial cases. Coordinate pilot corrections in #46. |
+| C · Trading and rebates | #11–14 supply order, draft, invoice, credit and return contracts. #32 brings all mandatory operating profiles. | Reconcile business links and protect external effects in #39 and #41. |
+| D · Flutter and distribution | #25 and #30–31 own native enquiry, Studio preview, grants and support screens. | Measure #36 and coordinate the real user run in #38, packages and guidance. |
+| E · Migration and reconciliation | #33 owns Rust routes, shared query service, OpenAPI and the MCP adapters. #34 keeps bulk ingestion separate. | Provide committed history, replay, upgrade and recovery evidence with #35, #42 and #43. |
+
+By 15 January agree the inventory, test identities and capacity limits. By 31 January demonstrate a scoped sale, denied access and one recoverable draft. Bring real REST and MCP client traces to the 15 February integration review. Use the 24 February close to check history. Submit results or named gaps on 25 February for the 26 February assessment and preserve the 28 February migration review. Integrate custom records and recovery by 15 March and measure by 19 March.
+
+**Decision.** Apply [RM01–24](../specification/REST_AND_MCP.md#gates) in addition to prior checks. Missing implementation or evidence blocks M3. M4 starts from accepted interfaces and proves operation in the [same pilot](TEAM_1_0_SCOPE_AND_PILOT.md#rest-mcp-pilot). Neither a disabled connection nor an optional AI service removes this requirement.
+
 <a id="retail-delivery"></a>
 
 ## Specification 1.18 · POS and retail management
@@ -157,10 +175,10 @@ Run A–E together from January. The lead coordinates integration and evidence f
 | 25–26 February | Freeze the five dated evidence sets on 25 February. Assess scope, integrity, actual throughput, operator capacity and recovery margin on 26 February. Record unproved items and remediation. This review grants no release or deployment authority. |
 | 28 February | Review #34 formally using a complete representative month on a populated book. Reconcile signed GL, tax, allocations, inventory close, individual cost changes and pending work. Test a subsequent period, backdated corrections, recovery and sustained throughput. Report gaps and time remaining. Reconcile cross-period WIP and recover interrupted work. |
 | 15–19 March | Integrate Customer Rebates, returns, conversions, deposits, route and cashier reconciliation, selected integrations, consolidated reports and native workspaces. Reconcile a multi-period history through year-end. Finish the full enabled M3 scope and prepare the pinned candidate. Integrate the standard factory under T30 by 15 March. |
-| 24–26 March | Target M3-T35 on 24 March and T36 on 26 March. Require [stock and warehouse completeness](#stock-delivery), [financial completeness](#finance-delivery), [Rust and Flutter extensions](#extension-delivery), [Atlas Studio](#studio-delivery), independent Warehouse and Finance review and two actual users on two devices. Keep M3 blocked on any missing mandatory result. Aim to finish M3 no later than 31 March. Require [PJ01–57](#project-delivery), [FA01–57](#asset-delivery), [MP01–57](#production-delivery), SP01–57 and the independent engineering, Inventory Profiles and continuity decisions. |
-| 29–31 March | Prepare M4-T01–T06 locally alongside M3. Accept the commercial pair only in dependency order after M3. Verify enabled services, deployment and rollback, then restore and security before pilot entry. Preparation cannot substitute for T04–T06 approval. Require SP58, MP58 and FA58 before pilot entry. |
-| 1–30 April | M4-T07 runs the [three-company pilot](TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) on the signed pair. Require four weeks of real use through an actual month-end, concurrent devices, P1–P10, FC34 and SW47. A presents member and group reconciliations for independent approval, B stock and close, C trade and rebates, D operations and devices, E import and recovery. If entry slips, retain the full pilot duration and month-end. Include SP59, [MP59](TEAM_1_0_SCOPE_AND_PILOT.md#production-pilot) at an operating factory and [FA59](TEAM_1_0_SCOPE_AND_PILOT.md#asset-pilot) with a genuine asset owner. One company may cover both. |
-| 1–14 May | After pilot acceptance, resolve findings and requalify affected M3/M4 results by 7 May. Verify signed releases and upgrades by 11 May, support readiness by 13 May and final validation and approval by 14 May. Rehearse recovery and migration twice, including the final pair. Require SP60, MP60 and FA60 on the signed release pair. |
+| 24–26 March | Require [REST and MCP](#rest-mcp-delivery) through RM20 on 24 March and RM21 on 26 March. Target M3-T35 on 24 March and T36 on 26 March. Require [stock and warehouse completeness](#stock-delivery), [financial completeness](#finance-delivery), [Rust and Flutter extensions](#extension-delivery), [Atlas Studio](#studio-delivery), independent Warehouse and Finance review and two actual users on two devices. Keep M3 blocked on any missing mandatory result. Aim to finish M3 no later than 31 March. Require [PJ01–57](#project-delivery), [FA01–57](#asset-delivery), [MP01–57](#production-delivery), SP01–57 and the independent engineering, Inventory Profiles and continuity decisions. |
+| 29–31 March | Require RM22 before pilot entry. Prepare M4-T01–T06 locally alongside M3. Accept the commercial pair only in dependency order after M3. Verify enabled services, deployment and rollback, then restore and security before pilot entry. Preparation cannot substitute for T04–T06 approval. Require SP58, MP58 and FA58 before pilot entry. |
+| 1–30 April | Run RM23 with approved REST and MCP clients. M4-T07 runs the [three-company pilot](TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) on the signed pair. Require four weeks of real use through an actual month-end, concurrent devices, P1–P10, FC34 and SW47. A presents member and group reconciliations for independent approval, B stock and close, C trade and rebates, D operations and devices, E import and recovery. If entry slips, retain the full pilot duration and month-end. Include SP59, [MP59](TEAM_1_0_SCOPE_AND_PILOT.md#production-pilot) at an operating factory and [FA59](TEAM_1_0_SCOPE_AND_PILOT.md#asset-pilot) with a genuine asset owner. One company may cover both. |
+| 1–14 May | Require RM24 on the signed pair. After pilot acceptance, resolve findings and requalify affected M3/M4 results by 7 May. Verify signed releases and upgrades by 11 May, support readiness by 13 May and final validation and approval by 14 May. Rehearse recovery and migration twice, including the final pair. Require SP60, MP60 and FA60 on the signed release pair. |
 | 17 May | Target Team 1.0 availability after M4-T11. If evidence is incomplete, publish blockers, affected streams, owners and a revised forecast. Never infer authority to switch a live business from this date. |
 
 <a id="stock-delivery"></a>
@@ -227,8 +245,8 @@ A owns member and group finance, B inventory and costing, C trading and rebates,
 
 | Active milestone | Implementation scope | Exit evidence |
 | --- | --- | --- |
-| **M3 — Team RC** | Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: single-company and group setup, shared masters, linked trade, consolidated statements, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance. [Stock and warehouse completeness](#stock-delivery), [financial completeness](#finance-delivery), the [extension framework](#extension-delivery) and [Atlas Studio](#studio-delivery) must pass before RC approval. |
-| **M4 — Team 1.0** | Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user, three-company month-end pilot evidence. Require STU13–STU15, SW47 and SW48, Warehouse approval, independent accountant approval of member and group reconciliations and verified extension operation on the signed package set. |
+| **M3 — Team RC** | Deliver both the [REST API and MCP server](#rest-mcp-delivery) through RM21. Begin with a short app/backend baseline refresh, then implement the agreed Team gaps: single-company and group setup, shared masters, linked trade, consolidated statements, operational and accountant/CFO journeys, server-posted business flows, stock/financial integrity, reports, sync, retry, permissions and recovery | Working candidate, reconciled business scenarios, current pinned backend integration, selected native package(s), and the existing two-user/two-device RC acceptance. [Stock and warehouse completeness](#stock-delivery), [financial completeness](#finance-delivery), the [extension framework](#extension-delivery) and [Atlas Studio](#studio-delivery) must pass before RC approval. |
+| **M4 — Team 1.0** | Verify the accepted interfaces through RM22–24. Pilot-driven fixes, deployment/upgrade/recovery and monitoring, final release pairing/signing/support, real business use and accountant reconciliation | Existing Team GA gates and accepted multi-user, three-company month-end pilot evidence. Require STU13–STU15, SW47 and SW48, Warehouse approval, independent accountant approval of member and group reconciliations and verified extension operation on the signed package set. |
 | **Deferred — Solo M1/M2** | Dedicated Solo features, owner UX, observations, pilot and release | Resume when reprioritised; preserve its independent/offline and non-finance-user requirements |
 
 There are **two active delivery milestones**. Baseline capture, P0–P7 work
@@ -256,7 +274,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.18](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.19](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying policy-driven GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a

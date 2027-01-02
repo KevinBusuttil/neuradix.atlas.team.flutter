@@ -14,6 +14,8 @@ dashboard and acceptance of the full commercial application are distinct results
 
 - [Migration handoffs and evidence](#migration-evidence) · Start #34 across all five streams. Submit 25 February for the 26 February assessment.
 
+- [Required REST API and MCP server](#rest-mcp-evidence) · [24 checks](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Existing tasks](../../specification/integrations/REST_MCP_WORKSTREAMS.csv)
+
 - [Required POS and retail management](#retail-evidence) · [60 checks](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Five workstreams](../../specification/retail/RETAIL_WORKSTREAMS.csv)
 
 - [Required project management and costing](#project-evidence) · [60 checks](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Five workstreams](../../specification/projects/PROJECT_WORKSTREAMS.csv)
@@ -47,6 +49,26 @@ the existing M3/M4 delivery milestones; GitHub's native Milestone field is separ
 administrative metadata. At publication, native milestone records are not created:
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
+
+<a id="rest-mcp-evidence"></a>
+
+## Specification 1.19 · Mandatory M3 REST API and MCP server
+
+**Pending implementation and verification.** F24 now requires both interfaces. Keep the existing 36 M3 and 11 M4 tasks, including the three closed foundations. The new requirements below apply to the 44 open tasks. Earlier test and status entries retain their original scope. No current runtime, user, pilot or release approval follows from this specification.
+
+[Contract](../../specification/REST_AND_MCP.md#gates) · [Native workflows](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#integration-workflows) · [Worked run](../../specification/WORKED_ACCEPTANCE_CASES.md#rest-mcp-run) · [24 checks](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Task assignments](../../specification/integrations/REST_MCP_WORKSTREAMS.csv) · [Schedule](../../team/TEAM_FIRST_DELIVERY_PLAN.md#rest-mcp-delivery)
+
+A owns financial and security controls. B owns stock and valuation. C owns commercial and operating records. D owns native settings, Studio, packaging and user checks. E delivers the Rust services in [M3-T31](#task-m3-t31), separate from bulk import. Each owner supplies the assigned part of shared procedures. #37 gathers results or gaps for 25–26 February and reviews the complete pair on 24 March.
+
+| Gate | Additional binding condition | Result |
+| --- | --- | --- |
+| M3-T35 · #37 | RM01–20. Require actual REST v1 and read-only MCP clients on both transports, approved record and draft coverage, independent controls, current Flutter pin, Rust and PostgreSQL evidence, recovery and budget results. | Pending |
+| M3-T36 · #38 | RM21 on 26 March. Two users demonstrate permitted and rejected actions on the same pair. Withhold RC for any missing mandatory result. | Pending |
+| M4-T01–06 · #39–44 | RM22 after accepted M3. Demonstrate service operation, safe external effects, access controls, monitoring, recovery and isolation before pilot entry. | Pending |
+| M4-T07 · #45 | RM23 in the three-company, four-week pilot through actual April close. Require both client paths and review of permission changes. | Pending |
+| M4-T08–11 · #46–49 | RM24. Recheck changes, signed distribution, compatibility and support. Require two timed isolated rehearsals and final approval on 14 May before conditional 17 May 2027 availability. | Pending |
+
+Record scoped fixture, exact revisions, interface versions, command, expected and actual effects, result, reviewer and retest in the issue and here. Preserve prior evidence and keep real data private. Use local checks first. Keep one coordinated manual hosted round per milestone with the existing exception rules.
 
 <a id="retail-evidence"></a>
 
@@ -317,7 +339,7 @@ Record run and revision, profile, source line IDs, expected and actual stock, cu
 
 ## Specification 1.5 · Team desktop acceptance
 
-[Product contract 1.18](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.16](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
+[Product contract 1.19](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.17](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
 
 Keep native Flutter, the Rust authority and Team first. Keep **36 M3 tasks and 11 M4 tasks**. The three closed tasks retain their original scope. The 44 open tasks carry specific additional desktop checks below. E08 records design review only. All previous acceptance checks, dependency gates and historical test limits continue to apply.
 
@@ -421,7 +443,7 @@ In parallel with the work below, A owns M3-T04 shared extension contracts, D coo
    adjustment drill-through, T15 group journals and T24 consolidated reporting.
 4. **M3-T25/T26/T27**: deliver the Insight route process, returnables and
    Customer Rebates alongside the remaining setup, screen, migration and quality gates.
-5. **M3-T35/T36** require [POS and retail completeness](#retail-evidence), [project management and costing](#project-evidence), [fixed asset completeness](#asset-evidence), [manufacturing and production planning completeness](#production-evidence), [sales and purchasing completeness](#trading-evidence), [Atlas Studio](#studio-evidence), [stock and warehouse completeness](#stock-evidence), [extension acceptance](#extension-evidence), [financial completeness](#finance-evidence) and all existing
+5. **M3-T35/T36** require [REST API and MCP server acceptance](#rest-mcp-evidence), [POS and retail completeness](#retail-evidence), [project management and costing](#project-evidence), [fixed asset completeness](#asset-evidence), [manufacturing and production planning completeness](#production-evidence), [sales and purchasing completeness](#trading-evidence), [Atlas Studio](#studio-evidence), [stock and warehouse completeness](#stock-evidence), [extension acceptance](#extension-evidence), [financial completeness](#finance-evidence) and all existing
    RC conditions on the exact candidate. Keep M3 open until every mandatory decision passes.
    M4 handles live operation, pilot findings and commercial readiness.
 
@@ -705,6 +727,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Freeze the synthetic package and independent expected results with #34. Agree who posts each opening, voucher, cost, tax and settlement, which profile owns it and which missing facts stop a batch. Chair the 26 February assessment.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Freeze the resource and command inventory, disclosure rules, two transports, client versions and numeric budgets with A–E. Assign a reviewer and synthetic reference result per domain by 15 January.
+
+[RM01](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Prior specifications and functional inventories document earlier coverage. Apply independent requirements and synthetic expected results for acceptance.
 
 **Specification 1.14 · pending verification**
@@ -835,6 +863,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Give #34 distinct company and book identities in two profiles, a linked three-company example and a fresh book. Demonstrate rejection of a foreign account or warehouse before any write.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Test identical IDs in different companies and books through discovery, reads and operation lookup. Enrol a service identity without borrowing a device. Reject mixed scopes and stale membership.
+
+[RM02](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Company setup, invitations, membership and device registration/revocation exist, with historical API and container E2E evidence.
 
@@ -967,6 +1001,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Agree the durable result key and conflict response with #33–35. Simulate a lost acknowledgement and a changed retry. Count one economic effect and a single checkpoint on restart.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Race Flutter and REST draft edits. Prove lost replies, duplicate commands and changed intent recover one durable outcome with no additional number or external delivery. Recheck access on replay.
+
+[RM06, RM07](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Team sync, conflict handling, official numbering, idempotent submission and offline-till confirmation exist. Historical multi-device tests exercised conflicts, lost responses and stock convergence.
 
 **Specification 1.14 · pending verification**
@@ -1098,6 +1138,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Publish the preview, load, retry, approval and cost-view permissions to D and E. Include denial and mid-run revocation cases for links, exception lists and exported totals.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Own the grants for each channel and action. Revoke during paging and tool calls. Inspect filters, field names, logs, attachments, counts, errors and related records for leaks.
+
+[RM02, RM05, RM15](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Server role/company checks and dashboard document/field filtering exist. Existing generic search/list/form paths still need complete current-user scope qualification.
 
@@ -1232,6 +1278,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Hand E a signed expected journal with separate debit and credit distributions, currency and dimension splits. Change the current policy and show inherited history stays unchanged.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Require explicit authorised invoice commands and existing preview, approval and locking rules. Prove immutable posted data, refused status edits and one linked correction. Prevent all posting through tools.
+
+[RM07, RM08, RM09](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** The posting engine, default account resolution and 16 shared legacy accounting fixtures exist. The selected policy-driven account/dimension/posting-role profiles and full preview contract are not qualified.
 
 **Specification 1.14 · pending verification**
@@ -1365,6 +1417,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Give #34 an opening order with two identical products on different lines and one partially committed share. Carry forward only outstanding demand. A new price or credit rule must leave history intact.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Deliver the first sales-order draft through REST with repeated item lines. Test credit restrictions, a stale edit and eligible draft retirement. Compare read-only MCP with the permitted order view.
+
+[RM04, RM06, RM11](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** CRM/selling metadata, conversion actions, quotation status, pricing and fulfilment helpers exist.
 
 **Specification 1.14 · pending verification**
@@ -1493,6 +1551,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Supply the first linked sale, delivery, invoice and partial payment to A, B and E. Trace each posted source portion once and block duplicate stock, tax, communications and rebate earning on replay.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Expose delivery, invoice, credit and service lines with stable source links. Run the Review rule through an approved invoice command. Refuse direct edits of posted totals and automated repeat billing.
+
+[RM04, RM08, RM11](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Sales Invoice and Delivery Note server posting, existing forms, conversion and recurring-invoice helpers are present; broader lifecycle and automated Team routes remain incomplete.
 
@@ -1627,6 +1691,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Supply a prior receipt, a partial supplier bill and a late charge. Reconcile unbilled units with B and the interim account with A. Include an asset purchase without a second receipt.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Trace partial purchase receipt and supplier matching with scoped supplier and intercompany links. Neither channel may disclose the other company through a shared reference.
+
+[RM02, RM11](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Purchase documents, receipt/invoice server posting, conversion and duplicate-bill checks exist.
 
 **Specification 1.14 · pending verification**
@@ -1751,6 +1821,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] On a restored copy return the second of two repeated lines. Match the original lot and cost, retain any held units and show the remaining credit entitlement after a retry.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Expose returned quantity, financial credit, refund eligibility and original links separately. A read or replay must never repeat an exchange or refund.
+
+[RM08, RM11](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Return flags, source-document links, reversal logic and stock-return tests exist. Full independent goods/credit/money limits and disposition policies are not accepted.
 
@@ -1880,6 +1956,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
 - [ ] Supply a partially paid opening invoice, advance and unapplied amount. Apply and undo a later match between older records. Reconcile original due dates and residuals by currency at both cutoffs.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Compare dated AR/AP, allocations and outstanding amounts after one partial settlement and a retry. Keep bank details out of restricted fields and tool responses.
+
+[RM04, RM09, RM16](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Payment Entry, settlement, deposits, guided payments, bank import/matching and statements exist; some foreign-currency deposit and refund paths remain restricted.
 
@@ -2016,6 +2098,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Give E independent dated tax controls and signed credit examples across a rate change. Reconcile historical tax and a later correction to their own periods without regenerating either.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Reconcile posted tax and signed charge allocations including exact decimal scales, currency and residuals. Reject client overrides of calculated amounts.
+
+[RM04, RM09](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Tax templates/calculation, inclusive pricing and tax transactions exist. The revised common configuration/role matrix remains to be qualified.
 
 **Specification 1.14 · pending verification**
@@ -2139,6 +2227,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] Provide expected period, year-transfer and consolidation results. Pair intercompany vouchers and show a mismatched account hidden by a balanced total. Include these controls in the 24 February close.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Test closed-period refusals, group-only visibility and FX and elimination evidence at a fixed cutoff. Prevent a group role from browsing ungranted company journals.
+
+[RM02, RM09](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Server journals/expenses/deposits, base-currency stamping and one authoritative period lock exist. Several automatic journal-generating paths still submit locally and are refused in Team.
 
@@ -2267,6 +2361,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Freeze the position, lot, serial, custody and status mapping with E. Include held stock, an incomplete status, and two bins sharing a pool. Verify eligible quantity separately from carrying value.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Read items, positions, reservations, lots and location restrictions under two roles. Check trace links and filter permissions against the active Inventory Profile.
+
+[RM02, RM10](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Stock/item/warehouse metadata, UOM conversion, availability and stock checks exist; full dimension, reservation and warehouse-work coverage is not qualified.
 
@@ -2400,6 +2500,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Give C and E stable source, portion and event identities for the first sale. By 31 January rebuild stock from split receipts, the issue and a value-only change without duplicating quantity.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Expose stable movement and split-line IDs with physical and billed progress. Trace the same committed import checkpoint through REST, MCP and native enquiry without double counting.
+
+[RM04, RM10, RM16](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Stock Ledger Entry, Bin and voucher references exist. They do not yet establish the complete agreed line/movement, physical/financial and dated-adjustment model.
 
 **Specification 1.14 · pending verification**
@@ -2529,6 +2635,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Supply an opening transfer with six sent and four received. Reconcile the remaining owner, age and value in transit. Complete it on a restore and reject a second receipt.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Check both transfer legs, transit, counts and restricted destination visibility. Distinguish pending from committed quantities without leaking the receiving book.
+
+[RM02, RM10](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Stock Entry, count workflow and value-neutral transfer fixtures exist; broader transit/ownership/interunit rules require qualification.
 
 **Specification 1.14 · pending verification**
@@ -2645,6 +2757,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Pass E a partly completed conversion with original component lots and output cost. On restore finish only the remainder and prove reversal links. Include the case with factory functions disabled.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Trace conversion inputs, outputs, repacking and linked reversal in both read paths. Prevent direct changes to stock, lot approval or valuation.
+
+[RM08, RM10](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** BOM/manufacturing and Stock Entry costing components exist; the agreed bounded conversion/reverse workflow is not fully qualified for Team.
 
 **Specification 1.14 · pending verification**
@@ -2758,6 +2876,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
 - [ ] Hand off opening layers with original age, recognised value and outstanding shares. Issue once using independent physical selection and costing. Reconcile the remaining quantity and carrying amount.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Compare cost layers and negative-stock decisions at a common cutoff. Show that a quantity-only identity cannot recover cost through ordering, filtering, totals or errors.
+
+[RM05, RM10](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** FIFO/moving-average behaviour and existing stock-cost tests are present. Standard-cost returnables, additional selected methods and profile-specific physical/financial policies are not qualified.
 
@@ -2880,6 +3004,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Give #34 a late supplier charge split between remaining stock and cost of sales. Show dated before and after amounts, exact allocation and no second charge after rerun.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Use the HI03 charge to trace original and revised values. Verify zero quantity effect, €40 to stock and €60 to cost of sales on one posting.
+
+[RM04, RM10, RM16](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Receipt valuation, stock costing and valuation services exist. Full immutable original-versus-adjusted cost allocation and late-cost handling remain incomplete.
 
 **Specification 1.14 · pending verification**
@@ -3000,6 +3130,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Supply close, recalculation, reversal and interrupted replay evidence to #34 before the assessment. Distinguish imported adjustments from subsequent native close and report any untested sequence.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Trace close, adjustment and reversal with before, delta, after and ledger links. Repeat a read after replay and verify original history remains available to permitted users.
+
+[RM09, RM10, RM16](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** The agreed model and independent accounting cases are specified. No completed current Team close/recalculation lifecycle or before/after execution evidence was found.
 
 **Specification 1.14 · pending verification**
@@ -3113,6 +3249,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Start the secure ledger enquiry with A. Follow the first imported sale into stock, tax, payment and voucher allocations. Add adjustment drill-down after #24 and disclose missing paths on 25 February.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Match authorised REST and MCP record IDs and links to Flutter View transactions for the same document. Resolve repeated lines and deny inaccessible drill-through.
+
+[RM04, RM09, RM10](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Account ledgers, GL/stock registers, voucher references and Related document lineage exist. A consistent document-to-GL/stock/settlement view is missing. Dashboard Open ledger currently lacks an account selection.
 
@@ -3240,6 +3382,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] Define the independent monthly comparison with E. Include trial balance, subledgers, tax, cost, contribution, assets, work in progress and eliminations. Separate exported control results from incomplete native reports.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Reconcile permitted reporting totals and contribution at one checkpoint across interfaces. Test hidden cost, cross-book links, export denial and stable pagination.
+
+[RM05, RM09](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Financial statements, GL/stock/party registers, report builder, customer statements and accountant exports exist. Full cutoff/currency/filter and revised cost/contribution equivalence is incomplete.
 
@@ -3375,6 +3523,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Give #34 a partially delivered route with staged goods, outstanding driver cash and a return. Resume only unresolved work on restore. Check no duplicate dispatch, receipt or collection.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Read route progress and reconciliation with a driver and a supervisor. Exclude unrelated stops, personal details and proof attachments outside the grant. A read cannot close a route.
+
+[RM02, RM11](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Delivery Route groups Delivery Notes and tracks driver stops and proof. Resolving all stops can set Completed. The technician dispatch board covers service jobs. See E09 for the gap to the Insight process. Warehouse release, checked dispatch, Route Feedback, cashier and supervisor closure require implementation and qualification.
 
 **Specification 1.14 · pending verification**
@@ -3497,6 +3651,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Supply a custody balance and its separate financial deposit to C and E. Reconcile an earlier issue and partial return, then demonstrate the outstanding amount is cleared once.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Read container custody and deposit liability separately through return and correction. Confirm neither tool nor a replay can release money or alter quantities.
+
+[RM09, RM11](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** General stock and customer monetary-deposit components exist; neither establishes the selected returnable-container stock/charge lifecycle.
 
 **Specification 1.14 · pending verification**
@@ -3608,6 +3768,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] Provide a historical accrual with one unpaid agreement. Prove import never earns it again. Continue a deduction and a payable settlement separately on restored copies.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Trace agreement, qualification, accrued claim, approval and settlement. Hide commercial rates from restricted roles and reject attempts to force approval or pay a claim.
+
+[RM02, RM11](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** The selected rebate modes and source-output findings are documented. No completed Atlas agreement-to-accrual/credit/payable/payment lifecycle is evidenced.
 
@@ -3721,6 +3887,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
 - [ ] Give #34 a scoped extension fixture and an inactive profile. Compare imported values with extensions enabled and disabled. No hook may issue a new notification, charge or claim from history.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Publish an installed custom record with child rows and a standard-field extension through Studio. Verify schema changes, package-specific Rust rules, permission preview, rollback and isolation against vanilla.
+
+[RM03, RM08, RM12, RM19](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Metadata forms/lists, workflow rules, approval inbox, notifications, attachments and print formats exist; complete current Team governance and operation-state UX remain to qualify.
 
@@ -3854,6 +4026,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Demonstrate the operator path from package preview to progress, exception, retry and reconciliation on A04–A06. Label simulated responses and repeat against the pinned server before acceptance.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Deliver native A01/A02/A05/A07 controls for scoped grants, safe testing, revocation and support. Show a redacted audit trail and prevent offline or cross-window escalation.
+
+[RM02, RM19, RM21](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** The first dashboard/nav slice uses the new design. The 72 Team screen families remain a design/functional target; existing generic screens are not completion of their revised contracts.
 
 **Specification 1.14 · pending verification**
@@ -3986,6 +4164,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Name both asset and production reviewers. Supply an asset with accumulated charges and a partial work order with protected components, custody and WIP. On 25 February disclose any pending two-period close or continuation checks.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Register useful reads for manufacturing, assets, projects and retail. Compare a partial order, charge, billable cost and linked return to native outcomes. Test deactivation and unrelated companies.
+
+[RM04, RM12](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Existing manufacturing, assets, projects, service and POS components/tests are present. They are not blanket acceptance of all optional ERPNext modules.
 
 **Specification 1.14 · pending verification**
@@ -4117,6 +4301,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Publish one versioned synthetic package with source identities, control counts, dependencies and allowed actions. Document the import-to-live boundary. All consumers must suppress historical outbound effects and report changes safely.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Own the Rust REST API, OpenAPI contract and read-only MCP server. Deliver real schema, list, get, draft lifecycle and explicit command paths. Run all three tools over stdio and Streamable HTTP. Share permissions with Flutter, preserve sync and keep migration separate.
+
+[RM03, RM04, RM05, RM06, RM07, RM08, RM13, RM14, RM15](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** API/protocol contracts, recurring/channel/manufacturing/asset helpers and durable queues exist. Several generated financial flows still use local submit and are blocked in Team.
 
@@ -4252,6 +4442,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Coordinate the first staged package and shared run record. Prove openings, history, restart, the linked week and populated month with A–D. Freeze results on 25 February for the 26 February review. Keep #6, #19 and #24 as completion dependencies.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Keep bulk loading staged and resumable. Compare committed opening-only and full-history data over both channels against HI03 and Q16. Hide quarantined data and suppress historical side effects.
+
+[RM07, RM16](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Opening tools and a one-time reconciled Solo-to-Team take-on path exist, with historical tests. The generic full-history importer and independent reconciliation have yet to be qualified.
 
 **Specification 1.14 · pending verification**
@@ -4384,6 +4580,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Supply a recoverable opening checkpoint and evidence of an interrupted group, replay and restore. Measure recovery separately. Recheck a later-period correction and protect post-activation writes.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Upgrade and restore both stores as applicable. Prove durable command recovery and schema compatibility. Keep restored endpoints isolated until current permissions and revocations are revalidated.
+
+[RM07, RM17](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Backup/recovery, history divergence, device recovery, protocol and migration components have historical container evidence. Current native/current-pairing qualification remains open.
 
 **Specification 1.14 · pending verification**
@@ -4515,6 +4717,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Agree workload, hardware and timing definitions with E. By 25 February submit sustained rates, peak volume, operator time, exceptions and recovery reserve, or identify missing evidence. Repeat on the actual candidate by 19 March.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Measure both interfaces alongside import, sync and posting against agreed budgets. Verify bounded queries, cancellation and throttling. Package the server and test installed clients on claimed platforms.
+
+[RM05, RM18](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Native runners, selected-platform workflow, host benchmarks and device benchmark harness exist. New candidate native builds and device workload measurements have not been recorded.
 
 **Specification 1.14 · pending verification**
@@ -4641,6 +4849,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · initial handoff by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Collect the five evidence sets and list each unproved dependency for 26 February. Reuse verified results only on matching revisions. Require complete HI01–HI07 and all existing suites at the formal RC review.
+
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Collect results or gaps on 25 February. Require RM01–RM20 by 24 March on the exact pair, including PostgreSQL, native Flutter and independent REST and MCP clients. Missing evidence blocks M3.
+
+[RM01–20](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Earlier broad unit/widget runs and narrower current UI checks exist. There is no complete acceptance run for the revised current M3 profile.
 
@@ -4779,6 +4993,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Record which workflows users can actually continue after import, device coverage and missing approvals. Require two real users on two physical devices and independent domain review on the pinned pair before signing.
 
+**Mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Obtain independent user decisions by 26 March on the same pair as #37. Demonstrate scoped enrolment, a lost reply, tool parity, revocation and audit. Hold the 31 March RC until both interfaces and all other gates pass.
+
+[RM21](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** The required protocol is documented. Historical multi-device runs used multiple databases in a container, not real users/devices.
 
 **Specification 1.14 · pending verification**
@@ -4906,6 +5126,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Prepare a local replay with historical invoices and an unsent message. Show zero past sends and exactly one authorised new message. Recheck queue ownership after restart on the accepted pair.
 
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Observe transactional email through approved status fields. Repeat a read and a lost-reply recovery. No duplicate send, recipient disclosure or exposed message body.
+
+[RM22](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Print/export and reminder preparation exist. The historical Team scope records no complete backend sending/delivery-tracking capability.
 
 **Specification 1.14 · pending verification**
@@ -5024,6 +5250,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Prepare partially settled imports and an unsettled payment. Reconcile provider clearing and cash. Replay cannot request a new collection or charge. Verify the remaining settlement once after activation.
+
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Inspect permitted settlement, fee and payout status. Prove replay cannot repeat capture or refund. Exclude provider credentials and restricted payment data from both channels.
+
+[RM22](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** A provider abstraction, verified Stripe webhook and payment posting tests exist. Full clearing/fees/payout and live end-to-end reconciliation is not complete.
 
@@ -5149,6 +5381,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Map the owner of every pending integration message, job and offline event. Rehearse queue pause, checkpoint and restart without reissuing earlier documents, asset charges or factory declarations.
+
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Install the approved REST client and MCP server with separate scoped identities. Verify interoperability, expiry, rotation, provider isolation and independent suspension. Require both M3 implementations before entry.
+
+[RM22](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Portal and webhook components and client channel/recurring helpers exist. Complete provider/portal security and current Team end-to-end operation are not accepted.
 
@@ -5278,6 +5516,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Draft the timed freeze and recovery runbook with #43. Identify the last safe fallback point, sole writer, numbering, queue controls, operator and alarms. Rehearse on isolated infrastructure before pilot entry.
 
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Exercise deployment, health, redacted alerts, traffic limits, channel shutdown and rollback under load. Keep ordinary Team work and bulk import available during an isolated adapter fault.
+
+[RM22](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Health/readiness, logs, monitor/backup scripts and deployment/operations runbooks exist. Actual production configuration and firing alerts are not evidenced.
 
 **Specification 1.14 · pending verification**
@@ -5402,6 +5646,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Record the preliminary recovery budget and restore gaps. Rebuild a populated book and verify layers, allocations, register, WIP and checkpoints. Support both isolated rehearsals and protect writes after activation.
+
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Restore the release configuration in isolation. Prevent stale grants, pending commands and notifications from resuming automatically. Measure recovery and confirm one result after reconnection.
+
+[RM22](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Encrypted backup and isolated restore-drill tooling have historical container evidence. Real production-backup drill and explicit recovery-objective acceptance remain pending.
 
@@ -5528,6 +5778,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] List access, review and distribution blockers for migration. Verify restrictions on private inputs, diagnostics and exports. Require revocation, redaction and recovery evidence on the approved infrastructure before entry.
 
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Review authorisation, token audiences, transport boundaries, revocation, untrusted tool output and audit redaction. Sign off data handling before pilot entry. No external model access is implied.
+
+[RM22](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Historical tenant-isolation, role, replay, revoked-device and abuse tests exist. Current complete attachment, dependency, portal/provider and native credential qualification is still open.
 
 **Specification 1.14 · pending verification**
@@ -5653,6 +5909,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Reserve pilot participants, authorised profiles and a separate environment. Carry forward opening controls and continue prior work through four real weeks and month-end with three companies, an operating factory and an active asset register.
+
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Include authorised REST and read-only MCP clients in the existing three-company pilot over four real weeks through 30 April. Reconcile scoped enquiries, access changes and an incident against signed native results.
+
+[RM23](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** A four-week pilot including one month-end and forced scenarios is documented. No completed real-business pilot evidence is recorded.
 
@@ -5788,6 +6050,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Prepare triage for source coverage, mappings, product defects and operator errors. After the pilot repair only authorised scopes, rerun affected periods and downstream balances and renew invalidated approvals.
 
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Classify pilot findings with A–E. Resolve blocking defects by 7 May and rerun affected permission, migration, contract, stock and financial checks on the replacement pair.
+
+[RM24](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** No real pilot findings are available because the pilot has not been run.
 
 **Specification 1.14 · pending verification**
@@ -5911,6 +6179,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Define upgrade tests with pending imports, open orders, work in progress and unposted charges. Retest the exact signed release and verify the second rehearsal identifies that same build.
+
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Verify signed packages, declared client and protocol versions, upgrade, rollback and an isolated restore by 11 May. Check grants, historical references and uncertain operations after upgrade.
+
+[RM24](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** Native project identities and manual selected-platform build workflows exist. Signed release/installation/upgrade acceptance for the declared Team platforms is not recorded.
 
@@ -6037,6 +6311,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 - [ ] Draft operator guidance for paused batches, held records, safe retries, protected history and escalation. Verify support can diagnose a failed run using sanitised evidence and report only measured capability.
 
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Publish operator and developer guidance for setup, scopes, version changes, safe queries, retries, revocation, service shutdown and incident recovery by 13 May. Rehearse support with redacted evidence.
+
+[RM24](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
+
 **What exists:** Functional specifications and operations/policy templates exist. Team-specific approved commercial terms, supported-feature claims, user guidance and support acceptance are not recorded.
 
 **Specification 1.14 · pending verification**
@@ -6161,6 +6441,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Publish the release decision checklist and record unproved conditions. Require live pilot approval, two timed isolated rehearsals, signed build, verified fallback margin, support and distribution review on 14 May. Keep 17 May conditional.
+
+**M4 verification of the mandatory M3 REST API and MCP server · 1.19 · pending**
+
+- [ ] Require accepted RM01–RM23 and complete RM24 with both timed rehearsals and the signed pair. Record the 14 May decision. Keep 17 May 2027 conditional on every release gate and reforecast missing evidence.
+
+[RM24](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Contract](../../specification/REST_AND_MCP.md#gates) · [Evidence](#rest-mcp-evidence)
 
 **What exists:** The GA gate is documented. No accepted Team 1.0 candidate or final pilot/release sign-off is recorded.
 

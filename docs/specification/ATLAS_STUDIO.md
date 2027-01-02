@@ -1,5 +1,7 @@
 # Atlas Studio · Native application designer
 
+**Specification 1.19 · [REST API and MCP server](REST_AND_MCP.md#gates) are mandatory for Team M3.** In A02 preview permitted schema changes, child links and exposure differences. Require explicit publication and separate grants in A01 and A05. Exercise suspension, rollback, access removal and unrelated companies in RM03 and RM19.
+
 **Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** Under RT48 qualify approved receipt layouts, fields, grants, promotions and reports against the underlying operations. Preserve the issued version and deny any change to restricted totals, issuer, series, rights or confirmation through metadata, actions and export.
 
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17)** — Retain permission-scoped budget, task and margin views. Prevent metadata edits from bypassing signed rates, costing, availability, holds or approval. Keep the native accessible schedule and offline conflict workflow.

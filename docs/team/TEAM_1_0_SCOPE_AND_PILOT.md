@@ -1,5 +1,15 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+<a id="rest-mcp-pilot"></a>
+
+## Specification 1.19 · Operate the accepted REST API and MCP server
+
+**Entry · M4-T01–06 · RM22.** Require accepted [RM01–21](../specification/REST_AND_MCP.md#gates) before M4 approval. Test enrolment, authentication, separate channel shutdown, revocation, redacted alerts, throttling and version compatibility. Interrupt a command reply, verify one effect, reconcile pending deliveries and restore in isolation. Keep restored endpoints paused until current grants are confirmed. Security and service owners sign before pilot entry.
+
+**Pilot · M4-T07 · RM23.** Include a real authorised REST client and a read-only MCP client in the same three-company pilot over four full weeks through 30 April. Use scoped identities and permitted records. Include an intentionally disabled company or book as a negative control. Trace operating records and financial totals to native enquiries at month-end. Revoke a grant, exercise an incident and record the time to restore service. An approved local MCP client suffices. No external model or transfer to a model provider is implied. Preserve all prior retail, factory, asset, project and group evidence.
+
+**Exit · M4-T08–11 · RM24.** Retest fixes and supported clients against signed versions. Require upgrade, rollback, restored permissions, support rehearsal, both timed isolated migration rehearsals and independent approvals. Review on 14 May for conditional **17 May 2027** availability. If entry slips, retain the pilot duration, real month-end and all mandatory evidence. Record a revised forecast in the existing register.
+
 <a id="retail-pilot"></a>
 
 ## Specification 1.18 · Active retail outlet through month-end
@@ -60,7 +70,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 1 January 2027.** The product owner's requested
-[specification v1.18](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.19](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -111,7 +121,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.18 are implementation gaps to
+The common capabilities required by specification v1.19 are implementation gaps to
 resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.

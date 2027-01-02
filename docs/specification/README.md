@@ -1,5 +1,7 @@
 # Atlas product specification
 
+**[REST API and MCP server](REST_AND_MCP.md#gates) are mandatory for M3.** Follow the [native workflows](USER_FUNCTIONAL_SPECIFICATION.md#integration-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#rest-mcp-authority), [worked example](WORKED_ACCEPTANCE_CASES.md#rest-mcp-run), [24 checks](integrations/REST_MCP_ACCEPTANCE.csv) and [existing assignments](integrations/REST_MCP_WORKSTREAMS.csv). M4 requires operated services, pilot and release evidence. Acceptance is pending.
+
 **[POS and retail management](CORE_POS_AND_RETAIL.md#gates) is mandatory for M3.** Use the [native Flutter workflows](USER_FUNCTIONAL_SPECIFICATION.md#retail-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#retail-authority), [retail commands](retail/RETAIL_COMMANDS.md), [worked shift](WORKED_ACCEPTANCE_CASES.md#retail-run), [acceptance and local verification](retail/README.md) and [existing task assignments](retail/RETAIL_WORKSTREAMS.csv). Enable retail per company. Require real outlet evidence in M4.
 
 **[Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) are mandatory for M3.** Use the [native workflows](USER_FUNCTIONAL_SPECIFICATION.md#project-workflows), [technical contract](projects/PROJECT_COMMANDS.md), [worked ledger](WORKED_ACCEPTANCE_CASES.md#project-run), [tests](projects/README.md) and [workstream assignments](projects/PROJECT_WORKSTREAMS.csv). Keep migration first and enable projects by company.
@@ -10,7 +12,7 @@
 
 **M3 requires native Inventory Profiles, configurable accounting and both opening-only and full-history import.** Start with [independent engineering](INDEPENDENT_ENGINEERING.md), [the operator workflows](USER_FUNCTIONAL_SPECIFICATION.md#profile-workflows) and [technical decisions](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#independent-authority). Earlier source inventories, extraction procedures and vendor role lists are historical material outside implementation scope. [Assignments and acceptance](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence) retain M3, M4 and the five existing streams.
 
-**Version 1.18 · 2 January 2027.** Product requirements and planned verification. Implementation, rights review and acceptance remain open.
+**Version 1.19 · 2 January 2027.** Product requirements and planned verification. Implementation, rights review and acceptance remain open.
 
 **M3 requires [sales and purchasing completeness](CORE_SALES_AND_PURCHASING.md#gates).** Qualify the entire order-to-cash and procure-to-pay chain on the same candidate as the other mandatory gates. [60 procedures](trading/TRADING_ACCEPTANCE.csv) and [145 outcomes](trading/TRADING_COVERAGE.csv) refine existing tasks. Implementation evidence is pending.
 
@@ -24,7 +26,7 @@
 
 | Document | Purpose |
 | --- | --- |
-| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.16 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.17 with 82 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
 | [Sales and purchasing](CORE_SALES_AND_PURCHASING.md) | [User journeys](USER_FUNCTIONAL_SPECIFICATION.md#trading-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#trading-authority), [commands](trading/TRADING_COMMANDS.md) and [the integrated example](WORKED_ACCEPTANCE_CASES.md#trading-run) |
 | [Trading acceptance](trading/README.md) | [28 findings](trading/TRADING_FINDINGS.csv), [workstream assignments](trading/TRADING_WORKSTREAMS.csv), [inputs and results](trading/TRADING_SCENARIOS.json) and [approvals](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence) |
 | [Stock and warehouse management](CORE_STOCK_AND_WAREHOUSE.md) | [User workflows](USER_FUNCTIONAL_SPECIFICATION.md#stock-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#stock-authority), [command rules](stock/STOCK_COMMANDS.md) and [worked warehouse run](CORE_STOCK_AND_WAREHOUSE.md#sw-section-19) |

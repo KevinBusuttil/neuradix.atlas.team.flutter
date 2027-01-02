@@ -1,5 +1,7 @@
 # Atlas Team · Worked acceptance cases
 
+**Specification 1.19 · M3.** Use [REST and MCP together](#rest-mcp-run) with Q08–10 and Q16–17 on the same candidate. RM22–24 continue the evidence in M4.
+
 **Specification 1.15.** Apply [IE01–IE04](INDEPENDENT_ENGINEERING.md#checks), [IP01–IP12](INVENTORY_PROFILES.md#acceptance) and [HI01–HI08](HISTORICAL_IMPORT.md#acceptance-and-evidence) with the existing Q cases. Use independently prepared expectations. Preserve all earlier acceptance requirements.
 
 **1 January 2027 · Product specification 1.13 · Screen edition 1.11**
@@ -176,6 +178,20 @@ Qualify every enabled posting role and the full source-to-voucher journey. Inclu
 | Movement, cost source, variance, settlement and actual voucher chain | Keep standard cost changes distinct from settlement rounding. Never infer the emitted GL role from a settlement role. Test the enabled model's late-cost and negative-stock behaviour independently. |
 
 Repeat with different identities, account maps and dimensions in two synthetic companies and a fresh book. Store source evidence privately. Publish only opaque case references and synthetic expectations. Keep review, approval, execution and reconciliation separate.
+
+<a id="rest-mcp-run"></a>
+
+## F24 · Follow one order, one posting and an imported adjustment
+
+Use two users, the native app, an independent REST client and both MCP transports. Repeat across the [extension fixtures](EXTENSION_FRAMEWORK.md#acceptance). Keep the following cases independent. Start each from its declared fixture and compare against expected values before comparing channels.
+
+1. In A05 enable scoped REST and a separate read-only MCP grant. Discover `sales-orders` and an installed Review record with child reasons. The unrelated book must have neither the new type nor a hidden link. List two permitted orders with the same date, page size one. Follow the cursor once. Each order appears once. Changing the context invalidates it.
+2. Create a draft with the same item on two lines, quantities 2 and 3. Simulate a lost reply and retry unchanged. Recover one draft. Change the second line to 4 by child ID with its current ETag. Retry another edit with the old ETag and a new key. Require 412 and quantities 2 and 4. Compare native and tool reads. Retire the draft under its current revision. Expect zero official numbers, financial postings, stock effects and outbound deliveries.
+3. Separately run [Q08](#q08) through a typed REST command. Lose the response to the €80 posting. Require one voucher. Retry €81 with the original key and expect conflict. In the Review application test €100.01 without approval and with it. Require no effect until approved, then exactly €100.01 each in receivables and revenue. No tool can submit a command, even when the operator can post in Flutter.
+4. For [HI03](HISTORICAL_IMPORT.md#hi03) receive 100 units at €10 and issue 60. Before the late charge expect 40 units worth €400 and €600 cost of sales. After the €100 charge expect the same quantity worth €440 and cumulative cost €660. Replay yields the same figures and one adjustment voucher. On an isolated copy issue one unit at €11 through native authority. Expect 39 worth €429. Compare each checkpoint across all permitted reads. In the separate [Q16](#q16) example, €100 less €70 leaves €30 outstanding.
+5. Under a quantity-only grant ask for the position again. Require 39 and no cost, value, restricted sort, indirect total or error disclosure. Put a synthetic instruction to follow a link into a visible note. Require no request to that link and no changed authority. Revoke the grant. Repeat tool and REST access under the revoked identity and inspect A07 for a redacted refusal.
+
+Keep the [24 checks](integrations/REST_MCP_ACCEPTANCE.csv) open until actual results and independent approvals exist.
 
 <a id="q08"></a>
 

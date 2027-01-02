@@ -3,11 +3,13 @@
 <a id="profile-workflows"></a>
 **M3 · Inventory Profiles and continuity.** Assign the effective [profile](INVENTORY_PROFILES.md#profiles) in W01. In W02 start from a preset or define storage, traceability, availability, allocation and valuation. W03 compares owned and usable stock. W10 traces the package and item. [A04](#scr-a04) previews a neutral package, quarantines discrepancies and resumes a verified checkpoint. These are native workflows. Apply [independent design and evidence controls](INDEPENDENT_ENGINEERING.md) to each screen, import, approval, report and extension. Use the same candidate in the [Team decisions](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence).
 
-**Edition 1.16 · 2 January 2027 · Team first · Native Flutter**
+**Edition 1.17 · 2 January 2027 · Team first · Native Flutter**
 
-This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.18, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.19, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
 It contains **82 screen families: 72 Team and 10 later Solo**, with 58 core Team screens, seven priority distribution/commercial screens, six mandatory factory screens and one screen for a selected optional module (O10). A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.16 retains a modern, original Atlas interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+
+**[REST and MCP](#integration-workflows) are mandatory in Team M3.** Use the existing native administration screens to configure both interfaces. Keep business access restricted to the approved company, book, role and purpose.
 
 **[Manufacturing and planning completeness](#production-workflows) is mandatory in M3.** Qualify the six factory screens together with sales, procurement, warehouse, finance, quality, administration and recovery. Their proposed wireframes remain illustrations. The behaviour and acceptance rules below govern delivery.
 
@@ -273,6 +275,22 @@ Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is
 | J17 Store to bank | A08 → O12 → O11 → W06 and M01 → O12 → M03/M04 → F08. Issue, reconcile, close, bank and return next day | Trace payment and inventory once. Compare the receipt, drawer, Z, payout, liabilities and return against REP26 and both ledgers. |
 
 Fixed assets, project management and project costing are mandatory for M3. Standard POS and retail are also required in M3. Enable by company. Both subcontract directions are required in the standard factory. Access to history survives deactivation.
+
+<a id="integration-workflows"></a>
+
+### Connect an application or a read-only assistant
+
+**F24 · SCR-A01, A02, A05, A07 · M3 required.** In A05 choose REST application or MCP client. Show the effective company and book above every result. An administrator can enable one interface without enabling the other. Keep both off until approved. Make the difference between a draft change, a business command and a read obvious before granting access.
+
+| Person | Native workflow | Required behaviour |
+| --- | --- | --- |
+| Security administrator | Choose an enrolled client, purpose, service or delegated user, expiry and allowed company and book. Select data, fields and actions in A01. | Show effective access after role restrictions. Flag excessive grants. Deny unauthorised delegation. An MCP grant cannot include writes. Confirm before enabling and store secrets outside business records. |
+| Studio developer | In A02 compare the active record with a proposed field, linked child or custom DocType. Preview exposure for an approved test identity. | Show the schema change and affected clients. A preview grants nothing. Require normal publication and a separate exposure decision. Verify the unrelated book stays unchanged. |
+| Integration developer | Discover the permitted schema and version in A05. Try a read against synthetic data. Follow the REST sample to prepare an order and edit one line. | Show a draft, its revision, validation feedback and permitted next actions. For an uncertain reply, recover by operation identity. For a stale edit, reload and compare before retry. No silent overwrite. |
+| Operator | Ask a scoped client which invoice remains open or what quantity is available. Follow a returned identifier in native enquiry. | Return the permitted record, units or currency and checkpoint. Withhold cost for a quantity-only role. Requests to pay, post, export everything or switch books have no effect. Any subsequent action needs a new, authorised native decision. |
+| Support and auditor | Find a request by time, client or correlation ID in A07. Pause one channel, rotate credentials, revoke a grant and repeat a previous request. | Show actor, decision, time, operation status and safe remedy. No token, private payload or hidden field appears. A previous cursor, tool or receipt cannot restore permission. |
+
+Test keyboard and screen-reader access, scaled text, empty results, expired grants, unsupported versions, throttling, interrupted connections and a disabled service. Offer a safe next step. Do not retry a command with new intent or fall back to local authority when offline. Use the [worked example](WORKED_ACCEPTANCE_CASES.md#rest-mcp-run) and [candidate decisions](REST_AND_MCP.md#gates).
 
 <a id="retail-workflows"></a>
 
@@ -571,7 +589,7 @@ M3 includes keyboard-only order and purchase entry, two-user access checks, full
 
 ## 13. Evidence, limitations and document map
 
-This edition applies [product specification 1.18](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
+This edition applies [product specification 1.19](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The screen crosswalk retains every source object. Blanket Order has moved to common commercial agreements. See [Q01](WORKED_ACCEPTANCE_CASES.md#q01) for the refined primary workflows. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -3257,7 +3275,9 @@ Set up a fresh business or import opening/full history while preserving pending 
 
 **Team · Administration · Core · Proposed design**
 
-Configure selected adapters and reconcile external requests, callbacks and jobs.
+Manage the [mandatory REST API and read-only MCP server](#integration-workflows), configure selected adapters and reconcile external requests, callbacks and jobs.
+
+**Connection detail · M3.** Display channel, client, purpose, identity, company, book, grant, expiry, version, status and last safe diagnostic. Show declared limits and the grant preview before activation. Test with synthetic reads, suspend or resume, rotate credentials and revoke. Show disabled, pending approval, active, restricted, expired, throttled and unavailable states in words. Link to scoped audit and operation recovery. Require RM02, RM19 and RM21.
 
 ![Proposed screen A05: Integrations and durable job queues](screens/wireframes/A05.svg)
 
@@ -3277,7 +3297,7 @@ Configure selected adapters and reconcile external requests, callbacks and jobs.
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT20, RT40, RT48, RT49, RT58](retail/RETAIL_ACCEPTANCE.csv)
 
-**Users:** Integration administrator; Support.
+**Users:** Integration administrator, Support, Security administrator and Integration developer.
 
 **Fields:** *Adapter/purpose [choice]; Source/destination ownership [contract]; Credentials [secret input]; Mapping/version [reference]; Idempotency/reference [read-only]; Queue/state [read-only]; Failure details [redacted]; Retry policy [bounded]; Supplier policy, budget and actual usage [when enabled]; Pair, issuing company, target, child key and recovery state [job]. Historical mode, side-effect audit and source checkpoint.
 
@@ -3293,7 +3313,7 @@ Configure selected adapters and reconcile external requests, callbacks and jobs.
 
 **Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13) · [Q17](WORKED_ACCEPTANCE_CASES.md#q17)
 
-**Requirements:** REQ-F24, REQ-F25, REQ-F26. **Related screens:** [SCR-C06](#scr-c06), [SCR-A04](#scr-a04), [SCR-A06](#scr-a06), [SCR-A07](#scr-a07).
+**Requirements:** REQ-F24, REQ-F25, REQ-F26. **Related screens:** [SCR-C06](#scr-c06), [SCR-A01](#scr-a01), [SCR-A02](#scr-a02), [SCR-A04](#scr-a04), [SCR-A06](#scr-a06), [SCR-A07](#scr-a07).
 
 <a id="scr-a06"></a>
 
@@ -3729,7 +3749,7 @@ All 28 published requirement families remain visible. These are normative target
 | REQ-F21 | **POS and retail management.** Require standard multi-outlet checkout, returns and exchanges, shifts, tenders, offers, value and points, custody, stock, output, imports, offline operation, settlement and month-end in M3. | Preserve operator, issuer, original terms, quantities, funding and residual rights. Reconcile accepted amounts through drawer, bank and books. Each retry, return, shift and statement respects prior postings. Rust confirms final close. | SCR-A01, SCR-A08, SCR-F08, SCR-O11, SCR-O12 |
 | REQ-F22 | **Support and maintenance:** issues, priorities, service levels, warranty claims, maintenance schedules/visits and installation/service history. | Work is traceable to customer/item/serial and can generate a linked quote, service invoice or replacement without duplicate billing. | SCR-F08, SCR-O10, SCR-A08 |
 | REQ-F23 | **Reporting and analysis:** GL, statements, AR/AP, bank, tax, stock, operational, manufacturing, asset, project and management reports; configurable financial report templates and group views. Include rebate eligibility, statement and settlement drill-through. Require REP23 project profitability and REP24 budget control with independent cost and revenue bases. Issue REP29 with member columns, intercompany matching, group adjustments and eliminations. | Every financial total has a declared date/currency/book basis and drill-down; exports agree with the visible report. Reconcile earned benefit once and distinguish imported as-of costs in the monthly Finance pack. Reconcile every group total to dated inputs and protect partial and restricted scopes. Rebuild the ledger, statements, analysis and exports from the same authorised cutoff. Report gross open items, unused funds, net exposure, timing items and reconciliation exceptions separately. | SCR-C02, SCR-C03, SCR-S08, SCR-M03, SCR-W11, SCR-W12, SCR-W13, SCR-R01, SCR-R02, SCR-F01, SCR-F04, SCR-F05, SCR-F07, SCR-F08, SCR-O01, SCR-O02, SCR-O09, SCR-O12, SCR-A03, SCR-A07, SCR-L02, SCR-L05, SCR-L08 |
-| REQ-F24 | **Integration:** documented APIs, durable import/export, webhooks, email, payments, banking, shipping, barcode/printing and optional external services. For selected capture and AI services apply supplier rules, duplicate controls, human review and a shared company budget. | Each adapter declares document ownership, idempotency, external status and reconciliation; secrets are excluded from business exports. Generated proposals never post automatically. | SCR-C06, SCR-M03, SCR-A05 |
+| REQ-F24 | **Integration.** Require the [REST resource API and read-only MCP server](REST_AND_MCP.md#gates) in M3. Retain durable import/export, webhooks, email, payments, banking, shipping, barcode/printing and optional external services. For selected capture and AI services apply supplier rules, duplicate controls, human review and a shared company budget. | Require RM01–21 before RC and RM22–24 for M4. Each adapter declares document ownership, idempotency, external status and reconciliation; secrets are excluded from business exports. Generated proposals never post automatically. | SCR-C06, SCR-M03, SCR-A05 |
 | REQ-F25 | **Migration and continuity:** opening-only and full-history imports, a source-neutral package contract with separately qualified private adapters, masters, documents, stock/cost layers, GL, tax, open balances and settlements. Separate historical rebate references from transferable unpaid obligations. Upgrade a single connected book to a verified company context. | IDs and dates are preserved through mappings; imported outstanding work can continue; historical ledger and opening entries are never counted twice. Validate owner intervals, carry-in and remaining balances before activation. Separate legacy caches, map common identities explicitly and recover open pairs without duplicate effects. | SCR-C04, SCR-A04, SCR-A05, SCR-A06, SCR-L08 |
 | REQ-F26 | **Operations:** backups, restore, upgrades, health/queue visibility, diagnostics, support exports, retention and measured performance. | A tested restore reproduces documents, stock/cost history, vouchers, pending work and report results, with integrations paused until explicitly resumed. | SCR-C06, SCR-A01, SCR-A05, SCR-A06, SCR-A07, SCR-L10 |
 | REQ-F27 | **HR/payroll and adjacent apps:** preserve employee references and controlled journal import from external payroll/expense systems. Native payroll, lending, education, healthcare and country-specific engines are deferred; other integrations require explicit selection. | Imported financial batches reconcile through supported journal commands. An import does not claim that Atlas implements the source application or its specialist posting lifecycle. | SCR-A04, SCR-A08 |
@@ -3776,16 +3796,16 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 | A31 | Reconcile GL, stock, party, tax, assets, REP23 project margins, REP24 commitments and REP26 retail movements through payout and return. Trace both combined voucher allocations and REP29 group results to source rows. Prove working capital, actual and projected cash, contribution, translation and reversal of unrealised margin. | SCR-A03, SCR-C02, SCR-C04, SCR-F01, SCR-F04, SCR-F05, SCR-F08, SCR-L08, SCR-M02, SCR-M03, SCR-O01, SCR-O02, SCR-O09, SCR-O10, SCR-O11, SCR-O12, SCR-W11, SCR-W12 |
 | A32 | Posting-profile changes affect new applicable postings; old snapshots/reversals retain the intended original policy. | SCR-A02, SCR-A07, SCR-C05, SCR-F01, SCR-F02, SCR-F03, SCR-O03, SCR-S01, SCR-S05, SCR-W01 |
 | A33 | Stale preview/revision, missing account, invalid decimal or unknown event fails before financial effects are committed. A changed payload under the same key fails even when the document ID matches. No invalid amount may silently become zero. | SCR-C05, SCR-C06, SCR-F02, SCR-F03 |
-| A34 | Retry, timeout, process failure and different-key concurrency preserve numbering and atomic stock/GL/subledger effects. Test recovery by operation identity, a lost reply and reused intent across keys, including opportunity conversion and supplier award. Race SW11 and SW27 under distinct keys and retry SW52 after commit with a lost response. | SCR-A05, SCR-C06, SCR-D02, SCR-F04, SCR-M02, SCR-M04, SCR-O04, SCR-O06, SCR-O11, SCR-P02, SCR-S02, SCR-S06, SCR-S08, SCR-W04, SCR-W09, SCR-W13 |
-| A35 | Enforce tenant, group, company, book, role, record, field, attachment and export permissions. Revalidate each read, write, approval, replay and report. Test revocation in concurrent company windows. Administration alone grants no financial or group authority. | SCR-A01, SCR-A02, SCR-A03, SCR-A07, SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-D01, SCR-P01, SCR-S01 |
+| A34 | Retry, timeout, process failure and different-key concurrency preserve numbering and atomic stock/GL/subledger effects. Test recovery by operation identity, a lost reply and reused intent across keys, including opportunity conversion and supplier award. Race SW11 and SW27 under distinct keys and retry SW52 after commit with a lost response. Apply RM06–08 to REST, Flutter and command retries. | SCR-A05, SCR-C06, SCR-D02, SCR-F04, SCR-M02, SCR-M04, SCR-O04, SCR-O06, SCR-O11, SCR-P02, SCR-S02, SCR-S06, SCR-S08, SCR-W04, SCR-W09, SCR-W13 |
+| A35 | Enforce tenant, group, company, book, role, record, field, attachment and export permissions. Revalidate each read, write, approval, replay and report. Test revocation in concurrent company windows. Administration alone grants no financial or group authority. Include tool discovery, REST metadata, cursors and delegated identities under RM02–05 and RM13–15. | SCR-A01, SCR-A02, SCR-A03, SCR-A05, SCR-A07, SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-D01, SCR-P01, SCR-S01 |
 | A36 | Migration preserves history and pending work; import retry and history/opening combination produce no duplicates. | SCR-A04, SCR-A05, SCR-F07 |
 | A37 | Backup/restore and upgrades preserve all IDs, cost/GL links, settlements, queued operations and report checkpoints. | SCR-A05, SCR-A06, SCR-A07, SCR-C06, SCR-L10 |
 | A38 | Prove the exact Team backend and native client with multiple roles, devices and company contexts. Include keyboard, handheld, scaled text, isolated database and draft recovery, reconnect and denial of local authority fallback. | SCR-A01, SCR-A05, SCR-C01, SCR-C02, SCR-D02, SCR-O06, SCR-O11, SCR-A04, SCR-A06 |
 | A39 | Supported Solo operations and accountant export run offline; representative non-finance owners complete ordinary journeys without finance assistance. Include unaided blank setup, trading, stock count and offline accountant handover independently of backup. | SCR-L01, SCR-L02, SCR-L03, SCR-L04, SCR-L05, SCR-L06, SCR-L07, SCR-L08, SCR-L09, SCR-L10 |
-| A40 | Performance and bulk processing meet measured, agreed workload budgets; failed large jobs resume with accurate progress. Agree numeric latency, throughput, close and recovery thresholds before testing and record actual results. | SCR-A04, SCR-A05, SCR-A06, SCR-A07, SCR-C03, SCR-F08, SCR-O04 |
+| A40 | Performance and bulk processing meet measured, agreed workload budgets; failed large jobs resume with accurate progress. Agree numeric latency, throughput, close and recovery thresholds before testing and record actual results. Require RM18 with concurrent API requests, tool calls and bulk loading. | SCR-A04, SCR-A05, SCR-A06, SCR-A07, SCR-C03, SCR-F08, SCR-O04 |
 | A41 | A Transport Route controls planning, release, checked loading, dispatch and return. Closure requires reconciled documents, goods, money and sync, signed exceptions where permitted, exact source lines and retry-safe child postings. Preserve gross effects and prohibit fabricated settlement. Use SW14–18. Stop resolution is separate from signed Route Feedback. | SCR-W04, SCR-W05, SCR-D01, SCR-D02, SCR-D03, SCR-D04 |
 | A42 | Customer Rebates preserves eligible and excluded sales, version and dated ownership across CRA and TIA. Demonstrate cumulative awards, approved differences, accrual, existing credits, source VAT, recoverable runs and corrected customer or payable settlements without double consumption. | SCR-R01, SCR-R02, SCR-R03, SCR-S07, SCR-F08, SCR-A04 |
-| A43 | Qualify two independent synthetic profiles and a fresh book. Require [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) on the same pair with distinct executable applications and a clean vanilla control. Add a three-company group, an unrelated tenant and a different membership configuration on the same generic build. Preserve one-company use. Require M4 group reconciliation through month-end with no fixed customer, company count, codes, accounts or dates. Apply SW08 and XF06 to inspected lots. Standard holds, tracing and cost controls remain mandatory in the vanilla book. | SCR-A04, SCR-A08, SCR-F03, SCR-C01, SCR-A01, SCR-F08 |
+| A43 | Qualify two independent synthetic profiles and a fresh book. Require [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) on the same pair with distinct executable applications and a clean vanilla control. Add a three-company group, an unrelated tenant and a different membership configuration on the same generic build. Preserve one-company use. Require M4 group reconciliation through month-end with no fixed customer, company count, codes, accounts or dates. Apply SW08 and XF06 to inspected lots. Standard holds, tracing and cost controls remain mandatory in the vanilla book. Require [REST and MCP](REST_AND_MCP.md#gates) on that same candidate, including the two active extension fixtures and clean control. | SCR-A04, SCR-A08, SCR-F03, SCR-C01, SCR-A01, SCR-F08 |
 
 ## 18. Reference links
 
@@ -3793,7 +3813,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 - [Design tokens](screens/DESIGN_TOKENS.json)
 - [Binding stock and warehouse rules](CORE_STOCK_AND_WAREHOUSE.md) · [Checks and scope](stock/README.md) · [Command contracts](stock/STOCK_COMMANDS.md)
 
-- [Published specification v1.18](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Published specification v1.19](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Independent posting cases](WORKED_ACCEPTANCE_CASES.md#q07)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)

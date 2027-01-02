@@ -1,5 +1,7 @@
 # Neuradix Atlas Team
 
+**Team M3 · Specification 1.19 · 2 January 2027.** The [REST API and read-only MCP server](docs/specification/REST_AND_MCP.md#gates) are mandatory for Team RC. [Existing tasks and evidence](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#rest-mcp-evidence) require RM01–21 in M3 and RM22–24 for M4. Keep migration first, five streams, local checks and minimal manual CI. Acceptance is pending.
+
 **Team M3 · Specification 1.18 · 2 January 2027.** [POS and retail management](docs/specification/CORE_POS_AND_RETAIL.md#gates) is mandatory for Team RC. Enable per company. Require [RT01–57 and RV01–32](docs/specification/retail/README.md) with the pinned Flutter and Rust pair. M4 requires RT58–60, live outlet month-end, P3 and signed release checks. Keep [existing tasks and evidence](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#retail-evidence), migration priority, five workstreams and minimal manual CI. Solo delivery stays deferred. Acceptance is pending.
 
 **Team M3 · Specification 1.17 · 2 January 2027.** [Project management and costing](docs/specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) are mandatory for M3. [Native Flutter workflows](docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#project-workflows) · [Technical requirements](docs/specification/projects/PROJECT_COMMANDS.md) · [60 checks](docs/specification/projects/README.md) · [Existing tasks](docs/specification/projects/PROJECT_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
