@@ -1,5 +1,7 @@
 # Neuradix Atlas Team
 
+**Team M3 · Specification 1.20 · 2 January 2027.** [Complete HR, native Malta payroll and EU coverage controls](docs/specification/CORE_HR_AND_PAYROLL.md#gates) are mandatory alongside REST and read-only MCP. Require [H01–H08](docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#hr-workflows), [G19](docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#hr-authority) and [HP01–57 and HV01–32](docs/specification/hr/README.md) on the paired Flutter and Rust/PostgreSQL candidate. M4 verifies HP58–60 through service operation, two consecutive pay cycles, month-end and signed release. Keep migration first, five streams and manual candidate CI. Employer activation is separate. Acceptance remains pending.
+
 **Team M3 · Specification 1.19 · 2 January 2027.** The [REST API and read-only MCP server](docs/specification/REST_AND_MCP.md#gates) are mandatory for Team RC. [Existing tasks and evidence](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#rest-mcp-evidence) require RM01–21 in M3 and RM22–24 for M4. Keep migration first, five streams, local checks and minimal manual CI. Acceptance is pending.
 
 **Team M3 · Specification 1.18 · 2 January 2027.** [POS and retail management](docs/specification/CORE_POS_AND_RETAIL.md#gates) is mandatory for Team RC. Enable per company. Require [RT01–57 and RV01–32](docs/specification/retail/README.md) with the pinned Flutter and Rust pair. M4 requires RT58–60, live outlet month-end, P3 and signed release checks. Keep [existing tasks and evidence](docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#retail-evidence), migration priority, five workstreams and minimal manual CI. Solo delivery stays deferred. Acceptance is pending.
@@ -53,7 +55,7 @@ The [functional and technical specification](docs/specification/README.md)
 defines the retained ERPNext 16 business features, common policy-driven posting
 scope and detailed stock/cost history. [Business priorities](docs/specification/BUSINESS_WORKFLOW_PRIORITIES.csv)
 and the [Team delivery plan](docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
-keep execution within M3 Team RC and M4 Team 1.0. Country implementations and
+keep execution within M3 Team RC and M4 Team 1.0. Country implementations outside F27 and
 specialist regional paths are deferred. These are target requirements, not completed
 feature claims. Code, labels and fixtures use generic business names; the first
 live customer uses the commercial Team build with separate deployment configuration.

@@ -1,5 +1,7 @@
 # Atlas Studio · Native application designer
 
+**Specification 1.20 · [Protected payroll](CORE_HR_AND_PAYROLL.md#71-authorised-views-and-eu-country-packages).** Use synthetic examples only. HP52 rejects private fields, attachments, search counts or payroll actions reached through metadata, preview, export, extension handlers or a broader report. A designer cannot grant pay, submission or settlement authority.
+
 **Specification 1.19 · [REST API and MCP server](REST_AND_MCP.md#gates) are mandatory for Team M3.** In A02 preview permitted schema changes, child links and exposure differences. Require explicit publication and separate grants in A01 and A05. Exercise suspension, rollback, access removal and unrelated companies in RM03 and RM19.
 
 **Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** Under RT48 qualify approved receipt layouts, fields, grants, promotions and reports against the underlying operations. Preserve the issued version and deny any change to restricted totals, issuer, series, rights or confirmation through metadata, actions and export.
@@ -14,7 +16,7 @@
 
 Open **Administration → Atlas Studio** or choose **Customise this form** on a supported record. Studio is the native Flutter workspace for [SCR-A02](USER_FUNCTIONAL_SPECIFICATION.md#scr-a02). It brings together application design, safe testing and release review. A sales user sees the resulting invoice and actions. A developer sees which application contributed each field, its server rules and where to change it.
 
-The [Rust and Flutter extension framework](EXTENSION_FRAMEWORK.md) provides the runtime. M3 requires the runtime **and** this workspace. Follow the [authority contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#studio-authority), [ownership and schedule](../team/TEAM_FIRST_DELIVERY_PLAN.md#studio-delivery) and [existing M3/M4 register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#studio-evidence). Studio stays within F02, F03, F24–F26 and the existing 82 screen families. SCR-A02 is the Administration screen. Acceptance case A02 remains a separate posting requirement.
+The [Rust and Flutter extension framework](EXTENSION_FRAMEWORK.md) provides the runtime. M3 requires the runtime **and** this workspace. Follow the [authority contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#studio-authority), [ownership and schedule](../team/TEAM_FIRST_DELIVERY_PLAN.md#studio-delivery) and [existing M3/M4 register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#studio-evidence). Studio stays within F02, F03, F24–F26 and the 90-family catalogue. SCR-A02 is the Administration screen. Acceptance case A02 remains a separate posting requirement.
 
 <a id="design"></a>
 

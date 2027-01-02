@@ -1,12 +1,14 @@
 # Manufacturing records and command behaviour
 
+**M3 · F27/G19.** [Native payroll](../CORE_HR_AND_PAYROLL.md) owns calculation. A job event references approved time and the cost share, never a second wage entitlement. MP41 requires HP13 and HP36–37, including prior labour clearing, signed late adjustments and the retained movement trail to WIP, finished goods, variance and cost of sales.
+
 Atlas Team · Specification 1.15 · 2 January 2027 · Required for M3
 
 The contract applies to the existing native Flutter, Rust and PostgreSQL stack. The names and request shapes are examples for implementation. No new endpoint is claimed. Use the existing posting authority, audit, retention, rights and recovery contracts. The [manufacturing contract](../CORE_MANUFACTURING_AND_PLANNING.md), [task mapping](PRODUCTION_WORKSTREAMS.csv), [acceptance cases](PRODUCTION_ACCEPTANCE.csv) and [examples](PRODUCTION_SCENARIOS.json) give the business context.
 
 ## 1. Scope and source identity
 
-M3 qualification includes an enabled standard factory and a non-manufacturing business. Basic W09 stock transformation, original-value history, inspection holds and access control remain available independently. Keep specialist lean, detailed process costing, advanced optimisation, plant automation, live equipment protocols, payroll calculation and country-specific accounting separate. Basic recipes, lot quantities, usable yield, ordinary decoration or packing steps, multiple outputs, loss and rework are necessary without a specialist engine.
+M3 qualification includes an enabled standard factory and a non-manufacturing business. Basic W09 stock transformation, original-value history, inspection holds and access control remain available independently. Keep specialist lean, detailed process costing, advanced optimisation, plant automation, live equipment protocols and other country-specific accounting separate. Basic recipes, lot quantities, usable yield, ordinary decoration or packing steps, multiple outputs, loss and rework are necessary without a specialist engine.
 
 Every transaction has tenant, company, book where financial, site, stable ID, status, revision, effective timestamp, recorded timestamp, actor and source. Enforce company-specific references in storage. Shared items or templates cannot supply another company's stock, rights, dates or account roles. Cross-company work uses separately approved commercial legs and a correlation ID. A failure on the other side leaves an owned, visible exception. Customer and supplier names, limits, labels, rates and lot policies are data.
 

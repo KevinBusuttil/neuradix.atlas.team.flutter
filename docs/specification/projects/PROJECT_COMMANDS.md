@@ -1,5 +1,7 @@
 # Atlas Team · Project management and costing contract
 
+**M3 · F27/G19.** [Native payroll](../CORE_HR_AND_PAYROLL.md) owns worker pay. PJ16 and PJ17 retain commercial billing and the approved cost shares. Pass a dated entitlement and prior cost reference, never a second claim. Require HP13, HP31 and HP36–37 with the [project variance and expense cases](../WORKED_ACCEPTANCE_CASES.md#hr-run).
+
 2 January 2027 · Companion to [the project requirements](../CORE_PROJECT_MANAGEMENT_AND_COSTING.md), [procedures](PROJECT_ACCEPTANCE.csv), [posting decisions](PROJECT_POSTING.csv) and [ownership map](PROJECT_WORKSTREAMS.csv). Binding for specification 1.17 and user edition 1.15. Operation and record names describe observable contracts. They do not assert that a particular route, migration or user interface has shipped.
 
 <a id="scope"></a>
@@ -10,7 +12,7 @@ Qualify an external time-and-materials assignment, a fixed-fee engagement with s
 
 Apply F12, F20, F23, G12, BP10, O01, O09, REP23, REP24, A25, A30, A31, FC32 and their task references together. Require a worked project journey covering estimate through close. Carry the standard project share through quotation, Sales, Procurement, Warehouse, shop floor, asset construction, cash, Finance, Studio, exports, restore and import. Avoid changing unrelated optional modules. Keep a company’s policy decisions separate from product acceptance.
 
-The standard profile includes the following previously deferred cases. The core needs to distinguish performance, claims, tax, receipts, retained shares, accruals and deferred balances. It needs one independently qualified simple point-in-time and one qualifying over-time example, one simple certification with capped retention and one direct asset transfer. Keep specialist public works, jurisdiction-specific certification, multi-funder waterfalls, complex investment elimination, full payroll and industry-specific claim administration separately scoped. Reject unsupported modes before work is released. Record the approved alternative and any exclusion. Never infer a country, customer or account code from a project type.
+The standard profile includes the following previously deferred cases. The core needs to distinguish performance, claims, tax, receipts, retained shares, accruals and deferred balances. It needs one independently qualified simple point-in-time and one qualifying over-time example, one simple certification with capped retention and one direct asset transfer. Keep specialist public works, jurisdiction-specific certification, multi-funder waterfalls, complex investment elimination and industry-specific claim administration separately scoped. Reject unsupported modes before work is released. Record the approved alternative and any exclusion. Never infer a country, customer or account code from a project type.
 
 <a id="records"></a>
 

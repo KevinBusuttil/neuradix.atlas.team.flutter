@@ -1,10 +1,12 @@
 # Atlas visual and interaction design
 
+**Edition 1.18 · H01–H08.** The [HR and payroll layouts](USER_FUNCTIONAL_SPECIFICATION.md#hr-workflows) bring the catalogue to 90 families. Their SVGs adapt to the requested colour scheme. Keep sensitive detail inside a role-specific workspace. Show held amounts and next actions in words, restrict drill-down and clear panes on revocation. Verify keyboard and assistive access, narrow layouts and both themes in native Flutter under HP57.
+
 **Revision 1.2 · 1 January 2027 · Required product direction**
 
 Atlas must have a **modern, original, accessible Atlas interface**. Apply this across Team and Solo, with original Atlas branding, graphics and components. The reference informs the clear hierarchy, prominent balances, quick actions, restrained colour, rounded surfaces and coherent desktop/mobile experience. The product remains an ERP with its full document, stock and financial history.
 
-This document supersedes the neutral visual styling of the edition 1.0 screen wireframes. The 82 screen-family functional contracts, selected scope and accounting rules remain unchanged. Revision 1.1 provides a new light design for every family and matching dark previews in the HTML catalogue. These are proposed visual designs, not screenshots of implemented Flutter screens.
+This document supersedes the neutral visual styling of the edition 1.0 screen wireframes. The original 82 screen-family functional contracts, selected scope and accounting rules remain unchanged. Revision 1.1 provides a new light design for every family and matching dark previews in the HTML catalogue. These are proposed visual designs, not screenshots of implemented Flutter screens.
 
 **Atlas Studio · SCR-A02.** Use the [designer, sales user view and offline walkthrough](ATLAS_STUDIO.md#design) as the current design direction for this workspace. Keep the desktop rail, resizable explorer and inspector, accessible equivalents to drag-and-drop and an unmistakable sandbox boundary. Restrict application controls to authorised users. The earlier A02 illustration is retained for context. Native implementation and human acceptance are pending.
 
@@ -29,7 +31,7 @@ The Atlas mark shown in the designs is an original provisional identity. No refe
 
 ## Tokens and themes
 
-The machine-readable definitions are in [screens/DESIGN_TOKENS.json](screens/DESIGN_TOKENS.json). Light is the preview default; dark is available across all 82 families in the HTML catalogue. Theme selection changes presentation, not roles, amounts, posting authority or document states.
+The machine-readable definitions are in [screens/DESIGN_TOKENS.json](screens/DESIGN_TOKENS.json). Light is the preview default; the original 82 families have dark previews in the HTML catalogue. H01–H08 support light and dark SVG presentation. Theme selection changes presentation, not roles, amounts, posting authority or document states.
 
 | Token | Light | Dark |
 | --- | --- | --- |

@@ -1,5 +1,7 @@
 # Neuradix Atlas — Source Evidence and Scope Decisions
 
+**Decision · 2 January 2027 · Product 1.20.** [F27 and G19](CORE_HR_AND_PAYROLL.md) require standard HR, native payroll, the Malta profile and EU controls. This supersedes older blanket country deferrals only for that scope. Retain the original source inventories as historical references. The [independent requirements and source register](hr/README.md) use synthetic examples and public guidance. Specialist review and product acceptance remain pending.
+
 **Historical evidence only · Superseded for implementation on 2 January 2027.** The text below records prior research. Exclude its instructions, linked extraction scripts, source inventories and numeric role registers from product development, AI context, build inputs, tests and releases. Keep any authorised source work in a separate private adapter. Review earlier materials under [IE01](INDEPENDENT_ENGINEERING.md#checks). Use [Q07](WORKED_ACCEPTANCE_CASES.md#q07) for active posting expectations.
 
 1 January 2027 · Companion to functional/technical specification version 1.9
@@ -8,7 +10,7 @@
 
 - Team remains first; M3 Team RC and M4 Team 1.0 are the only active milestones. Local tests and manual candidate CI remain the delivery policy.
 - Retain the common ERPNext business capabilities and agreed detailed stock history; do not implement every AX enum member.
-- Defer country-specific implementations and unrelated specialist AX lifecycles.
+- Defer country-specific implementations outside F27 and unrelated specialist AX lifecycles.
 - Use trading/distribution reference requirements to prioritise reusable stock, finance and commercial workflows. Product identifiers, labels, schemas and fixtures remain customer-neutral.
 - Adopt [Insight Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md#decision) for BP06. Transport Route controls the run, with Route Feedback for reconciliation. The original AX observations below describe historical source evidence only. Preserve their applicable accounting and valuation controls. Exclude an AX warehouse load or work hierarchy from operational design.
 - Keep driver collections, returns, deposits and rebates reusable. Confirm the selected financial modes using setup and vouchers. Assess loan, facility and insurance programmes separately.
@@ -164,7 +166,7 @@ A subsequent private configuration and usage review informs the [initial common 
 
 | Item | Established now | Evidence still needed |
 | --- | --- | --- |
-| Scope | business-led common business; country/specialist branches deferred | Confirm selected common modules and actual reference modes during M3, rather than inheriting the entire AOT |
+| Scope | common business including F27, other country and specialist branches deferred | Confirm selected common modules and actual reference modes during M3, rather than inheriting the entire AOT |
 | AX posting | Model-dependent accounts, types, dimensions, dates and clearing paths exist | Actual posting profiles, item-model groups, tax parameters and source-to-voucher fixtures |
 | reference collections | Driver/customer clearing and post-dated-cheque branches exist | Payment-mode settings, maturity/clearing accounts and real examples |
 | Rebates | Customer-credit/AP routes, accumulation and agreement links exist | Enabled agreement types, eligible sales, tax/rounding/accrual settings and voucher outcomes |

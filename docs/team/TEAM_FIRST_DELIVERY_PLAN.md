@@ -3,7 +3,7 @@
 <a id="migration-priority"></a>
 ## Migration first across five workstreams
 
-**2 January 2027 · execution order for M3 and M4.** Start [M3-T32, issue #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34) alongside scope and posting. Each stream takes its earliest unblocked migration task first. Prove a linked transaction before widening the sample. Keep enabled product work moving in parallel, including Finance, warehouse, trading, production, assets, Rust and Flutter extensions and Atlas Studio. All existing acceptance requirements still apply.
+**2 January 2027 · execution order for M3 and M4.** Start [M3-T32, issue #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34) alongside scope and posting. Each stream takes its earliest unblocked migration task first. Prove a linked transaction before widening the sample. Keep enabled product work moving in parallel, including Finance, warehouse, trading, production, assets, HR and payroll, Rust and Flutter extensions and Atlas Studio. All existing acceptance requirements still apply.
 
 Use one versioned synthetic package with independent expectations, two unrelated profiles, a linked three-company case and a fresh book. Test opening-only and full-history imports separately. Assign a single editor to each shared schema, fixture and file. Consumers implement against the agreed revision and flag incompatible changes before merging. Each week E publishes a run record, A checks the totals and each owner reports blockers and the next test. Keep source readers, mappings, customer evidence and deployment decisions outside product repositories.
 
@@ -18,6 +18,28 @@ Use one versioned synthetic package with independent expectations, two unrelated
 **Early handoffs in 2027.** By 15 January stage one sale with stock, tax, journal and partial payment. On 29 January share opening and restart results for the 31 January review. On 12 February join one representative week for the 15 February review. Exercise cost close by 24 February. Submit [evidence or explicit gaps](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#migration-evidence) on 25 February for assessment on **26 February**. Keep the **28 February** technical review. #34 still requires #6, #19 and #24 before closure. Carry missing results forward with owners and retest dates.
 
 **Validation budget.** Use [local checks and manual CI](../CI_POLICY.md). Run focused tests during delivery and relevant full suites before qualification. Coordinate one hosted round for the M3 candidate and one for M4. Additional runs require a failed check, a changed candidate or mandatory evidence unavailable locally. No automatic runs or separate rounds per stream, issue, import or assessment.
+
+<a id="hr-delivery"></a>
+
+## Specification 1.20 · Complete HR and native payroll required in M3
+
+[Product gate](../specification/CORE_HR_AND_PAYROLL.md#gates) · [Native workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#hr-workflows) · [Workstream map](../specification/hr/HR_WORKSTREAMS.csv) · [Evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#hr-evidence)
+
+F27 and G19 are mandatory alongside the earlier gates. Qualify 2027 Malta, employment and privacy controls for EU use, protected provider processing and native operation on the same pair. There is no separate payroll stream or milestone. Implementation and application evidence are pending.
+
+| Existing stream | First delivery and M3 decision | M4 responsibility |
+| --- | --- | --- |
+| A · Finance and multi-company | #6 freezes scope and independent expectations, #7 establishes employer and mobility decisions, #9 permissions, #10 GL, #15 settlement, #16 rules and filings, #17 corrections and #26 reports. #37 chairs the full review. | Sign privacy, payee, bank, statutory and group controls. Coordinate #45 and #49. |
+| B · Inventory and costing | #19, #23 and #24 reconcile approved labour, WIP and late differences through stock and cost of sales. | #46 verifies cost and downstream corrections on the changed candidate. |
+| C · Trading and rebates | #32 leads hiring through final pay. #11–14 and #29 own commission, claims and returns. Preserve sales, AP and rebate separation. | #39 and #41 verify private output and operational handoffs. |
+| D · Flutter and distribution | #25, #27, #30–31 and #36 deliver authorised enquiries, attendance, H01–H08, privacy, accessibility and performance. #38 owns physical acceptance. | #47–48 own signed upgrades, user guidance and support procedures. |
+| E · Migration and reconciliation | #33 implements protected Rust operations and the two ownership checks. #34 starts payroll adoption alongside the existing trade package. #35 verifies restore and upgrade. | #42–43 own deployment, monitoring, restore and recovery of uncertain external effects. |
+
+**Existing 2027 handoffs.** Keep the January sale and migration work first. By 15 January freeze populations, WROs, rule owners, policy, channels, test budgets and an independent reviewer. Add a synthetic hire, declaration and opening to the 29–31 January work. By 15 February demonstrate approved time to an employee liability with the AP collision test. Reconcile labour clearing by 24 February. Submit results or named gaps on 25 February. At the 26 February assessment review capacity, local validation, protected data, both import paths, two-cycle calendar and risks to dates. Retain the 28 February technical review. Escalate gaps with owners and retest dates. Never move an unfinished feature into M4.
+
+**M3.** #37 requires HP01–56 and HV01–32 on 24 March. #38 requires HP57 on 26 March with actual users and devices. Keep the 31 March RC conditional. The product must work with a clean book and inactive employer as well as native and provider processing.
+
+**M4.** Follow the [operating pilot](TEAM_1_0_SCOPE_AND_PILOT.md#hr-pilot) for HP58–60. Preserve the existing four-week pilot through April close. Arrange the second complete pay cycle or extend the window and revise release dates. The 14 May decision and 17 May availability require signed evidence. Keep one planned coordinated manual hosted round per milestone under [the existing exceptions](../CI_POLICY.md).
 
 <a id="rest-mcp-delivery"></a>
 
@@ -279,7 +301,7 @@ is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying policy-driven GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
 representative trading/distribution business into reusable product requirements.
-Country implementations and unrelated specialist branches are deferred.
+Country implementations outside F27 and unrelated specialist branches are deferred.
 Independently specify each workflow. Previous catalogues are historical evidence only.
 
 Work in this order **inside M3**, reusing verified capabilities and completing
@@ -330,7 +352,7 @@ Review the exact commercial and accounting outcomes, correction signs, warehouse
 ### Functional screens inside the existing milestones
 
 Use the [user functional specification and screens](../specification/USER_FUNCTIONAL_SPECIFICATION.md)
-as the user-facing design contract: 72 Team screen families and ten later Solo
+as the user-facing design contract: 80 Team screen families and ten later Solo
 families, with roles, fields, actions, states, reports and acceptance. Connect each
 enabled screen to its actual authoritative command/report and exact candidate
 revision; retain the published financial and stock contracts. A wireframe is not

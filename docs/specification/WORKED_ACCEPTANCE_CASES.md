@@ -1,5 +1,7 @@
 # Atlas Team · Worked acceptance cases
 
+**Specification 1.20 · [March payroll](#hr-run).** Qualify J18 with Q07–10, Q15–17 and [HP01–57](hr/HR_ACCEPTANCE.csv). Include all 32 posting decisions before M3 approval.
+
 **Specification 1.19 · M3.** Use [REST and MCP together](#rest-mcp-run) with Q08–10 and Q16–17 on the same candidate. RM22–24 continue the evidence in M4.
 
 **Specification 1.15.** Apply [IE01–IE04](INDEPENDENT_ENGINEERING.md#checks), [IP01–IP12](INVENTORY_PROFILES.md#acceptance) and [HI01–HI08](HISTORICAL_IMPORT.md#acceptance-and-evidence) with the existing Q cases. Use independently prepared expectations. Preserve all earlier acceptance requirements.
@@ -178,6 +180,46 @@ Qualify every enabled posting role and the full source-to-voucher journey. Inclu
 | Movement, cost source, variance, settlement and actual voucher chain | Keep standard cost changes distinct from settlement rounding. Never infer the emitted GL role from a settlement role. Test the enabled model's late-cost and negative-stock behaviour independently. |
 
 Repeat with different identities, account maps and dimensions in two synthetic companies and a fresh book. Store source evidence privately. Publish only opaque case references and synthetic expectations. Keep review, approval, execution and reconciliation separate.
+
+<a id="hr-run"></a>
+
+## March 2027 · One payroll from entitlement to settlement
+
+[Inputs in EUR cents](hr/MARCH_2027.json) · [Local reference check](hr/README.md) · [Posting register](hr/HR_POSTING.csv) · [Rule selection](CORE_HR_AND_PAYROLL.md#6-malta-first)
+
+Assume one eligible resident worker born in 1990 with uninterrupted service. The signed declaration selects the single main cumulative path. Use monthly pay, all cash taxable, with €5,200 earlier gross and €733 earlier tax supplied as opening inputs. No other benefits, deductions or special treatment apply. These are synthetic inputs, independent of the provider.
+
+| Control | Computation | EUR |
+| --- | --- | ---: |
+| Gross | €2,600 basic + €121.16 allowance + €78.84 approved commission | 2,800.00 |
+| Projected main earnings | (€5,200 + €2,800) × 12 ÷ 3 | 32,000.00 |
+| Annual comparison | 25% × €32,000 − €3,400 | 4,600.00 |
+| March FSS | €4,600 × 3 ÷ 12 − €733 | 417.00 |
+| Weekly basic | €2,600 × 12 ÷ 52 | 600.00 |
+| Employee Class 1 | March Mondays 1, 8, 15, 22 and 29 × €57.43 | 287.15 |
+| Employee payable | €2,800 − €417 − €287.15 | 2,095.85 |
+| Employer additions | €287.15 employer SSC + 5 × €1.72 fund | 295.75 |
+| Statutory control | €417 + €287.15 + €287.15 + €8.60 | 999.90 |
+| Employer cost | €2,095.85 + €999.90 | 3,095.75 |
+
+Compare February's four eligible Mondays at identical rates. Expect €229.72 per SSC side and €6.88 employer fund. Repeat March off-cycle with no new week. No further SSC or fund may arise from the same five rights.
+
+| Event | Debit | Credit |
+| --- | --- | --- |
+| Previously recognised | Project €320 and factory WIP €720 | Labour clearing €1,040 |
+| March gross | Labour clearing €1,040 and other wages €1,760 | Gross control €2,800 |
+| Deductions and net | Gross control €2,800 | Employee payable €2,095.85, FSS €417 and employee SSC €287.15 |
+| Employer burdens | Employer expense €295.75 | Employer SSC €287.15 and fund €8.60 |
+| Confirmed employee payment | Employee payable €2,095.85 | Bank €2,095.85 |
+| Confirmed remittance | FSS €417, both SSC controls €574.30 combined and fund €8.60 | Bank €999.90 |
+
+Gross control and labour clearing close at zero. Bank movement after both confirmations is −€3,095.75. The earlier project and factory shares remain recognised once. Trace actual-cost changes into WIP, finished goods and cost of sales, or into the approved standard-cost variance. A separate PJ16 example converts ten hours at €32 to €330 actual by posting only the €10 difference.
+
+**HP38 · employee isolation.** Reuse one local code for an employee and a supplier. Create only a €100 employee liability and try the generic supplier path. Require refusal before any write. Settle through the employee path, lose the response, retry and then reverse on a disposable candidate. Confirm one debit to employee control and one bank credit before reversal, a linked reinstatement afterwards and €0 movement in AP, ageing and supplier allocations throughout.
+
+**HP31 · reimbursement.** In another case, approve €100 business travel against €40 already advanced. Leave €60 payable. Try payroll and a separate reimbursement concurrently. One route must win, clear the advance and pay €60 exactly once. No additional wage expense or supplier settlement is permitted.
+
+**HP53–57 · continuation.** Repeat the month from opening-only and full history with employer and book isolation. Compare every signed result, issued version, entitlement and remaining obligation. Exercise changed payloads, expired authority, restored status and two devices. Keep the model output separate from application evidence.
 
 <a id="rest-mcp-run"></a>
 
@@ -431,7 +473,7 @@ Compare ordinary explanations and restricted simulation traces. Deny self-approv
 
 **M3-T13, T15, T23, T24 · M02, F01, F06–F08 · A15, A27–A31 · Review page 9**
 
-For each enabled REP01–REP29 definition record formula, granularity, scope, recognised dates, effective and recorded cutoffs, timezone, currency and rate, exclusions, authority, drill path, independent expectation and control total. Export and screen must apply the same filters and permissions. Store issued versions so late postings never silently rewrite them.
+For each enabled REP01–REP32 definition record formula, granularity, scope, recognised dates, effective and recorded cutoffs, timezone, currency and rate, exclusions, authority, drill path, independent expectation and control total. Export and screen must apply the same filters and permissions. Store issued versions so late postings never silently rewrite them.
 
 | Check | Expected outcome |
 | --- | --- |

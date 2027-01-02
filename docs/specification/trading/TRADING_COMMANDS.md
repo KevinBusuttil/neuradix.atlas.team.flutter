@@ -1,5 +1,7 @@
 # Trading commands and data contract
 
+**M3 · SP30 and [HP30–31](../hr/HR_ACCEPTANCE.csv).** Use an authorised employee entitlement with the original commission share and version. Reverse the original share on return, even after a transfer. Exclude customer rebates and agency commission. Prevent an employee claim from being reimbursed again through AP or payroll.
+
 **Mandatory Atlas Team contract 1.13 • 1 January 2027 • SP01–SP60**
 
 Use alongside [the trading specification](../CORE_SALES_AND_PURCHASING.md), [findings](TRADING_FINDINGS.csv) and [procedure register](TRADING_ACCEPTANCE.csv). The behaviour is binding. Wire names and record names are illustrative. Actual routes, migrations and fields require implementation and verification. Keep the current Rust authority, PostgreSQL transaction, Flutter UI and explicit offline POS policy. Extend an existing command where it already owns the event. Do not start a parallel posting engine or a second set of official numbers.
@@ -175,7 +177,7 @@ These are the qualification defaults where the existing design allows more than 
 | Supplier order states | Draft, approved, sent, partly acknowledged, acknowledged and closed describe the commitment only. Keep independent receipt, inspection, match and payment progress. A late counteroffer creates a proposed amendment. A rejected supplier schedule releases or reassigns only the open commitment after a buyer decision. |
 | Invoice matching policy | Three-way goods matching is the default for linked goods. Use approved PO, eligible receipt and bill. Services require PO or authorised direct request, acceptance and bill. Permit a named two-way non-stock profile with evidence and spend approval. Direct bills require an explicit account, category, budget treatment and authority. An early bill is a separate provisional policy. |
 | Supplier and customer statements | Show as-issued versus latest adjustments separately. Derive open balances from signed targets and eligible allocations with both effective and recorded cutoffs. Do not use current outstanding for a historical report. Show unapplied amounts and disputes separately. Age each instalment from its chosen due date. Recheck balances before reminders or collection. |
-| Sales attribution | Freeze responsible parties, territories, split weights and recognition trigger. Require a 100% allocation or an explicit unassigned residual. A return or credit negates the original eligible share, even if a salesperson moved. Keep commission recognition, approved payout and bank payment separate. No implicit payroll route. |
+| Sales attribution | Freeze responsible parties, territories, split weights and recognition trigger. Require a 100% allocation or an explicit unassigned residual. A return or credit negates the original eligible share, even if a salesperson moved. Keep commission recognition, approved payout and bank payment separate. Send only an explicitly approved employee share to F27. |
 | Contribution | State whether the basis is issued, restated, adjusted-at-close or migrated legacy cost. Show invoice discounts, later credits, return cost, rebate earned, commission, freight and any unassigned cost separately. When comparing imported contribution, label original cost evidence and isolate it from the official Atlas book. Never subtract an allowance twice. |
 
 <a id="races"></a>

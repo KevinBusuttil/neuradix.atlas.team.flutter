@@ -1,5 +1,7 @@
 # Atlas Team — posting-authority matrix
 
+**M3 target · [G19 payroll](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#hr-authority).** Rust alone authorises and posts payroll. Attendance may be drafted under a device policy. No POS exception permits offline payroll effects. Require HP32–35 and HP38, private obligations, safe aggregate vouchers, typed employee settlement and a single economic owner across imports, AP, claims and native pay. Refuse an unsupported employee allocation before any write. Application acceptance is pending.
+
 **Specification 1.18 · Mandatory M3 target.** The dated matrix below describes the earlier authority boundary. Its missing server cash-up remains a gap until proved. Under [G17 and the retail contract](../specification/retail/RETAIL_COMMANDS.md#commands), Flutter may durably issue an eligible offline receipt using explicit grants and a reserved series. Record local sale, stock, tender and replay intent atomically. Use the original identity on reconnect. Rust validates and commits canonical effects once, controls residual claims and authorises final shift close after reconciliation. Unconfirmed close, an unknown terminal result or an incomplete series must be visible and recoverable. Never finalise Z locally. A receipt copy, retry or close cannot repeat a payment or sale. Ordinary Team posting remains online.
 
 Status: November 2026 (C5). Applies to Atlas Team only. Solo stays local-first:

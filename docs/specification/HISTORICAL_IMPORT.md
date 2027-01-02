@@ -1,5 +1,7 @@
 # Historical import and continuity
 
+**M3 · [Payroll continuity](CORE_HR_AND_PAYROLL.md#81-provider-continuity-and-recovery).** Apply HP45 and HP53–56 to both import modes. Use protected H06 with one owner per entitlement interval, confirmed paid state and reconciled remaining shares. Preserve prior cumulative values, contribution weeks, outstanding leave, accepted outputs and applicable 2026 equality history. Compare March after a February opening and again after full history. Freeze restored sends until original external status is resolved.
+
 **Specification 1.19 · [REST API and MCP server](REST_AND_MCP.md#gates) are mandatory for Team M3.** Keep full-history and opening ingestion on the bulk path. RM16 checks committed history and continued work via scoped reads. RM18 measures concurrent traffic. No per-document REST ingestion loop, tool-driven import or disclosure of staging data.
 
 **Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** For HI01–07 include [retail continuity](retail/RETAIL_COMMANDS.md#continuity) in both opening and full history. Preserve series, open shifts, unsettled clearing, last acknowledged operations, value and refund rights and original cost. Quarantine insufficient evidence. Repeat both timed isolated rehearsals under HI08.

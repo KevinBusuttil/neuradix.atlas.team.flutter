@@ -1,0 +1,118 @@
+ID,Source,URL,Checked
+MT01,MTCA · 2027 individual tax tables,https://mtca.gov.mt/personal-tax/tax-rates/tax-ratesindividuals/2027,2027-01-02
+MT02,MTCA · FS4 for 2027,https://mtca.gov.mt/docs/default-source/documents/personal-tax/fss-system/online-services---employers/mtca-fs4-2027.pdf#page=4,2027-01-02
+MT03,Malta · FSS rules S.L. 372.14,https://legislation.mt/eli/sl/372.14/eng,2027-01-02
+MT04,"Malta · FSS cumulative formula, archived schedule",https://legislation.mt/getpdf/602259bebc8272018c0fce83#page=20,2027-01-02
+MT05,MTCA · 2027 Class 1,https://mtca.gov.mt/personal-tax/fss/social-security-contribution-rates/class-1---social-security-contribution-rates,2027-01-02
+MT06,DSS · Contribution weeks,https://socialsecurity.gov.mt/en/social-security-contributions-in-malta-what-you-need-to-know/,2027-01-02
+MT07,DSS · Employer maternity fund,https://socialsecurity.gov.mt/en/information-and-applications-for-benefits-and-services/family-benefits/maternity-adoption-leave-trust-claim/,2027-01-02
+MT08,MTCA · Reporting obligations,https://mtca.gov.mt/personal-tax/fss-system/reporting-obligations,2027-01-02
+MT09,MTCA · Employer registration,https://mtca.gov.mt/personal-tax/fss-system/registrationas-employer,2027-01-02
+MT10,"MTCA · Electronic lodgement, May 2022",https://mtca.gov.mt/docs/default-source/documents/top-bar/eservices/fss/mtca-services-online---employers---fss-services/electronic-lodgement-specifications.pdf,2027-01-02
+MT11,MTCA · Fringe benefits guidance,https://mtca.gov.mt/docs/default-source/documents/personal-tax/fss-system/reporting-obligations/fringe-benefits-tax-guidelines.pdf,2027-01-02
+MT12,Jobsplus · Employment forms,https://jobsplus.gov.mt/knowledge-base-employer/employment-forms,2027-01-02
+MT13,DIER · Minimum wage and sector orders,https://dier.gov.mt/en/services/employment-conditions/wages/national-minimum-wage/,2027-01-02
+MT14,DIER · Cost of living,https://dier.gov.mt/en/services/employment-conditions/wages/cost-of-living-increase/,2027-01-02
+MT15,DIER · Bonus and allowance,https://dier.gov.mt/en/services/employment-conditions/wages/bonus-and-weekly-allowances/,2027-01-02
+MT16,DIER · Vacation leave,https://dier.gov.mt/en/services/employment-conditions/leave/vacation-leave/,2027-01-02
+MT17,DIER · Overtime and WROs,https://dier.gov.mt/en/services/employment-conditions/wages/overtime/,2027-01-02
+MT18,DIER · Sick leave,https://dier.gov.mt/en/services/employment-conditions/leave/sick-leave/,2027-01-02
+MT19,DIER · Payslip content,https://dier.gov.mt/en/services/employment-conditions/wages/conferment-of-payslip/,2027-01-02
+MT20,DIER · Termination pay,https://dier.gov.mt/en/services/employment-conditions/termination-of-employment/other-rights-on-termination/,2027-01-02
+MT21,Malta · 2027 holiday calendar,https://www.transport.gov.mt/include/filestreaming.asp?fileid=12128#page=1,2027-01-02
+MT22,"Malta · Equal pay, S.L. 452.172",https://legislation.mt/eli/sl/452.172/eng/pdf#page=9,2027-01-02
+MT23,MTCA · Employer online services,https://mtca.gov.mt/personal-tax/fss/mtca-services-online---employers---fss-services,2027-01-02
+MT24,DIER · Part-time work,https://dier.gov.mt/en/services/employment-conditions/hours-of-work/part-time-employment/,2027-01-02
+MT25,DIER · Family and other leave,https://dier.gov.mt/en/faqs/subject-3/,2027-01-02
+EU01,EU · Cross-border income tax,https://europa.eu/youreurope/citizens/work/taxes/income-taxes-abroad/indexamp_en.htm,2027-01-02
+EU02,EU · Social security and posting,https://europa.eu/youreurope/business/hiring-managing-staff/social-security-health/paying-contributions/index_en.htm,2027-01-02
+EU03,EU · A1 evidence,https://europa.eu/youreurope/citizens/work/social-security-and-benefits/social-security-forms/,2027-01-02
+EU04,EU · Working time,https://employment-social-affairs.ec.europa.eu/policies-and-activities/rights-work/labour-law/working-conditions/working-time-directive_en,2027-01-02
+EU05,"EU · GDPR, Arts 5, 6, 9, 25 and 32",https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/,2027-01-02
+EU06,EU · Directive 2023/970,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32023L0970,2027-01-02
+EU07,EPC · Credit transfer guidelines,https://www.europeanpaymentscouncil.eu/document-library/implementation-guidelines/sepa-credit-transfer-customer-psp-implementation-1,2027-01-02
+EU08,EPC · Bulk payee verification,https://www.europeanpaymentscouncil.eu/faq/verification-payee-scheme/rulebook/clarifications-about-provision-vop-services-bulk-files,2027-01-02
+AC01,"IFRS · IAS 19, employee benefits",https://www.ifrs.org/issued-standards/list-of-standards/ias-19-employee-benefits/,2027-01-02
+AC02,Payroll costing · comparative example,https://docs.oracle.com/en/cloud/saas/human-resources/faipc/payroll-processes-that-generate-costing-results.html,2027-01-02
+S01,F27 · Scope of payroll,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#L248-L252,2027-01-02
+S02,G19 · Journal import only,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#L416-L420,2027-01-02
+S03,User scope · Deferral,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#L38-L43,2027-01-02
+S04,A04 · Payroll import field,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#L3253-L3266,2027-01-02
+S05,A08 · Module activation,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#L3425-L3433,2027-01-02
+S06,REQ-F27 · Two administration screens,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#L3753-L3756,2027-01-02
+S07,"Project time, costs and claims",https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#L221-L235,2027-01-02
+S08,PJ16–17 · Labour and expenses,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/projects/PROJECT_ACCEPTANCE.csv#L16-L18,2027-01-02
+S09,Production · Labour clearing,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/CORE_MANUFACTURING_AND_PLANNING.md#L421-L426,2027-01-02
+S10,MP41 · Payroll change,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/production/PRODUCTION_ACCEPTANCE.csv#L42-L42,2027-01-02
+S11,SP30 · Sales commissions,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/trading/TRADING_ACCEPTANCE.csv#L31-L31,2027-01-02
+S12,REST · Authorised projections,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/REST_AND_MCP.md#L29-L37,2027-01-02
+S13,MCP · Read-only access,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/REST_AND_MCP.md#L76-L89,2027-01-02
+S14,History and opening controls,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/HISTORICAL_IMPORT.md#L60-L98,2027-01-02
+S15,Company ownership,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/MULTI_COMPANY.md#L37-L56,2027-01-02
+S16,Finance scope and payroll,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/CORE_FINANCE.md#L315-L318,2027-01-02
+S17,Structured screen catalogue,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/screens/SCREEN_CATALOG.json#L1-L7,2027-01-02
+S18,User edition · 82 families,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#L6-L12,2027-01-02
+S19,Fixed asset custody,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/CORE_FIXED_ASSETS.md#L138-L142,2027-01-02
+S20,Finance · Decimal and replay controls,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/finance/FINANCE_ACCEPTANCE.csv#L3-L6,2027-01-02
+S21,Retail · Commission event,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/retail/RETAIL_ACCEPTANCE.csv#L36-L36,2027-01-02
+S22,Factory · Captured times,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/CORE_MANUFACTURING_AND_PLANNING.md#L322-L326,2027-01-02
+S23,Five existing F27 owners,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#L6673-L6675,2027-01-02
+S24,Scope limit in M3-T30,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#L4186-L4190,2027-01-02
+S25,Import owner M3-T31,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#L4319-L4323,2027-01-02
+S26,Delivery order and CI,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#L3-L24,2027-01-02
+S27,Client pin,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/tool/team_backend.pin#L1-L8,2027-01-02
+S28,Earlier roadmap · S15,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/VERTICAL_MODULE_GAP_ANALYSIS.md#L209-L212,2027-01-02
+S29,Integration gates RM20–24,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/docs/specification/integrations/REST_MCP_ACCEPTANCE.csv#L21-L25,2027-01-02
+D01,Flutter · Journal party choices,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/modules/accounting/accounting_module.dart#L9-L11,2027-01-02
+D02,Flutter · Journal row,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/modules/accounting/accounting_module.dart#L86-L100,2027-01-02
+D03,Flutter · Employee on payment form,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/modules/accounting/accounting_module.dart#L116-L135,2027-01-02
+D04,Dart · Outgoing payments,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/ledger/ledger_derivation.dart#L521-L542,2027-01-02
+D05,Dart · Journal party movements,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/ledger/ledger_derivation.dart#L591-L614,2027-01-02
+D06,Project timesheet fields,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/modules/projects/projects_module.dart#L61-L76,2027-01-02
+D07,Project · Invoice selection,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/modules/projects/project_billing.dart#L34-L55,2027-01-02
+D08,Job Card · Machine time,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/modules/manufacturing/manufacturing_module.dart#L147-L165,2027-01-02
+D09,Appointments · Commission rules,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/booking/booking_service.dart#L153-L184,2027-01-02
+D10,Appointment resource,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/modules/scheduling/scheduling_module.dart#L20-L39,2027-01-02
+D11,Flutter · View permissions,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/experience/team/team_access.dart#L5-L17,2027-01-02
+D12,Bank statement matching,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/modules/banking/bank_matching_service.dart#L18-L43,2027-01-02
+D13,Client financial command types,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/lib/team/team_posting_service.dart#L27-L46,2027-01-02
+T01,Test · Unpaid supplier expense,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/test/expense_test.dart#L140-L166,2027-01-02
+T02,Test · Timesheet billing,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/d0ddec640c50fc71f86172f81b1a27a04cef6d7a/test/projects_test.dart#L104-L129,2027-01-02
+T03,Test · Journal reversal and retry,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/tests/c5_authority.rs#L105-L147,2027-01-02
+B01,Rust · Posted document types,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/model.rs#L11-L25,2027-01-02
+B02,Rust · Party kinds,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/model.rs#L142-L161,2027-01-02
+B03,Rust · Payment subledger,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/engine.rs#L1515-L1532,2027-01-02
+B04,Rust · Journal subledger,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/engine.rs#L1571-L1590,2027-01-02
+B05,Rust · Settlement ownership,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/engine.rs#L1779-L1809,2027-01-02
+B06,Rust · Payment validation,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/engine.rs#L2608-L2640,2027-01-02
+B07,Rust · Company membership roles,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/model.rs#L35-L64,2027-01-02
+B08,Rust · Device synchronisation,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/api.rs#L914-L936,2027-01-02
+B09,PostgreSQL · Pull scope,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/store/pg.rs#L790-L812,2027-01-02
+B10,Rust · Replicated GL detail,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/replication.rs#L113-L129,2027-01-02
+B11,Rust · Document projections,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/replication.rs#L286-L299,2027-01-02
+B12,Rust · GL amounts,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/model.rs#L65-L97,2027-01-02
+B13,Rust · Journal mapping,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/engine.rs#L1307-L1326,2027-01-02
+B14,Rust · Journal validation,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/engine.rs#L2404-L2426,2027-01-02
+B15,Rust · Posting access,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/979cf6478743042a06e8ee6b6f0bb9448f6d6a34/src/posting/engine.rs#L144-L158,2027-01-02
+I01,Team issue #1,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1,2027-01-02
+I02,Team issue #2,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2,2027-01-02
+I06,Team issue #6,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6,2027-01-02
+I09,Team issue #9,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9,2027-01-02
+I10,Team issue #10,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/10,2027-01-02
+I15,Team issue #15,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15,2027-01-02
+I32,Team issue #32,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32,2027-01-02
+I33,Team issue #33,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33,2027-01-02
+I34,Team issue #34,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34,2027-01-02
+I37,Team issue #37,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37,2027-01-02
+I38,Team issue #38,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38,2027-01-02
+I41,Team issue #41,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/41,2027-01-02
+I44,Team issue #44,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/44,2027-01-02
+I45,Team issue #45,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45,2027-01-02
+I49,Team issue #49,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49,2027-01-02
+GD,neuradix.atlas.team.flutter · d0ddec6,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/commit/d0ddec640c50fc71f86172f81b1a27a04cef6d7a,2027-01-02
+GB,neuradix-atlas-team-backend · 979cf64,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/commit/979cf6478743042a06e8ee6b6f0bb9448f6d6a34,2027-01-02
+GS,neuradix.atlas.solo.flutter · 5dc1b96,https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter/commit/5dc1b961f9e7eaa3821dcc26a5176ad0f1b0fc00,2027-01-02
+GP,Rust pin · 3cf978c,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/commit/3cf978c79817a7bef9656e2a89565bcf322dc8fa,2027-01-02
+CI1,Historical Validate Atlas · success,https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/actions/runs/52948121844,2027-01-02
+CI2,Historical CI · failure,https://github.com/KevinBusuttil/neuradix-atlas-team-backend/actions/runs/52948207457,2027-01-02
+MT26,"Malta · FSS consolidated rules, rule 7 and Schedule B",https://legislation.mt/eli/sl/372.14/eng/pdf#page=20,2027-01-02

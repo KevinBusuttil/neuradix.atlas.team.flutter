@@ -1,9 +1,9 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.16",
+  "edition": "1.18",
   "date": "2027-01-02",
-  "baseline": "Product specification 1.18. Mandatory M3 POS and retail management, project management and costing, fixed assets, manufacturing and production planning, independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
-  "screen_count": 82,
+  "baseline": "Product specification 1.20. Mandatory M3 HR and native Malta payroll with EU controls, REST API and read-only MCP server, POS and retail management, project management and costing, fixed assets, manufacturing and production planning, independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
+  "screen_count": 90,
   "visual_design": "Original Atlas native Flutter design with light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
   "screens": [
@@ -1149,7 +1149,11 @@
         "RT34",
         "RT35"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-8"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-8",
+      "hr_checks": [
+        "HP30"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "S06",
@@ -2318,7 +2322,11 @@
         "RT33",
         "RT36"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-16"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-16",
+      "hr_checks": [
+        "HP38"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "M02",
@@ -2532,7 +2540,11 @@
         "RT56",
         "RT59"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-16"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-16",
+      "hr_checks": [
+        "HP40"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "M04",
@@ -2631,7 +2643,12 @@
         "SP58",
         "SP59"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-16"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-16",
+      "hr_checks": [
+        "HP41",
+        "HP42"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "W01",
@@ -3823,7 +3840,11 @@
         "RT46",
         "RT56"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7",
+      "hr_checks": [
+        "HP37"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "W12",
@@ -5100,7 +5121,12 @@
       "retail_checks": [
         "RT19"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20",
+      "hr_checks": [
+        "HP35",
+        "HP36"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "F04",
@@ -5309,7 +5335,7 @@
         "Rounding and inclusive price basis are explicit",
         "Nonrecoverable tax follows selected expense/capitalisation policy",
         "Credits retain original applicable tax basis",
-        "Country returns, fiscal certification and national e-invoicing are deferred",
+        "Country returns outside F27, fiscal certification and national e-invoicing are deferred",
         "No compliance claim is implied by a generic report",
         "Material changes revoke approval",
         "Explicit zero and missing VAT are distinct",
@@ -5813,7 +5839,12 @@
         "RT57",
         "RT59"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20",
+      "hr_checks": [
+        "HP46",
+        "HP51"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "O01",
@@ -6442,7 +6473,13 @@
       "project_checks": [
         "PJ21"
       ],
-      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10",
+      "hr_checks": [
+        "HP13",
+        "HP36",
+        "HP37"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "O07",
@@ -6749,7 +6786,13 @@
         "PJ59",
         "PJ60"
       ],
-      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17"
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17",
+      "hr_checks": [
+        "HP13",
+        "HP31",
+        "HP36"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "O10",
@@ -6973,7 +7016,11 @@
         "RT59",
         "RT60"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13",
+      "hr_checks": [
+        "HP30"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "O12",
@@ -7174,7 +7221,11 @@
         "RT24",
         "RT55"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6",
+      "hr_checks": [
+        "HP03"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "A02",
@@ -7295,7 +7346,11 @@
       "retail_checks": [
         "RT48"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6",
+      "hr_checks": [
+        "HP52"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "A03",
@@ -7421,7 +7476,8 @@
         "Migrate a verified local book",
         "Compare opening with history",
         "Review duplicates",
-        "Preview openings or full history, resume, inspect a delta and reconcile"
+        "Preview openings or full history, resume, inspect a delta and reconcile",
+        "Open protected adoption in H06"
       ],
       "rules": [
         "Opening and history overlap cannot be counted twice",
@@ -7459,7 +7515,8 @@
         "A06",
         "F08",
         "R01",
-        "C01"
+        "C01",
+        "H06"
       ],
       "effects": "Reconciled master/history/opening commands under one declared authority and scope.",
       "design_status": "Proposed functional design; implementation acceptance pending",
@@ -7503,7 +7560,12 @@
         "RT51",
         "RT52"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-19"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-19",
+      "hr_checks": [
+        "HP45",
+        "HP53"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "A05",
@@ -7556,7 +7618,8 @@
         "Manual workflows remain available",
         "Each job resumes in its originating context",
         "Reject a changed payload on retry",
-        "Imported transactions cannot emit new documents, collections or outbound events"
+        "Imported transactions cannot emit new documents, collections or outbound events",
+        "Block private HR and pay data from generic discovery, writes and MCP. Recheck approved projections per request."
       ],
       "states": [
         "Disabled",
@@ -7631,7 +7694,12 @@
         "RT49",
         "RT58"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6",
+      "hr_checks": [
+        "HP04",
+        "HP54"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "A06",
@@ -7902,12 +7970,13 @@
         "Approve activation",
         "Disable future use safely",
         "Export profile",
-        "Review single and multi-company evidence"
+        "Review single and multi-company evidence",
+        "Review employer payroll mode and coverage in H02"
       ],
       "rules": [
         "Selection is not implementation acceptance",
         "Disabling a module preserves historical records",
-        "Deferred country/payroll/specialist engines cannot be enabled by relabelling an import",
+        "Require a qualified payroll profile and signed cutover before changing employer mode",
         "Same commercial build supports independent configured businesses",
         "Team app never changes edition dynamically",
         "Company switching, shared masters, paired trade and group reporting are mandatory Team capabilities"
@@ -7929,7 +7998,9 @@
         "A04",
         "O01",
         "O11",
-        "R01"
+        "R01",
+        "H01",
+        "H02"
       ],
       "effects": "Declared capability and configuration scope; no financial events from toggling a module.",
       "design_status": "Proposed functional design; implementation acceptance pending",
@@ -7963,7 +8034,610 @@
         "RT01",
         "RT60"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-1"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-1",
+      "hr_checks": [
+        "HP01"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+    },
+    {
+      "id": "H01",
+      "title": "People and employment",
+      "module": "HR and payroll",
+      "requirements": [
+        "F27"
+      ],
+      "roles": [
+        "HR officer",
+        "Hiring manager",
+        "Case officer"
+      ],
+      "goal": "Fill a funded position and follow each engagement through exit or rehire.",
+      "fields": [
+        "Employer and position",
+        "FTE and budget",
+        "Grade and range",
+        "Application and offer",
+        "Eligibility and probation",
+        "Skills, reviews and restricted cases",
+        "Assets and end date"
+      ],
+      "actions": [
+        "Review onboarding",
+        "Open position",
+        "Approve offer",
+        "Record start",
+        "Amend assignment",
+        "Review expiry",
+        "Start exit",
+        "Rehire"
+      ],
+      "rules": [
+        "Separate person, employment, assignment and login",
+        "Restrict investigations and appeals",
+        "A transfer or rehire needs its own authority"
+      ],
+      "states": [
+        "Vacant",
+        "Offered",
+        "Accepted",
+        "Active",
+        "Ending",
+        "Ended"
+      ],
+      "acceptance": "Retry an acceptance, transfer between companies and rehire without recreating prior rights.",
+      "pattern": "record",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "H02",
+        "H03",
+        "H07",
+        "H08",
+        "A08"
+      ],
+      "effects": "Reserve one vacancy, date each change and follow up on Jobsplus, access, equipment and final pay.",
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#scope",
+      "hr_checks": [
+        "HP01",
+        "HP02",
+        "HP03",
+        "HP05",
+        "HP06",
+        "HP07",
+        "HP08",
+        "HP09",
+        "HP44",
+        "HP49",
+        "HP57",
+        "HP59"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+    },
+    {
+      "id": "H02",
+      "title": "Pay terms and declarations",
+      "module": "HR and payroll",
+      "requirements": [
+        "F27"
+      ],
+      "roles": [
+        "Payroll officer",
+        "HR officer",
+        "Independent reviewer"
+      ],
+      "goal": "Compare dated terms and approve the applicable rule set before pricing any time.",
+      "fields": [
+        "Employer and PE",
+        "Employment and pay group",
+        "Schedule, salary and currency",
+        "WRO and collective terms",
+        "Work states, residence and A1",
+        "FS4 and SSC evidence",
+        "Verified mandate version"
+      ],
+      "actions": [
+        "Compare revisions",
+        "Review evidence",
+        "Propose terms",
+        "Verify mandate",
+        "Submit",
+        "Approve independently",
+        "Hold for review"
+      ],
+      "rules": [
+        "Reject overlapping terms or self-award",
+        "Assess labour, tax and insurance separately",
+        "Invalidate approvals on material changes"
+      ],
+      "states": [
+        "Draft",
+        "Review",
+        "Approved",
+        "Effective",
+        "Superseded"
+      ],
+      "acceptance": "Try an expired A1 and a changed bank account, then confirm the hold and unchanged prior pay.",
+      "pattern": "form",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "H01",
+        "H04",
+        "H07",
+        "A08"
+      ],
+      "effects": "Split affected periods and create a correction request for closed results.",
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#scope",
+      "hr_checks": [
+        "HP06",
+        "HP07",
+        "HP17",
+        "HP18",
+        "HP19",
+        "HP20",
+        "HP22",
+        "HP23",
+        "HP25",
+        "HP28",
+        "HP50",
+        "HP57"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+    },
+    {
+      "id": "H03",
+      "title": "Time, rosters and leave",
+      "module": "HR and payroll",
+      "requirements": [
+        "F27"
+      ],
+      "roles": [
+        "Supervisor",
+        "Employee",
+        "Time approver"
+      ],
+      "goal": "Resolve shifts, attendance, leave and paid allocation before payroll closes.",
+      "fields": [
+        "Shift and swaps",
+        "Clock instants, zone and breaks",
+        "Exceptions and rest",
+        "Paid hours and leave lots",
+        "Project, route and order shares",
+        "Billable hours"
+      ],
+      "actions": [
+        "Review exceptions",
+        "Inspect allocation",
+        "Correct punch",
+        "Reserve leave",
+        "Approve time",
+        "Dispute",
+        "Reverse leave"
+      ],
+      "rules": [
+        "Keep raw events",
+        "Protect concurrent leave reservations",
+        "Hide diagnoses",
+        "Prevent duplicate allocations"
+      ],
+      "states": [
+        "Planned",
+        "Captured",
+        "Disputed or ready",
+        "Approved",
+        "Corrected"
+      ],
+      "acceptance": "Check both Malta clock changes, unlimited retries and eight paid hours split four, two and two.",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "H01",
+        "H04",
+        "H08",
+        "O06",
+        "O09"
+      ],
+      "effects": "Create one approved time input and linked leave movements. Machine time and billing remain separate.",
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#scope",
+      "hr_checks": [
+        "HP10",
+        "HP11",
+        "HP12",
+        "HP13",
+        "HP14",
+        "HP15",
+        "HP16",
+        "HP21",
+        "HP57",
+        "HP59"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+    },
+    {
+      "id": "H04",
+      "title": "Pay run review",
+      "module": "HR and payroll",
+      "requirements": [
+        "F27"
+      ],
+      "roles": [
+        "Payroll officer",
+        "Payroll approver"
+      ],
+      "goal": "Explain every difference and approve the exact frozen gross-to-net result.",
+      "fields": [
+        "Employer and group",
+        "Service, pay and posting dates",
+        "Expected and held workers",
+        "Input and rule versions",
+        "Tax, SSC, benefits and deductions",
+        "Net, employer cost and variances"
+      ],
+      "actions": [
+        "Review differences",
+        "Trace calculation",
+        "Freeze",
+        "Calculate",
+        "Hold",
+        "Submit",
+        "Approve",
+        "Post",
+        "Correct"
+      ],
+      "rules": [
+        "Reject stale or self-approved runs",
+        "Explain basis and rounding per line",
+        "Never post offline"
+      ],
+      "states": [
+        "Draft",
+        "Frozen",
+        "Review or hold",
+        "Approved",
+        "Posted",
+        "Reconciled"
+      ],
+      "acceptance": "Interrupt posting and replay. Reconcile €2,095.85 net and €999.90 statutory control to €3,095.75 cost.",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "H02",
+        "H03",
+        "H05",
+        "H06",
+        "H07",
+        "H08"
+      ],
+      "effects": "Publish employee obligations, GL, cost shares and cumulative balances atomically.",
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#scope",
+      "hr_checks": [
+        "HP17",
+        "HP19",
+        "HP20",
+        "HP21",
+        "HP23",
+        "HP24",
+        "HP25",
+        "HP26",
+        "HP27",
+        "HP28",
+        "HP29",
+        "HP30",
+        "HP31",
+        "HP32",
+        "HP33",
+        "HP34",
+        "HP35",
+        "HP36",
+        "HP37",
+        "HP39",
+        "HP43",
+        "HP44",
+        "HP55",
+        "HP56",
+        "HP57",
+        "HP59",
+        "HP60"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+    },
+    {
+      "id": "H05",
+      "title": "Payroll payments",
+      "module": "HR and payroll",
+      "requirements": [
+        "F27"
+      ],
+      "roles": [
+        "Treasury preparer",
+        "Bank releaser"
+      ],
+      "goal": "Reserve approved obligations and reconcile a verified bank instruction item by item.",
+      "fields": [
+        "Employer and currency",
+        "Obligation and available balance",
+        "Masked account and verification",
+        "Bank format, value date and sum",
+        "File, item, response and statement references"
+      ],
+      "actions": [
+        "Check original status",
+        "View reservation",
+        "Prepare",
+        "Verify",
+        "Authorise",
+        "Record response",
+        "Match",
+        "Reissue rejected share"
+      ],
+      "rules": [
+        "Separate preparation and release",
+        "Keep unknown outcomes reserved",
+        "Reopen only a confirmed return"
+      ],
+      "states": [
+        "Prepared",
+        "Authorised",
+        "Released",
+        "Unknown or confirmed",
+        "Settled or returned"
+      ],
+      "acceptance": "Race two preparations. Lose a response, reject one item and reissue only its balance.",
+      "pattern": "workbench",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "H04",
+        "H07",
+        "M01",
+        "M03",
+        "M04"
+      ],
+      "effects": "Clear obligations only on confirmed settlement. Keep employee and supplier balances separate.",
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#scope",
+      "hr_checks": [
+        "HP38",
+        "HP40",
+        "HP41",
+        "HP42",
+        "HP57",
+        "HP58",
+        "HP59",
+        "HP60"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+    },
+    {
+      "id": "H06",
+      "title": "Payroll adoption",
+      "module": "HR and payroll",
+      "requirements": [
+        "F27"
+      ],
+      "roles": [
+        "Migration lead",
+        "Payroll reviewer",
+        "Finance approver"
+      ],
+      "goal": "Preview provider records, openings or full history and prove the first continuing period.",
+      "fields": [
+        "Mode and scope",
+        "Employment coverage",
+        "Cutoff, owner and predecessor",
+        "YTD buckets, weeks and leave",
+        "Paid and open items",
+        "Controls, checkpoints and exceptions"
+      ],
+      "actions": [
+        "Compare March",
+        "View exceptions",
+        "Stage",
+        "Map",
+        "Quarantine",
+        "Approve transfer",
+        "Resume",
+        "Reconcile"
+      ],
+      "rules": [
+        "Reject authority overlaps",
+        "Prevent historic sends",
+        "Comparison has no financial or external effects"
+      ],
+      "states": [
+        "Staged",
+        "Mapped",
+        "Quarantined or ready",
+        "Approved",
+        "Published",
+        "Reconciled"
+      ],
+      "acceptance": "Compare March from a February opening and full history after a restart. Block a duplicate provider run.",
+      "pattern": "wizard",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "A04",
+        "A05",
+        "H02",
+        "H04",
+        "H07"
+      ],
+      "effects": "Transfer only signed coverage and unmatched liability shares after comparison.",
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#scope",
+      "hr_checks": [
+        "HP45",
+        "HP53",
+        "HP54",
+        "HP57",
+        "HP60"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+    },
+    {
+      "id": "H07",
+      "title": "Payroll close and reports",
+      "module": "HR and payroll",
+      "requirements": [
+        "F27"
+      ],
+      "roles": [
+        "Finance reviewer",
+        "Filing officer",
+        "Authorised HR analyst"
+      ],
+      "goal": "Reconcile pay, GL, statutory outputs and bank settlement without exposing private detail.",
+      "fields": [
+        "Employer, PE, period and book",
+        "Component controls and labour clearing",
+        "Filing version, deadline and receipt",
+        "Settlement and variance",
+        "Restricted workforce and equality views"
+      ],
+      "actions": [
+        "Review reconciliation",
+        "Open filing history",
+        "Explain difference",
+        "Validate",
+        "Record submission",
+        "Amend",
+        "Sign close"
+      ],
+      "rules": [
+        "Recheck protected drill permissions",
+        "Keep filing and payment separate",
+        "Suppress identifiable comparisons"
+      ],
+      "states": [
+        "Open",
+        "Differences or balanced",
+        "Submitted",
+        "Accepted or rejected",
+        "Amended",
+        "Closed"
+      ],
+      "acceptance": "Tie FS5 and paid amounts to FS3 and FS7. Amend a leaver and reconstruct the original report.",
+      "pattern": "closing",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "H01",
+        "H04",
+        "H05",
+        "H06",
+        "F03",
+        "F08"
+      ],
+      "effects": "Retain signed period and year snapshots with independent payment and filing references.",
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#scope",
+      "hr_checks": [
+        "HP24",
+        "HP26",
+        "HP27",
+        "HP42",
+        "HP43",
+        "HP46",
+        "HP47",
+        "HP48",
+        "HP49",
+        "HP50",
+        "HP51",
+        "HP55",
+        "HP56",
+        "HP57",
+        "HP58",
+        "HP59",
+        "HP60"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+    },
+    {
+      "id": "H08",
+      "title": "My employment",
+      "module": "HR and payroll",
+      "requirements": [
+        "F27"
+      ],
+      "roles": [
+        "Employee",
+        "Authorised former employee"
+      ],
+      "goal": "Read personal records and request a correction through a private, accessible view.",
+      "fields": [
+        "Selected engagement",
+        "Contract and letters",
+        "Time and balances",
+        "Claims and advances",
+        "Issued payslips",
+        "Verification and response status"
+      ],
+      "actions": [
+        "Request leave",
+        "View statement",
+        "Submit claim",
+        "Dispute time",
+        "Request bank change",
+        "Acknowledge",
+        "Ask HR"
+      ],
+      "rules": [
+        "Recheck the employment and actor at each read",
+        "Requests cannot change approved pay directly",
+        "Blank content after lock or revocation"
+      ],
+      "states": [
+        "Requested",
+        "In review",
+        "Decided",
+        "Issued",
+        "Acknowledged"
+      ],
+      "acceptance": "Try a different employee ID, stale link and revoked session. Reissue a corrected statement privately.",
+      "pattern": "dashboard",
+      "scope": "Core",
+      "edition": "Team",
+      "related": [
+        "H01",
+        "H03",
+        "H04"
+      ],
+      "effects": "Record a private request or disclosure with version and receipt. Preserve lawful limited access after exit.",
+      "design_status": "Proposed functional design; implementation acceptance pending",
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "company_contract": "../MULTI_COMPANY.md#scope",
+      "hr_checks": [
+        "HP03",
+        "HP04",
+        "HP08",
+        "HP09",
+        "HP14",
+        "HP15",
+        "HP16",
+        "HP29",
+        "HP31",
+        "HP39",
+        "HP44",
+        "HP52",
+        "HP57",
+        "HP58"
+      ],
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
     },
     {
       "id": "L01",
@@ -8744,6 +9418,27 @@
     "decision": "../CORE_POS_AND_RETAIL.md#gates",
     "worked": "../WORKED_ACCEPTANCE_CASES.md#retail-run",
     "workstreams": "../retail/RETAIL_WORKSTREAMS.csv",
+    "acceptance": "Pending"
+  },
+  "hr_contract": {
+    "edition": "Team",
+    "source": "../CORE_HR_AND_PAYROLL.md",
+    "scope": "Mandatory M3 HR, native Malta payroll, EU coverage controls and provider mode. Enable per employer.",
+    "commands": "../CORE_HR_AND_PAYROLL.md#4-operations-and-transaction-boundaries",
+    "procedures": "../hr/HR_ACCEPTANCE.csv",
+    "findings": "../hr/HR_FINDINGS.csv",
+    "posting": "../hr/HR_POSTING.csv",
+    "decision": "../CORE_HR_AND_PAYROLL.md#gates",
+    "worked": "../WORKED_ACCEPTANCE_CASES.md#hr-run",
+    "workstreams": "../hr/HR_WORKSTREAMS.csv",
+    "acceptance": "Pending"
+  },
+  "integration_contract": {
+    "edition": "Team",
+    "source": "../REST_AND_MCP.md",
+    "procedures": "../integrations/REST_MCP_ACCEPTANCE.csv",
+    "workstreams": "../integrations/REST_MCP_WORKSTREAMS.csv",
+    "decision": "../REST_AND_MCP.md#gates",
     "acceptance": "Pending"
   }
 }

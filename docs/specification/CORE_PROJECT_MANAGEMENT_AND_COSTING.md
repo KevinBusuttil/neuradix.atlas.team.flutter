@@ -1,5 +1,7 @@
 # Atlas Team · Project management and costing
 
+**M3 · [HR and native payroll](CORE_HR_AND_PAYROLL.md#gates).** PJ16–17 require HP13, HP31, HP36–37 and HP51. Keep billing separate from payable time. Share the approved allocation and clear the estimate once. Check a [€10 true-up and €60 reimbursement](WORKED_ACCEPTANCE_CASES.md#hr-run) without exposing a worker’s salary or giving AP a second entitlement.
+
 **Product specification 1.17 · User edition 1.15 · 2 January 2027**
 
 Project management and costing are mandatory for the M3 Team release candidate. An individual company can keep the module inactive. Use the [native workflows](USER_FUNCTIONAL_SPECIFICATION.md#project-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#project-authority), [worked ledger](WORKED_ACCEPTANCE_CASES.md#project-run) and [release decisions](#gates). The requirements here supersede older optional treatment of the standard profile. All implementation and operating evidence remains pending.
@@ -160,7 +162,7 @@ If that last €150 has not been earned, the same posted invoice and costs would
 
 ### What remains a separate decision
 
-Keep complex concession contracts, public-sector encumbrances, industry-specific certification, multi-funder waterfalls, complex investment eliminations and national payroll or tax engines outside the standard profile. Preserve existing records and govern specialist features explicitly.
+Keep complex concession contracts, public-sector encumbrances, industry-specific certification, multi-funder waterfalls, complex investment eliminations and national engines beyond F27 outside the standard profile. Preserve existing records and govern specialist features explicitly.
 
 > Move basic unbilled and deferred balances, progress review and controlled retention into a bounded standard profile. This expands the former F20, G12 and A25. Specialist accounting still needs separate policy and evidence.
 

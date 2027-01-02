@@ -1,5 +1,15 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+<a id="hr-pilot"></a>
+
+## Specification 1.20 · Operate the accepted HR and payroll service
+
+**Entry.** Require the complete [M3 HR and payroll decision](../specification/CORE_HR_AND_PAYROLL.md#gates) on the paired build. Verify HP58 under #39–44 before pilot entry. Prove restricted statement delivery, disbursement and statutory handoffs with approved formats, corrections, acknowledgements, ambiguous responses, revoked roles, monitoring, backup and safe restart. A simulator alone cannot establish external acceptance. Retain authorised manual handoff where appropriate.
+
+**Pilot.** Include one active employer in the existing three-company pilot. Keep the current provider authoritative. Run Atlas in isolated comparison with production posting, statements, transfers, submissions and messages disabled. Complete HP59 across two consecutive full pay cycles and actual month-end. Reconcile by engagement, component, prior balances, contribution week, cost allocation, authority, payment and filing. Obtain restricted signed explanations for all differences. Rehearse a historical year-end separately. Preserve four weeks through actual April close and all other operating gates. If one monthly cycle falls in that window, extend the pilot to the second and reforecast. No replay may replace a cycle.
+
+**Release.** #46–49 require HP60 after fixes. Repeat affected checks, both timed isolated migrations, signed installation, upgrade and rollback, support and privacy drills. Record the approved employer types, years, WROs, benefits, bank profiles, filing versions and country boundaries. Obtain independent payroll, HR, accounting and release decisions. Keep May targets conditional. Product approval alone does not authorise a customer switch or a live transfer.
+
 <a id="rest-mcp-pilot"></a>
 
 ## Specification 1.19 · Operate the accepted REST API and MCP server
@@ -69,8 +79,8 @@ Follow [the Team delivery plan](TEAM_FIRST_DELIVERY_PLAN.md). The scope/evidence
 below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
-**Target revised 1 January 2027.** The product owner's requested
-[specification v1.19](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+**Target revised 2 January 2027.** The product owner's requested
+[specification v1.20](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -78,7 +88,7 @@ A feature is advertised only after end-to-end verification for the current
 client/backend candidate; until then it remains unavailable or clearly labelled.
 The target includes the multi-company core with consolidated statements and eliminations, common trading, stock, finance, distribution reconciliation,
 returns/deposits and Customer Rebates with the selected settlement modes. Optional common modules are declared;
-country implementations and unrelated specialist paths remain deferred.
+country implementations outside F27 and unrelated specialist paths remain deferred.
 
 Solo is not affected by anything here. It stays local-first and complete on
 its own.
@@ -121,7 +131,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.19 are implementation gaps to
+The common capabilities required by specification v1.20 are implementation gaps to
 resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.

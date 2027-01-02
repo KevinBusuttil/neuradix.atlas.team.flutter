@@ -1,10 +1,12 @@
 # Atlas Team desktop workflows
 
+**M3 · [HR and payroll](USER_FUNCTIONAL_SPECIFICATION.md#hr-workflows).** Include H01–H08 in desktop, keyboard, accessibility and two-device checks. Grant access to each private pane separately. Clear detail, pending selections and cached exports on lock, revoked access or company change. Recheck before copying, printing, opening a second window or drilling into an authorised record.
+
 **Product specification 1.9 · Screen edition 1.7 · 1 January 2027 · Required, awaiting implementation and acceptance**
 
 [Five proposed desktop views](screens/desktop/README.md) · [User specification](USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [Technical contract](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [Existing tasks and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#desktop-evidence)
 
-Keep native Flutter for Team. Use the same document identities, permissions, Flutter routes and Rust posting authority in every pane and window. The desktop design applies to the 72 Team families where their controls occur. It adds no screen family, product variant, optional module or web client. Solo remains independently usable offline and its dedicated delivery stays deferred.
+Keep native Flutter for Team. Use the same document identities, permissions, Flutter routes and Rust posting authority in every pane and window. The desktop design applies to the 80 Team families where their controls occur. It adds no screen family, product variant, optional module or web client. Solo remains independently usable offline and its dedicated delivery stays deferred.
 
 Keep the modern overview and quick actions on Home. Sales and purchasing favour continuous keyboard entry. Finance, reconciliation and stock use compact analytical tables. Dispatch, warehouse and factory users keep task-specific, touch-friendly layouts on handhelds and tablets. Let a person use a keyboard on any supported size. Preserve quick lookup, barcode input, text scaling and explicit posting confirmation in both themes.
 

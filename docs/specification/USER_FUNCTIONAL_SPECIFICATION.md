@@ -3,11 +3,13 @@
 <a id="profile-workflows"></a>
 **M3 · Inventory Profiles and continuity.** Assign the effective [profile](INVENTORY_PROFILES.md#profiles) in W01. In W02 start from a preset or define storage, traceability, availability, allocation and valuation. W03 compares owned and usable stock. W10 traces the package and item. [A04](#scr-a04) previews a neutral package, quarantines discrepancies and resumes a verified checkpoint. These are native workflows. Apply [independent design and evidence controls](INDEPENDENT_ENGINEERING.md) to each screen, import, approval, report and extension. Use the same candidate in the [Team decisions](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence).
 
-**Edition 1.17 · 2 January 2027 · Team first · Native Flutter**
+**Edition 1.18 · 2 January 2027 · Team first · Native Flutter**
 
-This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.19, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.20, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
-It contains **82 screen families: 72 Team and 10 later Solo**, with 58 core Team screens, seven priority distribution/commercial screens, six mandatory factory screens and one screen for a selected optional module (O10). A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.16 retains a modern, original Atlas interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+It contains **90 screen families including 80 Team and 10 later Solo**, with 66 core Team screens, seven priority distribution/commercial screens, six mandatory factory screens and one screen for a selected optional module (O10). A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 90 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.18 retains a modern, original Atlas interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+
+**[HR and payroll](#hr-workflows) are mandatory in Team M3.** Use H01–H08 for the complete employment journey and native Malta payroll, with EU mobility, privacy and provider controls. The product must work with payroll enabled or inactive. [Approval is pending](CORE_HR_AND_PAYROLL.md#gates).
 
 **[REST and MCP](#integration-workflows) are mandatory in Team M3.** Use the existing native administration screens to configure both interfaces. Keep business access restricted to the approved company, book, role and purpose.
 
@@ -21,7 +23,7 @@ It contains **82 screen families: 72 Team and 10 later Solo**, with 58 core Team
 
 **The [Rust and Flutter application framework](EXTENSION_FRAMEWORK.md) is mandatory for M3.** A business can extend standard forms and operate its own records, approvals and native screens. Only the applications approved for the active tenant, book and user are available. [Acceptance](#extension-workflows) remains pending.
 
-**Financial completeness is mandatory for M3.** A finance user must be able to issue the member and group books, explain differences and reproduce the signed results after later activity. Use the [finance workspace](#finance-workflows), [binding criteria](CORE_FINANCE.md#gates) and [worked month](WORKED_ACCEPTANCE_CASES.md#finance-month). The 82 screen families retain their existing IDs and delivery status.
+**Financial completeness is mandatory for M3.** A finance user must be able to issue the member and group books, explain differences and reproduce the signed results after later activity. Use the [finance workspace](#finance-workflows), [binding criteria](CORE_FINANCE.md#gates) and [worked month](WORKED_ACCEPTANCE_CASES.md#finance-month). The original 82 families keep their IDs. H01–H08 extend the Team catalogue.
 
 ## 1. Product scope and decisions
 
@@ -37,9 +39,10 @@ Atlas is a business ERP with two complete Flutter applications. Each application
 | Standard fixed assets | Purchase and construction through component books, custody, verification, measurement, retirement and close | Required in M3. Enable by company and retain authorised historical enquiry. |
 | Standard projects and costing | Project planning, budgets, cost, commitments, time and materials, fixed fees, internal work, capital projects, billing, recognition and close | Required in M3. Enable by company and keep direct asset construction independent. |
 | Standard POS and retail | O11 checkout and O12 shift management through REP26, settlement and month-end | Required for M3. Assign stores, users, devices and methods per active company. |
+| Standard HR and payroll | People, time, leave, pay, claims, payments, filings, protected reporting and employee self-service | Complete M3 qualification. Activate by employer, year and authorised case. |
 | Selected common modules | Wider budgeting, additional service, support and maintenance | Declare activation and evidence for the selected modes. |
 | Solo | Guided business-owner workflows, local/offline use and accountant handover | Preserve requirements and shared regressions; dedicated interface delivery follows Team |
-| Deferred | Country packs, national submissions/certification, native payroll, specialist regional branches and advanced process and lean accounting, complex project concessions and specialist certification | No enabled action may imply these are supported |
+| Deferred | Additional country packs, national certification and submissions outside F27, specialist regional branches and advanced process and lean accounting, complex project concessions and specialist certification | No enabled action may imply these are supported |
 
 The ERPNext reference inventory contains 475 objects, comprising 281 non-child DocTypes and 194 reports pinned to v16.64.2. Blanket Order and six consolidated reports are included in common scope. There are 340 common rows, 116 optional common-module rows, nine deferred country rows, seven optional adapter rows and three ancillary rows. The [20 primary mappings](WORKED_ACCEPTANCE_CASES.md#q01) include Company, six consolidated reports and five transport references. Retention defines business outcomes. Runtime acceptance remains pending.
 
@@ -59,6 +62,10 @@ Each posting explains its event, profile revision, winning rule, account, dimens
 | Returns receiver and cashier | Delivery → Route Reconciliation Hub | Verify goods and empties or register documents and count handovers according to role | Separate approval of exceptions, finance adjustments and route closure |
 | Driver | Assigned route and stops | Delivery evidence, return quantities and collected tender evidence | Global customer accounts, unrelated routes and unrestricted credits |
 | Manager/approver | Approvals and operational exceptions | Authorise within limits and review team work | Cannot approve own work where segregation requires another person |
+| Employee | My employment · H08 | Own requests, time, statements and corrections | Verified employment and version on every read. A request never changes pay directly. |
+| HR and supervisor | People and time · H01–03 | Hire, amend, train, roster, approve and end assignments within role | Limit supervisors to assigned workers and availability. Protect terms, cases and health data separately. |
+| Payroll preparer and approver | Pay runs · H02, H04, H06 | Freeze, compare, resolve holds, approve a revision, post and correct | No self-approval, substituted totals or offline commitment. |
+| Treasury and filing officer | Payments and close · H05, H07 | Verify obligations, authorise batches, track receipts and reconcile | Separate payment release from preparation and filing. Restrict payee detail to the permitted purpose. |
 | Commercial manager | Customer Rebates → Agreements | Create and validate terms, simulate, inspect groups and prepare revisions | Claim authorisation and settlement require separate permissions |
 | Rebate Finance and approver | Customer Rebates → Claims and period review → Settlement runs | Investigate holds, authorise a difference, accrue and reconcile claims | Preserve independent approval and exact source evidence |
 | Finance/cost accountant | Period tasks and reconciliation | Bills, receipts, settlements, bank matching, journals, cost review and reports | Activation, close and write-off approvals according to limits |
@@ -95,7 +102,7 @@ The screen field notation is: `*` required for the applicable operation; `[condi
 
 ### 3.1 Required visual and interaction direction
 
-Atlas must use an **original, polished and accessible Atlas interface**. Apply a coherent design system across Team and Solo: neutral canvases, rounded cards, bold page headings and financial figures, restrained Atlas blue, clear status badges, compact navigation and prominent everyday actions. The detailed [visual and interaction design](VISUAL_DESIGN_SYSTEM.md) and [design tokens](screens/DESIGN_TOKENS.json) define the target. Light and dark previews cover all 82 screen families.
+Atlas must use an **original, polished and accessible Atlas interface**. Apply a coherent design system across Team and Solo: neutral canvases, rounded cards, bold page headings and financial figures, restrained Atlas blue, clear status badges, compact navigation and prominent everyday actions. The detailed [visual and interaction design](VISUAL_DESIGN_SYSTEM.md) and [design tokens](screens/DESIGN_TOKENS.json) define the target. Keep the original 82 previews. H01–H08 use colour-scheme-aware designs. Test all 90 families in both themes for their respective editions.
 
 Team combines an approachable operational workspace with readable finance tables and source drill-downs. Its illustrated manager home shows cash, outstanding work and recent activity; operational roles still prioritise their tasks and cannot see restricted finance totals. Solo uses the same visual quality with fewer choices and business language. Its normal sale, cost, payment, correction and accountant-pack flows do not ask the owner to choose finance codes.
 
@@ -252,7 +259,7 @@ Explain expected absence in plain language, for example “This payment did not 
 
 ## 6. End-to-end user journeys
 
-Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is a screen; REQ-F01 is business setup**. J01–J17 and A01–A43 retain the IDs in the published technical specification. Each journey inherits permissions, dates, partial progress, correction and retry rules above.
+Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is a screen; REQ-F01 is business setup**. J01–J18 and A01–A43 retain the IDs in the published technical specification. Each journey inherits permissions, dates, partial progress, correction and retry rules above.
 
 | Journey and prerequisites | Screen route and normal work | Partial/error path and acceptance |
 | --- | --- | --- |
@@ -273,8 +280,21 @@ Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is
 | J15 Fixed asset lifecycle | P03/P04/P05 or W07 → O02 → F03/F04 → O02/S07 → M01/M02 → F08. Commission, charge, verify, replace and dispose | Resolve ownership and every source share once. Reconcile REP22 to each book and its postings. Preserve signed history and recovery. |
 | J16 Project to close | S03 → O09/O01 → P03/P04/P05, W07 and O05 → O09/S07 → F03/F04 → M01/M02 → F08. Plan, approve, cost, invoice, settle and close | Reconcile source shares, postings and remaining claims once. Keep capital work linked to O02 and job usage to O10. Resume a partially billed job after restore. |
 | J17 Store to bank | A08 → O12 → O11 → W06 and M01 → O12 → M03/M04 → F08. Issue, reconcile, close, bank and return next day | Trace payment and inventory once. Compare the receipt, drawer, Z, payout, liabilities and return against REP26 and both ledgers. |
+| J18 Employment to statutory close | A08 → H01/H02 → H03 → H04 → H05/H08 → H07. Use A04 → H06 for opening, provider or full history. | Trace the approved result, employee and statutory controls, delivery, bank and correction. Revoke access without losing outstanding pay or earlier evidence. |
 
 Fixed assets, project management and project costing are mandatory for M3. Standard POS and retail are also required in M3. Enable by company. Both subcontract directions are required in the standard factory. Access to history survives deactivation.
+
+<a id="hr-workflows"></a>
+
+### HR and payroll in native Flutter
+
+1. **Start with the legal employer.** From [A08](#scr-a08) choose inactive, provider or native ownership. Confirm the approved scope in [Pay terms](#scr-h02). An employee at two employers sees each engagement separately. From [A04](#scr-a04) open [Adoption](#scr-h06) with a new access check.
+2. **Prepare the person and period.** Use [People](#scr-h01) to approve the position, hire, onboard, record development and end employment. Compare the effective terms and declaration before accepting a change. Approve the roster, time, leave and allocations in [Time](#scr-h03). Follow held items back to their owner.
+3. **Review pay.** [Pay run](#scr-h04) shows expected and missing workers, changes since last pay, each component and the reason for a hold. Select a line for its source, basis, rule, rounding and cost share. A different authorised user approves the precise version. Reconnect by original operation reference after a lost reply.
+4. **Issue and settle.** Staff use [My employment](#scr-h08) for private statements, expenses, disputes or verified changes. Treasury uses [Payments](#scr-h05) to track the original instruction through uncertain status, rejection, return and replacement. [Close](#scr-h07) reconciles pay, liabilities, bank and statutory evidence separately.
+5. **Correct and recover.** Show before, after and signed differences with original service dates, authorised book period and amended outputs. Never overwrite issued evidence. Return focus to the selected row after a drill. On lock, revocation or employer change, clear sensitive panes, cached detail, search and pending actions. Recheck authority before reopening.
+
+Use keyboard navigation, readable focus, screen-reader status, large text, light and dark themes and narrow-device recovery. Only a permitted attendance draft may be queued offline. Require [HP57](hr/HR_ACCEPTANCE.csv) on two physical devices. Wireframes are synthetic layouts. Actual signed-in roles determine the available actions.
 
 <a id="integration-workflows"></a>
 
@@ -446,10 +466,11 @@ Finance users can open an explanatory accounting preview from an eligible source
 | Fixed assets | Cost allocation, commissioning, recurring charges, valuation, custody and retirement | Recoverable Team decision → source shares, asset book and linked voucher where applicable → REP22 and reconciliation |
 | Standard projects | Award, budget, schedule, labour and materials, commitment relief, recognition, retention and billing | Approved source → exact cost and billing shares → official effects or non-posting reference → REP23 and REP24 |
 | Retail and related effects | Required POS, returnable and rebate effects | Operational source and ownership → common financial commands and reconciliation |
+| HR and payroll | Gross, deductions, employer charges, reimbursements, accrued labour and settlement | H04 → private obligations → aggregate GL and labour clearing → H05 bank and H07 statutory reconciliation. Separate protected detail from supplier ageing. |
 
 Show the winning specific, group or default rule. Block missing accounts and unresolved ties. Explain rounding and standard-cost changes separately through the source allocations. Finance must be able to follow either to its own voucher.
 
-Generic tax includes inclusive/exclusive pricing, exemptions, recoverability, adjustments and selected withholding. Tax reports expose basis, rates, amounts and source documents. Country-specific forms, statutory submissions and certification remain deferred. Existing historical country data may be retained and reported without enabling an unsupported live event. Periodic stock-to-GL accounting, if selected, is a separate profile; it cannot duplicate the perpetual inventory effects of the same book.
+Generic tax includes inclusive/exclusive pricing, exemptions, recoverability, adjustments and selected withholding. Tax reports expose basis, rates, amounts and source documents. F27 includes Malta payroll forms and controlled submission. Other national forms, submissions and certification remain deferred. Existing historical country data may be retained and reported without enabling an unsupported live event. Periodic stock-to-GL accounting, if selected, is a separate profile; it cannot duplicate the perpetual inventory effects of the same book.
 
 <a id="finance-workflows"></a>
 
@@ -504,6 +525,9 @@ All reports state business/book, filters, effective period, recorded cutoff or r
 | REP27 Accountant handover | Sales/credits, costs, money, outstanding, applicable stock/tax and attachments | L08 → same dated local facts with disclosed missing information |
 | REP28 Audit and recovery | User/action/revision, import exceptions, queues, restore checkpoints and access scope | A04–A07 → authorised source and operation detail |
 | REP29 Group statements and reconciliation | Local and translated trial balance, financial statements, cash flows, AR/AP, inventory and contribution, matched balances and eliminations | F08 → group adjustments, mapping, operation pair, member voucher and source shares. [Acceptance](WORKED_ACCEPTANCE_CASES.md#q15) |
+| REP30 Workforce and equality | Dated headcount, movement, FTE, vacancies, skills expiry, absence, leave, job value and pay transparency | H01/H03/H07 → authorised cohort or case. Guard small groups and identifiable comparators. |
+| REP31 Pay and labour | Pay register, variance, YTD, contribution weeks, outstanding claims and loans, employer cost and labour allocation | H04/H07 → source and cost shares, payroll controls, project or WIP. F08 receives only authorised aggregates. |
+| REP32 Payments and statutory close | Reserved, rejected, returned, settled and overdue items, monthly and annual declarations, remittances and amendments | H05/H07 → bank status, evidence, submission receipt and corrected version. |
 
 For every required or selected output show the formula, dates, currency basis, exclusions, source links, data freshness and permission scope. Export the same selection and preserve issued versions. [Q15](WORKED_ACCEPTANCE_CASES.md#q15) includes a dated settlement undo, supplier mirror, revaluation, contribution, forecast and working capital checks.
 
@@ -589,7 +613,7 @@ M3 includes keyboard-only order and purchase entry, two-user access checks, full
 
 ## 13. Evidence, limitations and document map
 
-This edition applies [product specification 1.19](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
+This edition applies [product specification 1.20](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The screen crosswalk retains every source object. Blanket Order has moved to common commercial agreements. See [Q01](WORKED_ACCEPTANCE_CASES.md#q01) for the refined primary workflows. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -688,6 +712,14 @@ Screen IDs carry the SCR- prefix in references; requirement IDs carry REQ-. Core
 | [SCR-A06](#scr-a06) | Backup, restore and upgrade | Team / Core | REQ-F26, REQ-F25 |
 | [SCR-A07](#scr-a07) | Audit, diagnostics and data health | Team / Core | REQ-F03, REQ-F26, REQ-F23 |
 | [SCR-A08](#scr-a08) | Module and commercial profile selection | Team / Core | REQ-F01, REQ-F03, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F27, REQ-F28 |
+| [SCR-H01](#scr-h01) | People and employment | Team / Core | REQ-F27 |
+| [SCR-H02](#scr-h02) | Pay terms and declarations | Team / Core | REQ-F27 |
+| [SCR-H03](#scr-h03) | Time, rosters and leave | Team / Core | REQ-F27 |
+| [SCR-H04](#scr-h04) | Pay run review | Team / Core | REQ-F27 |
+| [SCR-H05](#scr-h05) | Payroll payments | Team / Core | REQ-F27 |
+| [SCR-H06](#scr-h06) | Payroll adoption | Team / Core | REQ-F27 |
+| [SCR-H07](#scr-h07) | Payroll close and reports | Team / Core | REQ-F27 |
+| [SCR-H08](#scr-h08) | My employment | Team / Core | REQ-F27 |
 | [SCR-L01](#scr-l01) | Solo welcome and guided setup | Solo / Solo later | REQ-F01, REQ-F03 |
 | [SCR-L02](#scr-l02) | Solo home | Solo / Solo later | REQ-F06, REQ-F09, REQ-F14, REQ-F23 |
 | [SCR-L03](#scr-l03) | Solo sale and invoice | Solo / Solo later | REQ-F05, REQ-F06, REQ-F10, REQ-F14 |
@@ -2591,7 +2623,7 @@ Configure generic tax treatments and reconcile tax bases, recovery and correctio
 
 **Actions:** Configure version; Simulate document; Review tax register; Drill to source; Reconcile GL; Post permitted adjustment; Approve classification; Inspect source VAT row; Explain recovery; Reconcile return.
 
-**Rules:** Rounding and inclusive price basis are explicit; Nonrecoverable tax follows selected expense/capitalisation policy; Credits retain original applicable tax basis; Country returns, fiscal certification and national e-invoicing are deferred; No compliance claim is implied by a generic report; Material changes revoke approval; Explicit zero and missing VAT are distinct; Retain original credit shares and distinguish explicit zero from missing evidence.
+**Rules:** Rounding and inclusive price basis are explicit; Nonrecoverable tax follows selected expense/capitalisation policy; Credits retain original applicable tax basis; Country returns outside F27, fiscal certification and national e-invoicing are deferred; No compliance claim is implied by a generic report; Material changes revoke approval; Explicit zero and missing VAT are distinct; Retain original credit shares and distinguish explicit zero from missing evidence.
 
 **States:** Draft setup; Validated; Active; Period exceptions; Reconciled; Unrecognised tax.
 
@@ -3251,6 +3283,8 @@ Set up a fresh business or import opening/full history while preserving pending 
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-19) · [RT01, RT02, RT49, RT50, RT51, RT52](retail/RETAIL_ACCEPTANCE.csv)
 
+**HR and payroll** · Open the protected employer package in [H06](#scr-h06). Choose opening, history, provider or comparison. Require HP45 and HP53.
+
 **Users:** Implementation administrator; Finance approver; Group administrator.
 
 **Fields:** *Business/profile [identity]; Fiscal years/currencies [settings]; Masters/accounts/tax [mappings]; *Opening or history scope [choice]; Source/date/key [file metadata]; Stock layers/open AR/AP [datasets]; External payroll journal [optional batch]; Exceptions/control totals [read-only]; Import destination, live mode, owner dates and cutoff [rebates]; Tenant, company code, name, colour, hierarchy, dates and reporting currency [organisation]; Historic paid amount, remaining item, source key, original due date and control comparison. Package revision, scope, coverage, checkpoints, controls and quarantined groups.
@@ -3267,7 +3301,7 @@ Set up a fresh business or import opening/full history while preserving pending 
 
 **Worked checks** · [Q01](WORKED_ACCEPTANCE_CASES.md#q01) · [Q16](WORKED_ACCEPTANCE_CASES.md#q16)
 
-**Requirements:** REQ-F01, REQ-F25, REQ-F27. **Related screens:** [SCR-F02](#scr-f02), [SCR-F03](#scr-f03), [SCR-A05](#scr-a05), [SCR-A06](#scr-a06), [SCR-F08](#scr-f08), [SCR-R01](#scr-r01), [SCR-C01](#scr-c01).
+**Requirements:** REQ-F01, REQ-F25, REQ-F27. **Related screens:** [SCR-F02](#scr-f02), [SCR-F03](#scr-f03), [SCR-A05](#scr-a05), [SCR-A06](#scr-a06), [SCR-F08](#scr-f08), [SCR-R01](#scr-r01), [SCR-C01](#scr-c01), [SCR-H06](#scr-h06).
 
 <a id="scr-a05"></a>
 
@@ -3296,6 +3330,8 @@ Manage the [mandatory REST API and read-only MCP server](#integration-workflows)
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18) · [PJ27, PJ47, PJ50–52, PJ58](projects/PROJECT_ACCEPTANCE.csv)
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT20, RT40, RT48, RT49, RT58](retail/RETAIL_ACCEPTANCE.csv)
+
+**HR and payroll** · Prevent private payroll discovery and generic mutation. Verify safe projections and revocation under HP04, HP52 and HP58.
 
 **Users:** Integration administrator, Support, Security administrator and Integration developer.
 
@@ -3421,13 +3457,15 @@ Declare the supported business profile and activate only qualified optional capa
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-1) · [RT01, RT60](retail/RETAIL_ACCEPTANCE.csv)
 
+**HR and payroll** · Review effective payroll ownership and country coverage in [H02](#scr-h02). A change of mode requires signed continuity under HP01.
+
 **Users:** Product/deployment administrator; Business owner.
 
 **Fields:** *Business/profile version [identity]; Included core [read-only]; Optional modules [selection]; Qualified costing/posting modes [reference]; Dependencies [read-only]; Candidate evidence [links]; Effective activation [date]; Exclusions [read-only]; Core group capabilities and individual policy settings [scope].
 
 **Actions:** Review capability; Select module; Check prerequisites; Approve activation; Disable future use safely; Export profile; Review single and multi-company evidence.
 
-**Rules:** Selection is not implementation acceptance; Disabling a module preserves historical records; Deferred country/payroll/specialist engines cannot be enabled by relabelling an import; Same commercial build supports independent configured businesses; Team app never changes edition dynamically; Company switching, shared masters, paired trade and group reporting are mandatory Team capabilities.
+**Rules:** Selection is not implementation acceptance; Disabling a module preserves historical records; Require a qualified payroll profile and signed cutover before changing employer mode; Same commercial build supports independent configured businesses; Team app never changes edition dynamically; Company switching, shared masters, paired trade and group reporting are mandatory Team capabilities.
 
 **States:** Proposed profile; Prerequisites missing; Qualified; Active; Retired for new use.
 
@@ -3437,7 +3475,215 @@ Declare the supported business profile and activate only qualified optional capa
 
 **Worked checks** · [Q01](WORKED_ACCEPTANCE_CASES.md#q01) · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
 
-**Requirements:** REQ-F01, REQ-F03, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F27, REQ-F28. **Related screens:** [SCR-F03](#scr-f03), [SCR-A01](#scr-a01), [SCR-A04](#scr-a04), [SCR-O01](#scr-o01), [SCR-O11](#scr-o11), [SCR-R01](#scr-r01).
+**Requirements:** REQ-F01, REQ-F03, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F27, REQ-F28. **Related screens:** [SCR-F03](#scr-f03), [SCR-A01](#scr-a01), [SCR-A04](#scr-a04), [SCR-O01](#scr-o01), [SCR-O11](#scr-o11), [SCR-R01](#scr-r01), [SCR-H01](#scr-h01), [SCR-H02](#scr-h02).
+
+<a id="scr-h01"></a>
+
+### SCR-H01 — People and employment
+
+**Team · HR and payroll · M3 · Design pending implementation**
+
+Fill a funded position and follow each engagement through exit or rehire.
+
+![People and employment · illustrative Flutter layout](screens/wireframes/H01.svg)
+
+**Users** · HR officer, Hiring manager, Case officer.
+
+**Fields** · Employer and position · FTE and budget · Grade and range · Application and offer · Eligibility and probation · Skills, reviews and restricted cases · Assets and end date
+
+**Actions** · Review onboarding · Open position · Approve offer · Record start · Amend assignment · Review expiry · Start exit · Rehire
+
+**States** · Vacant → Offered → Accepted → Active → Ending → Ended
+
+**Controls** · Separate person, employment, assignment and login. Restrict investigations and appeals. A transfer or rehire needs its own authority.
+
+**Effects** · Reserve one vacancy, date each change and follow up on Jobsplus, access, equipment and final pay.
+
+**Acceptance** · Retry an acceptance, transfer between companies and rehire without recreating prior rights. [HP01, HP02, HP03, HP05, HP06, HP07, HP08, HP09, HP44, HP49, HP57, HP59](hr/HR_ACCEPTANCE.csv)
+
+**REQ-F27 · G19 · J18** · [SCR-H02](#scr-h02), [SCR-H03](#scr-h03), [SCR-H07](#scr-h07), [SCR-H08](#scr-h08), [SCR-A08](#scr-a08)
+
+<a id="scr-h02"></a>
+
+### SCR-H02 — Pay terms and declarations
+
+**Team · HR and payroll · M3 · Design pending implementation**
+
+Compare dated terms and approve the applicable rule set before pricing any time.
+
+![Pay terms and declarations · illustrative Flutter layout](screens/wireframes/H02.svg)
+
+**Users** · Payroll officer, HR officer, Independent reviewer.
+
+**Fields** · Employer and PE · Employment and pay group · Schedule, salary and currency · WRO and collective terms · Work states, residence and A1 · FS4 and SSC evidence · Verified mandate version
+
+**Actions** · Compare revisions · Review evidence · Propose terms · Verify mandate · Submit · Approve independently · Hold for review
+
+**States** · Draft → Review → Approved → Effective → Superseded
+
+**Controls** · Reject overlapping terms or self-award. Assess labour, tax and insurance separately. Invalidate approvals on material changes.
+
+**Effects** · Split affected periods and create a correction request for closed results.
+
+**Acceptance** · Try an expired A1 and a changed bank account, then confirm the hold and unchanged prior pay. [HP06, HP07, HP17, HP18, HP19, HP20, HP22, HP23, HP25, HP28, HP50, HP57](hr/HR_ACCEPTANCE.csv)
+
+**REQ-F27 · G19 · J18** · [SCR-H01](#scr-h01), [SCR-H04](#scr-h04), [SCR-H07](#scr-h07), [SCR-A08](#scr-a08)
+
+<a id="scr-h03"></a>
+
+### SCR-H03 — Time, rosters and leave
+
+**Team · HR and payroll · M3 · Design pending implementation**
+
+Resolve shifts, attendance, leave and paid allocation before payroll closes.
+
+![Time, rosters and leave · illustrative Flutter layout](screens/wireframes/H03.svg)
+
+**Users** · Supervisor, Employee, Time approver.
+
+**Fields** · Shift and swaps · Clock instants, zone and breaks · Exceptions and rest · Paid hours and leave lots · Project, route and order shares · Billable hours
+
+**Actions** · Review exceptions · Inspect allocation · Correct punch · Reserve leave · Approve time · Dispute · Reverse leave
+
+**States** · Planned → Captured → Disputed or ready → Approved → Corrected
+
+**Controls** · Keep raw events. Protect concurrent leave reservations. Hide diagnoses. Prevent duplicate allocations.
+
+**Effects** · Create one approved time input and linked leave movements. Machine time and billing remain separate.
+
+**Acceptance** · Check both Malta clock changes, unlimited retries and eight paid hours split four, two and two. [HP10, HP11, HP12, HP13, HP14, HP15, HP16, HP21, HP57, HP59](hr/HR_ACCEPTANCE.csv)
+
+**REQ-F27 · G19 · J18** · [SCR-H01](#scr-h01), [SCR-H04](#scr-h04), [SCR-H08](#scr-h08), [SCR-O06](#scr-o06), [SCR-O09](#scr-o09)
+
+<a id="scr-h04"></a>
+
+### SCR-H04 — Pay run review
+
+**Team · HR and payroll · M3 · Design pending implementation**
+
+Explain every difference and approve the exact frozen gross-to-net result.
+
+![Pay run review · illustrative Flutter layout](screens/wireframes/H04.svg)
+
+**Users** · Payroll officer, Payroll approver.
+
+**Fields** · Employer and group · Service, pay and posting dates · Expected and held workers · Input and rule versions · Tax, SSC, benefits and deductions · Net, employer cost and variances
+
+**Actions** · Review differences · Trace calculation · Freeze · Calculate · Hold · Submit · Approve · Post · Correct
+
+**States** · Draft → Frozen → Review or hold → Approved → Posted → Reconciled
+
+**Controls** · Reject stale or self-approved runs. Explain basis and rounding per line. Never post offline.
+
+**Effects** · Publish employee obligations, GL, cost shares and cumulative balances atomically.
+
+**Acceptance** · Interrupt posting and replay. Reconcile €2,095.85 net and €999.90 statutory control to €3,095.75 cost. [HP17, HP19, HP20, HP21, HP23, HP24, HP25, HP26, HP27, HP28, HP29, HP30, HP31, HP32, HP33, HP34, HP35, HP36, HP37, HP39, HP43, HP44, HP55, HP56, HP57, HP59, HP60](hr/HR_ACCEPTANCE.csv)
+
+**REQ-F27 · G19 · J18** · [SCR-H02](#scr-h02), [SCR-H03](#scr-h03), [SCR-H05](#scr-h05), [SCR-H06](#scr-h06), [SCR-H07](#scr-h07), [SCR-H08](#scr-h08)
+
+<a id="scr-h05"></a>
+
+### SCR-H05 — Payroll payments
+
+**Team · HR and payroll · M3 · Design pending implementation**
+
+Reserve approved obligations and reconcile a verified bank instruction item by item.
+
+![Payroll payments · illustrative Flutter layout](screens/wireframes/H05.svg)
+
+**Users** · Treasury preparer, Bank releaser.
+
+**Fields** · Employer and currency · Obligation and available balance · Masked account and verification · Bank format, value date and sum · File, item, response and statement references
+
+**Actions** · Check original status · View reservation · Prepare · Verify · Authorise · Record response · Match · Reissue rejected share
+
+**States** · Prepared → Authorised → Released → Unknown or confirmed → Settled or returned
+
+**Controls** · Separate preparation and release. Keep unknown outcomes reserved. Reopen only a confirmed return.
+
+**Effects** · Clear obligations only on confirmed settlement. Keep employee and supplier balances separate.
+
+**Acceptance** · Race two preparations. Lose a response, reject one item and reissue only its balance. [HP38, HP40, HP41, HP42, HP57, HP58, HP59, HP60](hr/HR_ACCEPTANCE.csv)
+
+**REQ-F27 · G19 · J18** · [SCR-H04](#scr-h04), [SCR-H07](#scr-h07), [SCR-M01](#scr-m01), [SCR-M03](#scr-m03), [SCR-M04](#scr-m04)
+
+<a id="scr-h06"></a>
+
+### SCR-H06 — Payroll adoption
+
+**Team · HR and payroll · M3 · Design pending implementation**
+
+Preview provider records, openings or full history and prove the first continuing period.
+
+![Payroll adoption · illustrative Flutter layout](screens/wireframes/H06.svg)
+
+**Users** · Migration lead, Payroll reviewer, Finance approver.
+
+**Fields** · Mode and scope · Employment coverage · Cutoff, owner and predecessor · YTD buckets, weeks and leave · Paid and open items · Controls, checkpoints and exceptions
+
+**Actions** · Compare March · View exceptions · Stage · Map · Quarantine · Approve transfer · Resume · Reconcile
+
+**States** · Staged → Mapped → Quarantined or ready → Approved → Published → Reconciled
+
+**Controls** · Reject authority overlaps. Prevent historic sends. Comparison has no financial or external effects.
+
+**Effects** · Transfer only signed coverage and unmatched liability shares after comparison.
+
+**Acceptance** · Compare March from a February opening and full history after a restart. Block a duplicate provider run. [HP45, HP53, HP54, HP57, HP60](hr/HR_ACCEPTANCE.csv)
+
+**REQ-F27 · G19 · J18** · [SCR-A04](#scr-a04), [SCR-A05](#scr-a05), [SCR-H02](#scr-h02), [SCR-H04](#scr-h04), [SCR-H07](#scr-h07)
+
+<a id="scr-h07"></a>
+
+### SCR-H07 — Payroll close and reports
+
+**Team · HR and payroll · M3 · Design pending implementation**
+
+Reconcile pay, GL, statutory outputs and bank settlement without exposing private detail.
+
+![Payroll close and reports · illustrative Flutter layout](screens/wireframes/H07.svg)
+
+**Users** · Finance reviewer, Filing officer, Authorised HR analyst.
+
+**Fields** · Employer, PE, period and book · Component controls and labour clearing · Filing version, deadline and receipt · Settlement and variance · Restricted workforce and equality views
+
+**Actions** · Review reconciliation · Open filing history · Explain difference · Validate · Record submission · Amend · Sign close
+
+**States** · Open → Differences or balanced → Submitted → Accepted or rejected → Amended → Closed
+
+**Controls** · Recheck protected drill permissions. Keep filing and payment separate. Suppress identifiable comparisons.
+
+**Effects** · Retain signed period and year snapshots with independent payment and filing references.
+
+**Acceptance** · Tie FS5 and paid amounts to FS3 and FS7. Amend a leaver and reconstruct the original report. [HP24, HP26, HP27, HP42, HP43, HP46, HP47, HP48, HP49, HP50, HP51, HP55, HP56, HP57, HP58, HP59, HP60](hr/HR_ACCEPTANCE.csv)
+
+**REQ-F27 · G19 · J18** · [SCR-H01](#scr-h01), [SCR-H04](#scr-h04), [SCR-H05](#scr-h05), [SCR-H06](#scr-h06), [SCR-F03](#scr-f03), [SCR-F08](#scr-f08)
+
+<a id="scr-h08"></a>
+
+### SCR-H08 — My employment
+
+**Team · HR and payroll · M3 · Design pending implementation**
+
+Read personal records and request a correction through a private, accessible view.
+
+![My employment · illustrative Flutter layout](screens/wireframes/H08.svg)
+
+**Users** · Employee, Authorised former employee.
+
+**Fields** · Selected engagement · Contract and letters · Time and balances · Claims and advances · Issued payslips · Verification and response status
+
+**Actions** · Request leave · View statement · Submit claim · Dispute time · Request bank change · Acknowledge · Ask HR
+
+**States** · Requested → In review → Decided → Issued → Acknowledged
+
+**Controls** · Recheck the employment and actor at each read. Requests cannot change approved pay directly. Blank content after lock or revocation.
+
+**Effects** · Record a private request or disclosure with version and receipt. Preserve lawful limited access after exit.
+
+**Acceptance** · Try a different employee ID, stale link and revoked session. Reissue a corrected statement privately. [HP03, HP04, HP08, HP09, HP14, HP15, HP16, HP29, HP31, HP39, HP44, HP52, HP57, HP58](hr/HR_ACCEPTANCE.csv)
+
+**REQ-F27 · G19 · J18** · [SCR-H01](#scr-h01), [SCR-H03](#scr-h03), [SCR-H04](#scr-h04)
 
 <a id="scr-l01"></a>
 
@@ -3735,7 +3981,7 @@ All 28 published requirement families remain visible. These are normative target
 | REQ-F07 | **Procurement:** material requests, RFQs, supplier quotations/comparison, purchase orders, supplier scorecards, approvals, receipts, rejected goods, price/quantity tolerances and matching. Link intercompany purchase and sale lines automatically in either initiation direction. | Order → multiple receipts → partial/multiple supplier invoices reconciles without receiving stock twice. Record expected and actual receipts separately and block mismatched or duplicated shares. Preserve supplier eligibility, invitation revisions, comparable cost, capacity, cumulative approval limits, scored evidence, acknowledgment and short-close. Separate owned, held, accepted and payable quantities. | SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-W03, SCR-O04, SCR-L04, SCR-L09 |
 | REQ-F08 | **Supplier bills:** stock/service/asset purchases, direct bills, purchase credits/debit notes, supplier advances, charges, withholding and landed-cost invoices. Match linked customer and supplier invoices to approved commercial and goods evidence. | Payables, received-not-billed, recoverable tax, capitalised costs and expenses reconcile independently. Maintain a balanced AP leg with independent tax, period, number, settlement and reversal. Make approved unpaid expenses, opening payables and supplier credits independently settleable. Preserve supplier statements and discrepancies at each cutoff. Enforce one supplier identity per bill across devices and channels. Require accepted goods or certified service, cumulative tolerance and dispute decisions. Relieve exact original receipt accrual and trace sold and unsold variances. | SCR-P01, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-M02, SCR-W06, SCR-F08, SCR-L04, SCR-L05, SCR-L07 |
 | REQ-F09 | **Money and banking:** receipts, payments, payment requests/orders, split tenders, bank imports/rules, matching, deposits, cash/bank transfers, fees, cheques, overpayments and refunds. Support item-free open items and claim-linked credits. | Money movement and settlement are separate facts; bank import/matching does not book the same cash twice; allocations can be reversed with history. Undo allocation independently of cash and preserve write-off and reversal links. Support partial matching and undo, advances, account offsets under agreement, payment instructions, uncleared instruments, uncertain outcomes and group or partial bank matches. Separate financing proceeds from customer collection. | SCR-S08, SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-D02, SCR-D03, SCR-R03, SCR-F06, SCR-F08, SCR-O11, SCR-O12, SCR-L02, SCR-L05, SCR-L07 |
-| REQ-F10 | **Generic tax:** configurable codes/templates, inclusive/exclusive pricing, exemptions, recoverable/nonrecoverable tax, adjustments, generic tax reports and optional configurable withholding. Country rules/returns and fiscal adapters are deferred. Support effective Finance approval of selected classifications. | Calculation, recognition date, correction basis, rounding and settlement match the selected generic policy; document identity survives reversals and imports. No national compliance claim is implied. Distinguish source-line zero VAT from missing evidence and invalidate changed classifications. Freeze source bases, recovery, rounding and recognition events. Reconcile withholding, deferred tax, partial releases, corrections, settlement and the issued return. | SCR-S07, SCR-P05, SCR-M01, SCR-F03, SCR-F05, SCR-F08, SCR-L03, SCR-L04 |
+| REQ-F10 | **Generic tax:** configurable codes/templates, inclusive/exclusive pricing, exemptions, recoverable/nonrecoverable tax, adjustments, generic tax reports and optional configurable withholding. F27 governs Malta payroll separately. Other country rules, returns and fiscal adapters are deferred. Support effective Finance approval of selected classifications. | Calculation, recognition date, correction basis, rounding and settlement match the selected generic policy; document identity survives reversals and imports. No national compliance claim is implied. Distinguish source-line zero VAT from missing evidence and invalidate changed classifications. Freeze source bases, recovery, rounding and recognition events. Reconcile withholding, deferred tax, partial releases, corrections, settlement and the issued return. | SCR-S07, SCR-P05, SCR-M01, SCR-F03, SCR-F05, SCR-F08, SCR-L03, SCR-L04 |
 | REQ-F11 | **General ledger:** journals, templates, recurring/accrual/deferral entries, source vouchers, dimensions, allocations, exchange revaluation, write-offs, period locks and year-end; optional extra books or layers and mandatory Team group reporting. Where selected, stage bank transfers in a reviewed worksheet. Maintain a separate group adjustment ledger for translation and eliminations. | Balanced entries with exact source links; versioned account resolution and financial reporting; no unexplained plug entries. Deduplicate external rows and preserve posted voucher identity through matching and reversal. Trace every approved consolidation version to the unchanged company books. Require period readiness, ledger diagnostics, protected rebuild, signed snapshots and a reproducible single fiscal transfer with controlled reopen and reclose. Qualify recurring entries, prepayments, linked parties and FX through settlement. | SCR-C04, SCR-F01, SCR-F02, SCR-F03, SCR-F04, SCR-F06, SCR-F07, SCR-F08 |
 | REQ-F12 | **Budgets and commitments** · Require project budgets, dated revisions, transfers, phased cost plans, dimensional distribution, procurement commitments, simultaneous spend controls, overrides, forecast and variance. Preserve broader selected cost-centre and account budgets. | Relieve original shares once through acceptance, matching, return or cancellation. Keep commitments separate from actual GL unless explicitly authorised. Show open commitments, actuals, funds available and remaining forecast separately. | SCR-F08, SCR-O01, SCR-O09 |
 | REQ-F13 | **Items and storage:** effective Inventory Profile per released variant, stock/service/asset flags, variants, groups, brands, barcodes, UOMs, suppliers, prices, lead times, warehouse hierarchy, enabled inventory dimensions and item/warehouse account mappings. Allow shared product and barcode identities with effective company-specific overrides. | Tracking dimensions and financial cost-pool dimensions are distinct and immutable for posted facts. Do not pool quantities, tracking, warehouse identity, tax or valuation through a shared item. | SCR-W01, SCR-W02, SCR-W10, SCR-L06, SCR-L09 |
@@ -3752,7 +3998,7 @@ All 28 published requirement families remain visible. These are normative target
 | REQ-F24 | **Integration.** Require the [REST resource API and read-only MCP server](REST_AND_MCP.md#gates) in M3. Retain durable import/export, webhooks, email, payments, banking, shipping, barcode/printing and optional external services. For selected capture and AI services apply supplier rules, duplicate controls, human review and a shared company budget. | Require RM01–21 before RC and RM22–24 for M4. Each adapter declares document ownership, idempotency, external status and reconciliation; secrets are excluded from business exports. Generated proposals never post automatically. | SCR-C06, SCR-M03, SCR-A05 |
 | REQ-F25 | **Migration and continuity:** opening-only and full-history imports, a source-neutral package contract with separately qualified private adapters, masters, documents, stock/cost layers, GL, tax, open balances and settlements. Separate historical rebate references from transferable unpaid obligations. Upgrade a single connected book to a verified company context. | IDs and dates are preserved through mappings; imported outstanding work can continue; historical ledger and opening entries are never counted twice. Validate owner intervals, carry-in and remaining balances before activation. Separate legacy caches, map common identities explicitly and recover open pairs without duplicate effects. | SCR-C04, SCR-A04, SCR-A05, SCR-A06, SCR-L08 |
 | REQ-F26 | **Operations:** backups, restore, upgrades, health/queue visibility, diagnostics, support exports, retention and measured performance. | A tested restore reproduces documents, stock/cost history, vouchers, pending work and report results, with integrations paused until explicitly resumed. | SCR-C06, SCR-A01, SCR-A05, SCR-A06, SCR-A07, SCR-L10 |
-| REQ-F27 | **HR/payroll and adjacent apps:** preserve employee references and controlled journal import from external payroll/expense systems. Native payroll, lending, education, healthcare and country-specific engines are deferred; other integrations require explicit selection. | Imported financial batches reconcile through supported journal commands. An import does not claim that Atlas implements the source application or its specialist posting lifecycle. | SCR-A04, SCR-A08 |
+| REQ-F27 | **[HR and payroll](CORE_HR_AND_PAYROLL.md) · mandatory M3.** Deliver employment, development, time, leave, benefits, expenses, employee self-service, native pay, settlement, corrections, statutory close and exit. Require Malta qualification, EU mobility and privacy controls and a controlled external route. Lending products, education, healthcare and unrelated specialist applications remain deferred. | Prove J18 and G19 from source through bank, filings and reporting for native and provider cases. One owner per covered right. Preserve historic employment references. Require HP01–57 and HV01–32 in M3 and HP58–60 in M4. | SCR-A04, SCR-A08, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08 |
 | REQ-F28 | **Distribution and commercial modules.** Apply Insight route planning, dispatch, driver collections, route reconciliation, returns, deposits and commercial rebates. Qualify posting profiles from configuration and vouchers. Assess specialist loan, facility and marine insurance programmes separately. Customer Rebates is the primary workflow for the distribution profile. Qualify local and group-wide Customer Rebate rules with company-specific accrual and settlement. | Use the route and exact source rows for goods, invoice, credit, tender, allocation and voucher links. Preserve agreement lineage. Verify each enabled mode. A transfer of custody or completed stop cannot settle an invoice or close a route. One effective owner, an approved period difference and one settlement per share across customer and payable routes. Preserve route ownership and correct each share once when pooled thresholds change. | SCR-W06, SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-R01, SCR-R02, SCR-R03, SCR-A08 |
 
 ## 17. Acceptance coverage
@@ -3807,13 +4053,15 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 | A42 | Customer Rebates preserves eligible and excluded sales, version and dated ownership across CRA and TIA. Demonstrate cumulative awards, approved differences, accrual, existing credits, source VAT, recoverable runs and corrected customer or payable settlements without double consumption. | SCR-R01, SCR-R02, SCR-R03, SCR-S07, SCR-F08, SCR-A04 |
 | A43 | Qualify two independent synthetic profiles and a fresh book. Require [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) on the same pair with distinct executable applications and a clean vanilla control. Add a three-company group, an unrelated tenant and a different membership configuration on the same generic build. Preserve one-company use. Require M4 group reconciliation through month-end with no fixed customer, company count, codes, accounts or dates. Apply SW08 and XF06 to inspected lots. Standard holds, tracing and cost controls remain mandatory in the vanilla book. Require [REST and MCP](REST_AND_MCP.md#gates) on that same candidate, including the two active extension fixtures and clean control. | SCR-A04, SCR-A08, SCR-F03, SCR-C01, SCR-A01, SCR-F08 |
 
+**Mandatory F27 acceptance.** Apply [HP01–57 and HV01–32](hr/README.md) in M3 across H01–H08 and the screens named for each procedure. Keep HP58–60 for the operated service, pilot and signed release in M4. These checks supplement the A catalogue.
+
 ## 18. Reference links
 
 - [Visual and interaction design](VISUAL_DESIGN_SYSTEM.md)
 - [Design tokens](screens/DESIGN_TOKENS.json)
 - [Binding stock and warehouse rules](CORE_STOCK_AND_WAREHOUSE.md) · [Checks and scope](stock/README.md) · [Command contracts](stock/STOCK_COMMANDS.md)
 
-- [Published specification v1.19](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Published specification v1.20](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Independent posting cases](WORKED_ACCEPTANCE_CASES.md#q07)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)

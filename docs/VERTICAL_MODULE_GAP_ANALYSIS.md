@@ -1,5 +1,7 @@
 # Neuradix Atlas — Vertical Module Gap Analysis
 
+**Team payroll update · 2 January 2027.** The original micro-business analysis below predates [Team specification 1.20](specification/CORE_HR_AND_PAYROLL.md#gates). For Team, HR and native Malta payroll are mandatory in M3 alongside provider import and EU controls. Earlier import-only scope does not apply to Team. Solo delivery remains separate.
+
 **Scope:** independent, evidence-based analysis of `mercantis.core.flutter`,
 `mercantis.hub.flutter`, and `neuradix-atlas-team-backend` to determine which
 micro-business vertical modules are missing, which sectors the platform can

@@ -1,5 +1,7 @@
 # Atlas Team · Multi-company operations and group reporting
 
+**M3 · F27.** [Employment and payroll](CORE_HR_AND_PAYROLL.md) belong to the legal employer. Distinguish shared identity, simultaneous employment, secondment and transfer. Date each assignment, reapprove the receiving employer’s terms, tax and bank instructions and reconcile authorised transfers. Leave previous obligations with their owner. Pair a recharge and eliminate reciprocal shares separately from employee pay. Verify HP02–04, HP07, HP50–51 and HV30 with a clean book and three companies.
+
 **Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** For each sale bind one legal issuer, book and active grant. Separate outlet from legal owner. Use linked documents for cross-company effects and deny implicit cross-owner returns or value redemption. Reconcile store, company and group at their respective cutoffs.
 
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-16)** — Match separately authorised internal service legs and reciprocal balances. In the independent staffing example eliminate €400 internal charges once and reconcile group margin €350. Preserve each local company and currency basis.

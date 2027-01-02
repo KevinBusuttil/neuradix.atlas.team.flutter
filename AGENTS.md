@@ -54,7 +54,8 @@ Read `docs/specification/README.md` and the functional/technical specification
 before selecting implementation scope. Prioritise common trading, stock and
 finance, then delivery reconciliation/driver collections, returns/returnables
 and rebates under the Team delivery plan. Optional modules are selected and
-qualified; country implementations and specialist regional branches are deferred.
+qualified. F27/G19 require HR, native Malta payroll and EU coverage controls in M3.
+Other country implementations and specialist regional branches are deferred.
 Do not turn the complete third-party feature inventory into a mandatory release list.
 Track requirements, current capabilities, fixtures, exact revisions and remaining
 blockers in the existing Team baseline/evidence record; source inspection alone

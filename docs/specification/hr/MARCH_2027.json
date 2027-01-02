@@ -1,0 +1,66 @@
+{
+  "year": 2027,
+  "month": 3,
+  "birth_year": 1990,
+  "periods": 12,
+  "elapsed": 3,
+  "basic": 260000,
+  "allowance": 12116,
+  "commission": 7884,
+  "previous_main": 520000,
+  "prior_deducted": 73300,
+  "prior_project": 32000,
+  "prior_wip": 72000,
+  "eligible_mondays": [
+    1,
+    8,
+    15,
+    22,
+    29
+  ],
+  "weekly_employee": 5743,
+  "weekly_employer": 5743,
+  "weekly_fund": 172,
+  "expectations": {
+    "gross": 280000,
+    "annual": 3200000,
+    "annual_tax": 460000,
+    "cumulative": 115000,
+    "fss": 41700,
+    "employee_ssc": 28715,
+    "employer_ssc": 28715,
+    "fund": 860,
+    "net": 209585,
+    "cost": 309575,
+    "remittance": 99990,
+    "other_wages": 176000
+  },
+  "separate_claim": {
+    "cost": 10000,
+    "advance": 4000,
+    "reimburse": 6000
+  },
+  "separate_project": {
+    "hours": 10,
+    "rate": 3200,
+    "actual": 33000,
+    "delta": 1000
+  },
+  "annual_test": {
+    "annual_chargeable": 3200000,
+    "single": 460000,
+    "married": 345000,
+    "married_one": 200000,
+    "married_two_plus": 30000,
+    "parent": 430000,
+    "parent_one": 315000,
+    "parent_two_plus": 120000
+  },
+  "leave": {
+    "base_hours": 192,
+    "days_off_credit": 3,
+    "hours_per_day": 8,
+    "total_hours": 216
+  },
+  "notes": "Synthetic March in EUR cents. Prior deduction is supplied opening evidence for this test. Only this narrow regular main-income path is evaluated. No entitlement or production approval."
+}

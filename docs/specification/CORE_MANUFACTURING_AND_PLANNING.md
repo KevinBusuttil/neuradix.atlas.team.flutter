@@ -1,5 +1,7 @@
 # Atlas Team · Manufacturing and production planning
 
+**M3 · [HR and native payroll](CORE_HR_AND_PAYROLL.md#gates).** Connect MP41 to HP13, HP36–37 and HV05, HV07 and HV29. Never sum attendance, machine minutes, job cards and project hours as independent pay rights. Reconcile estimated labour to actual cost once. Check late corrections through retained WIP, finished stock, cost of sales and approved standard variances.
+
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10)** — Share resource capacity and project demand with planning. Trace eligible work and outside processing to one authorised destination. Never consume a finished issue and its components twice.
 
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-15)** — Trace a single €240 machine charge into €180 absorbed by WIP and €60 unabsorbed. Reconcile the clearing account, capacity basis and reversal. Prevent charging both the complete expense and the absorbed amount. Keep factory resource identity distinct from asset component identity.
@@ -43,7 +45,7 @@ The release candidate must run a standard factory from forecast or firm order th
 
 Enable manufacturing by company and site. Require an effective policy, eligible resource calendar, role grants, item and planning rules, physical positions, book costing rules and reconciled opening work. Flag missing setup and deny release until corrected. Switching companies must recheck authority and invalidate stale drafts. Preserve authorised history during suspension. Block retirement until open schedules, reservations, staged stock, inspections, custody, queued declarations and WIP have an owner and are resolved. Test a distributor with the factory disabled and a fresh book as well as a working factory.
 
-W09 conversion and repacking, the stock ledger, traceability and quality holds remain core independently. Require actual settlement and a separate standard-cost comparison on isolated books. Keep specialist lean, advanced process costing, automated plant protocols, payroll engines and advanced optimisation outside the standard gate. Use configurable data for all business-specific choices.
+W09 conversion and repacking, the stock ledger, traceability and quality holds remain core independently. Require actual settlement and a separate standard-cost comparison on isolated books. Keep specialist lean, advanced process costing, automated plant protocols and advanced optimisation outside the standard gate. Use configurable data for all business-specific choices.
 
 <a id="mp-section-2"></a>
 

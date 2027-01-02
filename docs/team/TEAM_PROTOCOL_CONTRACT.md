@@ -1,5 +1,7 @@
 # Atlas Team: app and server compatibility (C6)
 
+**M3 requirement · [HR and payroll](../specification/CORE_HR_AND_PAYROLL.md).** Negotiate protected capabilities before showing pay data. Exclude private fields, identifiers, changed counts and attachments from ordinary sync, including downgrade and full snapshot. Refuse unsupported old clients without falling back to unrestricted projections. Require fresh grants and scoped employment on reads, commands and recovery. Verify HP03–04, HP35, HP52 and HP54 on the recorded pair.
+
 The app and the Team server are released separately. This contract decides
 which pairs may talk, so an app never syncs with a server that lacks what it
 relies on, and a server can retire an app that would be unsafe.

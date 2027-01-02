@@ -1,5 +1,7 @@
 # Atlas Team · REST API and Model Context Protocol server
 
+**Specification 1.20 · F27 and HP52.** Apply [protected views](CORE_HR_AND_PAYROLL.md#71-authorised-views-and-eu-country-packages) to REST, MCP, Studio, extensions, search and exports. Exclude private payroll schemas, rows, attachments and actions from generic discovery and draft writes. Authorise explicit REST self-service or safe aggregates by actor, purpose, employment and version. Keep MCP read-only and restricted to approved safe aggregates. Recheck access before filters, counts and pagination. Prove revocation, small-group inference resistance and absence of personal values in diagnostics. Include HP04, HP52 and HP58 alongside RM20–24.
+
 **Product 1.19 · 2 January 2027 · F24 · Mandatory for M3 Team RC · Evidence pending**
 
 An integration developer must be able to discover a permitted record, read it and edit an eligible draft without writing a new adapter for every type. A user must be able to ask an authorised assistant for the same records without giving the assistant authority to act on the business. Both interfaces must ship and pass on the same supported Team build. Each starts disabled and can be authorised or suspended separately by company and book.

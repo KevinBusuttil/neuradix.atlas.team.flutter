@@ -1,5 +1,7 @@
 # Roadmap v3 — Hardening, Shared Capabilities, and Verticals
 
+**Team payroll update · 2 January 2027.** The original micro-business analysis below predates [Team specification 1.20](specification/CORE_HR_AND_PAYROLL.md#gates). For Team, HR and native Malta payroll are mandatory in M3 alongside provider import and EU controls. Earlier import-only scope does not apply to Team. Solo delivery remains separate.
+
 **Source:** `VERTICAL_MODULE_GAP_ANALYSIS.md` (sector matrix, vertical
 catalogue, critical findings). This document is the executable sequence.
 Increments are commit-sized, land with tests, and pause for review after

@@ -1,5 +1,7 @@
 # Neuradix Atlas — phased evolution plan
 
+**Team M3 · Specification 1.20 · 2 January 2027.** [Complete HR, native Malta payroll and EU coverage controls](../specification/CORE_HR_AND_PAYROLL.md#gates) are mandatory alongside REST and read-only MCP. Require [H01–H08](../specification/USER_FUNCTIONAL_SPECIFICATION.md#hr-workflows), [G19](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#hr-authority) and [HP01–57 and HV01–32](../specification/hr/README.md) on the paired Flutter and Rust/PostgreSQL candidate. M4 verifies HP58–60 through service operation, two consecutive pay cycles, month-end and signed release. Keep migration first, five streams and manual candidate CI. Employer activation is separate. Acceptance remains pending.
+
 **Team M3 · Specification 1.18 · 2 January 2027.** [POS and retail management](../specification/CORE_POS_AND_RETAIL.md#gates) is mandatory for Team RC. Enable per company. Require [RT01–57 and RV01–32](../specification/retail/README.md) with the pinned Flutter and Rust pair. M4 requires RT58–60, live outlet month-end, P3 and signed release checks. Keep [existing tasks and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#retail-evidence), migration priority, five workstreams and minimal manual CI. Solo delivery stays deferred. Acceptance is pending.
 
 **Team M3 · Specification 1.17 · 2 January 2027.** [Project management and costing](../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) are mandatory for M3. [Native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#project-workflows) · [Technical requirements](../specification/projects/PROJECT_COMMANDS.md) · [60 checks](../specification/projects/README.md) · [Existing tasks](../specification/projects/PROJECT_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
@@ -152,13 +154,13 @@ Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) w
 Map the included trading/finance/stock core first, then distribution returns,
 returnables/deposits, delivery reconciliation/driver collections and rebates.
 Require factory planning, execution and independent repacking. Require the standard fixed asset lifecycle. Require project management, project budgets and costing. Require standard retail. Select wider budgets and other
-common modules explicitly. Country implementations and specialist regional paths are
+common modules explicitly. Country implementations outside F27 and specialist regional paths are
 deferred. Broad ERPNext retention is a product target; the full source inventory
 does not become an automatic implementation or CI checklist.
 
 | Existing engineering work | Specification work it supports |
 | --- | --- |
-| P0 inventory and fixtures | F01–F28 disposition by current capability and candidate scope; BP01–BP11 priorities; active posting profiles and source/voucher evidence; two synthetic profiles/fresh book |
+| P0 inventory and fixtures | F01–F28 disposition by current capability and candidate scope; BP01–BP12 priorities; active posting profiles and source/voucher evidence; two synthetic profiles/fresh book |
 | P1/P2 contracts and persistence | Typed decimal commands, stable line/event IDs, versioned profiles, stock/value/GL/settlement links, orchestration identity and safe migration |
 | P3 accounting/stock | Common G01–G10/G14 and selected G11–G18/G22 modes; independent goods/credit/cash, closing deltas, exact account/dimension/currency output and replay-safe allocation |
 | P4 workflows/reports | Operational and accountant views; J01–J09/J11–J14, delivery and rebate review/confirmation, familiar stock-ledger before/after output and source drill-down |

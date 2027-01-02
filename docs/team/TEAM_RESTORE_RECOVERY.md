@@ -1,5 +1,7 @@
 # Recovering Team devices after a server restore (C4)
 
+**M3 and M4 · [Payroll recovery](../specification/CORE_HR_AND_PAYROLL.md#81-provider-continuity-and-recovery) · pending.** Exercise HP54 and HP58 after posting, bank release or filing with an acknowledgement missing. Quarantine delivery, recheck current rights, reconcile original external references and unresolved obligations, then explicitly resume. Verify that a stale device cannot see protected history or cause a second payment, payslip or submission. Historical C4 results below do not qualify payroll.
+
 Status: implemented and tested against a real backend on PostgreSQL in
 containers. **Physical-device run: PENDING.**
 
