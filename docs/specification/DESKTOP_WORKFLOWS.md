@@ -1,5 +1,7 @@
 # Atlas Team desktop workflows
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#flutter).** The desk, dispatch board, assigned visits, maintenance planning and billing review use the native Flutter shell. Preserve focus, keyboard rescheduling, status text, offline evidence and conflict recovery in [J19](USER_FUNCTIONAL_SPECIFICATION.md#service-workflows).
+
 **Specification 1.21 · Mandatory Team CRM.** Use the [native sales queue](USER_FUNCTIONAL_SPECIFICATION.md#crm-workflows) in S01–S08 for F04. CR49–50 and CR57 require both keyboard and pointer access, restricted sales-only use and actual recovery on two physical devices. Preserve a list alternative and focus after drill-down.
 
 **M3 · [HR and payroll](USER_FUNCTIONAL_SPECIFICATION.md#hr-workflows).** Include H01–H08 in desktop, keyboard, accessibility and two-device checks. Grant access to each private pane separately. Clear detail, pending selections and cached exports on lock, revoked access or company change. Recheck before copying, printing, opening a second window or drilling into an authorised record.

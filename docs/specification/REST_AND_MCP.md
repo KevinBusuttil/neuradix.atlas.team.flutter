@@ -1,5 +1,7 @@
 # Atlas Team · REST API and Model Context Protocol server
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#authority).** Publish approved service resources, versions, commands, limits, conflicts, durable operation enquiry and restricted projections through the existing catalogue. Check the same case intent in Flutter and REST. MCP only reads permitted fields. Prove service-disabled and revoked grants on real clients.
+
 **Specification 1.21 · Mandatory Team CRM.** F04 requires [CRM parity](crm/CRM_COMMANDS.md) for published resources and actions under CR09–10, CR21, CR25–34 and CR51. Prepare an approved handover with a typed command through the same authority as Flutter. Keep MCP limited to authorised reads. No generic mutation can decide an offer or send a message.
 
 **Specification 1.20 · F27 and HP52.** Apply [protected views](CORE_HR_AND_PAYROLL.md#71-authorised-views-and-eu-country-packages) to REST, MCP, Studio, extensions, search and exports. Exclude private payroll schemas, rows, attachments and actions from generic discovery and draft writes. Authorise explicit REST self-service or safe aggregates by actor, purpose, employment and version. Keep MCP read-only and restricted to approved safe aggregates. Recheck access before filters, counts and pagination. Prove revocation, small-group inference resistance and absence of personal values in diagnostics. Include HP04, HP52 and HP58 alongside RM20–24.

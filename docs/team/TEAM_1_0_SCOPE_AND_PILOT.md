@@ -1,5 +1,19 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+<a id="service-pilot"></a>
+
+## Specification 1.22 · Operate the accepted service workflow
+
+Require accepted [F22 and J19](../specification/CORE_SERVICE.md#gates) including SV01–57 and SE01–24 first. A missing core capability reopens M3. Retain the current four-week, three-company pilot and five workstreams. Use the same signed native Flutter and Rust candidate and keep all cumulative prior gates.
+
+| Decision | Required evidence |
+| --- | --- |
+| SV58 · #39 and #41–44 | Before pilot entry, prove live authorised mail, selected portal and dispatch channels, a failed callback, held delivery, suppression, revocation, redaction, monitoring and restore. Verify the desk still functions with dispatch disabled. |
+| SV59 · #45 with #41 and #44 | Across the three companies include support-only resolution, repeat visit, mixed warranty and paid work, van return, internal breakdown, preventive cycle, supplier repair, correction and release. Reconcile weekly and through actual April close. Match REP36–38 to cases, stock, time, downtime, recovery, REP23, tax and GL. Retain signed company and group review. |
+| SV60 · #46–49 with #43 and #44 | Requalify all affected results after fixes. Repeat both timed isolated cutovers, signed upgrade and rollback. Reconcile open promises and charges, check support ownership, privacy, communications and all existing HI08 and IE04 obligations. |
+
+Record the [procedure](../specification/service/SERVICE_ACCEPTANCE.csv), effective and known-at cutoffs, authorised profile, exact pair and pin, run, reviewer and sanitised differences. Keep 14 May approval and 17 May 2027 Team 1.0 availability conditional. No added CI trigger or release stage.
+
 <a id="crm-pilot"></a>
 
 ## Specification 1.21 · Operate the accepted CRM scope

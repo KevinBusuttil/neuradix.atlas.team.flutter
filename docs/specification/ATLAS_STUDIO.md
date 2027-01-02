@@ -1,5 +1,7 @@
 # Atlas Studio · Native application designer
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#authority).** Version service forms, visit checklists, report disclosure and inspection fields. Preview on synthetic data, approve and roll back. Preserve the issued work revision and enforce mandatory evidence in Rust regardless of layout.
+
 **Specification 1.21 · Mandatory Team CRM.** [CR15 and CR52](crm/CRM_ACCEPTANCE.csv) require a native stage and validation preview with a protected data probe. Verify install, upgrade, disable, uninstall and rollback with live histories. No extension can release an unissued offer or bypass an objection.
 
 **Specification 1.20 · [Protected payroll](CORE_HR_AND_PAYROLL.md#71-authorised-views-and-eu-country-packages).** Use synthetic examples only. HP52 rejects private fields, attachments, search counts or payroll actions reached through metadata, preview, export, extension handlers or a broader report. A designer cannot grant pay, submission or settlement authority.

@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.19",
+  "edition": "1.20",
   "date": "2027-01-02",
-  "baseline": "Product specification 1.21. Mandatory M3 CRM, HR and native Malta payroll with EU controls, REST API and read-only MCP server, POS and retail management, project management and costing, fixed assets, manufacturing and production planning, independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
+  "baseline": "Product specification 1.22. Mandatory M3 customer support, field service and maintenance, CRM, HR and native Malta payroll with EU controls, REST API and read-only MCP server, POS and retail management, project management and costing, fixed assets, manufacturing and production planning, independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
   "screen_count": 90,
   "visual_design": "Original Atlas native Flutter design with light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -182,7 +182,13 @@
         "CR49"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Show unanswered enquiries, overdue promises, transferred work and the next escalation. Return to the same authorised selection."
+      "crm_control": "Show unanswered enquiries, overdue promises, transferred work and the next escalation. Return to the same authorised selection.",
+      "service_checks": [
+        "SV01",
+        "SV38"
+      ],
+      "service_control": "Show unowned cases, expiring waits, unresolved handovers, overdue cycles and the next responsible person.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "C03",
@@ -265,7 +271,13 @@
       "retail_checks": [
         "RT47"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13",
+      "service_checks": [
+        "SV07",
+        "SV51"
+      ],
+      "service_control": "Filter by permitted site, equipment and fault. Search only released knowledge and authorised case text.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "C04",
@@ -409,7 +421,13 @@
       "retail_checks": [
         "RT47"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13",
+      "service_checks": [
+        "SV09",
+        "SV36"
+      ],
+      "service_control": "Trace the case, job, visits, issue, invoice, cost change and reversal in both directions.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "C05",
@@ -542,7 +560,19 @@
         "RT47",
         "RT57"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13",
+      "service_checks": [
+        "SV03",
+        "SV04",
+        "SV13",
+        "SV21",
+        "SV24",
+        "SV25",
+        "SV26",
+        "SV46"
+      ],
+      "service_control": "Show escalation, estimate limit, exception owner, work release and reviewer independence.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "C06",
@@ -667,7 +697,22 @@
         "CR58"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Display only the permitted issued snapshot and its delivery history. Separate preview, clipboard copy, acceptance by provider, delivery and unknown outcome."
+      "crm_control": "Display only the permitted issued snapshot and its delivery history. Separate preview, clipboard copy, acceptance by provider, delivery and unknown outcome.",
+      "service_checks": [
+        "SV05",
+        "SV06",
+        "SV08",
+        "SV22",
+        "SV26",
+        "SV27",
+        "SV45",
+        "SV51",
+        "SV54",
+        "SV57",
+        "SV58"
+      ],
+      "service_control": "Separate private evidence from the released report. Show scan, upload, signer, supersession and refusal.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "S01",
@@ -789,7 +834,14 @@
         "CR60"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Review person-to-party relationships, aliases and local role activation. Show one customer timeline with privacy actions, company and historical site context."
+      "crm_control": "Review person-to-party relationships, aliases and local role activation. Show one customer timeline with privacy actions, company and historical site context.",
+      "service_checks": [
+        "SV01",
+        "SV11",
+        "SV12"
+      ],
+      "service_control": "Resolve reporter, billed party, site, owner, custodian and dated equipment rights separately.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "S02",
@@ -926,7 +978,17 @@
         "CR60"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Use one native queue with linked pipeline, calendar, inbox, cases, campaigns and historical reports. Keep unattended work visible."
+      "crm_control": "Use one native queue with linked pipeline, calendar, inbox, cases, campaigns and historical reports. Keep unattended work visible.",
+      "service_checks": [
+        "SV01",
+        "SV02",
+        "SV03",
+        "SV05",
+        "SV07",
+        "SV09"
+      ],
+      "service_control": "Retain the shared case, correspondence, clocks, resolution and reopening when field dispatch is disabled.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "S03",
@@ -1035,7 +1097,13 @@
         "CR59"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Bind recipient decisions to the issued revision. Display booked, claimed, free accepted and undecided amounts separately."
+      "crm_control": "Bind recipient decisions to the issued revision. Display booked, claimed, free accepted and undecided amounts separately.",
+      "service_checks": [
+        "SV17",
+        "SV18"
+      ],
+      "service_control": "Record the issued revision, authorised scope, payer, limit, validity and approved variation.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "S04",
@@ -1325,7 +1393,13 @@
         "CR38"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Retain signed terms, release consumption, representative attribution and one renewal review per eligible notice window."
+      "crm_control": "Retain signed terms, release consumption, representative attribution and one renewal review per eligible notice window.",
+      "service_checks": [
+        "SV13",
+        "SV17"
+      ],
+      "service_control": "Explain warranty and agreement precedence, units remaining and review of a revised term.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "S06",
@@ -1621,7 +1695,18 @@
         "CR44"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Link the original commissioned and attributed sale to posted corrections using its original split. Exclude unrelated payment and rebate amounts."
+      "crm_control": "Link the original commissioned and attributed sale to posted corrections using its original split. Exclude unrelated payment and rebate amounts.",
+      "service_checks": [
+        "SV18",
+        "SV31",
+        "SV32",
+        "SV33",
+        "SV34",
+        "SV39",
+        "SV57"
+      ],
+      "service_control": "Use only approved, unclaimed quantities and preserve zero rate. Do not issue stock twice.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "S08",
@@ -1730,7 +1815,13 @@
         "CR59"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Open the authorised customer timeline at the requested cutoff. Link promises, credits, receipts and disputed balances without offsetting supplier amounts."
+      "crm_control": "Open the authorised customer timeline at the requested cutoff. Link promises, credits, receipts and disputed balances without offsetting supplier amounts.",
+      "service_checks": [
+        "SV14",
+        "SV33"
+      ],
+      "service_control": "Distinguish deposits, posted service charges, recovery and unpaid customer balances by cut-off.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "P01",
@@ -2027,7 +2118,13 @@
       "retail_checks": [
         "RT10"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-12"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-12",
+      "service_checks": [
+        "SV20",
+        "SV44"
+      ],
+      "service_control": "Authorise subcontract work against a job and approved limit. Track custody separately.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "P04",
@@ -2143,7 +2240,13 @@
       "retail_checks": [
         "RT10"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-12"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-12",
+      "service_checks": [
+        "SV20",
+        "SV44"
+      ],
+      "service_control": "Accept the actual repair quantity and condition. Keep a disputed balance open.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "P05",
@@ -2305,7 +2408,12 @@
         "PJ41",
         "PJ56"
       ],
-      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10",
+      "service_checks": [
+        "SV44"
+      ],
+      "service_control": "Match the supplier charge to the accepted repair. Exclude duplicate technician cost.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "P06",
@@ -2414,7 +2522,12 @@
       "project_checks": [
         "PJ20"
       ],
-      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10",
+      "service_checks": [
+        "SV16"
+      ],
+      "service_control": "Link an external return or supplier credit to its receipt, unit and recovery claim.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "M01",
@@ -2528,7 +2641,12 @@
       "hr_checks": [
         "HP38"
       ],
-      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates",
+      "service_checks": [
+        "SV34"
+      ],
+      "service_control": "Allocate each receipt or payment to the right customer, supplier or recovery balance.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "M02",
@@ -2652,7 +2770,14 @@
         "RT32",
         "RT41"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-16"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-16",
+      "service_checks": [
+        "SV16",
+        "SV33",
+        "SV34"
+      ],
+      "service_control": "Reconcile partial settlement and reversal back to the original service document.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "M03",
@@ -3182,7 +3307,16 @@
         "RT10",
         "RT43"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7",
+      "service_checks": [
+        "SV19",
+        "SV24",
+        "SV29",
+        "SV39",
+        "SV40"
+      ],
+      "service_control": "Check available kits and trace each reservation by job, visit, location and expiry.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "W04",
@@ -3509,7 +3643,14 @@
         "RT30",
         "RT44"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7",
+      "service_checks": [
+        "SV02",
+        "SV15",
+        "SV30"
+      ],
+      "service_control": "Record depot receipt, loan, exchange, unused return and the return of a replacement core by custody.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "W07",
@@ -3611,7 +3752,14 @@
       "retail_checks": [
         "RT10"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7",
+      "service_checks": [
+        "SV29",
+        "SV30",
+        "SV40"
+      ],
+      "service_control": "Transfer stock through transit to the van. Record the actual issue and unused return separately.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "W08",
@@ -3908,7 +4056,15 @@
         "RT11",
         "RT30"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7",
+      "service_checks": [
+        "SV11",
+        "SV15",
+        "SV29",
+        "SV41"
+      ],
+      "service_control": "Follow the serial and component from commissioning through transfer, inspection, replacement and return.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "W11",
@@ -4046,7 +4202,18 @@
       "hr_checks": [
         "HP37"
       ],
-      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates",
+      "service_checks": [
+        "SV29",
+        "SV30",
+        "SV31",
+        "SV36",
+        "SV55",
+        "SV57",
+        "SV59"
+      ],
+      "service_control": "Show stock direction, customer custody and van variance against actual consumption.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "W12",
@@ -4161,7 +4328,13 @@
         "RT22",
         "RT28"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7",
+      "service_checks": [
+        "SV35",
+        "SV36"
+      ],
+      "service_control": "Trace an additional part cost to the original issue and revised margin.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "W13",
@@ -4278,7 +4451,13 @@
         "RT28",
         "RT46"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-7",
+      "service_checks": [
+        "SV30",
+        "SV36"
+      ],
+      "service_control": "Reconcile late valuation, close, controlled reversal and historical service cost.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "D01",
@@ -4396,7 +4575,12 @@
         "SP18",
         "SP20"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10",
+      "service_checks": [
+        "SV20"
+      ],
+      "service_control": "Allow for travel and vehicle capacity. Distinguish field visits from delivery stops.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "D02",
@@ -4688,7 +4872,12 @@
       "retail_checks": [
         "RT44"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-13",
+      "service_checks": [
+        "SV02"
+      ],
+      "service_control": "Keep loan equipment, exchange cores and any authorised deposit separately accountable.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "R01",
@@ -5328,7 +5517,13 @@
         "HP35",
         "HP36"
       ],
-      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates",
+      "service_checks": [
+        "SV32",
+        "SV49"
+      ],
+      "service_control": "Preview routine expense, covered cost, billable work and approved improvement under separate rules.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "F04",
@@ -5493,7 +5688,15 @@
         "RT50",
         "RT56"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20",
+      "service_checks": [
+        "SV34",
+        "SV43",
+        "SV49",
+        "SV50"
+      ],
+      "service_control": "Open the original entry, claim, signed correction, service allocation and source references.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "F05",
@@ -5598,7 +5801,13 @@
         "RT33",
         "RT42"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20",
+      "service_checks": [
+        "SV18",
+        "SV32"
+      ],
+      "service_control": "Determine tax for each charge and credit from the applicable posting policy.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "F06",
@@ -5804,7 +6013,13 @@
         "RT39",
         "RT59"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-20",
+      "service_checks": [
+        "SV34",
+        "SV50"
+      ],
+      "service_control": "Block unapproved backdating. Show unsettled service costs and controlled period corrections.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "F08",
@@ -6046,7 +6261,17 @@
         "HP46",
         "HP51"
       ],
-      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates",
+      "service_checks": [
+        "SV04",
+        "SV35",
+        "SV36",
+        "SV48",
+        "SV50",
+        "SV59"
+      ],
+      "service_control": "Filter REP36–38, explain denominators, open authorised sources and reproduce the export.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "O01",
@@ -6299,7 +6524,22 @@
       "project_checks": [
         "PJ22"
       ],
-      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-13"
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-13",
+      "service_checks": [
+        "SV11",
+        "SV16",
+        "SV41",
+        "SV42",
+        "SV43",
+        "SV45",
+        "SV48",
+        "SV49",
+        "SV50",
+        "SV55",
+        "SV59"
+      ],
+      "service_control": "Link internal equipment to its asset or component. Separate upkeep from approved improvement.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "O03",
@@ -6376,7 +6616,12 @@
         "MP41",
         "MP56"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-5"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-5",
+      "service_checks": [
+        "SV47"
+      ],
+      "service_control": "Freeze the service kit revision. Compare planned lines, substitutes, issues and unused returns.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "O04",
@@ -6470,7 +6715,12 @@
         "PJ06",
         "PJ07"
       ],
-      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-7"
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-7",
+      "service_checks": [
+        "SV47"
+      ],
+      "service_control": "Reserve downtime and recalculate affected capacity without subtracting overlapping stops twice.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "O05",
@@ -6580,7 +6830,13 @@
         "PJ21",
         "PJ23"
       ],
-      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10"
+      "project_contract": "../CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10",
+      "service_checks": [
+        "SV43",
+        "SV47"
+      ],
+      "service_control": "Keep the maintenance order distinct from production WIP and show blocked operations.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "O06",
@@ -6840,7 +7096,14 @@
         "MP51",
         "MP56"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-15"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-15",
+      "service_checks": [
+        "SV15",
+        "SV45",
+        "SV46"
+      ],
+      "service_control": "Record limits, reading, tool and certificate. Route exceptions to independent release.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "O09",
@@ -6999,70 +7262,94 @@
         "CR34"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "A binding project award consumes the same accepted share once. A later order against that award cannot generate a second win."
+      "crm_control": "A binding project award consumes the same accepted share once. A later order against that award cannot generate a second win.",
+      "service_checks": [
+        "SV33",
+        "SV35"
+      ],
+      "service_control": "Share one entitlement and billing allocation across time, work, visits and project invoicing.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "O10",
       "title": "Support, warranty and maintenance",
-      "module": "Optional modules",
+      "module": "Service management",
       "requirements": [
         "F22",
         "F18",
         "F19"
       ],
       "roles": [
-        "Service desk",
+        "Support agent",
+        "Service supervisor",
+        "Dispatcher",
         "Technician",
-        "Service manager"
+        "Maintenance planner",
+        "Quality reviewer",
+        "Billing reviewer"
       ],
-      "goal": "Manage issues, service levels, installed items and planned maintenance through completion.",
+      "goal": "Resolve a request, repair equipment or return a stopped asset to use. Review work, costs, commitments and settlement separately.",
       "fields": [
-        "*Customer/asset/item [lookup]",
-        "*Issue/category [text]",
-        "Priority/SLA [policy]",
-        "Serial/warranty [reference]",
-        "Assigned technician [user]",
-        "Visit/work details [capture]",
-        "Parts/time [lines]",
-        "Quote/invoice/replacement [links]"
+        "Company, requester, site, owner, queue, priority and clock policy",
+        "Equipment, component, serial, custody and service history",
+        "Fault, coverage split, entitlement, estimate revision, payer and limit",
+        "Work order, visits, skills, crew, tools, timezone, travel and parts",
+        "Calendar, meter epoch, threshold, due cycle, shutdown and holds",
+        "Planned kit and time beside actual units, hours, rate, location and lot",
+        "Inspection, limits, certificate, evidence, refusal, next owner and due date",
+        "Approved, held, billed, recovered, adjusted and open amounts"
       ],
       "actions": [
-        "Log issue",
-        "Triage",
-        "Schedule visit",
-        "Record work",
-        "Request parts",
-        "Create quote/service invoice",
-        "Complete",
-        "Reopen"
+        "Receive, relate, assign or escalate",
+        "Assess cover and request authority",
+        "Open job, book or move visits",
+        "Check in, record actuals, return or exchange",
+        "Inspect, capture proof or flag a refusal",
+        "Stop, plan, generate, defer or release",
+        "Approve costs, invoice share or recovery",
+        "Reconcile, close or reopen"
       ],
       "rules": [
-        "Warranty eligibility and billability are explicit",
-        "Parts/replacement movements use stock commands",
-        "Service history survives asset/customer changes",
-        "Closing an issue does not invent an invoice or financial write-off"
+        "Keep the desk available without dispatch",
+        "Require an active authorised request for conversion or an independent internal order",
+        "Check every resource and entitlement atomically",
+        "Distinguish planning from approved actuals",
+        "Hold unresolved offline work for review",
+        "Respect independent inspection and release",
+        "Bill an approved source only once"
       ],
       "states": [
-        "Open",
-        "Assigned",
-        "Waiting customer/parts",
-        "In progress",
-        "Resolved",
-        "Closed",
-        "Reopened"
+        "Case received, waiting, breached, resolved, closed or reopened",
+        "Job approved, ready, active, on hold, reviewed or closed",
+        "Visit booked, travelling, working, failed or complete",
+        "Evidence local, pending, accepted or disputed",
+        "Cycle forecast, due, deferred, missed or fulfilled",
+        "Charge held, posted, partly settled or reversed"
       ],
-      "acceptance": "A warranty replacement and a paid repair retain independent stock and billing outcomes without duplication (F22/A31).",
+      "acceptance": "Prove the desk without dispatch, mixed repairs, internal breakdown and scheduled work, offline and competing changes, original and revised margin and capacity under J19 and A31.",
       "pattern": "workbench",
-      "scope": "Selected",
+      "scope": "Core",
       "edition": "Team",
       "related": [
         "W10",
         "O02",
         "S03",
         "S07",
-        "W06"
+        "W06",
+        "S02",
+        "C05",
+        "C06",
+        "W03",
+        "W07",
+        "O04",
+        "O08",
+        "O09",
+        "H03",
+        "F08",
+        "A05",
+        "A08"
       ],
-      "effects": "Service records plus explicitly linked stock/billing events.",
+      "effects": "Explicit stock, time, cost, recovery, asset and fiscal decisions under SE01–24. Closing a case or visit creates no automatic charge or write-off.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "worked_cases": [
         "Q12"
@@ -7083,7 +7370,67 @@
         "CR41"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Only where enabled, receive a controlled case-to-job link. Keep intake, escalation, response and closure in S02 even when field service is disabled."
+      "crm_control": "Only where enabled, receive a controlled case-to-job link. Keep intake, escalation, response and closure in S02 even when field service is disabled.",
+      "service_checks": [
+        "SV01",
+        "SV02",
+        "SV03",
+        "SV04",
+        "SV05",
+        "SV06",
+        "SV07",
+        "SV08",
+        "SV09",
+        "SV10",
+        "SV11",
+        "SV12",
+        "SV13",
+        "SV14",
+        "SV15",
+        "SV16",
+        "SV17",
+        "SV18",
+        "SV19",
+        "SV20",
+        "SV21",
+        "SV22",
+        "SV23",
+        "SV24",
+        "SV25",
+        "SV26",
+        "SV27",
+        "SV28",
+        "SV29",
+        "SV31",
+        "SV32",
+        "SV33",
+        "SV35",
+        "SV37",
+        "SV38",
+        "SV39",
+        "SV40",
+        "SV41",
+        "SV42",
+        "SV43",
+        "SV44",
+        "SV45",
+        "SV46",
+        "SV47",
+        "SV48",
+        "SV49",
+        "SV51",
+        "SV52",
+        "SV53",
+        "SV54",
+        "SV55",
+        "SV56",
+        "SV57",
+        "SV58",
+        "SV59",
+        "SV60"
+      ],
+      "service_control": "Coordinate work across case, equipment, visits, depot, actuals, plans and financial review. Keep each decision independently visible.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "O11",
@@ -7447,7 +7794,16 @@
         "CR52"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Enforce actual-user and territory grants on appointments, notes, campaign releases and access after transfer. Separate relationship from authority."
+      "crm_control": "Enforce actual-user and territory grants on appointments, notes, campaign releases and access after transfer. Separate relationship from authority.",
+      "service_checks": [
+        "SV08",
+        "SV28",
+        "SV46",
+        "SV51",
+        "SV52"
+      ],
+      "service_control": "Apply current company, crew, skill, site, technician and recipient rights to every action.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "A02",
@@ -7577,7 +7933,14 @@
         "CR52"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Preview the published stage, reason and evidence rules. An extension cannot bypass a permission decision or release an unissued offer."
+      "crm_control": "Preview the published stage, reason and evidence rules. An extension cannot bypass a permission decision or release an unissued offer.",
+      "service_checks": [
+        "SV07",
+        "SV53",
+        "SV54"
+      ],
+      "service_control": "Preview and version work templates without bypassing admission, approval or posting.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "A03",
@@ -7800,7 +8163,14 @@
         "CR60"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Compare live versus inert historical CRM records, permission evidence, unapplied work, rejected keys and signed quote residuals before activation."
+      "crm_control": "Compare live versus inert historical CRM records, permission evidence, unapplied work, rejected keys and signed quote residuals before activation.",
+      "service_checks": [
+        "SV12",
+        "SV55",
+        "SV60"
+      ],
+      "service_control": "Set calendars, shifts, service policies, job types, coverage, import mappings and release controls.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "A05",
@@ -7957,7 +8327,18 @@
         "CR60"
       ],
       "crm_contract": "../CORE_CRM.md#flutter",
-      "crm_control": "Track campaign and offer operations, held replies and unresolved delivery attempts. Reauthorise every manual release and reconcile before retry."
+      "crm_control": "Track campaign and offer operations, held replies and unresolved delivery attempts. Reauthorise every manual release and reconcile before retry.",
+      "service_checks": [
+        "SV06",
+        "SV37",
+        "SV38",
+        "SV42",
+        "SV53",
+        "SV54",
+        "SV58"
+      ],
+      "service_control": "Track retries, held sends, callbacks, occurrence generation and late acknowledgements per operation.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "A06",
@@ -8072,7 +8453,16 @@
         "RT58",
         "RT60"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6",
+      "service_checks": [
+        "SV27",
+        "SV52",
+        "SV56",
+        "SV58",
+        "SV60"
+      ],
+      "service_control": "Hold dispatch and posting after restore until queues and independent effects reconcile.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "A07",
@@ -8186,7 +8576,20 @@
         "RT55",
         "RT58"
       ],
-      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6"
+      "retail_contract": "../CORE_POS_AND_RETAIL.md#rt-section-6",
+      "service_checks": [
+        "SV10",
+        "SV14",
+        "SV21",
+        "SV22",
+        "SV25",
+        "SV28",
+        "SV52",
+        "SV56",
+        "SV60"
+      ],
+      "service_control": "Audit changes, grants, disclosure, reassignment, suppression, corrections and evidence release.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "A08",
@@ -8296,7 +8699,13 @@
       "hr_checks": [
         "HP01"
       ],
-      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates",
+      "service_checks": [
+        "SV03",
+        "SV37"
+      ],
+      "service_control": "Exercise the full product and a support-only company. Prevent unsafe deactivation and retain authorised history.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "H01",
@@ -8517,7 +8926,13 @@
         "HP57",
         "HP59"
       ],
-      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates"
+      "hr_contract": "../CORE_HR_AND_PAYROLL.md#gates",
+      "service_checks": [
+        "SV19",
+        "SV23"
+      ],
+      "service_control": "Check shift, qualification, leave and travel. Approve actual time once for costing and payroll.",
+      "service_contract": "../CORE_SERVICE.md#flutter"
     },
     {
       "id": "H04",
@@ -9707,7 +10122,7 @@
   "crm_contract": {
     "edition": "Team",
     "source": "../CORE_CRM.md",
-    "scope": "Complete F04 and J02 required in M3. Advanced O10 execution is selected. Core case intake remains mandatory.",
+    "scope": "Complete F04 and J02 required in M3. Standard O10 is mandatory under F22. Core cases remain available in companies with dispatch disabled.",
     "commands": "../crm/CRM_COMMANDS.md",
     "procedures": "../crm/CRM_ACCEPTANCE.csv",
     "findings": "../crm/CRM_FINDINGS.csv",
@@ -9720,6 +10135,25 @@
       "REP33",
       "REP34",
       "REP35"
+    ],
+    "acceptance": "Pending"
+  },
+  "service_contract": {
+    "edition": "Team",
+    "source": "../CORE_SERVICE.md",
+    "scope": "F22 and J19 mandatory for M3. Verify enabled and support-only companies.",
+    "commands": "../CORE_SERVICE.md#authority",
+    "procedures": "../service/SERVICE_ACCEPTANCE.csv",
+    "findings": "../service/SERVICE_FINDINGS.csv",
+    "effects": "../service/SERVICE_EFFECTS.csv",
+    "coverage": "../service/SERVICE_SCREENS.csv",
+    "decision": "../CORE_SERVICE.md#gates",
+    "worked": "../WORKED_ACCEPTANCE_CASES.md#service-run",
+    "workstreams": "../service/SERVICE_WORKSTREAMS.csv",
+    "reports": [
+      "REP36",
+      "REP37",
+      "REP38"
     ],
     "acceptance": "Pending"
   }

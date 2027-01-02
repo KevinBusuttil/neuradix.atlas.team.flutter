@@ -1,5 +1,7 @@
 # Atlas Team · Stock and warehouse management
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#settlement).** Trace kits, van transit, reservation, actual issue, unused return and serial exchange. Customer and loan custody require explicit ownership. A service invoice cannot reissue consumed parts. Apply late cost and its reversal to the original service issue.
+
 **Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** Apply [RT06–11, RT22, RT28 and RT43–44](retail/RETAIL_ACCEPTANCE.csv) to assortment and packs, reservations, replenishment, store transfer, count, issued shortages, returns at original cost, late charges, pickup and containers. Preserve separate inventory and financial dimensions.
 
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10)** — Distinguish site staging, consumption, returns, customer property and equipment. Allocate original shares and late adjustments to the owning activity with exact quantity, layer and cutoff history.

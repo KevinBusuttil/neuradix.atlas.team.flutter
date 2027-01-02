@@ -50,7 +50,7 @@ def links():
     with (screen_dir/'SCREEN_REGISTER.csv').open(encoding='utf-8-sig',newline='') as f:
         register=list(csv.DictReader(f))
     screens={s['id']:s for s in catalogue['screens']}
-    eq((len(screens),catalogue['screen_count'],catalogue['edition']),(90,90,'1.19'),'edition')
+    eq((len(screens),catalogue['screen_count'],catalogue['edition']),(90,90,'1.20'),'edition')
     eq([s['screen_id'] for s in register],['SCR-'+s for s in screens],'register')
     eq(Counter(s['edition'] for s in screens.values()),Counter(Team=80,Solo=10),'edition totals')
     eq({x['ID'] for x in finds},{k for c in checks for k in c['Findings'].split()},'all findings')

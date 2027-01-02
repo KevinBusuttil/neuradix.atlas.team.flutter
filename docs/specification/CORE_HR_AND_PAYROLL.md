@@ -1,5 +1,7 @@
 # Atlas Team · Human resources and payroll
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#visits).** Supply eligible shifts, qualifications, absence and travel availability without exposing pay or medical details. Approve an actual time interval once. Reconcile split job and project allocations, corrections and payroll clearing under the employee’s legal employer.
+
 **Specification 1.21 · Mandatory Team CRM.** Apply [CR43–44](crm/CRM_ACCEPTANCE.csv) with HP30–31 and SP30. A sales target or campaign share cannot create pay. Reverse an eligible commission at the original rate and split after a return. Keep restricted payroll records out of [CRM](CORE_CRM.md#reports).
 
 **Product 1.20 · 2 January 2027 · Required in M3 · Implementation and acceptance pending**

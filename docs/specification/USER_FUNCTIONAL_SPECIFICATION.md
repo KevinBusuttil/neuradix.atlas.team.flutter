@@ -3,11 +3,13 @@
 <a id="profile-workflows"></a>
 **M3 · Inventory Profiles and continuity.** Assign the effective [profile](INVENTORY_PROFILES.md#profiles) in W01. In W02 start from a preset or define storage, traceability, availability, allocation and valuation. W03 compares owned and usable stock. W10 traces the package and item. [A04](#scr-a04) previews a neutral package, quarantines discrepancies and resumes a verified checkpoint. These are native workflows. Apply [independent design and evidence controls](INDEPENDENT_ENGINEERING.md) to each screen, import, approval, report and extension. Use the same candidate in the [Team decisions](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence).
 
-**Edition 1.19 · 2 January 2027 · Team first · Native Flutter**
+**Edition 1.20 · 2 January 2027 · Team first · Native Flutter**
 
-This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.21, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.22, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
-It contains **90 screen families including 80 Team and 10 later Solo**, with 66 core Team screens, seven priority distribution/commercial screens, six mandatory factory screens and one screen for a selected optional module (O10). A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 90 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.19 retains a modern, original Atlas interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+It contains **90 screen families including 80 Team and 10 later Solo**, with 67 core Team screens including O10, seven priority distribution/commercial screens and six mandatory factory screens. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 90 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.20 retains a modern, original Atlas interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+
+**[Customer support, field service and maintenance](#service-workflows) are mandatory in Team M3.** Start in [S02](#scr-s02) for cases or [O10](#scr-o10) for dispatch, repair and maintenance. Require the complete workflow on the paired candidate and prove desk operation when dispatch is disabled. See [F22](CORE_SERVICE.md) and [evidence](service/README.md).
 
 **[CRM completeness](#crm-workflows) is mandatory for M3.** Follow an enquiry to a confirmed sale and customer follow-up in native Flutter. The [CRM decisions](CORE_CRM.md#gates) cover the same candidate as the other required modules.
 
@@ -42,7 +44,8 @@ Atlas is a business ERP with two complete Flutter applications. Each application
 | Standard projects and costing | Project planning, budgets, cost, commitments, time and materials, fixed fees, internal work, capital projects, billing, recognition and close | Required in M3. Enable by company and keep direct asset construction independent. |
 | Standard POS and retail | O11 checkout and O12 shift management through REP26, settlement and month-end | Required for M3. Assign stores, users, devices and methods per active company. |
 | Standard HR and payroll | People, time, leave, pay, claims, payments, filings, protected reporting and employee self-service | Complete M3 qualification. Activate by employer, year and authorised case. |
-| Selected common modules | Wider budgeting, additional service, support and maintenance | Declare activation and evidence for the selected modes. |
+| Required M3 service | Support desk, equipment, agreements, field and depot jobs, maintenance, inspection and release | Deliver standard F22 in full. Retain the desk when a company disables field work. |
+| Selected common modules | Wider budgeting and specialist service options beyond F22 | Declare activation and evidence for each selected option. |
 | Solo | Guided business-owner workflows, local/offline use and accountant handover | Preserve requirements and shared regressions; dedicated interface delivery follows Team |
 | Deferred | Additional country packs, national certification and submissions outside F27, specialist regional branches and advanced process and lean accounting, complex project concessions and specialist certification | No enabled action may imply these are supported |
 
@@ -60,6 +63,9 @@ Each posting explains its event, profile revision, winning rule, account, dimens
 | Sales representative and supervisor | Sales → My follow-up, team queue and opportunities | Capture, qualify, transfer, schedule, review options, prepare offers, follow up cases and explain the forecast | Separate credit and price exceptions. Preserve the actual salesperson and historical owner. |
 | Campaign operator and privacy steward | Sales → Audiences, contact rights and message history | Review eligibility, objections, held work, subject requests and retention | An audience list grants no authority to send. Separate rights review and irreversible action. |
 | Customer service operator | Sales → Customer history and cases | Record issue, callback, remedy request, escalation and closure | Finance or Operations owns credits, money, goods and service execution. |
+| Dispatcher and service supervisor | Service → Dispatch and approvals | Reserve crews, equipment, travel and parts against approved work | Reassess conflicts and excess work before confirmation |
+| Technician | Service → My visits | Review assigned scope, record work, readings, proof and exceptions online or offline | Current rights and server approval govern replay and closure |
+| Planner and independent inspector | Service → Maintenance and release | Forecast, stop, inspect and return equipment to use | Keep unrelated holds and expired tools blocked |
 | Purchasing operator | Requests, orders and supplier exceptions | RFQs, purchase orders, receipt/bill matching | Supplier bank changes and payment approval |
 | Warehouse operator | Work to receive, pick, deliver or count | Scan, record actual goods, assign tracking and report differences | Cost visibility, stock write-off approval and finance posting policy |
 | Transport planner and dispatcher | Delivery → Load Planning Hub | Plan runs, allocate sales lines, resolve readiness and confirm checked departure | Posting requires document rights. Warehouse shortages and financial exceptions need separate approval. |
@@ -264,7 +270,7 @@ Explain expected absence in plain language, for example “This payment did not 
 
 ## 6. End-to-end user journeys
 
-Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is a screen; REQ-F01 is business setup**. J01–J18 and A01–A43 retain the IDs in the published technical specification. Each journey inherits permissions, dates, partial progress, correction and retry rules above.
+Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is a screen; REQ-F01 is business setup**. J01–J19 and A01–A43 retain the IDs in the published technical specification. Each journey inherits permissions, dates, partial progress, correction and retry rules above.
 
 | Journey and prerequisites | Screen route and normal work | Partial/error path and acceptance |
 | --- | --- | --- |
@@ -286,8 +292,26 @@ Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is
 | J16 Project to close | S03 → O09/O01 → P03/P04/P05, W07 and O05 → O09/S07 → F03/F04 → M01/M02 → F08. Plan, approve, cost, invoice, settle and close | Reconcile source shares, postings and remaining claims once. Keep capital work linked to O02 and job usage to O10. Resume a partially billed job after restore. |
 | J17 Store to bank | A08 → O12 → O11 → W06 and M01 → O12 → M03/M04 → F08. Issue, reconcile, close, bank and return next day | Trace payment and inventory once. Compare the receipt, drawer, Z, payout, liabilities and return against REP26 and both ledgers. |
 | J18 Employment to statutory close | A08 → H01/H02 → H03 → H04 → H05/H08 → H07. Use A04 → H06 for opening, provider or full history. | Trace the approved result, employee and statutory controls, delivery, bank and correction. Revoke access without losing outstanding pay or earlier evidence. |
+| J19 Request or trigger to service close | S02 or O02 → O10 → S03, H03 and W03 → W07, O08 and O04 → S07 or O09 → F08. Resolve directly or plan work, settle and follow up. | Trace the approved work to actuals, release, residual promises, charge, recovery, stock and cost. Prove an internal order without a customer. |
 
 Fixed assets, project management and project costing are mandatory for M3. Standard POS and retail are also required in M3. Enable by company. Both subcontract directions are required in the standard factory. Access to history survives deactivation.
+
+<a id="service-workflows"></a>
+
+### From a request or equipment fault to closure in Flutter
+
+**Mandatory M3 · F22 and J19.** Use [the service workspace](#scr-o10) with the [assignment and access rules](CORE_SERVICE.md#flutter). Keep the company, selected unit, current owner, clock, active hold and next action visible. Provide keyboard alternatives to drag, status text alongside colour, accessible zoom, light and dark themes and a compact assigned-visit layout. Keep network status and pending operations visible after restart.
+
+| Operator | Work in Flutter | Required feedback |
+| --- | --- | --- |
+| Support agent | Log phone, inbox or portal contact. Match the customer and site. Relate duplicate reports, choose priority and assign a queue. Search reviewed knowledge, reply, escalate, resolve or reopen. | Show the original receipt, permitted conversation, waiting reason and expiry, human response, arrival, restoration and resolution targets. Copying a reply leaves it due. An ambiguous send stays held. |
+| Service supervisor | Open the installed unit, previous owner and component timeline. Compare warranty, contract allowance and time-and-materials terms. Obtain an accepted estimate or variation. | Show covered, excluded and customer shares by line. Explain any missing authority. Convert once, open the same job after a retry and preserve rejected cases. |
+| Dispatcher | Select an authorised job. Fit one or more visits to people, travel, tools, parts, qualifications, shifts and local dates. Reserve or move the whole booking. | Preview conflicts and alternatives. If the move fails keep the old slot, explain who must act and suppress the replacement notice. Show overnight work on both days. |
+| Technician or depot operator | Acknowledge, travel, arrive, check custody and perform the checklist. Record actual time, van issues, unused returns, exchange or loan. Capture evidence and sign-off or refusal. | Distinguish forecast from actual. Show offline, pending, conflict and accepted states separately. No-access and follow-up visits keep the job open. Release only the approved report to the right recipient. |
+| Maintenance planner | Open an internal fault without inventing a customer. Forecast by calendar, meter or condition, reserve shutdown, inspect and request release. | Show the previous and current reading, due reason, deferred or missed cycle, affected production, restrictions and independent clearance. An unrelated hold remains active. |
+| Billing and finance | Review actuals and cost, supplier repair, payer split, cap, draft reservation, credit, claim and cash. Open stock and ledger detail and complete the operational handover. | Show unresolved amounts separately from technical completion. Prevent repeated collection through visit, job or project. Preserve original and later cost, tax, balance and margin. |
+
+Use [the worked day](WORKED_ACCEPTANCE_CASES.md#service-run) with [46 screen families](service/SERVICE_SCREENS.csv). In A08 activate a full service company and a support-only company. In the latter, keep S02 active and suppress new disabled work across clients, imports and background jobs. Resolve outstanding work or approve controlled continuation before switch-off. Retain protected read access to history.
 
 <a id="crm-workflows"></a>
 
@@ -554,12 +578,17 @@ All reports state business/book, filters, effective period, recorded cutoff or r
 | REP33 Opportunities and forecast | Effective stage, gross and weighted open amounts, alternative basis, missing rates and movement since publication | S02 → need, activity and issue history. Check against S03/S04 and REP15 separately. |
 | REP34 Response and conversion | First human response, unanswered, qualification elapsed and business times, historical owner, unique losses, loss events, engaged prospects and lead detail | S02 → S01 and dated source trail. Reopen without resetting the receipt clock. |
 | REP35 Commercial outcomes | Acquisition, repeat and dormant customers, campaigns, credited net sales, targets, returns, original splits and separate costs | S01/S02 → S07/S08 and permitted contribution. No payroll or supplier details in CRM. |
+| REP36 Support and response | Incoming, unanswered, ownership, age, status, waits, breaches, resolution and reopening by received cohort | S02/O10 → original clock and policy intervals, permitted conversation and remedy |
+| REP37 Field service and margin | Bookings, visits, first-time completion, travel, parts, actuals, recovery, outstanding work, posted amounts and original or revised margin | O10 → W11/W12, S07/S08, O09, REP23, vouchers and receipts |
+| REP38 Maintenance and reliability | Due cycles, missed plans, meter resets, inspection, downtime, availability, repair time and operating time per failure | O10 → O02/O04/O08, incident, stop intervals, approval and remaining holds |
 
 For every required or selected output show the formula, dates, currency basis, exclusions, source links, data freshness and permission scope. Export the same selection and preserve issued versions. [Q15](WORKED_ACCEPTANCE_CASES.md#q15) includes a dated settlement undo, supplier mirror, revaluation, contribution, forecast and working capital checks.
 
 **Financial report acceptance.** Apply [dated reporting](CORE_FINANCE.md#reports) and [analytical controls](CORE_FINANCE.md#reference) to REP01–REP09, REP11–REP20, REP28 and REP29 and the applicable module reports. The [finance coverage matrix](finance/FINANCE_COVERAGE.csv) records the distinct expectations for 52 report references. Display the full authorised result, including unclassified items, the calculation basis, report version and a source link. Never sum unrelated transaction currencies or infer a historical open amount from today's balance.
 
 **Warehouse reporting.** For REP10–REP19 use the [report contract](CORE_STOCK_AND_WAREHOUSE.md#sw-section-18) and [individual source outcomes](stock/STOCK_COVERAGE.csv). Keep one query checkpoint for the desktop, handheld, export, print and authorised drill-down. Explain unknown or withheld detail. Compare posted originals, effective balances, issued versions and current attributed values. Flag the first divergent event even when opposing discrepancies cancel at group level.
+
+**Service report acceptance.** Apply [dated reporting and formulas](CORE_SERVICE.md#reports) to REP36–38. Compare the screen, export and source at the same effective and known-at cutoffs with the same rights. Show undefined ratios explicitly when exposure or completed samples are absent. Prove the pending claim, late part cost and overlapping shutdown examples.
 
 **CRM report acceptance.** Apply [all nine report definitions and management measures](CORE_CRM.md#reports) under CR27–28 and CR42–48. Check row, drill-down, total, export and visibility at the same business and knowledge cutoffs.
 
@@ -606,6 +635,8 @@ The [Solo observation cards](../release/USABILITY_TEST_PROTOCOL.md) have distinc
 
 ## 12. Delivery and acceptance
 
+**Service · F22 and J19.** #37 requires [SV01–56, SE01–24 and SF01–28](service/README.md). #38 requires SV57 on the identical candidate with two real users on two physical devices. Missing core behaviour blocks M3. SV58–60 operate and requalify the accepted product in M4.
+
 **CRM · F04 and J02.** Require [CR01–56, CE01–20, CF01–28 and the full CRM outcome map](crm/README.md) under #37, followed by CR57 on the identical pair with two actual users and two physical devices under #38. No incomplete core workflow, unexplained difference, unauthorised disclosure or repeated effect permits M3 approval. Run CR58–60 for service operation, pilot and release. Keep all existing gates.
 
 **POS and retail management** · [RT01–56 and RV01–32](retail/README.md) require a reconciled J17 on the full M3 candidate. Require RT57 with two operators on two real tills including at least one hour offline, failed print, lost acknowledgement and competing claims. Require RT58–60 for services, genuine retail month-end and signed release. Preserve independent P3 evidence.
@@ -620,8 +651,8 @@ For trading, M3-T35 resolves all 28 findings, classifies 145 reference outcomes 
 
 | Milestone | Work and evidence | Completion boundary |
 | --- | --- | --- |
-| M3 — Team Release Candidate | Require [all core CRM](CORE_CRM.md#gates) through CR57 including CE01–20. Baseline current app/backend; declare enabled profile; implement missing common and selected priority journeys; connect screens to authoritative commands/reports; qualify posting, stock, recovery, permissions, imports and selected native/device use | Exact candidate revisions, requirement/screen/fixture mapping, reconciled outputs and no blocking financial differences; no production authorisation. [Retail RT01–57](CORE_POS_AND_RETAIL.md#gates), [projects PJ01–57](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates), [fixed assets FA01–57](CORE_FIXED_ASSETS.md#gates), [manufacturing MP01–57](CORE_MANUFACTURING_AND_PLANNING.md#gates), [Sales and purchasing SP01–57](CORE_SALES_AND_PURCHASING.md#gates), [Finance](CORE_FINANCE.md#gates), [stock and warehouse completeness](CORE_STOCK_AND_WAREHOUSE.md#gates), [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) and [Studio STU01–STU12](ATLAS_STUDIO.md#acceptance) are mandatory under M3-T35 and T36 on one candidate. |
-| M4 — Team 1.0 | Prove CR58–60 on accepted CRM. Resolve pilot findings; prove multi-user operation, period review, upgrade/restore/support and release pairing | Accepted product and pilot evidence; record customer migration and cutover acceptance separately. Verify RT58–60, PJ58–60, FA58–60, MP58–60, SP58–60, STU13–STU15, SW47 and SW48, signed extensions, recovery, affected retests and independent warehouse and accountant reconciliation for each company and the group, with affected checks repeated after changes. |
+| M3 — Team Release Candidate | Require [complete service](CORE_SERVICE.md#gates) through SV57 and SE01–24. Require [all core CRM](CORE_CRM.md#gates) through CR57 including CE01–20. Baseline current app/backend; declare enabled profile; implement missing common and selected priority journeys; connect screens to authoritative commands/reports; qualify posting, stock, recovery, permissions, imports and selected native/device use | Exact candidate revisions, requirement/screen/fixture mapping, reconciled outputs and no blocking financial differences; no production authorisation. [Retail RT01–57](CORE_POS_AND_RETAIL.md#gates), [projects PJ01–57](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates), [fixed assets FA01–57](CORE_FIXED_ASSETS.md#gates), [manufacturing MP01–57](CORE_MANUFACTURING_AND_PLANNING.md#gates), [Sales and purchasing SP01–57](CORE_SALES_AND_PURCHASING.md#gates), [Finance](CORE_FINANCE.md#gates), [stock and warehouse completeness](CORE_STOCK_AND_WAREHOUSE.md#gates), [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) and [Studio STU01–STU12](ATLAS_STUDIO.md#acceptance) are mandatory under M3-T35 and T36 on one candidate. |
+| M4 — Team 1.0 | Require accepted M3 service and SV58–60. Reopen M3 for a core failure. Prove CR58–60 on accepted CRM. Resolve pilot findings; prove multi-user operation, period review, upgrade/restore/support and release pairing | Accepted product and pilot evidence; record customer migration and cutover acceptance separately. Verify RT58–60, PJ58–60, FA58–60, MP58–60, SP58–60, STU13–STU15, SW47 and SW48, signed extensions, recovery, affected retests and independent warehouse and accountant reconciliation for each company and the group, with affected checks repeated after changes. |
 
 M3 requires connected workflows across CRM, trading, POS and retail, production, planning, stock, fixed assets, projects and costing, finance, administration and distribution. M4 proves sustained use and release readiness. The Factory label requires product qualification in M3. Companies can run W09 independently. The Selected label denotes additional qualified modules. Disabling a mode preserves authorised historical enquiry.
 
@@ -643,7 +674,7 @@ M3 includes keyboard-only order and purchase entry, two-user access checks, full
 
 ## 13. Evidence, limitations and document map
 
-This edition applies [product specification 1.21](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
+This edition applies [product specification 1.22](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The screen crosswalk retains every source object. Blanket Order has moved to common commercial agreements. See [Q01](WORKED_ACCEPTANCE_CASES.md#q01) for the refined primary workflows. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -731,7 +762,7 @@ Screen IDs carry the SCR- prefix in references; requirement IDs carry REQ-. Core
 | [SCR-O07](#scr-o07) | Subcontract processing and custody | Team / Factory | REQ-F17, REQ-F14, REQ-F15 |
 | [SCR-O08](#scr-o08) | Quality inspections and nonconformance | Team / Factory | REQ-F18, REQ-F14 |
 | [SCR-O09](#scr-o09) | Projects, tasks, time and service billing | Team / Core | REQ-F12, REQ-F20, REQ-F23 |
-| [SCR-O10](#scr-o10) | Support, warranty and maintenance | Team / Selected | REQ-F22, REQ-F18, REQ-F19 |
+| [SCR-O10](#scr-o10) | Support, warranty and maintenance | Team / Core | REQ-F22, REQ-F18, REQ-F19 |
 | [SCR-O11](#scr-o11) | POS sale, return and tenders | Team / Core | REQ-F21, REQ-F06, REQ-F09 |
 | [SCR-O12](#scr-o12) | POS shift and cash-up | Team / Core | REQ-F21, REQ-F09, REQ-F23 |
 | [SCR-A01](#scr-a01) | Users, roles, devices and approvals | Team / Core | REQ-F03, REQ-F21, REQ-F26 |
@@ -833,6 +864,8 @@ See today’s work, exceptions and business position with a role-specific starti
 
 **Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
 
+**Service · F22** · [Checks SV01, SV38](service/SERVICE_ACCEPTANCE.csv) · Show unowned cases, expiring waits, unresolved handovers, overdue cycles and the next responsible person.
+
 **Requirements:** REQ-F03, REQ-F23. **Related screens:** [SCR-C03](#scr-c03), [SCR-C05](#scr-c05), [SCR-F01](#scr-f01), [SCR-F08](#scr-f08), [SCR-C01](#scr-c01).
 
 <a id="scr-c03"></a>
@@ -870,6 +903,8 @@ Find records quickly and manage consistent filtered lists across all enabled mod
 **Acceptance:** A filtered export equals the visible query and bulk retry does not repeat completed operations (A35/A40).
 
 **Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
+
+**Service · F22** · [Checks SV07, SV51](service/SERVICE_ACCEPTANCE.csv) · Filter by permitted site, equipment and fault. Search only released knowledge and authorised case text.
 
 **Requirements:** REQ-F02, REQ-F03, REQ-F23. **Related screens:** [SCR-C04](#scr-c04), [SCR-C06](#scr-c06), [SCR-A02](#scr-a02).
 
@@ -917,6 +952,8 @@ Understand a document and its related goods, billing, money and cost events.
 
 **Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q08](WORKED_ACCEPTANCE_CASES.md#q08)
 
+**Service · F22** · [Checks SV09, SV36](service/SERVICE_ACCEPTANCE.csv) · Trace the case, job, visits, issue, invoice, cost change and reversal in both directions.
+
 **Requirements:** REQ-F02, REQ-F11, REQ-F14, REQ-F25. **Related screens:** [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-M02](#scr-m02), [SCR-C06](#scr-c06), [SCR-W13](#scr-w13), [SCR-M01](#scr-m01), [SCR-S07](#scr-s07), [SCR-P05](#scr-p05), [SCR-P03](#scr-p03), [SCR-S04](#scr-s04), [SCR-F08](#scr-f08).
 
 <a id="scr-c05"></a>
@@ -958,6 +995,8 @@ Resolve work requiring a decision and see why a document cannot progress.
 **Acceptance:** Changing a supplier amount after approval requires fresh approval where policy says so (A32/A33/A35). A preparer cannot self-approve a protected posting or reopen with lock rights alone.
 
 **Worked checks** · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
+
+**Service · F22** · [Checks SV03–04, SV13, SV21, SV24–26, SV46](service/SERVICE_ACCEPTANCE.csv) · Show escalation, estimate limit, exception owner, work release and reviewer independence.
 
 **Requirements:** REQ-F02, REQ-F03. **Related screens:** [SCR-C04](#scr-c04), [SCR-A01](#scr-a01), [SCR-A02](#scr-a02).
 
@@ -1001,6 +1040,8 @@ Manage evidence and printable documents and recover safely from uncertain operat
 
 **Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
+**Service · F22** · [Checks SV05–06, SV08, SV22, SV26–27, SV45, SV51, SV54, SV57–58](service/SERVICE_ACCEPTANCE.csv) · Separate private evidence from the released report. Show scan, upload, signer, supersession and refusal.
+
 **Requirements:** REQ-F02, REQ-F24, REQ-F26. **Related screens:** [SCR-C04](#scr-c04), [SCR-A05](#scr-a05), [SCR-A07](#scr-a07).
 
 <a id="scr-s01"></a>
@@ -1039,6 +1080,8 @@ Maintain customer identity, contacts, addresses, commercial terms and credit def
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
+**Service · F22** · [Checks SV01, SV11–12](service/SERVICE_ACCEPTANCE.csv) · Resolve reporter, billed party, site, owner, custodian and dated equipment rights separately.
+
 **Requirements:** REQ-F01, REQ-F04, REQ-F05, REQ-F06. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-S08](#scr-s08), [SCR-F03](#scr-f03), [SCR-P01](#scr-p01), [SCR-S02](#scr-s02).
 
 <a id="scr-s02"></a>
@@ -1070,6 +1113,8 @@ Manage enquiries, people, deals, follow-up, customer cases, campaigns and foreca
 **Acceptance:** Retry the same qualified handover from a second device. One approved customer link, one requested draft and the original timeline survive. A clipboard copy stays due. Suppress a queued message after objection. Reconcile one partial win and the remaining forecast at both cutoffs (A34–35).
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
+
+**Service · F22** · [Checks SV01–03, SV05, SV07, SV09](service/SERVICE_ACCEPTANCE.csv) · Retain the shared case, correspondence, clocks, resolution and reopening when field dispatch is disabled.
 
 **Requirements:** REQ-F04. **Related screens:** [SCR-S01](#scr-s01), [SCR-S03](#scr-s03), [SCR-F08](#scr-f08), [SCR-S04](#scr-s04), [SCR-S08](#scr-s08), [SCR-A05](#scr-a05), [SCR-C06](#scr-c06), [SCR-O10](#scr-o10).
 
@@ -1104,6 +1149,8 @@ Prepare a priced offer with options, delivery terms and controlled discounting.
 **Acceptance:** Accepted lines convert once with agreed price and lineage; no stock moves at quotation stage (J02/A04). Race acceptance on two channels and block conversion above the accepted amount. A pro forma posts nothing. No customer sees a draft. After acceptance of six from ten and an order for four, two remain available and four undecided. Reject a further three.
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
+
+**Service · F22** · [Checks SV17–18](service/SERVICE_ACCEPTANCE.csv) · Record the issued revision, authorised scope, payer, limit, validity and approved variation.
 
 **Requirements:** REQ-F04, REQ-F05. **Related screens:** [SCR-S02](#scr-s02), [SCR-S04](#scr-s04), [SCR-S05](#scr-s05), [SCR-C05](#scr-c05).
 
@@ -1197,6 +1244,8 @@ Maintain effective price lists, item/customer relations, promotions, charges and
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
+**Service · F22** · [Checks SV13, SV17](service/SERVICE_ACCEPTANCE.csv) · Explain warranty and agreement precedence, units remaining and review of a revised term.
+
 **Requirements:** REQ-F04, REQ-F05. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-R01](#scr-r01), [SCR-F03](#scr-f03), [SCR-O11](#scr-o11), [SCR-S02](#scr-s02).
 
 <a id="scr-s06"></a>
@@ -1285,6 +1334,8 @@ Issue invoices, cash sales and credits, including free-text billing with a separ
 
 **Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
+**Service · F22** · [Checks SV18, SV31–34, SV39, SV57](service/SERVICE_ACCEPTANCE.csv) · Use only approved, unclaimed quantities and preserve zero rate. Do not issue stock twice.
+
 **Requirements:** REQ-F04, REQ-F06, REQ-F10, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-C04](#scr-c04), [SCR-S06](#scr-s06), [SCR-C06](#scr-c06), [SCR-F04](#scr-f04), [SCR-P05](#scr-p05), [SCR-S02](#scr-s02).
 
 <a id="scr-s08"></a>
@@ -1322,6 +1373,8 @@ View dated outstanding balances, subscriptions/recurring schedules and collectio
 **Acceptance:** An invoice paid after the selected date still appears outstanding at that date and a repeated recurring run creates no second invoice (A27/A34). Billing 10 days of a 30-day cycle at 90 produces exactly one 30 charge even after interruption. A lost reply cannot rebill an interval. Later receipts do not change the earlier statement.
 
 **Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15)
+
+**Service · F22** · [Checks SV14, SV33](service/SERVICE_ACCEPTANCE.csv) · Distinguish deposits, posted service charges, recovery and unpaid customer balances by cut-off.
 
 **Requirements:** REQ-F04, REQ-F06, REQ-F09, REQ-F23. **Related screens:** [SCR-S07](#scr-s07), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-F08](#scr-f08), [SCR-S02](#scr-s02).
 
@@ -1435,6 +1488,8 @@ Order stock, services or assets with staged receipts, approvals and matching tol
 
 **Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
+**Service · F22** · [Checks SV20, SV44](service/SERVICE_ACCEPTANCE.csv) · Authorise subcontract work against a job and approved limit. Track custody separately.
+
 **Requirements:** REQ-F07, REQ-F08. **Related screens:** [SCR-P04](#scr-p04), [SCR-P05](#scr-p05), [SCR-P06](#scr-p06), [SCR-W01](#scr-w01), [SCR-S04](#scr-s04).
 
 <a id="scr-p04"></a>
@@ -1476,6 +1531,8 @@ Record actual accepted/rejected receipts and service acceptance against orders o
 **Acceptance:** Receive 100 at provisional 10 and later bill 40 at 12: value becomes 1,080, not 1,480 (A06/A11). Of 82 arriving on an order of 100, own 80, leave 20 open and track two supplier-owned rejects. Rejected shares cannot be paid as accepted goods. A service certificate creates no stock.
 
 **Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
+
+**Service · F22** · [Checks SV20, SV44](service/SERVICE_ACCEPTANCE.csv) · Accept the actual repair quantity and condition. Keep a disputed balance open.
 
 **Requirements:** REQ-F07, REQ-F08, REQ-F14. **Related screens:** [SCR-P03](#scr-p03), [SCR-P05](#scr-p05), [SCR-W02](#scr-w02), [SCR-W10](#scr-w10), [SCR-O08](#scr-o08), [SCR-C04](#scr-c04), [SCR-W05](#scr-w05).
 
@@ -1521,6 +1578,8 @@ Match supplier invoices to one or more receipts, or record direct service/asset/
 
 **Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q14](WORKED_ACCEPTANCE_CASES.md#q14)
 
+**Service · F22** · [Checks SV44](service/SERVICE_ACCEPTANCE.csv) · Match the supplier charge to the accepted repair. Exclude duplicate technician cost.
+
 **Requirements:** REQ-F08, REQ-F10, REQ-F15. **Related screens:** [SCR-P04](#scr-p04), [SCR-P06](#scr-p06), [SCR-M01](#scr-m01), [SCR-M04](#scr-m04), [SCR-W12](#scr-w12), [SCR-C04](#scr-c04), [SCR-R03](#scr-r03), [SCR-A05](#scr-a05), [SCR-S07](#scr-s07).
 
 <a id="scr-p06"></a>
@@ -1561,6 +1620,8 @@ Handle goods sent back, supplier credits and late cost allocation as related but
 
 **Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05)
 
+**Service · F22** · [Checks SV16](service/SERVICE_ACCEPTANCE.csv) · Link an external return or supplier credit to its receipt, unit and recovery claim.
+
 **Requirements:** REQ-F08, REQ-F14, REQ-F15. **Related screens:** [SCR-P05](#scr-p05), [SCR-W06](#scr-w06), [SCR-W12](#scr-w12), [SCR-M02](#scr-m02), [SCR-C04](#scr-c04).
 
 <a id="scr-m01"></a>
@@ -1600,6 +1661,8 @@ Record receipts, supplier payments, advances, refunds and split payment methods.
 **Acceptance:** Two concurrent refunds cannot consume the same available credit; retries create one money event (A08/A09/A27). A failed combined request creates no orphan receipt. Previously received cash remains available after a failed match.
 
 **Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03)
+
+**Service · F22** · [Checks SV34](service/SERVICE_ACCEPTANCE.csv) · Allocate each receipt or payment to the right customer, supplier or recovery balance.
 
 **Requirements:** REQ-F09, REQ-F10. **Related screens:** [SCR-M02](#scr-m02), [SCR-M03](#scr-m03), [SCR-S08](#scr-s08), [SCR-P05](#scr-p05), [SCR-D03](#scr-d03), [SCR-C04](#scr-c04).
 
@@ -1644,6 +1707,8 @@ Allocate balances to invoices and undo allocations with dated history.
 **Acceptance:** Historical outstanding is correct before and after a dated allocation and its later reversal (A27/A31). Apply 60 to 100 and undo 20. Show 60 open, 20 unused and 40 net for both sales and purchases.
 
 **Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q14](WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15)
+
+**Service · F22** · [Checks SV16, SV33–34](service/SERVICE_ACCEPTANCE.csv) · Reconcile partial settlement and reversal back to the original service document.
 
 **Requirements:** REQ-F09, REQ-F06, REQ-F08. **Related screens:** [SCR-M01](#scr-m01), [SCR-S08](#scr-s08), [SCR-P05](#scr-p05), [SCR-F06](#scr-f06).
 
@@ -1839,6 +1904,8 @@ See truthful on-hand, eligible, reserved and expected quantities and reserve the
 
 **Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
+**Service · F22** · [Checks SV19, SV24, SV29, SV39–40](service/SERVICE_ACCEPTANCE.csv) · Check available kits and trace each reservation by job, visit, location and expiry.
+
 **Requirements:** REQ-F14, REQ-F05, REQ-F07. **Related screens:** [SCR-S04](#scr-s04), [SCR-W04](#scr-w04), [SCR-O05](#scr-o05), [SCR-O06](#scr-o06), [SCR-D01](#scr-d01), [SCR-P03](#scr-p03).
 
 <a id="scr-w04"></a>
@@ -1951,6 +2018,8 @@ Coordinate goods, credit and cash independently for customer and supplier return
 
 **Worked checks** · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
+**Service · F22** · [Checks SV02, SV15, SV30](service/SERVICE_ACCEPTANCE.csv) · Record depot receipt, loan, exchange, unused return and the return of a replacement core by custody.
+
 **Requirements:** REQ-F06, REQ-F08, REQ-F14, REQ-F15, REQ-F28. **Related screens:** [SCR-S07](#scr-s07), [SCR-P06](#scr-p06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-W10](#scr-w10), [SCR-W12](#scr-w12), [SCR-C04](#scr-c04), [SCR-D03](#scr-d03).
 
 <a id="scr-w07"></a>
@@ -1990,6 +2059,8 @@ Move stock between locations/sites and record approved gains, losses and in-tran
 **Acceptance:** A partial transit transfer reconciles source, transit and destination at each cutoff with no fictitious purchase (A19). Ship six at €10, receive four and show two worth €20 in accountable transit until resolved.
 
 **Worked checks** · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
+
+**Service · F22** · [Checks SV29–30, SV40](service/SERVICE_ACCEPTANCE.csv) · Transfer stock through transit to the van. Record the actual issue and unused return separately.
 
 **Requirements:** REQ-F14, REQ-F15. **Related screens:** [SCR-W02](#scr-w02), [SCR-W03](#scr-w03), [SCR-W11](#scr-w11), [SCR-F03](#scr-f03), [SCR-C04](#scr-c04), [SCR-S04](#scr-s04), [SCR-P03](#scr-p03).
 
@@ -2105,6 +2176,8 @@ Trace lots/serials from origin to use and control expiry, quarantine, dispositio
 
 **Worked checks** · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
 
+**Service · F22** · [Checks SV11, SV15, SV29, SV41](service/SERVICE_ACCEPTANCE.csv) · Follow the serial and component from commissioning through transfer, inspection, replacement and return.
+
 **Requirements:** REQ-F13, REQ-F14, REQ-F18. **Related screens:** [SCR-W06](#scr-w06), [SCR-W07](#scr-w07), [SCR-O08](#scr-o08), [SCR-W13](#scr-w13).
 
 <a id="scr-w11"></a>
@@ -2149,6 +2222,8 @@ Explain every quantity or stock-value change, including zero-quantity closing en
 
 **Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q06](WORKED_ACCEPTANCE_CASES.md#q06) · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
 
+**Service · F22** · [Checks SV29–31, SV36, SV55, SV57, SV59](service/SERVICE_ACCEPTANCE.csv) · Show stock direction, customer custody and van variance against actual consumption.
+
 **Requirements:** REQ-F14, REQ-F15, REQ-F23. **Related screens:** [SCR-C04](#scr-c04), [SCR-W12](#scr-w12), [SCR-W13](#scr-w13), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08).
 
 <a id="scr-w12"></a>
@@ -2186,6 +2261,8 @@ Explain original, provisional, financial and later attributed cost of a movement
 **Acceptance:** Original +200/-100/+16 stays visible while attributed cost becomes +240/-120/+16 in the agreed example (A11–A15). Issuing all three units costing €10, €11 and €11 removes exactly €32. Match the proper interim amount on partial billing.
 
 **Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q06](WORKED_ACCEPTANCE_CASES.md#q06)
+
+**Service · F22** · [Checks SV35–36](service/SERVICE_ACCEPTANCE.csv) · Trace an additional part cost to the original issue and revised margin.
 
 **Requirements:** REQ-F15, REQ-F23. **Related screens:** [SCR-P05](#scr-p05), [SCR-P06](#scr-p06), [SCR-W06](#scr-w06), [SCR-W11](#scr-w11), [SCR-W13](#scr-w13).
 
@@ -2229,6 +2306,8 @@ Preview and post remaining cost allocations or approved valuation changes with b
 
 **Worked checks** · [Q06](WORKED_ACCEPTANCE_CASES.md#q06)
 
+**Service · F22** · [Checks SV30, SV36](service/SERVICE_ACCEPTANCE.csv) · Reconcile late valuation, close, controlled reversal and historical service cost.
+
 **Requirements:** REQ-F15, REQ-F23. **Related screens:** [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-F07](#scr-f07).
 
 <a id="scr-d01"></a>
@@ -2266,6 +2345,8 @@ Create a Transport Plan and allocate outstanding sales order quantities to vehic
 **Acceptance:** Split an order across two runs, race the final allocation and approve a short pick. Reject stale, blocked and duplicate release. Verify vehicle, manifest and documents before departure (Q13/A35/A41). Reject the wrong truck and an excess piece. Retain the successful stop across partial failure.
 
 **Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
+
+**Service · F22** · [Checks SV20](service/SERVICE_ACCEPTANCE.csv) · Allow for travel and vehicle capacity. Distinguish field visits from delivery stops.
 
 **Requirements:** REQ-F05, REQ-F14, REQ-F28. **Related screens:** [SCR-S04](#scr-s04), [SCR-S06](#scr-s06), [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-D02](#scr-d02), [SCR-D03](#scr-d03).
 
@@ -2374,6 +2455,8 @@ Track containers with customers and explain related refundable charges independe
 **Acceptance:** Returning a container can restore quantity while its charge credit and cash refund remain pending independently (A09/A26/A41). Four of ten good returns restore €12 of cost under the stock-return policy. Six remain with €30 charge after credit.
 
 **Worked checks** · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
+
+**Service · F22** · [Checks SV02](service/SERVICE_ACCEPTANCE.csv) · Keep loan equipment, exchange cores and any authorised deposit separately accountable.
 
 **Requirements:** REQ-F14, REQ-F15, REQ-F28. **Related screens:** [SCR-W06](#scr-w06), [SCR-W12](#scr-w12), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02), [SCR-D03](#scr-d03).
 
@@ -2597,6 +2680,8 @@ Configure versioned account resolution for qualified common business events and 
 
 **Worked checks** · [Q07](WORKED_ACCEPTANCE_CASES.md#q07) · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q09](WORKED_ACCEPTANCE_CASES.md#q09)
 
+**Service · F22** · [Checks SV32, SV49](service/SERVICE_ACCEPTANCE.csv) · Preview routine expense, covered cost, billable work and approved improvement under separate rules.
+
 **Requirements:** REQ-F01, REQ-F10, REQ-F11, REQ-F15. **Related screens:** [SCR-F02](#scr-f02), [SCR-F04](#scr-f04), [SCR-W13](#scr-w13), [SCR-A08](#scr-a08).
 
 <a id="scr-f04"></a>
@@ -2645,6 +2730,8 @@ Create authorised journals and inspect lossless accounting output from every sup
 
 **Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q07](WORKED_ACCEPTANCE_CASES.md#q07) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15)
 
+**Service · F22** · [Checks SV34, SV43, SV49–50](service/SERVICE_ACCEPTANCE.csv) · Open the original entry, claim, signed correction, service allocation and source references.
+
 **Requirements:** REQ-F11, REQ-F23. **Related screens:** [SCR-F03](#scr-f03), [SCR-F07](#scr-f07), [SCR-F08](#scr-f08), [SCR-C04](#scr-c04).
 
 <a id="scr-f05"></a>
@@ -2682,6 +2769,8 @@ Configure generic tax treatments and reconcile tax bases, recovery and correctio
 **Acceptance:** Invoice and credit tax bases/amounts reconcile by code and account without duplicate recognition (A29/A31). On 100 plus 20 tax with 60% recovery, show 12 recoverable, 108 cost and 120 payable.
 
 **Worked checks** · [Q09](WORKED_ACCEPTANCE_CASES.md#q09) · [Q14](WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15)
+
+**Service · F22** · [Checks SV18, SV32](service/SERVICE_ACCEPTANCE.csv) · Determine tax for each charge and credit from the applicable posting policy.
 
 **Requirements:** REQ-F10, REQ-F23. **Related screens:** [SCR-F03](#scr-f03), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08), [SCR-S07](#scr-s07), [SCR-P05](#scr-p05).
 
@@ -2761,6 +2850,8 @@ Close fiscal work, issue reports and lock or reopen periods separately from inve
 
 **Worked checks** · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q10](WORKED_ACCEPTANCE_CASES.md#q10) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15) · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
 
+**Service · F22** · [Checks SV34, SV50](service/SERVICE_ACCEPTANCE.csv) · Block unapproved backdating. Show unsettled service costs and controlled period corrections.
+
 **Requirements:** REQ-F11, REQ-F23. **Related screens:** [SCR-F01](#scr-f01), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08), [SCR-W13](#scr-w13), [SCR-A04](#scr-a04).
 
 <a id="scr-f08"></a>
@@ -2808,6 +2899,8 @@ Run reconciled operational and financial reports with understandable basis and e
 **Acceptance:** GL/stock/party totals agree with their source allocations and visible/exported filters; contribution distinguishes original and adjusted cost (A15/A27/A31/A40). Reconcile REP29 to €540 group profit and €240 closing inventory with no change to member books (J14/Q15). February settlement clears current AR while the issued January report retains 151. USD 100 at 0.90 plus EUR 50 shows EUR 140. FC31 and SW50 show 22 units at €252, GRNI €48, delivered asset €20 and cost of sales €60.
 
 **Worked checks** · [Q14](WORKED_ACCEPTANCE_CASES.md#q14) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](WORKED_ACCEPTANCE_CASES.md#q16) · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
+
+**Service · F22** · [Checks SV04, SV35–36, SV48, SV50, SV59](service/SERVICE_ACCEPTANCE.csv) · Filter REP36–38, explain denominators, open authorised sources and reproduce the export.
 
 **Requirements:** REQ-F06, REQ-F08, REQ-F09, REQ-F10, REQ-F11, REQ-F12, REQ-F14, REQ-F15, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F23. **Related screens:** [SCR-C03](#scr-c03), [SCR-C04](#scr-c04), [SCR-W11](#scr-w11), [SCR-W12](#scr-w12), [SCR-F04](#scr-f04), [SCR-A03](#scr-a03), [SCR-R02](#scr-r02), [SCR-R03](#scr-r03), [SCR-F01](#scr-f01), [SCR-F02](#scr-f02), [SCR-F06](#scr-f06), [SCR-F07](#scr-f07).
 
@@ -2875,6 +2968,8 @@ Maintain asset custody and books from acquisition/CWIP to depreciation, maintena
 
 **Acceptance:** Acquisition, depreciation and disposal tie to GL by book without capitalising the same invoice twice (A24/A31). Tie each selected book to acquisition, depreciation, disposal and closing GL controls. Prove FA01–57, including a lost reply, physical verification and trace from REP22 to the exact approved amount and back.
 
+**Service · F22** · [Checks SV11, SV16, SV41–43, SV45, SV48–50, SV55, SV59](service/SERVICE_ACCEPTANCE.csv) · Link internal equipment to its asset or component. Separate upkeep from approved improvement.
+
 **Requirements:** REQ-F19, REQ-F23. **Related screens:** [SCR-P05](#scr-p05), [SCR-F04](#scr-f04), [SCR-F08](#scr-f08), [SCR-O10](#scr-o10).
 
 <a id="scr-o03"></a>
@@ -2902,6 +2997,8 @@ Define versioned recipes, operations, workstations and planned material/labour/o
 **Effects:** Production definitions and estimates only.
 
 **Acceptance:** A BOM revision changes future eligible work without rewriting an existing released order (A21/A32). Show why a method applies and which released jobs retain the old revision. Prove a multi-level estimate with one yield adjustment.
+
+**Service · F22** · [Checks SV47](service/SERVICE_ACCEPTANCE.csv) · Freeze the service kit revision. Compare planned lines, substitutes, issues and unused returns.
 
 **Requirements:** REQ-F16. **Related screens:** [SCR-W09](#scr-w09), [SCR-O04](#scr-o04), [SCR-O05](#scr-o05).
 
@@ -2932,6 +3029,8 @@ Turn demand and forecast into reviewable production and purchase proposals.
 **Effects:** Proposals and explicitly released commitments only.
 
 **Acceptance:** Rerunning unchanged demand does not duplicate released work/purchase orders (A21/A34/A40). Show how a late receipt changes the buy proposal and prevent two planners from booking the same interval.
+
+**Service · F22** · [Checks SV47](service/SERVICE_ACCEPTANCE.csv) · Reserve downtime and recalculate affected capacity without subtracting overlapping stops twice.
 
 **Requirements:** REQ-F16, REQ-F07, REQ-F14. **Related screens:** [SCR-O03](#scr-o03), [SCR-O05](#scr-o05), [SCR-P02](#scr-p02), [SCR-P03](#scr-p03), [SCR-W03](#scr-w03).
 
@@ -2964,6 +3063,8 @@ Control material, work, partial/SFG/FG output and final costs for the standard f
 **Effects:** Qualified material/WIP/work/output/settlement operations with exact lineage.
 
 **Acceptance:** Material, labour, overhead, partial output and final variance reconcile without consuming another work order’s reservation (A21/A22). Recover repeated partials, display before and after costs and follow the sold quantity into contribution.
+
+**Service · F22** · [Checks SV43, SV47](service/SERVICE_ACCEPTANCE.csv) · Keep the maintenance order distinct from production WIP and show blocked operations.
 
 **Requirements:** REQ-F16, REQ-F14, REQ-F15. **Related screens:** [SCR-O03](#scr-o03), [SCR-O06](#scr-o06), [SCR-W03](#scr-w03), [SCR-W12](#scr-w12), [SCR-F08](#scr-f08).
 
@@ -3057,6 +3158,8 @@ Record incoming, in-process and outgoing results and control permitted dispositi
 
 **Worked checks** · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
 
+**Service · F22** · [Checks SV15, SV45–46](service/SERVICE_ACCEPTANCE.csv) · Record limits, reading, tool and certificate. Route exceptions to independent release.
+
 **Requirements:** REQ-F18, REQ-F14. **Related screens:** [SCR-P04](#scr-p04), [SCR-W10](#scr-w10), [SCR-O06](#scr-o06), [SCR-O10](#scr-o10).
 
 <a id="scr-o09"></a>
@@ -3093,15 +3196,17 @@ The earlier wireframe illustrates layout only. Apply the current fields, actions
 
 **Acceptance:** Prove J16, PJ01–57 and A25/A31. Restore a partially billed project and charge only the remaining work. Reconcile REP23 to €100 March profit and €96 cumulative April profit.
 
+**Service · F22** · [Checks SV33, SV35](service/SERVICE_ACCEPTANCE.csv) · Share one entitlement and billing allocation across time, work, visits and project invoicing.
+
 **Requirements:** REQ-F12, REQ-F20, REQ-F23. **Related screens:** [SCR-S07](#scr-s07), [SCR-P05](#scr-p05), [SCR-W07](#scr-w07), [SCR-O01](#scr-o01), [SCR-F08](#scr-f08), [SCR-F04](#scr-f04), [SCR-O02](#scr-o02), [SCR-O05](#scr-o05).
 
 <a id="scr-o10"></a>
 
 ### SCR-O10 — Support, warranty and maintenance
 
-**Team · Optional modules · Selected · Proposed design**
+**Team · Service management · Core · Proposed design**
 
-Manage issues, service levels, installed items and planned maintenance through completion.
+Resolve a request, repair equipment or return a stopped asset to use. Review work, costs, commitments and settlement separately.
 
 ![Proposed screen O10: Support, warranty and maintenance](screens/wireframes/O10.svg)
 
@@ -3111,23 +3216,25 @@ Manage issues, service levels, installed items and planned maintenance through c
 
 **CRM · F04** · [Checks CR38, CR41](crm/CRM_ACCEPTANCE.csv) · Only where enabled, receive a controlled case-to-job link. Keep intake, escalation, response and closure in S02 even when field service is disabled.
 
-**Users:** Service desk; Technician; Service manager.
+**Users:** Support agent · Service supervisor · Dispatcher · Technician · Maintenance planner · Quality reviewer · Billing reviewer.
 
-**Fields:** *Customer/asset/item [lookup]; *Issue/category [text]; Priority/SLA [policy]; Serial/warranty [reference]; Assigned technician [user]; Visit/work details [capture]; Parts/time [lines]; Quote/invoice/replacement [links].
+**Fields:** Company, requester, site, owner, queue, priority and clock policy · Equipment, component, serial, custody and service history · Fault, coverage split, entitlement, estimate revision, payer and limit · Work order, visits, skills, crew, tools, timezone, travel and parts · Calendar, meter epoch, threshold, due cycle, shutdown and holds · Planned kit and time beside actual units, hours, rate, location and lot · Inspection, limits, certificate, evidence, refusal, next owner and due date · Approved, held, billed, recovered, adjusted and open amounts.
 
-**Actions:** Log issue; Triage; Schedule visit; Record work; Request parts; Create quote/service invoice; Complete; Reopen.
+**Actions:** Receive, relate, assign or escalate · Assess cover and request authority · Open job, book or move visits · Check in, record actuals, return or exchange · Inspect, capture proof or flag a refusal · Stop, plan, generate, defer or release · Approve costs, invoice share or recovery · Reconcile, close or reopen.
 
-**Rules:** Warranty eligibility and billability are explicit; Parts/replacement movements use stock commands; Service history survives asset/customer changes; Closing an issue does not invent an invoice or financial write-off.
+**Rules:** Keep the desk available without dispatch · Require an active authorised request for conversion or an independent internal order · Check every resource and entitlement atomically · Distinguish planning from approved actuals · Hold unresolved offline work for review · Respect independent inspection and release · Bill an approved source only once.
 
-**States:** Open; Assigned; Waiting customer/parts; In progress; Resolved; Closed; Reopened.
+**States:** Case received, waiting, breached, resolved, closed or reopened · Job approved, ready, active, on hold, reviewed or closed · Visit booked, travelling, working, failed or complete · Evidence local, pending, accepted or disputed · Cycle forecast, due, deferred, missed or fulfilled · Charge held, posted, partly settled or reversed.
 
-**Effects:** Service records plus explicitly linked stock/billing events.
+**Effects:** Explicit stock, time, cost, recovery, asset and fiscal decisions under SE01–24. Closing a case or visit creates no automatic charge or write-off.
 
-**Acceptance:** A warranty replacement and a paid repair retain independent stock and billing outcomes without duplication (F22/A31).
+**Acceptance:** Prove the desk without dispatch, mixed repairs, internal breakdown and scheduled work, offline and competing changes, original and revised margin and capacity under J19 and A31.
 
-**Worked checks** · [Q12](WORKED_ACCEPTANCE_CASES.md#q12)
+**Worked checks** · [Q12](WORKED_ACCEPTANCE_CASES.md#q12) · [J19](WORKED_ACCEPTANCE_CASES.md#service-run)
 
-**Requirements:** REQ-F22, REQ-F18, REQ-F19. **Related screens:** [SCR-W10](#scr-w10), [SCR-O02](#scr-o02), [SCR-S03](#scr-s03), [SCR-S07](#scr-s07), [SCR-W06](#scr-w06).
+**Service · F22** · [Checks SV01–29, SV31–33, SV35, SV37–49, SV51–60](service/SERVICE_ACCEPTANCE.csv) · Coordinate work across case, equipment, visits, depot, actuals, plans and financial review. Keep each decision independently visible.
+
+**Requirements:** REQ-F22, REQ-F18, REQ-F19. **Related screens:** [SCR-W10](#scr-w10), [SCR-O02](#scr-o02), [SCR-S03](#scr-s03), [SCR-S07](#scr-s07), [SCR-W06](#scr-w06), [SCR-S02](#scr-s02), [SCR-C05](#scr-c05), [SCR-C06](#scr-c06), [SCR-W03](#scr-w03), [SCR-W07](#scr-w07), [SCR-O04](#scr-o04), [SCR-O08](#scr-o08), [SCR-O09](#scr-o09), [SCR-H03](#scr-h03), [SCR-F08](#scr-f08), [SCR-A05](#scr-a05), [SCR-A08](#scr-a08).
 
 <a id="scr-o11"></a>
 
@@ -3231,6 +3338,8 @@ Grant scoped capabilities and revoke access without making system administration
 
 **Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
 
+**Service · F22** · [Checks SV08, SV28, SV46, SV51–52](service/SERVICE_ACCEPTANCE.csv) · Apply current company, crew, skill, site, technician and recipient rights to every action.
+
 **Requirements:** REQ-F03, REQ-F21, REQ-F26. **Related screens:** [SCR-C01](#scr-c01), [SCR-C05](#scr-c05), [SCR-O11](#scr-o11), [SCR-A07](#scr-a07).
 
 <a id="scr-a02"></a>
@@ -3274,6 +3383,8 @@ Design private applications in the native workspace, extend standard DocTypes an
 **Acceptance:** A required custom field behaves consistently on screen and import, and hiding a field cannot bypass authority (F02/A32/A35). Prove [XF01–XF03, XF07 and XF10](EXTENSION_FRAMEWORK.md#acceptance) with activated and excluded books. Require [Studio acceptance](ATLAS_STUDIO.md#decision) on the actual native build, including the external editor handoff, isolated role preview and two-device evidence.
 
 **Worked checks** · [Q10](WORKED_ACCEPTANCE_CASES.md#q10)
+
+**Service · F22** · [Checks SV07, SV53–54](service/SERVICE_ACCEPTANCE.csv) · Preview and version work templates without bypassing admission, approval or posting.
 
 **Requirements:** REQ-F02, REQ-F03. **Related screens:** [SCR-C03](#scr-c03), [SCR-C04](#scr-c04), [SCR-C05](#scr-c05), [SCR-A03](#scr-a03), [SCR-A04](#scr-a04).
 
@@ -3361,6 +3472,8 @@ Set up a fresh business or import opening/full history while preserving pending 
 
 **Worked checks** · [Q01](WORKED_ACCEPTANCE_CASES.md#q01) · [Q16](WORKED_ACCEPTANCE_CASES.md#q16)
 
+**Service · F22** · [Checks SV12, SV55, SV60](service/SERVICE_ACCEPTANCE.csv) · Set calendars, shifts, service policies, job types, coverage, import mappings and release controls.
+
 **Requirements:** REQ-F01, REQ-F25, REQ-F27. **Related screens:** [SCR-F02](#scr-f02), [SCR-F03](#scr-f03), [SCR-A05](#scr-a05), [SCR-A06](#scr-a06), [SCR-F08](#scr-f08), [SCR-R01](#scr-r01), [SCR-C01](#scr-c01), [SCR-H06](#scr-h06).
 
 <a id="scr-a05"></a>
@@ -3411,6 +3524,8 @@ Manage the [mandatory REST API and read-only MCP server](#integration-workflows)
 
 **Worked checks** · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q08](WORKED_ACCEPTANCE_CASES.md#q08) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13) · [Q17](WORKED_ACCEPTANCE_CASES.md#q17)
 
+**Service · F22** · [Checks SV06, SV37–38, SV42, SV53–54, SV58](service/SERVICE_ACCEPTANCE.csv) · Track retries, held sends, callbacks, occurrence generation and late acknowledgements per operation.
+
 **Requirements:** REQ-F24, REQ-F25, REQ-F26. **Related screens:** [SCR-C06](#scr-c06), [SCR-A01](#scr-a01), [SCR-A02](#scr-a02), [SCR-A04](#scr-a04), [SCR-A06](#scr-a06), [SCR-A07](#scr-a07).
 
 <a id="scr-a06"></a>
@@ -3455,6 +3570,8 @@ Protect and recover business data, cost history, attachments and pending operati
 
 **Worked checks** · [Q16](WORKED_ACCEPTANCE_CASES.md#q16) · [Q17](WORKED_ACCEPTANCE_CASES.md#q17)
 
+**Service · F22** · [Checks SV27, SV52, SV56, SV58, SV60](service/SERVICE_ACCEPTANCE.csv) · Hold dispatch and posting after restore until queues and independent effects reconcile.
+
 **Requirements:** REQ-F26, REQ-F25. **Related screens:** [SCR-A04](#scr-a04), [SCR-A05](#scr-a05), [SCR-A07](#scr-a07), [SCR-F08](#scr-f08).
 
 <a id="scr-a07"></a>
@@ -3494,6 +3611,8 @@ Investigate errors and trace operations without altering history or leaking priv
 **Acceptance:** An auditor explains who changed a posting profile and which later documents used it without modifying any voucher (A32/A35/A40). Two rebuilds reproduce identical controls and generate zero new accounting documents.
 
 **Worked checks** · [Q17](WORKED_ACCEPTANCE_CASES.md#q17)
+
+**Service · F22** · [Checks SV10, SV14, SV21–22, SV25, SV28, SV52, SV56, SV60](service/SERVICE_ACCEPTANCE.csv) · Audit changes, grants, disclosure, reassignment, suppression, corrections and evidence release.
 
 **Requirements:** REQ-F03, REQ-F26, REQ-F23. **Related screens:** [SCR-C06](#scr-c06), [SCR-A01](#scr-a01), [SCR-A05](#scr-a05), [SCR-F04](#scr-f04).
 
@@ -3536,6 +3655,8 @@ Declare the supported business profile and activate only qualified optional capa
 **Acceptance:** Two synthetic companies with different accounts use the same commands and a fresh book requires no customer-specific seeds (A43).
 
 **Worked checks** · [Q01](WORKED_ACCEPTANCE_CASES.md#q01) · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
+
+**Service · F22** · [Checks SV03, SV37](service/SERVICE_ACCEPTANCE.csv) · Exercise the full product and a support-only company. Prevent unsafe deactivation and retain authorised history.
 
 **Requirements:** REQ-F01, REQ-F03, REQ-F16, REQ-F17, REQ-F18, REQ-F19, REQ-F20, REQ-F21, REQ-F22, REQ-F27, REQ-F28. **Related screens:** [SCR-F03](#scr-f03), [SCR-A01](#scr-a01), [SCR-A04](#scr-a04), [SCR-O01](#scr-o01), [SCR-O11](#scr-o11), [SCR-R01](#scr-r01), [SCR-H01](#scr-h01), [SCR-H02](#scr-h02).
 
@@ -3614,6 +3735,8 @@ Resolve shifts, attendance, leave and paid allocation before payroll closes.
 **Effects** · Create one approved time input and linked leave movements. Machine time and billing remain separate.
 
 **Acceptance** · Check both Malta clock changes, unlimited retries and eight paid hours split four, two and two. [HP10, HP11, HP12, HP13, HP14, HP15, HP16, HP21, HP57, HP59](hr/HR_ACCEPTANCE.csv)
+
+**Service · F22** · [Checks SV19, SV23](service/SERVICE_ACCEPTANCE.csv) · Check shift, qualification, leave and travel. Approve actual time once for costing and payroll.
 
 **REQ-F27 · G19 · J18** · [SCR-H01](#scr-h01), [SCR-H04](#scr-h04), [SCR-H08](#scr-h08), [SCR-O06](#scr-o06), [SCR-O09](#scr-o09)
 
@@ -4057,7 +4180,7 @@ All 28 published requirement families remain visible. These are normative target
 | REQ-F19 | **Fixed assets** · Approve spend, acquire once, accumulate construction costs, commission components, manage books, schedules, custody, counts, service, valuation, transfers, sale and retirement. | Reconcile every movement, charge and disposal to its authorised source by company, component, book and cutoff. Preserve prior balances, replace parts once, post only to designated ledgers and prove recovery. | SCR-F08, SCR-O02, SCR-O10, SCR-A08 |
 | REQ-F20 | **Project management and costing** · Require J16, estimates, templates, work breakdown, dependencies, capacity, baselines, change control, approvals, timesheets, expenses, items, outside work, overhead, milestones, costing, billing, recognition and close. | Reconcile source shares, budget, incurred and recognised cost, WIP, earned revenue, retention, cash and forecast by project and book. Preserve operational time separately. Prove partial and corrective paths, restart, upgrade and both import modes. | SCR-F08, SCR-O01, SCR-O09, SCR-A08 |
 | REQ-F21 | **POS and retail management.** Require standard multi-outlet checkout, returns and exchanges, shifts, tenders, offers, value and points, custody, stock, output, imports, offline operation, settlement and month-end in M3. | Preserve operator, issuer, original terms, quantities, funding and residual rights. Reconcile accepted amounts through drawer, bank and books. Each retry, return, shift and statement respects prior postings. Rust confirms final close. | SCR-A01, SCR-A08, SCR-F08, SCR-O11, SCR-O12 |
-| REQ-F22 | **Support and maintenance:** issues, priorities, service levels, warranty claims, maintenance schedules/visits and installation/service history. | Work is traceable to customer/item/serial and can generate a linked quote, service invoice or replacement without duplicate billing. | SCR-F08, SCR-O10, SCR-A08 |
+| REQ-F22 | **[Customer support, field service and maintenance](CORE_SERVICE.md) · mandatory M3.** Handle requests, clocks, equipment, warranties, contracts, returns, estimates, dispatch, offline visits, repair, preventive and corrective work, inspection and release. | Prove J19 and REP36–38. Link approved actuals to stock, time, cost, claims and billing once. Keep support available without dispatch. Include internal plant work without a customer. |
 | REQ-F23 | **Reporting and analysis:** GL, statements, AR/AP, bank, tax, stock, operational, manufacturing, asset, project and management reports; configurable financial report templates and group views. Include rebate eligibility, statement and settlement drill-through. Require REP23 project profitability and REP24 budget control with independent cost and revenue bases. Issue REP29 with member columns, intercompany matching, group adjustments and eliminations. | Every financial total has a declared date/currency/book basis and drill-down; exports agree with the visible report. Reconcile earned benefit once and distinguish imported as-of costs in the monthly Finance pack. Reconcile every group total to dated inputs and protect partial and restricted scopes. Rebuild the ledger, statements, analysis and exports from the same authorised cutoff. Report gross open items, unused funds, net exposure, timing items and reconciliation exceptions separately. | SCR-C02, SCR-C03, SCR-S08, SCR-M03, SCR-W11, SCR-W12, SCR-W13, SCR-R01, SCR-R02, SCR-F01, SCR-F04, SCR-F05, SCR-F07, SCR-F08, SCR-O01, SCR-O02, SCR-O09, SCR-O12, SCR-A03, SCR-A07, SCR-L02, SCR-L05, SCR-L08 |
 | REQ-F24 | **Integration.** Require the [REST resource API and read-only MCP server](REST_AND_MCP.md#gates) in M3. Retain durable import/export, webhooks, email, payments, banking, shipping, barcode/printing and optional external services. For selected capture and AI services apply supplier rules, duplicate controls, human review and a shared company budget. | Require RM01–21 before RC and RM22–24 for M4. Each adapter declares document ownership, idempotency, external status and reconciliation; secrets are excluded from business exports. Generated proposals never post automatically. | SCR-C06, SCR-M03, SCR-A05 |
 | REQ-F25 | **Migration and continuity:** opening-only and full-history imports, a source-neutral package contract with separately qualified private adapters, masters, documents, stock/cost layers, GL, tax, open balances and settlements. Separate historical rebate references from transferable unpaid obligations. Upgrade a single connected book to a verified company context. | IDs and dates are preserved through mappings; imported outstanding work can continue; historical ledger and opening entries are never counted twice. Validate owner intervals, carry-in and remaining balances before activation. Separate legacy caches, map common identities explicitly and recover open pairs without duplicate effects. | SCR-C04, SCR-A04, SCR-A05, SCR-A06, SCR-L08 |
@@ -4103,7 +4226,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 | A28 | Bank matching, payment fees, ordinary cheques and required POS shifts never duplicate cash or existing sales. Reconcile split tender, change, refunds, custody, terminal clearing, deposits, variance and server-confirmed Z under RT01–57. Specialist negotiable-instrument lifecycles are deferred. Register, expire and release an informational guarantee without a new money movement. | SCR-M03, SCR-M04, SCR-O11, SCR-O12 |
 | A29 | Generic tax and enabled configurable withholding fixtures pass for codes, recoverability, recognition, adjustments and settlement. Country-specific fixtures/certification are not required in this scope. | SCR-F03, SCR-F05 |
 | A30 | Preserve independent company close, opening, deferrals, mandatory project budget controls and other activated budgets. Require consolidated trial balance, financial statements, receivables and payables, reconciled matching, signed adjustments and eliminations in a separate group layer. Preserve all company books. | SCR-F04, SCR-F06, SCR-F07, SCR-O01, SCR-O09, SCR-F01, SCR-F02, SCR-F08 |
-| A31 | Reconcile GL, stock, party, tax, assets, REP23 project margins, REP24 commitments and REP26 retail movements through payout and return. Trace both combined voucher allocations and REP29 group results to source rows. Prove working capital, actual and projected cash, contribution, translation and reversal of unrealised margin. | SCR-A03, SCR-C02, SCR-C04, SCR-F01, SCR-F04, SCR-F05, SCR-F08, SCR-L08, SCR-M02, SCR-M03, SCR-O01, SCR-O02, SCR-O09, SCR-O10, SCR-O11, SCR-O12, SCR-W11, SCR-W12 |
+| A31 | Reconcile GL, stock, party, tax, assets, REP23 project margins, REP24 commitments and REP26 retail movements through payout and return. Trace both combined voucher allocations and REP29 group results to source rows. Prove working capital, actual and projected cash, contribution, translation and reversal of unrealised margin. | SCR-A03, SCR-C02, SCR-C04, SCR-F01, SCR-F04, SCR-F05, SCR-F08, SCR-L08, SCR-M02, SCR-M03, SCR-O01, SCR-O02, SCR-O09, SCR-O10, SCR-O11, SCR-O12, SCR-W11, SCR-W12 Reconcile [SE01–24](service/SERVICE_EFFECTS.csv) to the same issue, service cost, unbilled balance, later adjustment, claim, asset decision, cash and posted margin. Prove each no-effect decision and the REP23 link. |
 | A32 | Posting-profile changes affect new applicable postings; old snapshots/reversals retain the intended original policy. | SCR-A02, SCR-A07, SCR-C05, SCR-F01, SCR-F02, SCR-F03, SCR-O03, SCR-S01, SCR-S05, SCR-W01 |
 | A33 | Stale preview/revision, missing account, invalid decimal or unknown event fails before financial effects are committed. A changed payload under the same key fails even when the document ID matches. No invalid amount may silently become zero. | SCR-C05, SCR-C06, SCR-F02, SCR-F03 |
 | A34 | Retry, timeout, process failure and different-key concurrency preserve numbering and atomic stock/GL/subledger effects. Test recovery by operation identity, a lost reply and reused intent across keys, including opportunity conversion and supplier award. Race SW11 and SW27 under distinct keys and retry SW52 after commit with a lost response. Apply RM06–08 to REST, Flutter and command retries. | SCR-A05, SCR-C06, SCR-D02, SCR-F04, SCR-M02, SCR-M04, SCR-O04, SCR-O06, SCR-O11, SCR-P02, SCR-S02, SCR-S06, SCR-S08, SCR-W04, SCR-W09, SCR-W13 |
@@ -4125,7 +4248,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 - [Design tokens](screens/DESIGN_TOKENS.json)
 - [Binding stock and warehouse rules](CORE_STOCK_AND_WAREHOUSE.md) · [Checks and scope](stock/README.md) · [Command contracts](stock/STOCK_COMMANDS.md)
 
-- [Published specification v1.21](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Published specification v1.22](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Independent posting cases](WORKED_ACCEPTANCE_CASES.md#q07)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)

@@ -1,5 +1,7 @@
 # Atlas Team · Rust and Flutter application extensions
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#authority).** Use public Rust commands and native Flutter contributions for work cards and local fields. A private add-on cannot be required for core service. Reject attempts to bypass permission, evidence, entitlement, booking, audit or posting controls.
+
 **Specification 1.21 · Mandatory Team CRM.** Exercise [CR52](crm/CRM_ACCEPTANCE.csv) with a new deal field, validation and native panel. Reapply the [CRM command invariants](crm/CRM_COMMANDS.md) in the host even when custom behaviour rejects or alters data. Keep protected history and permissions through removal.
 
 **Specification 1.19 · [REST API and MCP server](REST_AND_MCP.md#gates) are mandatory for Team M3.** Require scope-filtered discovery and real reads of both custom fixtures. Prove permitted custom draft edits and identical Rust command checks for REST and native calls. Keep MCP read-only. Registry installation alone grants no disclosure.

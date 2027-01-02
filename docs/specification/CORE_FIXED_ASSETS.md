@@ -1,5 +1,7 @@
 # Atlas Team · Fixed asset management
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#plans).** Keep serviceable units separate from asset books. Link the right component and effective custodian. Reconcile FA26 and FA33 to routine expense, separately approved improvement, depreciation start, component replacement and existing holds.
+
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-13)** — Reconcile FA11–13 to eligible project distributions and phased readiness. Preserve direct construction when project management is disabled. A transfer to a component removes that share from open capital work.
 
 **Product specification 1.16 · User edition 1.14 · 2 January 2027**
@@ -141,7 +143,7 @@ A journal can balance exactly while an asset account is wrong. The disposal test
 
 ### Product boundary
 
-Require ordinary tangible property, plant and equipment, land and improvements, vehicles, machinery, computers, components, physical verification and controlled value changes. Keep local tax calculations, a full lease engine, investment-property valuation, complex valuation models and specialist maintenance planning separately scoped.
+Require ordinary tangible property, plant and equipment, land and improvements, vehicles, machinery, computers, components, physical verification and controlled value changes. Keep local tax calculations, a full lease engine, investment-property valuation, complex valuation models and specialist maintenance beyond the mandatory F22 standard separately scoped.
 
 > Approve the rule set per reporting framework before use. The examples demonstrate product controls. Rates, recovery percentages and lives are illustrative, with no jurisdictional conclusion.
 

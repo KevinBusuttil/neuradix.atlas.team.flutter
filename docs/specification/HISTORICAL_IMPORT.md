@@ -1,5 +1,7 @@
 # Historical import and continuity
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#gates).** Stage equipment, terms, clocks, open visits, entitlement, custody, work in progress, next cycles, holds, claims and charge allocations with stable identities. Qualify SV55–56 in opening and history modes. Reconcile owning ledgers once and fence automation and sends until release.
+
 **Specification 1.21 · Mandatory Team CRM.** Prove [CRM opening and history](CORE_CRM.md#migration) under CR53–55, with both adoption modes. Preserve original receipt, paid and uncommitted shares, restrictions, owners and deadlines. Activate only approved remaining work. No historical sends on replay or restore.
 
 **M3 · [Payroll continuity](CORE_HR_AND_PAYROLL.md#81-provider-continuity-and-recovery).** Apply HP45 and HP53–56 to both import modes. Use protected H06 with one owner per entitlement interval, confirmed paid state and reconciled remaining shares. Preserve prior cumulative values, contribution weeks, outstanding leave, accepted outputs and applicable 2026 equality history. Compare March after a February opening and again after full history. Freeze restored sends until original external status is resolved.

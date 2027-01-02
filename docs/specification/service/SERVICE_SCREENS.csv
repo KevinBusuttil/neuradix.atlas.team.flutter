@@ -1,0 +1,47 @@
+Screen,Title,Current_scope,Before_1_22_F22,Service_checks
+C02,Team home and work queues,Core,No,SV01 SV38
+C03,"Search, lists and saved views",Core,No,SV07 SV51
+C04,Document detail and linked history,Core,No,SV09 SV36
+C05,"Approvals, alerts and work inbox",Core,No,SV03 SV04 SV13 SV21 SV24 SV25 SV26 SV46
+C06,"Attachments, output and operation status",Core,No,SV05 SV06 SV08 SV22 SV26 SV27 SV45 SV51 SV54 SV57 SV58
+S01,Customers and contacts,Core,No,SV01 SV11 SV12
+S02,CRM pipeline and activities,Core,No,SV01 SV02 SV03 SV05 SV07 SV09
+S03,Quotation and pricing review,Core,No,SV17 SV18
+S05,"Prices, discounts and sales agreements",Core,No,SV13 SV17
+S07,"Customer invoice, cash sale and credit",Core,No,SV18 SV31 SV32 SV33 SV34 SV39 SV57
+S08,"Customer account, recurring billing and collections",Core,No,SV14 SV33
+P03,Purchase order,Core,No,SV20 SV44
+P04,Goods receipt and service acceptance,Core,No,SV20 SV44
+P05,Supplier bill and receipt matching,Core,No,SV44
+P06,"Supplier return, credit and landed costs",Core,No,SV16
+M01,Money received and payments,Core,No,SV34
+M02,"Match payments, credits and advances",Core,No,SV16 SV33 SV34
+W03,Availability and reservations,Core,No,SV19 SV24 SV29 SV39 SV40
+W06,"Returns, exchanges and disposition",Core,No,SV02 SV15 SV30
+W07,Stock movement and transfer,Core,No,SV29 SV30 SV40
+W10,"Batch, serial, quality hold and traceability",Core,No,SV11 SV15 SV29 SV41
+W11,Stock ledger,Core,No,SV29 SV30 SV31 SV36 SV55 SV57 SV59
+W12,Movement cost and landed-cost history,Core,No,SV35 SV36
+W13,"Cost close, adjustments and write-downs",Core,No,SV30 SV36
+D01,Load Planning Hub,Priority,No,SV20
+D04,Returnable containers and charges,Priority,No,SV02
+F03,Posting profiles and accounting preview,Core,No,SV32 SV49
+F04,"Journals, vouchers and allocations",Core,No,SV34 SV43 SV49 SV50
+F05,Generic tax setup and review,Core,No,SV18 SV32
+F07,Period lock and financial year end,Core,No,SV34 SV50
+F08,"Reports, statements and contribution",Core,Yes,SV04 SV35 SV36 SV48 SV50 SV59
+O02,"Assets, depreciation and disposal",Core,No,SV11 SV16 SV41 SV42 SV43 SV45 SV48 SV49 SV50 SV55 SV59
+O03,"BOMs, routings and production resources",Factory,No,SV47
+O04,"Demand, MRP and production planning",Factory,No,SV47
+O05,Work orders and WIP,Factory,No,SV43 SV47
+O08,Quality inspections and nonconformance,Factory,No,SV15 SV45 SV46
+O09,"Projects, tasks, time and service billing",Core,No,SV33 SV35
+O10,"Support, warranty and maintenance",Core,Yes,SV01 SV02 SV03 SV04 SV05 SV06 SV07 SV08 SV09 SV10 SV11 SV12 SV13 SV14 SV15 SV16 SV17 SV18 SV19 SV20 SV21 SV22 SV23 SV24 SV25 SV26 SV27 SV28 SV29 SV31 SV32 SV33 SV35 SV37 SV38 SV39 SV40 SV41 SV42 SV43 SV44 SV45 SV46 SV47 SV48 SV49 SV51 SV52 SV53 SV54 SV55 SV56 SV57 SV58 SV59 SV60
+A01,"Users, roles, devices and approvals",Core,No,SV08 SV28 SV46 SV51 SV52
+A02,"Atlas Studio — Forms, fields and workflow designer",Core,No,SV07 SV53 SV54
+A04,"Business setup, opening and history import",Core,No,SV12 SV55 SV60
+A05,Integrations and durable job queues,Core,No,SV06 SV37 SV38 SV42 SV53 SV54 SV58
+A06,"Backup, restore and upgrade",Core,No,SV27 SV52 SV56 SV58 SV60
+A07,"Audit, diagnostics and data health",Core,No,SV10 SV14 SV21 SV22 SV25 SV28 SV52 SV56 SV60
+A08,Module and commercial profile selection,Core,Yes,SV03 SV37
+H03,"Time, rosters and leave",Core,No,SV19 SV23

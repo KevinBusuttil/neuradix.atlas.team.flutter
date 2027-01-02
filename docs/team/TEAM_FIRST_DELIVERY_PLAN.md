@@ -19,6 +19,24 @@ Use one versioned synthetic package with independent expectations, two unrelated
 
 **Validation budget.** Use [local checks and manual CI](../CI_POLICY.md). Run focused tests during delivery and relevant full suites before qualification. Coordinate one hosted round for the M3 candidate and one for M4. Additional runs require a failed check, a changed candidate or mandatory evidence unavailable locally. No automatic runs or separate rounds per stream, issue, import or assessment.
 
+<a id="service-delivery"></a>
+
+## Specification 1.22 · Support, field service and maintenance required in M3
+
+Add [the complete F22 lifecycle](../specification/CORE_SERVICE.md) to the current Team plan. Retain the same five leads, native Flutter and Rust/PostgreSQL pairing, migration priority and [manual CI budget](../CI_POLICY.md). The [assignments](../specification/service/SERVICE_WORKSTREAMS.csv) attach 60 checks to 42 current tasks. No separate service stream, client-specific provider or new milestone is required.
+
+| Existing stream | Mandatory handoff | Evidence |
+| --- | --- | --- |
+| A · Finance and multi-company | #6–10 set profiles, scope, coverage, clocks and posting controls. #15–17 and #26 reconcile charges, claims, employee cost, corrections and cutoffs. | #37 reconciles SE01–24 and REP36–38 to the owning ledgers. #44, #45 and #49 retain independent sign-off. |
+| B · Inventory and costing | #18–24 and #28 supply dated units, custody, van stock, kit issue, returns, cost changes, stops and quality interlocks. | Tie each part to one original issue. Reproduce late costs, serial history, capacity and release. #46 requalifies fixes. |
+| C · Trading and rebates | #11–14 and #32 own the shared case, agreement, authorisation, job, visits, maintenance, supplier repair and billing rights. | Prove complete field and plant work plus S02 without dispatch. #39 and #41 prove live channels and scheduler. |
+| D · Flutter and distribution | #25, #27, #30–31 and #36 provide native enquiry, boards, offline visits, proof, accessible controls, safe extensions and packages. | #38 races two devices and two actual users. #47–48 own signed upgrades, guidance and support. |
+| E · Migration and reconciliation | #33–35 coordinate Rust transactions, both imports and isolated restore. Add an open case, prior stock issue and partial charge to the shared exercise. | Retain paused time, balances, grants, pending work and cursors. #42–43 own operational recovery and writer release. |
+
+Keep 15 January, 29–31 January, 12–15 February and 24 February migration work first. Report evidence or named gaps on 25 February for assessment on 26 February and technical review on 28 February. Retain the existing review dates for each task. Escalate capacity gaps with an owner and retest date. Do not remove core acceptance to meet a date.
+
+Require [SV01–56, SE01–24 and all 28 findings](../specification/service/README.md) at #37 on 24 March and SV57 at #38 on 26 March on the identical pair. Hold the 31 March RC until complete. [M4](TEAM_1_0_SCOPE_AND_PILOT.md#service-pilot) runs SV58–60 after accepted M3.
+
 <a id="crm-delivery"></a>
 
 ## Specification 1.21 · CRM completeness required for M3

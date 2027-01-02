@@ -1,5 +1,7 @@
 # Atlas product specification
 
+**[Customer support, field service and maintenance](CORE_SERVICE.md) are mandatory in Team M3.** Use [F22 and J19](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#service-scope), [native Flutter](USER_FUNCTIONAL_SPECIFICATION.md#service-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#service-authority), [worked checks](WORKED_ACCEPTANCE_CASES.md#service-run), [28 findings, 60 checks and 24 decisions](service/README.md) and [the acceptance register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#service-evidence). Prove the full product and a support-only company. M4 verifies live operation and release.
+
 **[CRM completeness](CORE_CRM.md#gates) is mandatory in Team M3.** Follow [F04 and J02](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#crm-scope), [native Flutter](USER_FUNCTIONAL_SPECIFICATION.md#crm-workflows), [Rust authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#crm-authority), [worked checks](WORKED_ACCEPTANCE_CASES.md#crm-run) and [existing tasks](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#crm-evidence). M3 requires CR01–57 and CE01–20. M4 verifies live operation under CR58–60.
 
 **[Human resources and payroll](CORE_HR_AND_PAYROLL.md#gates) are mandatory in M3.** Require the [eight Flutter workflows](USER_FUNCTIONAL_SPECIFICATION.md#hr-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#hr-authority), [March example](WORKED_ACCEPTANCE_CASES.md#hr-run), [60 checks and 32 posting decisions](hr/README.md) and [existing assignments](hr/HR_WORKSTREAMS.csv). Qualify Malta first with EU employment, privacy and cross-border controls. M4 proves services, two consecutive pay cycles and release readiness. Implementation and acceptance remain open.
@@ -16,7 +18,7 @@
 
 **M3 requires native Inventory Profiles, configurable accounting and both opening-only and full-history import.** Start with [independent engineering](INDEPENDENT_ENGINEERING.md), [the operator workflows](USER_FUNCTIONAL_SPECIFICATION.md#profile-workflows) and [technical decisions](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#independent-authority). Earlier source inventories, extraction procedures and vendor role lists are historical material outside implementation scope. [Assignments and acceptance](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence) retain M3, M4 and the five existing streams.
 
-**Version 1.21 · 2 January 2027.** Product requirements and planned verification. Implementation, rights review and acceptance remain open.
+**Version 1.22 · 2 January 2027.** Product requirements and planned verification. Implementation, rights review and acceptance remain open.
 
 **M3 requires [sales and purchasing completeness](CORE_SALES_AND_PURCHASING.md#gates).** Qualify the entire order-to-cash and procure-to-pay chain on the same candidate as the other mandatory gates. [60 procedures](trading/TRADING_ACCEPTANCE.csv) and [145 outcomes](trading/TRADING_COVERAGE.csv) refine existing tasks. Implementation evidence is pending.
 
@@ -30,7 +32,7 @@
 
 | Document | Purpose |
 | --- | --- |
-| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.19 with 90 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
+| [User functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) | Edition 1.20 with 90 proposed modern screen families, role navigation, fields/actions/states, reports, journeys and acceptance; Team first and Solo later |
 | [Customer relationship management](CORE_CRM.md) | [Commands](crm/CRM_COMMANDS.md), [reports](CORE_CRM.md#reports) and [case and financial boundaries](crm/CRM_EFFECTS.csv) |
 | [CRM qualification](crm/README.md) | [28 findings](crm/CRM_FINDINGS.csv), [60 checks](crm/CRM_ACCEPTANCE.csv), [59 outcomes](crm/CRM_COVERAGE.csv), [workstreams](crm/CRM_WORKSTREAMS.csv) and [sources](crm/SOURCES.csv) |
 | [Sales and purchasing](CORE_SALES_AND_PURCHASING.md) | [User journeys](USER_FUNCTIONAL_SPECIFICATION.md#trading-workflows), [technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#trading-authority), [commands](trading/TRADING_COMMANDS.md) and [the integrated example](WORKED_ACCEPTANCE_CASES.md#trading-run) |

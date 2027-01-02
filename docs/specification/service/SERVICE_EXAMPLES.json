@@ -1,0 +1,22 @@
+{
+  "profile": "Synthetic site, immediate recognition, EUR cents, illustrative 10% tax on customer charges. No tax on the internal examples. No statutory rates.",
+  "repair": {
+    "opening_van_qty": 5, "part_used": 2, "part_covered": 1, "unit_sale": 2500, "unit_cost": 1000,
+    "hours": 2, "hours_included": 1, "hour_sale": 4000, "hour_cost": 2400,
+    "travel_fee": 2500, "travel_cost": 1000, "tax_percent": 10, "price_credit_net": 1000,
+    "payment": 5500, "late_cost": 400, "excluded_draft": 50000, "invoice_stock_qty": 0,
+    "expected": {"net": 9000, "tax": 900, "gross": 9900, "stock_left": 3, "cost": 7800, "credit_total": 1100, "posted_net": 8000, "open": 3300, "before_late": 200, "after_late": -200}
+  },
+  "clocks": {
+    "timezone": "Europe/Malta", "hours": [9,17], "weekdays": [0,1,2,3,4], "closed_dates": [],
+    "received": "2027-01-08T16:30", "auto": "2027-01-08T16:31", "human": "2027-01-11T09:15", "resolved": "2027-01-11T12:15",
+    "pauses": [["2027-01-11T09:30","2027-01-11T10:15"], ["2027-01-11T10:00","2027-01-11T10:30"]],
+    "response_target": 60, "resolution_target": 150, "pause_cap": 60,
+    "expected": [45, 165, "2027-01-11T09:30", "2027-01-11T12:00", 15]
+  },
+  "capacity": {"window":[0,480], "planned":[[60,120]], "failures":[[90,150],[240,270]], "expected":[120,360,45,180]},
+  "monthly": {"start":"2027-01-31", "through":"2027-03-31", "anchored":["2027-01-31","2027-02-28","2027-03-31"], "rolling":["2027-01-31","2027-02-28","2027-03-28"]},
+  "meter": {"base":980, "allowed_reset":true, "previous_raw":0, "current_raw":25, "threshold":1000, "cycle":1, "expected":[25,1005,1]},
+  "recovery":{"asked":3000, "allowed":1800, "collected":1000, "expected":[800,1200]},
+  "billing":{"approved":8, "posted":2, "held":3, "attempt":4, "expected":[3,false,6]}
+}

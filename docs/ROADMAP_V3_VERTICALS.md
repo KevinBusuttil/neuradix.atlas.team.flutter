@@ -1,5 +1,7 @@
 # Roadmap v3 — Hardening, Shared Capabilities, and Verticals
 
+**Team service update · 2 January 2027.** This historical analysis predates [F22](specification/CORE_SERVICE.md). M3 requires the standard support, field, depot and plant workflows, including a support-only configuration. Earlier feature labels are not Team qualification evidence. See [the pending checks](specification/service/README.md).
+
 **Team payroll update · 2 January 2027.** The original micro-business analysis below predates [Team specification 1.20](specification/CORE_HR_AND_PAYROLL.md#gates). For Team, HR and native Malta payroll are mandatory in M3 alongside provider import and EU controls. Earlier import-only scope does not apply to Team. Solo delivery remains separate.
 
 **Source:** `VERTICAL_MODULE_GAP_ANALYSIS.md` (sector matrix, vertical

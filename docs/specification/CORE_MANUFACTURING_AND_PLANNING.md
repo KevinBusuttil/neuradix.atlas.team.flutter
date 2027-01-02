@@ -1,5 +1,7 @@
 # Atlas Team · Manufacturing and production planning
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#plans).** Plan shutdown against the actual resources. Union overlapping stops within the eligible shift, replan around overruns, trace failed calibration to affected lots and release only the reviewed restriction. Keep maintenance expense separate from production WIP.
+
 **M3 · [HR and native payroll](CORE_HR_AND_PAYROLL.md#gates).** Connect MP41 to HP13, HP36–37 and HV05, HV07 and HV29. Never sum attendance, machine minutes, job cards and project hours as independent pay rights. Reconcile estimated labour to actual cost once. Check late corrections through retained WIP, finished stock, cost of sales and approved standard variances.
 
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10)** — Share resource capacity and project demand with planning. Trace eligible work and outside processing to one authorised destination. Never consume a finished issue and its components twice.

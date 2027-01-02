@@ -1,5 +1,7 @@
 # Atlas Team · Project management and costing
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#settlement).** Apply PJ21 and PJ24 against one approved source balance across work, visits and projects. A draft holds only its share. Never post the same time, part, revenue or cost twice. Reconcile REP23 to REP37 before and after late adjustments.
+
 **Specification 1.21 · Mandatory Team CRM.** A [binding project award](CORE_CRM.md#trading) shares the accepted quantity ledger with trading. CR18 and CR34 must prove one commitment, one win and no double use by a subsequent order.
 
 **M3 · [HR and native payroll](CORE_HR_AND_PAYROLL.md#gates).** PJ16–17 require HP13, HP31, HP36–37 and HP51. Keep billing separate from payable time. Share the approved allocation and clear the estimate once. Check a [€10 true-up and €60 reimbursement](WORKED_ACCEPTANCE_CASES.md#hr-run) without exposing a worker’s salary or giving AP a second entitlement.

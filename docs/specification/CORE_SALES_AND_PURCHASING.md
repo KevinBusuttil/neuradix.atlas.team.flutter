@@ -1,5 +1,7 @@
 # Atlas Team · Sales and purchasing
 
+**Specification 1.22 · [Mandatory M3 service](CORE_SERVICE.md#cover).** Keep the accepted estimate revision, payer, cap, work authorisation and variation separate. Match external repair to accepted scope, preserve vendor recovery and link actual service billing to remaining rights after other holds and credits.
+
 **Specification 1.21 · CRM completeness is mandatory for M3.** [F04 and J02](CORE_CRM.md#gates) extend SP02 and SP04–08. Use all [24 CRM outcomes and 35 selling interfaces](crm/CRM_COVERAGE.csv), [the effect table](crm/CRM_EFFECTS.csv) and [the same offer controls](crm/CRM_COMMANDS.md) for Flutter, portal, REST, projects and retail.
 
 **Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** Use F21, BP09 and SP55 for published quotes, assisted checkout, offers, payment and return rights, order collection, retail import and terminal reconciliation. Preserve independent goods, billing, refund and settlement decisions.

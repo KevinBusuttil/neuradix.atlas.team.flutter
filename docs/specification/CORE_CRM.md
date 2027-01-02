@@ -1,6 +1,6 @@
 # Atlas Team · Customer relationship management
 
-**Product 1.21 · User edition 1.19 · 2 January 2027 · F04 · Mandatory M3 Team RC**
+**Product 1.22 · User edition 1.20 · 2 January 2027 · F04 · Mandatory M3 Team RC**
 
 [Native sales journey](USER_FUNCTIONAL_SPECIFICATION.md#crm-workflows) · [Authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#crm-authority) · [Commands](crm/CRM_COMMANDS.md) · [Worked examples](WORKED_ACCEPTANCE_CASES.md#crm-run) · [Acceptance](#gates)
 
@@ -16,7 +16,7 @@ A salesperson must be able to answer who contacted the business, which company c
 
 Use the existing native Flutter screens, one Rust service and PostgreSQL. Reuse shared Party, actor, calendar, policy, document, approval, operations, outbox, attachment, exposure, claim and audit services. Keep CRM rules in the host. A clean company supports the same workflow without connectors, extensions or imported history. No customer names, external product schemas or privately mapped keys belong in the product.
 
-**Required scope.** Organisation-only capture, controlled identity linking, follow-up queues, product alternatives, split awards, customer overview, sales targets, simple complaint handling, correspondence and renewal review explicitly close operational gaps. Manual intake and a transport-independent inbox, suppression, outbox, retries and audit are mandatory. Demonstrate provider behaviour in M3 using controlled test endpoints. Keep the existing M4 requirement for real transactional email. A selected external connector needs its own live proof. Field dispatch, repairs, advanced warranty and maintenance remain selected O10. Advanced marketing journeys, social connectors, telephony provision, AI scoring, route optimisation for reps and a specialist contact centre are outside the standard CRM minimum.
+**Required scope.** Organisation-only capture, controlled identity linking, follow-up queues, product alternatives, split awards, customer overview, sales targets, simple complaint handling, correspondence and renewal review explicitly close operational gaps. Manual intake and a transport-independent inbox, suppression, outbox, retries and audit are mandatory. Demonstrate provider behaviour in M3 using controlled test endpoints. Keep the existing M4 requirement for real transactional email. A selected external connector needs its own live proof. [Standard service under F22](CORE_SERVICE.md) requires dispatch, repairs, warranty and maintenance in M3. Company activation is independent. Advanced marketing journeys, social connectors, telephony provision, AI scoring, route optimisation for reps and a specialist contact centre are outside the standard CRM minimum.
 
 <a id="flutter"></a>
 
@@ -29,7 +29,7 @@ Use the existing native Flutter screens, one Rust service and PostgreSQL. Reuse 
 | S03 Quotation | Select prospect or customer, deal, need and alternative. Explain price. Preview, approve, issue, see recipient outcome, revise or withdraw. Inspect rendered revision, previous terms and remaining shares. | Disabled decisions show the cause and remedy. Late responses show the actual version. A new quote always needs new intent. |
 | S04–S06 Trading | Convert approved quantities, assign a promise, review credit, agree a price or amend a term. Show amount, consumed and available by source line, schedule and unit. | Hold excess and competing claims. A release must have a current decision. A salesperson cannot clear their own credit exception. |
 | S07–S08 and C06 | Open issued invoice, return, credit, settlement, dispute, original print, attempt and receipt. Drill both ways within the same company and permitted book. | Keep historical and current status separate. Show as-of, source event and refresh time. Never modify ledger facts from an account view. |
-| A01, A02, A05 and O10 | Manage stage versions, template permissions, extensions, delivery jobs, held messages and connector health. Handoff from a complaint to an optional service request. | No silent activation. When O10 is disabled the callback, issue, owner, escalation and resolution still work. |
+| A01, A02, A05 and O10 | Manage stage versions, template permissions, extensions, delivery jobs, held messages and connector health. Hand an authorised complaint to a service job once. | No silent activation. When O10 is disabled the callback, issue, owner, escalation and resolution still work. |
 
 Expose these views through Sales for permitted users independently of accountant presentation. Require a tested sales-only role, supervisor, finance approver, service operator, privacy steward, limited integration client, inactive user and unrelated tenant. Use the existing visual system. Record actual desktop evidence for normal, restricted and recovery paths, including keyboard traversal, narrow and wide layouts. A mock-up or a menu does not qualify a workflow.
 
@@ -197,7 +197,7 @@ Import through the source-neutral contract only. Stage and validate currencies, 
 
 | Gate | Required result on the actual candidate |
 | --- | --- |
-| M3-T35 · #37 | CR01–56, CE01–20, resolution of CF01–28 and the 24 CRM and 35 connected selling observations. Require the complete core under F04, the integrated SP cases, native Flutter and actual API and MCP clients on the pinned Rust/PostgreSQL service. Record selected service paths separately and exercise the core with those paths disabled. |
+| M3-T35 · #37 | CR01–56, CE01–20, resolution of CF01–28 and the 24 CRM and 35 connected selling observations. Require the complete core under F04, the integrated SP cases, native Flutter and actual API and MCP clients on the pinned Rust/PostgreSQL service. Exercise mandatory F22 with dispatch enabled and basic support in a company with dispatch disabled. |
 | M3-T36 · #38 | CR57. Two sales operators on two physical devices race handover and decisions, lose a reply, disconnect, revoke, recover and reconcile. Require independent Sales, Finance, privacy and operations approval of the same pair. |
 | M4 · #39 and #41–44 | CR58. Operate transactional mail, selected providers, portal, monitoring, stop and restore with approved controlled recipients before pilot entry. |
 | M4 · #45 | CR59. Four weeks through actual close in three companies. Reconcile authorised contacts, open work, forecast, awards, accounting and customer follow-up. |

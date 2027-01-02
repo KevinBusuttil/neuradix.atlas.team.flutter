@@ -1,5 +1,7 @@
 # Atlas Team · Worked acceptance cases
 
+**Specification 1.22 · [Customer support, field service and maintenance](#service-run).** Qualify F22, J19 and REP36–38 with SV01–57 and SE01–24 in M3. SV58–60 prove live operation and release.
+
 **Specification 1.21 · [CRM and customer follow-up](#crm-run).** Qualify F04, J02 and REP33–35 with Q11, CR01–57 and CE01–20 on the mandatory M3 candidate. Live operation follows in CR58–60.
 
 **Specification 1.20 · [March payroll](#hr-run).** Qualify J18 with Q07–10, Q15–17 and [HP01–57](hr/HR_ACCEPTANCE.csv). Include all 32 posting decisions before M3 approval.
@@ -183,6 +185,29 @@ Qualify every enabled posting role and the full source-to-voucher journey. Inclu
 
 Repeat with different identities, account maps and dimensions in two synthetic companies and a fresh book. Store source evidence privately. Publish only opaque case references and synthetic expectations. Keep review, approval, execution and reconciliation separate.
 
+<a id="service-run"></a>
+
+## J19 · Service day and maintenance close
+
+[Binding contract](CORE_SERVICE.md) · [Inputs](service/SERVICE_EXAMPLES.json) · [Independent check](service/README.md) · [Candidate procedures](service/SERVICE_ACCEPTANCE.csv)
+
+Use synthetic EUR amounts, immediate recognition and illustrative 10% tax solely for this example. Retain the original posted snapshot and show later signed changes alongside it. Each row has an independent expected result.
+
+| Exercise | Required result |
+| --- | --- |
+| Friday request | In Europe/Malta count Monday–Friday 09:00–17:00. Receive 8 January 2027 at 16:30. Automatic receipt at 16:31 leaves response open. Human response on 11 January at 09:15 takes 45 business minutes against a 60-minute target. |
+| Resolution | Monday pauses 09:30–10:15 and 10:00–10:30 remove 60 distinct minutes under a 60-minute limit. A 150-minute target expires at noon. Resolution at 12:15 consumes 165 minutes and misses by 15. Reopening retains that breach. |
+| Booking and evidence | Race a handover and the last qualified slot, then fail a move. One job and the original visit survive. Refuse an unauthorised offline replay. Resume interrupted proof once with renewed authority. Copying a reminder leaves it unsent. |
+| Mixed repair | Issue two valves from five in the van. One is covered and one is €25. Of two hours one is included and one is €40. Add €25 travel. Charge €90 plus €9 tax. Stock ends at three. The invoice moves zero further units. |
+| Credit and collection | Issue a price-only credit of €10 plus €1 and receive €55. Open receivable is €99 − €11 − €55 = €33. Exclude an unrelated €500 draft. Posted net sales are €80. |
+| Cost history | Two valves at €10, two hours at €24 and €10 travel cost €78. Margin starts at €2. Allocate €4 late freight to the original issue once. Revised cost €82 and margin −€2 leave quantity and receivable unchanged. |
+| Shared billing | Eight approved hours less two posted and three held leave three available to all billing paths combined. Reject four. Cancelling that draft releases only its three, leaving six. |
+| Recovery | Request €30 and approve €18. Keep the €12 denial separate. Collect €10 and show €8 outstanding. Do not collect again through customer billing. |
+| Calendar and meter | A month-end anchor gives 31 January, 28 February and 31 March. Rolling from the clamped date gives 28 March. Replace a 980-hour meter at authorised zero and read 25. Show 25 raw, 1,005 cumulative and one threshold crossing at 1,000. Concurrent workers cannot duplicate it. |
+| Plant | In 480 eligible minutes, planned [60,120) and failures [90,150) and [240,270) remove 120 distinct minutes. Availability is 360/480 = 75%. Mean restoration is 45 minutes and operating exposure per failure is 180. With zero failures both means are undefined. An unresolved independent hold prevents release. |
+
+Repeat with dispatch disabled. The desk retains the complaint, promise and remedy. No new job, visit or dispatch notice may appear. The reference calculations do not qualify the application.
+
 <a id="crm-run"></a>
 
 ## CRM · From enquiry to a customer outcome
@@ -353,7 +378,7 @@ With €950 exposure and €1,000 limit, race two €40 commitments. Only one ma
 
 Pick six reserved units and dispatch four. Only four leave economic stock. Preserve the two open reservations until dispatched or released. Prevent duplicate serial ownership or spending the same reservation twice. Transfer six via transit and receive four. Reconcile two still in transit, source, destination, ownership, dimensions, cost and approved differences before completion.
 
-Run W09 with full manufacturing disabled. Consume two components at €6 each and capitalise €3 additional cost once. Produce one output worth €15 with links to both inputs, unit conversions and cost. Prove partial conversion, retry and reversal. After sale of the output, block a blind reversal and identify the dependent issue. Test approved recovery separately. **This bounded case is required independently of optional A21 production and WIP.** If quality is selected, keep rejected goods traceable and unavailable until authorised disposition. If service is selected, distinguish a warranty replacement from a paid repair.
+Run W09 with full manufacturing disabled. Consume two components at €6 each and capitalise €3 additional cost once. Produce one output worth €15 with links to both inputs, unit conversions and cost. Prove partial conversion, retry and reversal. After sale of the output, block a blind reversal and identify the dependent issue. Test approved recovery separately. **This bounded case is required independently of optional A21 production and WIP.** If quality is selected, keep rejected goods traceable and unavailable until authorised disposition. In M3 distinguish a warranty replacement from a paid repair under [F22](#service-run), including a separate support-only profile.
 
 **[Conversion and stock purpose](INSIGHT_BUSINESS_WORKFLOWS.md#inventory).** Convert stock worth €100 with €12 of approved duty. Verify one €112 output and exactly one charge on retry. Convert back at the unchanged €112 carrying value with no automatic duty recovery. Assemble a hamper from €12 goods plus €3 packaging. Prove batch and unit ancestry, shortage refusal and stale preview rejection. Filter count, valuation correction, opening, original-cost adjustment, recalculation, close and reversal by purpose. Protect imported classifications and reconcile effective dates, execution times, before and after costs, vouchers and reversal links.
 

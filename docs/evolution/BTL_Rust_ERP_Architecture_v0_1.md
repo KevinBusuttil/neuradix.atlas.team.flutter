@@ -1,5 +1,7 @@
 # Neuradix Atlas — architecture and product boundaries
 
+**Team M3 · Specification 1.22 · 2 January 2027.** [Customer support, field service and maintenance](../specification/CORE_SERVICE.md) are mandatory. Require [native Flutter](../specification/USER_FUNCTIONAL_SPECIFICATION.md#service-workflows), [Rust and PostgreSQL controls](../specification/CORE_SERVICE.md#authority), [SV01–57 and SE01–24](../specification/service/README.md) on the paired candidate, including the desk with dispatch disabled. M4 verifies live operation, pilot close and release under SV58–60. Preserve migration first, five streams and minimal manual CI. Acceptance is pending.
+
 **Team M3 · Specification 1.21 · 2 January 2027.** [CRM completeness](../specification/CORE_CRM.md#gates) is mandatory. Require [native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#crm-workflows), [Rust authority](../specification/crm/CRM_COMMANDS.md), CR01–57 and CE01–20 on one paired candidate. M4 verifies live operation under CR58–60. [Task evidence](phase-0/TEAM_ACCEPTANCE_BASELINE.md#crm-evidence) · [Five workstreams](../team/TEAM_FIRST_DELIVERY_PLAN.md#crm-delivery). Implementation and acceptance remain pending.
 
 Separate party identity, local trading decisions, contact authority, immutable issue revisions and accepted capacity. Store private activity away from broad sync. One original source, one effect and one permitted replay result across channels. Keep pipeline separate from GL, credit exposure, inventory and production demand.
