@@ -3,11 +3,13 @@
 <a id="profile-workflows"></a>
 **M3 · Inventory Profiles and continuity.** Assign the effective [profile](INVENTORY_PROFILES.md#profiles) in W01. In W02 start from a preset or define storage, traceability, availability, allocation and valuation. W03 compares owned and usable stock. W10 traces the package and item. [A04](#scr-a04) previews a neutral package, quarantines discrepancies and resumes a verified checkpoint. These are native workflows. Apply [independent design and evidence controls](INDEPENDENT_ENGINEERING.md) to each screen, import, approval, report and extension. Use the same candidate in the [Team decisions](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence).
 
-**Edition 1.18 · 2 January 2027 · Team first · Native Flutter**
+**Edition 1.19 · 2 January 2027 · Team first · Native Flutter**
 
-This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.20, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.21, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
-It contains **90 screen families including 80 Team and 10 later Solo**, with 66 core Team screens, seven priority distribution/commercial screens, six mandatory factory screens and one screen for a selected optional module (O10). A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 90 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.18 retains a modern, original Atlas interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+It contains **90 screen families including 80 Team and 10 later Solo**, with 66 core Team screens, seven priority distribution/commercial screens, six mandatory factory screens and one screen for a selected optional module (O10). A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 90 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.19 retains a modern, original Atlas interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+
+**[CRM completeness](#crm-workflows) is mandatory for M3.** Follow an enquiry to a confirmed sale and customer follow-up in native Flutter. The [CRM decisions](CORE_CRM.md#gates) cover the same candidate as the other required modules.
 
 **[HR and payroll](#hr-workflows) are mandatory in Team M3.** Use H01–H08 for the complete employment journey and native Malta payroll, with EU mobility, privacy and provider controls. The product must work with payroll enabled or inactive. [Approval is pending](CORE_HR_AND_PAYROLL.md#gates).
 
@@ -55,6 +57,9 @@ Each posting explains its event, profile revision, winning rule, account, dimens
 | Person | Starting workspace | Normal actions | Separate authority |
 | --- | --- | --- | --- |
 | Sales operator | Sales tasks and customers | Quotes, orders, fulfilment status, invoices within policy | Credit overrides, exceptional discounts and financial adjustment approval |
+| Sales representative and supervisor | Sales → My follow-up, team queue and opportunities | Capture, qualify, transfer, schedule, review options, prepare offers, follow up cases and explain the forecast | Separate credit and price exceptions. Preserve the actual salesperson and historical owner. |
+| Campaign operator and privacy steward | Sales → Audiences, contact rights and message history | Review eligibility, objections, held work, subject requests and retention | An audience list grants no authority to send. Separate rights review and irreversible action. |
+| Customer service operator | Sales → Customer history and cases | Record issue, callback, remedy request, escalation and closure | Finance or Operations owns credits, money, goods and service execution. |
 | Purchasing operator | Requests, orders and supplier exceptions | RFQs, purchase orders, receipt/bill matching | Supplier bank changes and payment approval |
 | Warehouse operator | Work to receive, pick, deliver or count | Scan, record actual goods, assign tracking and report differences | Cost visibility, stock write-off approval and finance posting policy |
 | Transport planner and dispatcher | Delivery → Load Planning Hub | Plan runs, allocate sales lines, resolve readiness and confirm checked departure | Posting requires document rights. Warehouse shortages and financial exceptions need separate approval. |
@@ -264,7 +269,7 @@ Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is
 | Journey and prerequisites | Screen route and normal work | Partial/error path and acceptance |
 | --- | --- | --- |
 | J01 Direct sale: active customer/items, price/tax/stock profile | S01 → S07 → M01/M02 → C06. Review sale, whether goods go now, and optional payment; issue/print explicitly | Delayed goods and unpaid amounts remain tasks; services produce no stock; retry creates one sale. A04/A34 |
-| J02 Order to cash: quotation/order permissions and eligible stock | S03/S04 → W03/W04 → W05 → S06/S07 → M01/M02. Release, reserve, deliver selected lines, bill eligible portions and collect | Repeated items and split deliveries preserve lineage; no double billing or use of expected returns. A05/A06/A07 |
+| J02 Enquiry and order to cash | S02/S01 → S03/S04 → W03/W04 → W05 → S06/S07 → M01/M02 → S08/S02. Qualify, agree, release, reserve, deliver, bill, collect and follow up. Allow approved direct orders. | Retain activity and exact accepted line identity. Reconcile partial deliveries and remaining promises. No duplicate billing or assumed returns. A04–07, A34–35 and [CR01–57](crm/CRM_ACCEPTANCE.csv). |
 | J03 Buy to pay: approved supplier/order and receipt policy | P02/P03 → P04 → P05 → M04/M01/M02. Receive actual accepted/rejected goods, match billed portions and pay | Quantity/price exceptions require resolution; bill-first and receipt-first follow the selected profile; accrual clears only matched portions. A05/A06/A11 |
 | J04 Customer exchange: original return eligibility or authorised unreferenced policy | S04 → W05/W06 → S07 → M02/M01. Keep new sale and return lines, receive/ship actual goods, issue financial documents and settle/refund | Goods-first, credit-first and combined paths use separate limits; zero-net exchange still performs gross work. A07–A10 |
 | J05 Supplier return: eligible goods/source and authorised disposition | P06/W07 → P06 → M02/M01. Dispatch return, receive credit and allocate or recover money | Carrying-value/credit differences and fees remain explicit; missing credit stays in the queue. A08–A10 |
@@ -283,6 +288,24 @@ Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is
 | J18 Employment to statutory close | A08 → H01/H02 → H03 → H04 → H05/H08 → H07. Use A04 → H06 for opening, provider or full history. | Trace the approved result, employee and statutory controls, delivery, bank and correction. Revoke access without losing outstanding pay or earlier evidence. |
 
 Fixed assets, project management and project costing are mandatory for M3. Standard POS and retail are also required in M3. Enable by company. Both subcontract directions are required in the standard factory. Access to history survives deactivation.
+
+<a id="crm-workflows"></a>
+
+### From first enquiry to customer follow-up in Flutter
+
+**Mandatory M3 · F04, J02 and REP33–35.** Start in Sales with the [follow-up queue](#scr-s02) or [customer overview](#scr-s01). Use [the complete CRM requirements](CORE_CRM.md) and [the same worked evidence](WORKED_ACCEPTANCE_CASES.md#crm-run) for a sales-only user, manager, service operator and finance reviewer. Keep private details hidden across views. Each company can control which users and connectors are active.
+
+| Work to do | What the operator must be able to do | What to see before continuing |
+| --- | --- | --- |
+| Take an enquiry | Capture a person, a company without a named contact or a direct request from an existing buyer. Review possible matches and ambiguous inbox replies. | Original time and source, response due time, responsible queue, current owner and reason for any hold. No automatic credit. |
+| Plan the day | Filter team or personal tasks by promise, priority, unanswered, stale, overdue, due today or approaching expiry. Open a shared timeline, log a call or visit and book a resource. | After transfer the same promise and deadline appear once under the new owner. A copied reminder remains due. A booking conflict offers a valid alternative. |
+| Qualify or nurture | Record an independent need, quantity, options, expected value and currency, target close, probability and next step. Move stages with keyboard or pointer. | Show one selected forecast basis, missing rates and protected notes. Require a dated reason for loss. Reopen using remaining scope and retain original response and loss history. |
+| Prepare and agree | Follow [S03](#scr-s03) through approval, exact issue, expiry, partial decision and order. Reuse an approved local account or keep a prospect. Recover a lost reply. | See issued terms, allowed recipient, decision, committed amount, free accepted and undecided quantities. A booking is a confirmed order or binding award. A draft cannot count as a win. |
+| Keep in touch | Review campaign audience, purpose, sender, costs and suppressed contacts. View replies and pending provider states. Record an objection. | Personalise only where permitted. Show blocked reasons, prepared and accepted handoffs, delivery, failure and unknown outcome separately. |
+| Resolve and retain | Open the complete account timeline, order, delivery, credit and cash links, complaints, owner, escalation and renewal reminders. | A case can be acknowledged and resolved without O10. A remedy request links to a separate authorised return, credit, job or refund. |
+| Explain results | Review the nine reports, targets and attribution through REP33–35. Choose effective and knowledge cutoffs. Open an authorised contributing row. | The original and restated views are reproducible. Hide unauthorised names, values, counts, notes and payroll details. |
+
+**Desktop behaviour.** Provide keyboard traversal and a list equivalent to the board. Preserve focus, company and position after a drill-down. Include loading, empty, due, offline draft, stale, reconnected, conflict and denied states with a remedy. Preserve light and dark themes. No delivery, final decision, reservation or campaign release from an offline CRM draft. Capture actual native evidence for a restricted user and a manager on the paired build.
 
 <a id="hr-workflows"></a>
 
@@ -528,12 +551,17 @@ All reports state business/book, filters, effective period, recorded cutoff or r
 | REP30 Workforce and equality | Dated headcount, movement, FTE, vacancies, skills expiry, absence, leave, job value and pay transparency | H01/H03/H07 → authorised cohort or case. Guard small groups and identifiable comparators. |
 | REP31 Pay and labour | Pay register, variance, YTD, contribution weeks, outstanding claims and loans, employer cost and labour allocation | H04/H07 → source and cost shares, payroll controls, project or WIP. F08 receives only authorised aggregates. |
 | REP32 Payments and statutory close | Reserved, rejected, returned, settled and overdue items, monthly and annual declarations, remittances and amendments | H05/H07 → bank status, evidence, submission receipt and corrected version. |
+| REP33 Opportunities and forecast | Effective stage, gross and weighted open amounts, alternative basis, missing rates and movement since publication | S02 → need, activity and issue history. Check against S03/S04 and REP15 separately. |
+| REP34 Response and conversion | First human response, unanswered, qualification elapsed and business times, historical owner, unique losses, loss events, engaged prospects and lead detail | S02 → S01 and dated source trail. Reopen without resetting the receipt clock. |
+| REP35 Commercial outcomes | Acquisition, repeat and dormant customers, campaigns, credited net sales, targets, returns, original splits and separate costs | S01/S02 → S07/S08 and permitted contribution. No payroll or supplier details in CRM. |
 
 For every required or selected output show the formula, dates, currency basis, exclusions, source links, data freshness and permission scope. Export the same selection and preserve issued versions. [Q15](WORKED_ACCEPTANCE_CASES.md#q15) includes a dated settlement undo, supplier mirror, revaluation, contribution, forecast and working capital checks.
 
 **Financial report acceptance.** Apply [dated reporting](CORE_FINANCE.md#reports) and [analytical controls](CORE_FINANCE.md#reference) to REP01–REP09, REP11–REP20, REP28 and REP29 and the applicable module reports. The [finance coverage matrix](finance/FINANCE_COVERAGE.csv) records the distinct expectations for 52 report references. Display the full authorised result, including unclassified items, the calculation basis, report version and a source link. Never sum unrelated transaction currencies or infer a historical open amount from today's balance.
 
 **Warehouse reporting.** For REP10–REP19 use the [report contract](CORE_STOCK_AND_WAREHOUSE.md#sw-section-18) and [individual source outcomes](stock/STOCK_COVERAGE.csv). Keep one query checkpoint for the desktop, handheld, export, print and authorised drill-down. Explain unknown or withheld detail. Compare posted originals, effective balances, issued versions and current attributed values. Flag the first divergent event even when opposing discrepancies cancel at group level.
+
+**CRM report acceptance.** Apply [all nine report definitions and management measures](CORE_CRM.md#reports) under CR27–28 and CR42–48. Check row, drill-down, total, export and visibility at the same business and knowledge cutoffs.
 
 ## 10. Exceptions and user recovery
 
@@ -578,6 +606,8 @@ The [Solo observation cards](../release/USABILITY_TEST_PROTOCOL.md) have distinc
 
 ## 12. Delivery and acceptance
 
+**CRM · F04 and J02.** Require [CR01–56, CE01–20, CF01–28 and the full CRM outcome map](crm/README.md) under #37, followed by CR57 on the identical pair with two actual users and two physical devices under #38. No incomplete core workflow, unexplained difference, unauthorised disclosure or repeated effect permits M3 approval. Run CR58–60 for service operation, pilot and release. Keep all existing gates.
+
 **POS and retail management** · [RT01–56 and RV01–32](retail/README.md) require a reconciled J17 on the full M3 candidate. Require RT57 with two operators on two real tills including at least one hour offline, failed print, lost acknowledgement and competing claims. Require RT58–60 for services, genuine retail month-end and signed release. Preserve independent P3 evidence.
 
 **Project management and costing** · [PJ01–56 and PV01–32](projects/README.md) require a reconciled J16 on the full M3 candidate. Require PJ57 with two actual users on two physical devices and independent Project Management, contributor, Purchasing, Warehouse, Billing and Finance decisions. The shared migration week includes a partially billed job. PJ58–60 cover pilot entry, genuine project work through month-end and retests on the signed pair.
@@ -590,10 +620,10 @@ For trading, M3-T35 resolves all 28 findings, classifies 145 reference outcomes 
 
 | Milestone | Work and evidence | Completion boundary |
 | --- | --- | --- |
-| M3 — Team Release Candidate | Baseline current app/backend; declare enabled profile; implement missing common and selected priority journeys; connect screens to authoritative commands/reports; qualify posting, stock, recovery, permissions, imports and selected native/device use | Exact candidate revisions, requirement/screen/fixture mapping, reconciled outputs and no blocking financial differences; no production authorisation. [Retail RT01–57](CORE_POS_AND_RETAIL.md#gates), [projects PJ01–57](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates), [fixed assets FA01–57](CORE_FIXED_ASSETS.md#gates), [manufacturing MP01–57](CORE_MANUFACTURING_AND_PLANNING.md#gates), [Sales and purchasing SP01–57](CORE_SALES_AND_PURCHASING.md#gates), [Finance](CORE_FINANCE.md#gates), [stock and warehouse completeness](CORE_STOCK_AND_WAREHOUSE.md#gates), [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) and [Studio STU01–STU12](ATLAS_STUDIO.md#acceptance) are mandatory under M3-T35 and T36 on one candidate. |
-| M4 — Team 1.0 | Resolve pilot findings; prove multi-user operation, period review, upgrade/restore/support and release pairing | Accepted product and pilot evidence; record customer migration and cutover acceptance separately. Verify RT58–60, PJ58–60, FA58–60, MP58–60, SP58–60, STU13–STU15, SW47 and SW48, signed extensions, recovery, affected retests and independent warehouse and accountant reconciliation for each company and the group, with affected checks repeated after changes. |
+| M3 — Team Release Candidate | Require [all core CRM](CORE_CRM.md#gates) through CR57 including CE01–20. Baseline current app/backend; declare enabled profile; implement missing common and selected priority journeys; connect screens to authoritative commands/reports; qualify posting, stock, recovery, permissions, imports and selected native/device use | Exact candidate revisions, requirement/screen/fixture mapping, reconciled outputs and no blocking financial differences; no production authorisation. [Retail RT01–57](CORE_POS_AND_RETAIL.md#gates), [projects PJ01–57](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates), [fixed assets FA01–57](CORE_FIXED_ASSETS.md#gates), [manufacturing MP01–57](CORE_MANUFACTURING_AND_PLANNING.md#gates), [Sales and purchasing SP01–57](CORE_SALES_AND_PURCHASING.md#gates), [Finance](CORE_FINANCE.md#gates), [stock and warehouse completeness](CORE_STOCK_AND_WAREHOUSE.md#gates), [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) and [Studio STU01–STU12](ATLAS_STUDIO.md#acceptance) are mandatory under M3-T35 and T36 on one candidate. |
+| M4 — Team 1.0 | Prove CR58–60 on accepted CRM. Resolve pilot findings; prove multi-user operation, period review, upgrade/restore/support and release pairing | Accepted product and pilot evidence; record customer migration and cutover acceptance separately. Verify RT58–60, PJ58–60, FA58–60, MP58–60, SP58–60, STU13–STU15, SW47 and SW48, signed extensions, recovery, affected retests and independent warehouse and accountant reconciliation for each company and the group, with affected checks repeated after changes. |
 
-M3 requires connected workflows across trading, POS and retail, production, planning, stock, fixed assets, projects and costing, finance, administration and distribution. M4 proves sustained use and release readiness. The Factory label requires product qualification in M3. Companies can run W09 independently. The Selected label denotes additional qualified modules. Disabling a mode preserves authorised historical enquiry.
+M3 requires connected workflows across CRM, trading, POS and retail, production, planning, stock, fixed assets, projects and costing, finance, administration and distribution. M4 proves sustained use and release readiness. The Factory label requires product qualification in M3. Companies can run W09 independently. The Selected label denotes additional qualified modules. Disabling a mode preserves authorised historical enquiry.
 
 For each enabled screen/journey, record the implementation revision, command/report endpoints, fields/states covered, selected source/profile fixture, local result, remaining blocker and reviewer. All 43 existing acceptance families remain applicable according to the selected scope; screen-specific checks add usability evidence and do not replace accounting/recovery tests. Screen status is Proposed → Implemented awaiting verification → Qualified for candidate; visual completion alone cannot advance financial acceptance.
 
@@ -613,7 +643,7 @@ M3 includes keyboard-only order and purchase entry, two-user access checks, full
 
 ## 13. Evidence, limitations and document map
 
-This edition applies [product specification 1.20](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
+This edition applies [product specification 1.21](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The screen crosswalk retains every source object. Blanket Order has moved to common commercial agreements. See [Q01](WORKED_ACCEPTANCE_CASES.md#q01) for the refined primary workflows. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -646,14 +676,14 @@ Screen IDs carry the SCR- prefix in references; requirement IDs carry REQ-. Core
 | [SCR-C04](#scr-c04) | Document detail and linked history | Team / Core | REQ-F02, REQ-F11, REQ-F14, REQ-F25 |
 | [SCR-C05](#scr-c05) | Approvals, alerts and work inbox | Team / Core | REQ-F02, REQ-F03 |
 | [SCR-C06](#scr-c06) | Attachments, output and operation status | Team / Core | REQ-F02, REQ-F24, REQ-F26 |
-| [SCR-S01](#scr-s01) | Customers and contacts | Team / Core | REQ-F01, REQ-F05, REQ-F06 |
+| [SCR-S01](#scr-s01) | Customers and contacts | Team / Core | REQ-F01, REQ-F04, REQ-F05, REQ-F06 |
 | [SCR-S02](#scr-s02) | CRM pipeline and activities | Team / Core | REQ-F04 |
 | [SCR-S03](#scr-s03) | Quotation and pricing review | Team / Core | REQ-F04, REQ-F05 |
-| [SCR-S04](#scr-s04) | Sales order and mixed exchange | Team / Core | REQ-F05, REQ-F14 |
-| [SCR-S05](#scr-s05) | Prices, discounts and sales agreements | Team / Core | REQ-F05 |
-| [SCR-S06](#scr-s06) | Credit control and fulfilment/billing queue | Team / Core | REQ-F05, REQ-F06, REQ-F14 |
-| [SCR-S07](#scr-s07) | Customer invoice, cash sale and credit | Team / Core | REQ-F06, REQ-F10, REQ-F14 |
-| [SCR-S08](#scr-s08) | Customer account, recurring billing and collections | Team / Core | REQ-F06, REQ-F09, REQ-F23 |
+| [SCR-S04](#scr-s04) | Sales order and mixed exchange | Team / Core | REQ-F04, REQ-F05, REQ-F14 |
+| [SCR-S05](#scr-s05) | Prices, discounts and sales agreements | Team / Core | REQ-F04, REQ-F05 |
+| [SCR-S06](#scr-s06) | Credit control and fulfilment/billing queue | Team / Core | REQ-F04, REQ-F05, REQ-F06, REQ-F14 |
+| [SCR-S07](#scr-s07) | Customer invoice, cash sale and credit | Team / Core | REQ-F04, REQ-F06, REQ-F10, REQ-F14 |
+| [SCR-S08](#scr-s08) | Customer account, recurring billing and collections | Team / Core | REQ-F04, REQ-F06, REQ-F09, REQ-F23 |
 | [SCR-P01](#scr-p01) | Suppliers and purchasing defaults | Team / Core | REQ-F01, REQ-F07, REQ-F08 |
 | [SCR-P02](#scr-p02) | Requests, RFQs and supplier comparison | Team / Core | REQ-F07 |
 | [SCR-P03](#scr-p03) | Purchase order | Team / Core | REQ-F07, REQ-F08 |
@@ -784,6 +814,8 @@ See today’s work, exceptions and business position with a role-specific starti
 ![Proposed screen C02: Team home and work queues](screens/wireframes/C02.svg)
 
 **Multi-company** · [Scope and controls](MULTI_COMPANY.md#workspace)
+
+**CRM · F04** · [Checks CR11, CR19–20, CR47, CR49](crm/CRM_ACCEPTANCE.csv) · Show unanswered enquiries, overdue promises, transferred work and the next escalation. Return to the same authorised selection.
 
 **Users:** Operators; Manager; Finance; CFO.
 
@@ -951,6 +983,8 @@ Manage evidence and printable documents and recover safely from uncertain operat
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT26, RT55](retail/RETAIL_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR07, CR10, CR19, CR21–22, CR31–32, CR37, CR50, CR55, CR58](crm/CRM_ACCEPTANCE.csv) · Display only the permitted issued snapshot and its delivery history. Separate preview, clipboard copy, acceptance by provider, delivery and unknown outcome.
+
 **Users:** All permitted users.
 
 **Fields:** Attachment [file]; Description [text]; Visibility [scope]; Print template [choice]; Recipient [conditional]; Output version [read-only]; Operation/reference [read-only]; Last confirmed state [read-only]; Issued PDF, source and digest [version]; Legal issuer, company and book or reporting scope [output]; Recipient, statement version, cutoff, issue record and delivery outcome.
@@ -987,23 +1021,25 @@ Maintain customer identity, contacts, addresses, commercial terms and credit def
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-8) · [RT12, RT34](retail/RETAIL_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR03–09, CR13, CR19, CR25, CR29, CR39–42, CR48–49, CR53, CR56–57, CR59–60](crm/CRM_ACCEPTANCE.csv) · Review person-to-party relationships, aliases and local role activation. Show one customer timeline with privacy actions, company and historical site context.
+
 **Users:** Sales; Finance.
 
-**Fields:** *Customer name [text]; Account code [generated/editable before use]; Contacts/addresses [list]; Currency [default]; Price list [lookup]; Payment terms [lookup]; Credit limit [money]; Tax treatment [profile]; Account group/dimensions [finance]; Active/block [status]; Sales pool, sales group, delivery mode, Incoterm and shipping rule [defaults]; Critical date policy and Exclude from payment days [credit]; Group party, company extension and local terms [identity]; Sold-to, bill-to, payer, delivery site, effective address and party version.
+**Fields:** *Customer name [text] · Account code [generated/editable before use] · Contacts/addresses [list] · Currency [default] · Price list [lookup] · Payment terms [lookup] · Credit limit [money] · Tax treatment [profile] · Account group/dimensions [finance] · Active/block [status] · Sales pool, sales group, delivery mode, Incoterm and shipping rule [defaults] · Critical date policy and Exclude from payment days [credit] · Group party, company extension and local terms [identity] · Sold-to, bill-to, payer, delivery site, effective address and party version · Relationship purpose, site validity, approved aliases, privacy state and account timeline.
 
-**Actions:** Create; Edit; Add contact/address; Review balance; Place/release hold; Open statement; Review inherited and overridden defaults; Compare local overrides; Propose shared identity; Verify a proposed match and release a site for this company.
+**Actions:** Create · Edit · Add contact/address · Review balance · Place/release hold · Open statement · Review inherited and overridden defaults · Compare local overrides · Propose shared identity · Verify a proposed match and release a site for this company · Review or undo a link, inspect a shared contact and open case history.
 
-**Rules:** Duplicate identity is reviewed rather than silently merged; Historical documents keep their posted names/addresses/profile snapshots; Credit overrides need authority and reason; Deactivation preserves history and open obligations; Payment-days exemption retains the monetary limit; Local credit, accounts and tax remain independent; A shared identity grants no access to another company balance; Check each role, tax and credit setting before use and retain the issued snapshot.
+**Rules:** Duplicate identity is reviewed rather than silently merged · Historical documents keep their posted names/addresses/profile snapshots · Credit overrides need authority and reason · Deactivation preserves history and open obligations · Payment-days exemption retains the monetary limit · Local credit, accounts and tax remain independent · A shared identity grants no access to another company balance · Check each role, tax and credit setting before use and retain the issued snapshot · Unlink only authorised relationships and preserve shared data and holds.
 
 **States:** Prospect; Active; On hold; Inactive; Site held or superseded.
 
 **Effects:** Master data only; credit limits do not create ledger entries.
 
-**Acceptance:** An address or price-list change affects new eligible documents without rewriting an issued invoice (A32/A35). A new address does not rewrite a confirmed order, output or historic contribution.
+**Acceptance:** An address or price-list change affects new eligible documents without rewriting an issued invoice (A32/A35). A new address does not rewrite a confirmed order, output or historic contribution. Two buyers sharing a mailbox remain distinct. Resolving a privacy request leaves the other buyer’s contact and historical documents intact.
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
-**Requirements:** REQ-F01, REQ-F05, REQ-F06. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-S08](#scr-s08), [SCR-F03](#scr-f03), [SCR-P01](#scr-p01).
+**Requirements:** REQ-F01, REQ-F04, REQ-F05, REQ-F06. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-S08](#scr-s08), [SCR-F03](#scr-f03), [SCR-P01](#scr-p01), [SCR-S02](#scr-s02).
 
 <a id="scr-s02"></a>
 
@@ -1011,29 +1047,31 @@ Maintain customer identity, contacts, addresses, commercial terms and credit def
 
 **Team · Sales · Core · Proposed design**
 
-Manage leads, opportunities, campaigns and follow-up through quotation and conversion.
+Manage enquiries, people, deals, follow-up, customer cases, campaigns and forecasts. Follow each promise to a result.
 
 ![Proposed screen S02: CRM pipeline and activities](screens/wireframes/S02.svg)
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-5) · [SP02, SP04–05](trading/TRADING_ACCEPTANCE.csv)
 
-**Users:** Sales; Sales manager.
+**CRM · F04** · [Checks CR01–03, CR05, CR08–30, CR38, CR41–60](crm/CRM_ACCEPTANCE.csv) · Use one native queue with linked pipeline, calendar, inbox, cases, campaigns and historical reports. Keep unattended work visible.
 
-**Fields:** *Name/contact [text]; Stage [choice]; Owner [user]; Expected value/currency [money]; Expected date [date]; Source/campaign [lookup]; Activities [dated list]; Lost reason [conditional]; Lead source, opportunity stage, owner, consent, next action, probability and reason.
+**Users:** Sales · Sales manager · Service operator · Campaign operator · Privacy steward.
 
-**Actions:** Add lead; Schedule activity; Move stage; Create quotation; Convert party; Mark lost; Review pipeline; Qualify, transfer responsibility or close and reopen with history.
+**Fields:** Person or organisation and source · Contact, relationship, site and channel permission · Original receipt, responsible queue and owner · Deal type, needs, items and alternatives · Stage, probability, expected close, net value, currency and rate · Next action, appointment and response deadline · Activity, thread, case, campaign and evidence · Loss reason, competitor and reopen history · Issued version, accepted, committed and undecided quantities.
 
-**Rules:** Conversions retain original references and do not duplicate customers; Forecast value has no financial effect; Activity visibility follows record permissions; Lost or reopened opportunities keep their history; Deduplicate campaign actions and retain the conversion chain.
+**Actions:** Capture, review matches, qualify or nurture · Assign, transfer or escalate · Schedule, log a call or resolve a case · Review contacts, interests and objections · Prepare campaign and reconcile response · Move stage, record loss or reopen · Create a linked quotation or activate an approved role · Inspect dated forecast and customer history.
 
-**States:** New; Qualified; Proposal; Won; Lost; Reopened; Won, lost or overdue follow-up.
+**Rules:** Preserve the first valid receipt and original activity · Qualifying a deal never grants credit or a win · Review same-name buyers and shared inboxes · Only binding commitments count as wins · Value each open need once · Recheck objections and grants before release · No duplicate after replay.
 
-**Effects:** No stock, revenue or GL from prospects and forecasts.
+**States:** New or assigned · Working · Qualified · Nurture · Disqualified or duplicate · Proposal or negotiation · Partially awarded · Won · Lost or reopened · Overdue or blocked · Offline draft or conflict.
 
-**Acceptance:** Retry converting a won opportunity after losing the reply. One customer and one linked quotation retain the activity trail (F04/A34). Trace conversion to the accepted quote and suppress a second send after retry.
+**Effects:** No stock, revenue, GL, receivable or supply demand from pipeline changes. Hand off authorised commercial actions once.
+
+**Acceptance:** Retry the same qualified handover from a second device. One approved customer link, one requested draft and the original timeline survive. A clipboard copy stays due. Suppress a queued message after objection. Reconcile one partial win and the remaining forecast at both cutoffs (A34–35).
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
-**Requirements:** REQ-F04. **Related screens:** [SCR-S01](#scr-s01), [SCR-S03](#scr-s03), [SCR-F08](#scr-f08).
+**Requirements:** REQ-F04. **Related screens:** [SCR-S01](#scr-s01), [SCR-S03](#scr-s03), [SCR-F08](#scr-f08), [SCR-S04](#scr-s04), [SCR-S08](#scr-s08), [SCR-A05](#scr-a05), [SCR-C06](#scr-c06), [SCR-O10](#scr-o10).
 
 <a id="scr-s03"></a>
 
@@ -1049,19 +1087,21 @@ Prepare a priced offer with options, delivery terms and controlled discounting.
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-3) · [PJ02, PJ05, PJ09](projects/PROJECT_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR06, CR10, CR14, CR17–18, CR29–35, CR37, CR49–51, CR53, CR56–57, CR59](crm/CRM_ACCEPTANCE.csv) · Bind recipient decisions to the issued revision. Display booked, claimed, free accepted and undecided amounts separately.
+
 **Users:** Sales; Approver.
 
-**Fields:** *Customer/prospect [lookup]; *Quote date/valid until [dates]; Currency/rate [money basis]; *Items/services [lines]; Quantity/UOM [decimal]; Unit price/discount [decimal]; Tax/charges [profile]; Alternatives [optional lines]; Delivery/payment terms [choices]; Issued revision, expiry, currency, quantities accepted and still convertible, outcome channel.
+**Fields:** *Customer/prospect [lookup] · *Quote date/valid until [dates] · Currency/rate [money basis] · *Items/services [lines] · Quantity/UOM [decimal] · Unit price/discount [decimal] · Tax/charges [profile] · Alternatives [optional lines] · Delivery/payment terms [choices] · Issued revision, expiry, currency, quantities accepted and still convertible, outcome channel · Original need, issue digest, recipient authority, option, committed, free accepted and undecided shares.
 
 **Actions:** Save draft; Compare prices; Request approval; Issue quote; Revise; Convert selected lines to order; Issue, supersede, record a decision, convert a remaining share or produce a pro forma.
 
-**Rules:** Expired offers require deliberate revision; Discounts and minimum margin overrides require relevant permission; Alternatives are not duplicated on conversion; Quotation expiry and conversion retain revision history; Accept only the current valid revision and consume each accepted share once.
+**Rules:** Expired offers require deliberate revision · Discounts and minimum margin overrides require relevant permission · Alternatives are not duplicated on conversion · Quotation expiry and conversion retain revision history · Accept only the current valid revision and consume each accepted share once · Revalidate the granted issue at server time including direct reads and link retries.
 
 **States:** Draft; Approval required; Issued; Accepted; Expired; Superseded; Lost; Expired, partially converted or replaced.
 
 **Effects:** Commercial commitment only; no actual stock or ordinary GL.
 
-**Acceptance:** Accepted lines convert once with agreed price and lineage; no stock moves at quotation stage (J02/A04). Race acceptance on two channels and block conversion above the accepted amount. A pro forma posts nothing.
+**Acceptance:** Accepted lines convert once with agreed price and lineage; no stock moves at quotation stage (J02/A04). Race acceptance on two channels and block conversion above the accepted amount. A pro forma posts nothing. No customer sees a draft. After acceptance of six from ten and an order for four, two remain available and four undecided. Reject a further three.
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
@@ -1095,13 +1135,15 @@ Control partial fulfilment, repeated items and positive sale/negative return lin
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-8) · [RT43](retail/RETAIL_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR06, CR18, CR33–34, CR36, CR39, CR54, CR57](crm/CRM_ACCEPTANCE.csv) · Allocate only accepted shares or an authorised exception. Recheck concurrent claims, identical items on different lines and already binding awards.
+
 **Users:** Sales; Warehouse; Manager.
 
 **Fields:** *Customer [lookup]; *Order/date [identity]; Currency/payment terms [defaults]; *Signed quantity/UOM [line]; *Item/service [line]; Price/discount/tax [line]; Delivery/return warehouse [conditional]; Original return source [conditional]; Delivery schedule [dates]; Goods/billing/money progress [read-only]; Inherited delivery and sales fields [override history]; Published price version and line eligibility [terms]; Selling and buying company, partner rule, pair and remaining share [intercompany]; Gross ordered, assigned, picked and open shares by immutable line ID; Source share, ordered and base units, schedule, requested and confirmed date, reserved, delivered and open quantities.
 
 **Actions:** Save; Confirm; Reserve; Release to warehouse; Receive return; Create invoice/credit; Cancel remainder; Allocate eligible lines to a Transport Route; Inspect end discount and document layout; Generate or view paired purchase order; Review partner status; Compare site promises and request a split with authority; Recheck supply and credit, amend remaining demand, split schedules or short-close with reason.
 
-**Rules:** Keep +10 and -2 as separate lines and physical operations; Expected returns cannot provide available stock; Cancellation only closes unperformed portions; Apply approved policy to blanket releases and selected drop shipment. Linked intercompany sales are core; Mixed billing follows one configured invoice/credit representation; A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity; Show remaining demand after all active allocations and holds; Direct delivery cannot consume quantities already committed to another route; Retain deliberate overrides and reporting dimensions; Resolve conflicting order layouts before combined billing; Generate once per approved source share; Link partial shipments, invoices and amendments without reciprocal loops; Never distribute prior fulfilment greedily across identical lines or consume another owner’s balance; Reapprove material changes and release only unused commitments.
+**Rules:** Keep +10 and -2 as separate lines and physical operations · Expected returns cannot provide available stock · Cancellation only closes unperformed portions · Apply approved policy to blanket releases and selected drop shipment. Linked intercompany sales are core · Mixed billing follows one configured invoice/credit representation · A blanket release consumes the remaining agreement once and a cancellation restores only the eligible unused quantity · Show remaining demand after all active allocations and holds · Direct delivery cannot consume quantities already committed to another route · Retain deliberate overrides and reporting dimensions · Resolve conflicting order layouts before combined billing · Generate once per approved source share · Link partial shipments, invoices and amendments without reciprocal loops · Never distribute prior fulfilment greedily across identical lines or consume another owner’s balance · Reapprove material changes and release only unused commitments · Allocate only accepted shares or an authorised exception. Recheck concurrent claims, identical items on different lines and already binding awards.
 
 **States:** Draft; Confirmed; On hold; Part fulfilled; Part billed; Completed; Remainder cancelled; Short at selected site; Short, rescheduled or partially fulfilled.
 
@@ -1111,7 +1153,7 @@ Control partial fulfilment, repeated items and positive sale/negative return lin
 
 **Worked checks** · [Q02](WORKED_ACCEPTANCE_CASES.md#q02) · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q04](WORKED_ACCEPTANCE_CASES.md#q04) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F05, REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-W06](#scr-w06), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02), [SCR-D01](#scr-d01), [SCR-P03](#scr-p03), [SCR-P04](#scr-p04).
+**Requirements:** REQ-F04, REQ-F05, REQ-F14. **Related screens:** [SCR-W03](#scr-w03), [SCR-W04](#scr-w04), [SCR-W05](#scr-w05), [SCR-W06](#scr-w06), [SCR-S07](#scr-s07), [SCR-M02](#scr-m02), [SCR-D01](#scr-d01), [SCR-P03](#scr-p03), [SCR-P04](#scr-p04), [SCR-S02](#scr-s02).
 
 <a id="scr-s05"></a>
 
@@ -1137,13 +1179,15 @@ Maintain effective price lists, item/customer relations, promotions, charges and
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-8) · [RT06, RT11, RT12, RT15, RT34, RT35](retail/RETAIL_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR35, CR37–38](crm/CRM_ACCEPTANCE.csv) · Retain signed terms, release consumption, representative attribution and one renewal review per eligible notice window.
+
 **Users:** Sales manager; Finance.
 
 **Fields:** *Rule/name [text]; *Valid dates [range]; Customer/group [relation]; Item/group/variant [relation]; Currency/UOM [basis]; Quantity breaks [decimal]; Price/discount [decimal]; Priority/combinability [policy]; Exclusions [relations]; Approval limit [money]; Agreement ceiling, released and available [quantities]; Valid dates and priority [policy]; Trade Agreement Journal and matrix [revision]; End discount eligibility [row]; Group applicability, effective version and company override [terms]; Effective version, eligible price candidates, priority, concession, promotion usage and agreement balance.
 
 **Actions:** Create version; Simulate price; Review conflicts; Approve; Activate; Expire; Review blanket releases; Explain rejected price; Simulate matrix; Approve journal; Publish complete version; Simulate across permitted companies; Explain the price waterfall, preview a release and publish with approval.
 
-**Rules:** Specific/group/default precedence is explicit; Stacking and rounding have a declared policy; Existing confirmed price commitments require explicit repricing; Rebate eligibility is separate from invoice discounting; Resolve price and discount precedence, currency, validity and rounding before freezing the accepted revision; Use the posting evaluator; Apply the end discount to eligible discounted lines with per-line rounding; Preserve original terms for credits and offline sales; Show the winning version per company; Protect issued prices when a group list changes; Distinguish blank and authorised zero, cap combined discounts and preserve rounding shares.
+**Rules:** Specific/group/default precedence is explicit · Stacking and rounding have a declared policy · Existing confirmed price commitments require explicit repricing · Rebate eligibility is separate from invoice discounting · Resolve price and discount precedence, currency, validity and rounding before freezing the accepted revision · Use the posting evaluator · Apply the end discount to eligible discounted lines with per-line rounding · Preserve original terms for credits and offline sales · Show the winning version per company · Protect issued prices when a group list changes · Distinguish blank and authorised zero, cap combined discounts and preserve rounding shares · Retain signed terms, release consumption, representative attribution and one renewal review per eligible notice window.
 
 **States:** Draft; Approved; Scheduled; Active; Expired; Superseded; Publication blocked; Conflicting price or exhausted agreement.
 
@@ -1153,7 +1197,7 @@ Maintain effective price lists, item/customer relations, promotions, charges and
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
-**Requirements:** REQ-F05. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-R01](#scr-r01), [SCR-F03](#scr-f03), [SCR-O11](#scr-o11).
+**Requirements:** REQ-F04, REQ-F05. **Related screens:** [SCR-S03](#scr-s03), [SCR-S04](#scr-s04), [SCR-R01](#scr-r01), [SCR-F03](#scr-f03), [SCR-O11](#scr-o11), [SCR-S02](#scr-s02).
 
 <a id="scr-s06"></a>
 
@@ -1173,13 +1217,15 @@ Review credit exposure and convert eligible delivery portions into invoices with
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-9) · [SP16–18, SP21–22, SP57](trading/TRADING_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR36, CR40](crm/CRM_ACCEPTANCE.csv) · Show the credit hold and promise without adding open forecast. Refresh site, exposure, due terms and available supply before release.
+
 **Users:** Sales manager; Finance; Sales.
 
 **Fields:** Customer/date/status [filters]; Credit limit/exposure [read-only]; Due/overdue/ordered/delivered [separate measures]; Ready lines [selection]; Billing quantity [decimal]; Hold reason [text]; Override [permission]; Consolidation basis [choice]; Due and critical dates, invoice tolerance and days exemption [policy]; Exposure, rule, stage, scope and release expiry [decision]; Local limit, group decision, rate and commitment [credit]; Exposure by stage, oldest overdue, local and shared limits, grace, exceptions and hold owner.
 
 **Actions:** Review hold; Approve release; Open order; Select delivery portions; Preview invoice; Create invoice; Send reminder; Open readiness for the selected route; Compare proposed policy; Grant one-use release; Recheck free-text billing; Compare authorised group exposure; Compare policy, submit or approve a bounded release and inspect outstanding demand.
 
-**Rules:** Exposure components and treatment of unbilled deliveries are profile-defined; Revalidate available-to-bill quantity at commit; Consolidation preserves every original line; Credit release is not stock allocation; Reminders show selected recipients and content; When billing already exposed goods replace the corresponding unbilled exposure without counting it twice; Refresh route readiness after a credit decision; Recheck each eligible billing share before generation; Check order, dispatch and billing separately; A days exemption never bypasses the limit; Reject changed or consumed releases; Enforce both policies when configured and reserve headroom atomically; A local exception cannot release a group hold; Recheck exposure when progressing a line and consume an override once.
+**Rules:** Exposure components and treatment of unbilled deliveries are profile-defined · Revalidate available-to-bill quantity at commit · Consolidation preserves every original line · Credit release is not stock allocation · Reminders show selected recipients and content · When billing already exposed goods replace the corresponding unbilled exposure without counting it twice · Refresh route readiness after a credit decision · Recheck each eligible billing share before generation · Check order, dispatch and billing separately · A days exemption never bypasses the limit · Reject changed or consumed releases · Enforce both policies when configured and reserve headroom atomically · A local exception cannot release a group hold · Recheck exposure when progressing a line and consume an override once · Show the credit hold and promise without adding open forecast. Refresh site, exposure, due terms and available supply before release.
 
 **States:** Ready; Credit hold; Awaiting goods; Part billed; Exception; Cleared; Comparison only; Release consumed; Held, expired release or awaiting supply.
 
@@ -1189,7 +1235,7 @@ Review credit exposure and convert eligible delivery portions into invoices with
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q13](WORKED_ACCEPTANCE_CASES.md#q13)
 
-**Requirements:** REQ-F05, REQ-F06, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W05](#scr-w05), [SCR-S07](#scr-s07), [SCR-S08](#scr-s08), [SCR-D01](#scr-d01).
+**Requirements:** REQ-F04, REQ-F05, REQ-F06, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W05](#scr-w05), [SCR-S07](#scr-s07), [SCR-S08](#scr-s08), [SCR-D01](#scr-d01), [SCR-S02](#scr-s02).
 
 <a id="scr-s07"></a>
 
@@ -1221,13 +1267,15 @@ Issue invoices, cash sales and credits, including free-text billing with a separ
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11) · [PJ25–33, PJ39, PJ41, PJ54, PJ56](projects/PROJECT_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR28, CR39, CR43–44](crm/CRM_ACCEPTANCE.csv) · Link the original commissioned and attributed sale to posted corrections using its original split. Exclude unrelated payment and rebate amounts.
+
 **Users:** Sales; Finance; Cashier where enabled.
 
 **Fields:** *Customer [lookup]; *Document kind [stock, service, cash, credit or free text]; *Accounting/document dates [dates]; *Lines [source allocations or direct]; Signed quantity/price [decimals]; Tax/discount/charges [details]; Goods action [conditional]; Original invoice/reason [credit]; Payment now [optional]; Totals/progress [read-only]; Description, income account and dimensions [free text]; Rate, discount, tax code and inclusive flag [per line]; Receivable, due date, external reference and original row [links]; Unapplied credit and live outstanding [balance]; Issuing company, supplier bill share and pair [intercompany]; Source invoice row, undelivered or unbilled share, creditable tax and original value; Original delivery share and interim balance by line; Delivered and unbilled share, service period, tax split, instalments, invoice issuer and original reference.
 
 **Actions:** Save draft; Preview; Post invoice; Post credit; Record payment; Print/send; Open correction; View transactions; New Free Text Invoice; New Free Text Credit Note; Allocate or undo; Request small-balance write-off; View owned voucher; Retrieve issued PDF; Inspect linked bill and correction; Compare credit basis; Trace settlement; Inspect billed share and issue owner; Split or consolidate eligible deliveries, bill a service, issue a linked partial credit or trace the original.
 
-**Rules:** Already delivered goods are not issued again; Price-only credit has no goods action; A paid invoice credit becomes available credit until allocated/refunded; Combined sale/payment uses one recoverable operation; Mixed invoice or linked credit follows the chosen document policy exactly once; Free-text mode requires no item, order or delivery; No stock, COGS or automatic ordinary rebate on item-free rows; Use one balanced voucher and one independent customer open item; Validate remaining net and tax under lock; An original reference alone does not settle a credit; Resolve downstream links before cancellation; Validate tax, periods and numbering in the issuer; Keep free-text and goods evidence separate; Keep price-only and item-free credits separate from physical returns; Already delivered goods are never issued a second time. Free-text credits have no stock effect; Keep free-text entries item-free and separate invoicing, goods acceptance, payment and refund.
+**Rules:** Already delivered goods are not issued again · Price-only credit has no goods action · A paid invoice credit becomes available credit until allocated/refunded · Combined sale/payment uses one recoverable operation · Mixed invoice or linked credit follows the chosen document policy exactly once · Free-text mode requires no item, order or delivery · No stock, COGS or automatic ordinary rebate on item-free rows · Use one balanced voucher and one independent customer open item · Validate remaining net and tax under lock · An original reference alone does not settle a credit · Resolve downstream links before cancellation · Validate tax, periods and numbering in the issuer · Keep free-text and goods evidence separate · Keep price-only and item-free credits separate from physical returns · Already delivered goods are never issued a second time. Free-text credits have no stock effect · Keep free-text entries item-free and separate invoicing, goods acceptance, payment and refund · Link the original commissioned and attributed sale to posted corrections using its original split. Exclude unrelated payment and rebate amounts.
 
 **States:** Draft; Approval required; Posting; Issued; Part paid; Paid; Credit available; Reversed; Unallocated credit; Written off; Amended; Over-credit blocked; Awaiting remaining delivery; Part billed, disputed or corrected.
 
@@ -1237,7 +1285,7 @@ Issue invoices, cash sales and credits, including free-text billing with a separ
 
 **Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q11](WORKED_ACCEPTANCE_CASES.md#q11)
 
-**Requirements:** REQ-F06, REQ-F10, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-C04](#scr-c04), [SCR-S06](#scr-s06), [SCR-C06](#scr-c06), [SCR-F04](#scr-f04), [SCR-P05](#scr-p05).
+**Requirements:** REQ-F04, REQ-F06, REQ-F10, REQ-F14. **Related screens:** [SCR-S04](#scr-s04), [SCR-W06](#scr-w06), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-C04](#scr-c04), [SCR-S06](#scr-s06), [SCR-C06](#scr-c06), [SCR-F04](#scr-f04), [SCR-P05](#scr-p05), [SCR-S02](#scr-s02).
 
 <a id="scr-s08"></a>
 
@@ -1257,13 +1305,15 @@ View dated outstanding balances, subscriptions/recurring schedules and collectio
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-8) · [RT32, RT45](retail/RETAIL_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR39–40, CR59](crm/CRM_ACCEPTANCE.csv) · Open the authorised customer timeline at the requested cutoff. Link promises, credits, receipts and disputed balances without offsetting supplier amounts.
+
 **Users:** Sales; Finance.
 
 **Fields:** *Customer [lookup]; *As-of date [date]; Due-date basis [choice]; Invoices/credits/advances [read-only]; Recurring schedule [frequency/date]; Terms/instalments [schedule]; Reminder history [read-only]; Disputed amounts [reason]; Free-text balances and unused credit [account]; Service interval, rate revision, billing date, dispute, unused credit and reminder status; Schedule version, billed interval, due share, unapplied credit, rebate and refund reference.
 
 **Actions:** Open statement; Match receipt/credit; Create reminder; Generate due recurring draft; Pause schedule; Export statement; View original and credit allocations; Review proration; Recheck reminder; Preview an as-of statement, retry a run, allocate or request a refund.
 
-**Rules:** Historical outstanding reverses the effect of settlements after the cutoff; Recurring jobs use period/source identity to avoid duplicates; Disputes do not silently change the ledger; Reminder and billing recipients are explicit; Explain any difference between invoice due and net customer position; Recheck current eligibility at delivery without rewriting the issued statement; Protect period uniqueness and show credits and later allocations separately.
+**Rules:** Historical outstanding reverses the effect of settlements after the cutoff · Recurring jobs use period/source identity to avoid duplicates · Disputes do not silently change the ledger · Reminder and billing recipients are explicit · Explain any difference between invoice due and net customer position · Recheck current eligibility at delivery without rewriting the issued statement · Protect period uniqueness and show credits and later allocations separately · Open the authorised customer timeline at the requested cutoff. Link promises, credits, receipts and disputed balances without offsetting supplier amounts.
 
 **States:** Current; Overdue; Disputed; Credit available; Schedule active; Paused; Generation failed; Reminder suppressed; Paused, unapplied or partially settled.
 
@@ -1273,7 +1323,7 @@ View dated outstanding balances, subscriptions/recurring schedules and collectio
 
 **Worked checks** · [Q03](WORKED_ACCEPTANCE_CASES.md#q03) · [Q05](WORKED_ACCEPTANCE_CASES.md#q05) · [Q15](WORKED_ACCEPTANCE_CASES.md#q15)
 
-**Requirements:** REQ-F06, REQ-F09, REQ-F23. **Related screens:** [SCR-S07](#scr-s07), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-F08](#scr-f08).
+**Requirements:** REQ-F04, REQ-F06, REQ-F09, REQ-F23. **Related screens:** [SCR-S07](#scr-s07), [SCR-M01](#scr-m01), [SCR-M02](#scr-m02), [SCR-F08](#scr-f08), [SCR-S02](#scr-s02).
 
 <a id="scr-p01"></a>
 
@@ -3027,6 +3077,8 @@ The earlier wireframe illustrates layout only. Apply the current fields, actions
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17) · [PJ01–09, PJ12–18, PJ21–60](projects/PROJECT_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR34](crm/CRM_ACCEPTANCE.csv) · A binding project award consumes the same accepted share once. A later order against that award cannot generate a second win.
+
 **Users:** Project manager; Contributor; Finance; Billing.
 
 **Fields:** *Project, company, book, profile and owner; Customer and contract where required; Activity, baseline, dependency and capacity; Progress and change evidence; Time, expense, stock and service shares; Pricing and cost policy; Commitment, cost and forecast; Available, held, billed and reopened quantities; Recognition, retention and margin subject to access.
@@ -3056,6 +3108,8 @@ Manage issues, service levels, installed items and planned maintenance through c
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-11) · [FA26, FA33](assets/ASSET_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ21, PJ24](projects/PROJECT_ACCEPTANCE.csv)
+
+**CRM · F04** · [Checks CR38, CR41](crm/CRM_ACCEPTANCE.csv) · Only where enabled, receive a controlled case-to-job link. Keep intake, escalation, response and closure in S02 even when field service is disabled.
 
 **Users:** Service desk; Technician; Service manager.
 
@@ -3159,6 +3213,8 @@ Grant scoped capabilities and revoke access without making system administration
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT02, RT03, RT04, RT21, RT24, RT55](retail/RETAIL_ACCEPTANCE.csv)
 
+**CRM · F04** · [Checks CR09–10, CR25–26, CR52](crm/CRM_ACCEPTANCE.csv) · Enforce actual-user and territory grants on appointments, notes, campaign releases and access after transfer. Separate relationship from authority.
+
 **Users:** Security administrator; Authorised approver.
 
 **Fields:** *User/device [identity]; *Business membership [scope]; Roles [selection]; Record/field/export policy [rules]; Approval limits/maker-checker [policy]; Session/device status [read-only]; Offline POS allowance [qualified]; Revocation reason [conditional]; Dated company assignments, group rights, device and book scope [membership].
@@ -3198,6 +3254,8 @@ Design private applications in the native workspace, extend standard DocTypes an
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17) · [PJ50](projects/PROJECT_ACCEPTANCE.csv)
 
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT48](retail/RETAIL_ACCEPTANCE.csv)
+
+**CRM · F04** · [Checks CR52](crm/CRM_ACCEPTANCE.csv) · Preview the published stage, reason and evidence rules. An extension cannot bypass a permission decision or release an unissued offer.
 
 **Users** include the system configurator, module owner, application developer, application administrator and authorised support user. Each sees only permitted tools.
 
@@ -3285,6 +3343,8 @@ Set up a fresh business or import opening/full history while preserving pending 
 
 **HR and payroll** · Open the protected employer package in [H06](#scr-h06). Choose opening, history, provider or comparison. Require HP45 and HP53.
 
+**CRM · F04** · [Checks CR53–55, CR60](crm/CRM_ACCEPTANCE.csv) · Compare live versus inert historical CRM records, permission evidence, unapplied work, rejected keys and signed quote residuals before activation.
+
 **Users:** Implementation administrator; Finance approver; Group administrator.
 
 **Fields:** *Business/profile [identity]; Fiscal years/currencies [settings]; Masters/accounts/tax [mappings]; *Opening or history scope [choice]; Source/date/key [file metadata]; Stock layers/open AR/AP [datasets]; External payroll journal [optional batch]; Exceptions/control totals [read-only]; Import destination, live mode, owner dates and cutoff [rebates]; Tenant, company code, name, colour, hierarchy, dates and reporting currency [organisation]; Historic paid amount, remaining item, source key, original due date and control comparison. Package revision, scope, coverage, checkpoints, controls and quarantined groups.
@@ -3332,6 +3392,8 @@ Manage the [mandatory REST API and read-only MCP server](#integration-workflows)
 **POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT20, RT40, RT48, RT49, RT58](retail/RETAIL_ACCEPTANCE.csv)
 
 **HR and payroll** · Prevent private payroll discovery and generic mutation. Verify safe projections and revocation under HP04, HP52 and HP58.
+
+**CRM · F04** · [Checks CR02, CR08–09, CR21, CR24–27, CR51–55, CR58, CR60](crm/CRM_ACCEPTANCE.csv) · Track campaign and offer operations, held replies and unresolved delivery attempts. Reauthorise every manual release and reconcile before retry.
 
 **Users:** Integration administrator, Support, Security administrator and Integration developer.
 
@@ -3564,6 +3626,8 @@ Resolve shifts, attendance, leave and paid allocation before payroll closes.
 Explain every difference and approve the exact frozen gross-to-net result.
 
 ![Pay run review · illustrative Flutter layout](screens/wireframes/H04.svg)
+
+**CRM · F04** · [Checks CR44](crm/CRM_ACCEPTANCE.csv) · Take approved employee entitlement and original shares through reversal once. Keep payroll amounts out of CRM, separate from agency fees and rebates.
 
 **Users** · Payroll officer, Payroll approver.
 
@@ -3975,7 +4039,7 @@ All 28 published requirement families remain visible. These are normative target
 | REQ-F01 | **Business setup:** legal entities, fiscal years, charts, base/reporting currencies, branches, warehouses, numbering, addresses, contacts, bank accounts, opening balances and generic tax defaults. Support a fresh business and a business with history. Support one or many companies in a tenant, dated groups, independent books and chart templates. | Setup produces usable defaults; legal-entity data cannot mix; imported balances reconcile before normal use. Keep company identity, calendar, tax registration, numbering, bank, close and control balances independent. | SCR-C01, SCR-S01, SCR-P01, SCR-W02, SCR-F02, SCR-F03, SCR-A04, SCR-A08, SCR-L01, SCR-L09 |
 | REQ-F02 | **Metadata and customisation:** fields, custom entities, lists, forms, workflows, print formats, reports, imports, notifications and role workspaces. Preserve existing customer extensions and custom values. Deliver [Atlas Studio](ATLAS_STUDIO.md) and [Rust and Flutter applications](EXTENSION_FRAMEWORK.md) with custom DocTypes and scoped standard document extensions in M3. | Prove versioned migration, server enforcement and native Flutter behaviour. No customisation may bypass posting controls or change posted facts. | SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03 |
 | REQ-F03 | **Users and governance:** role/company/record/field permissions, approval limits, segregation of duties, device membership, session revocation and audit. Discover authorised assignments after one sign-in. Bind roles, devices and credentials to each company. | Server or local authority validates permissions at commit; reports and exports enforce the same scope as screens. Preserve concurrent company workspaces. Revoke one assignment without granting access through another. | SCR-C01, SCR-C02, SCR-C03, SCR-C05, SCR-M04, SCR-A01, SCR-A02, SCR-A07, SCR-A08, SCR-L01, SCR-L10 |
-| REQ-F04 | **CRM:** leads, prospects, opportunities, quotations, campaigns, activities, appointments, contacts, pipeline, lost reasons and conversion history. | Conversion preserves party, quotation and source links; forecasting or a lead does not create financial entries. Preserve party roles, dated stages, campaign attribution, contact permissions, appointment conflicts, issued offer revision and a replay-safe handover. | SCR-S02, SCR-S03 |
+| REQ-F04 | **[CRM completeness](CORE_CRM.md) · mandatory M3.** Cover leads and prospects, customer roles and contacts, ownership, opportunities and alternatives, activities, appointments, campaigns and permissions, quotation handover, sales outcomes, retention, complaints and dated reporting. | Qualify J02 from first enquiry through fulfilment and follow-up. Preserve source, owner, loss and reopening history. Respect channel, identity, access and availability controls. Only current issued offers may receive decisions. Confirm accepted shares once. Prove [CR01–57 and CE01–20](crm/README.md) with no speculative posting, then operate CR58–60 in M4. |
 | REQ-F05 | **Sales:** quotations, orders, blanket arrangements, repeated items, alternatives, variants, price lists, promotions, discounts, charges, payment terms, credit limits and delivery schedules; optional drop shipment and mandatory intercompany trading in Team. Use a Trade Agreement Journal and matrix, line then eligible end discounts, delivery defaults and credit comparison. Resolve shared party, pricing versions, overrides and group exposure. | Partial delivery/billing works by stable line identity; commitments and actual movements remain distinct; mixed positive/negative order lines are supported. Publish a complete approved version. Preserve overrides, original discounts and one-use credit decisions through dispatch and billing. A sale can create the paired purchase order once. Check aggregate and local limits independently. Preserve approved zero versus blank, promotion and bundle use, original promise, schedules, exposure by stage and exact remaining quantity by source. Recheck changes against limits. An accepted, current offer is consumed once across every channel. | SCR-S01, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-W03, SCR-W05, SCR-D01, SCR-L03, SCR-L09 |
 | REQ-F06 | **Customer billing:** invoices, cash sales, free-text/service invoices, subscriptions, recurring invoices, credit notes, advances, instalments, dunning and statements. Offer distinct item-free invoices and credits with income account, tax and dimensions on each line. | Stock and non-stock lines post once; credit, refund and goods return remain independent; original taxes/discounts and correction reasons are traceable. One owned voucher and settleable open item per free-text document. No stock, COGS or automatic ordinary rebate. A source link alone cannot settle it. Preserve each instalment, original service interval and billed share. Separate a credit, its allocation, a refund and any goods return. Permit grouping only for compatible issuer, payer, tax, terms and output requirements. Keep original share evidence, independent credits, approved service intervals and durable Team billing jobs. | SCR-S01, SCR-S06, SCR-S07, SCR-S08, SCR-M02, SCR-W06, SCR-F08, SCR-O11, SCR-L02, SCR-L03, SCR-L05, SCR-L07 |
 | REQ-F07 | **Procurement:** material requests, RFQs, supplier quotations/comparison, purchase orders, supplier scorecards, approvals, receipts, rejected goods, price/quantity tolerances and matching. Link intercompany purchase and sale lines automatically in either initiation direction. | Order → multiple receipts → partial/multiple supplier invoices reconciles without receiving stock twice. Record expected and actual receipts separately and block mismatched or duplicated shares. Preserve supplier eligibility, invitation revisions, comparable cost, capacity, cumulative approval limits, scored evidence, acknowledgment and short-close. Separate owned, held, accepted and payable quantities. | SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-W03, SCR-O04, SCR-L04, SCR-L09 |
@@ -4061,7 +4125,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 - [Design tokens](screens/DESIGN_TOKENS.json)
 - [Binding stock and warehouse rules](CORE_STOCK_AND_WAREHOUSE.md) · [Checks and scope](stock/README.md) · [Command contracts](stock/STOCK_COMMANDS.md)
 
-- [Published specification v1.20](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Published specification v1.21](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Independent posting cases](WORKED_ACCEPTANCE_CASES.md#q07)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)

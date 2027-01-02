@@ -1,0 +1,27 @@
+{
+  "scope": "Synthetic examples only. Independent scenarios, not a single accounting period.",
+  "forecast": {
+    "reporting_currency": "EUR",
+    "rates": {"EUR": "1", "USD": "0.90"},
+    "needs": [
+      {"id":"N1", "value":"1000", "currency":"EUR", "probability":"40", "status":"open", "selected":true},
+      {"id":"N1", "value":"1200", "currency":"EUR", "probability":"40", "status":"open", "selected":false},
+      {"id":"N2", "value":"600", "currency":"USD", "probability":"50", "status":"open", "selected":true},
+      {"id":"N3", "value":"300", "currency":"EUR", "probability":"40", "status":"lost", "selected":true}
+    ],
+    "expected":["1540.00","670.00"]
+  },
+  "offer": {"issued":"10","accepted":"6","order":"4","retry":"4","excess":"3","expected":["4","2","4"]},
+  "campaign": {
+    "invoiced":"1000","credit":"200","shares":["0.70","0.30"],"costs":["140","0"],
+    "expected":["560.00","240.00"],"expected_multiples":["4.00",null],
+    "audience":["E1","E2","E2","E3","E4"],"authority":["E1","E2","E4"],"objected":["E4"],"expected_handoffs":["E1","E2"]
+  },
+  "commission":{"rate":"0.05","split":["0.60","0.40"],"earned":["30.00","20.00"],"reversal":["6.00","4.00"],"net":["24.00","16.00"]},
+  "response":{
+    "zone":"Europe/Malta","start":"2027-01-08T16:45","clock":[9,17],
+    "events":[["auto","2027-01-08T16:46"],["human","2027-01-11T09:15"],["qualified","2027-01-11T10:00"]],
+    "expected_working_minutes":[30,75],"expected_elapsed_to_qualification":3915
+  },
+  "credit":{"already_exposed":"850","proposed":"200","limit":"1000","expected_exposure":"1050","expected_hold":true}
+}

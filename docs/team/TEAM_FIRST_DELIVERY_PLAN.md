@@ -19,6 +19,26 @@ Use one versioned synthetic package with independent expectations, two unrelated
 
 **Validation budget.** Use [local checks and manual CI](../CI_POLICY.md). Run focused tests during delivery and relevant full suites before qualification. Coordinate one hosted round for the M3 candidate and one for M4. Additional runs require a failed check, a changed candidate or mandatory evidence unavailable locally. No automatic runs or separate rounds per stream, issue, import or assessment.
 
+<a id="crm-delivery"></a>
+
+## Specification 1.21 · CRM completeness required for M3
+
+F04 extends BP01 and J02. Preserve native Flutter and the Rust/PostgreSQL authority. Apply the [product contract](../specification/CORE_CRM.md), [ownership and review dates](../specification/crm/CRM_WORKSTREAMS.csv), [acceptance procedures](../specification/crm/CRM_ACCEPTANCE.csv) and [canonical evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#crm-evidence). Keep the existing five streams and all earlier gates. Scope and implementation remain inside the existing two milestones.
+
+| Stream | First deliverable and shared evidence |
+| --- | --- |
+| A · Finance and multi-company | #6 freezes identity, calendar, win, credit, reporting, channel rules and reviewers. #7–9 qualify scoped roles and replay. #15 and #26 reconcile balances and REP33–35. #37 holds the integrated result. |
+| B · Inventory and costing | #18, #19 and #28 supply item, capacity and return controls. Prove a single award for competing commitments and no speculative reservation. Requalify pilot repairs under #46. |
+| C · Trading and rebates | #11 leads the complete enquiry-to-award workflow. Sequence capture and identity, activities and choices, decision and retry, then campaigns, retention and reports. Hand off priced sales, cases and reversal evidence to #12–14, #29 and #32. |
+| D · Flutter and distribution | #25, #27, #30, #31 and #36 own native queue, appointment, Studio and operational history. #38 verifies actual operators and devices. Preserve accessibility, keyboard use and safe offline drafts. |
+| E · Migration and reconciliation | Start #34 now. #33 supplies Rust authority, protected projections, REST/MCP and delivery controls. #35 validates restart. Rehearse inert history, uncertain provider status and reapplication of objections after restore. |
+
+**2027 handoffs.** Keep the January sale first. By 15 January agree scope, actors, calendars, attribution and response rules, provider controls, workload limits and independent expectations. By 29–31 January show a representative enquiry and linked sale with opening, interrupted handover and replay. Join the 12–15 February week. Exercise a credit and backdated change by 24 February. Submit results or named gaps on 25 February for assessment on 26 February and technical review on 28 February. Retain the 19 March performance review.
+
+**M3.** Require CR01–56, CE01–20 and every core CRM finding and observation on 24 March under #37. Require CR57 on 26 March under #38. Keep the 31 March RC conditional. Never relocate a missing capability to M4.
+
+**M4.** Follow the [operating pilot](TEAM_1_0_SCOPE_AND_PILOT.md#crm-pilot). Require CR58 before entry, CR59 through actual April close and CR60 before release. Keep 14 May approval and 17 May availability conditional. Use focused local evidence first and one coordinated manual hosted round per milestone under [the existing exceptions](../CI_POLICY.md). Reforecast delays instead of reducing scope.
+
 <a id="hr-delivery"></a>
 
 ## Specification 1.20 · Complete HR and native payroll required in M3

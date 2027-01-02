@@ -1,5 +1,7 @@
 # Atlas Team · Sales and purchasing qualification
 
+**Specification 1.21 · Mandatory Team CRM.** Use [the CRM contract](../CORE_CRM.md#gates) and [CR01–60](../crm/CRM_ACCEPTANCE.csv) alongside SP04–08. Qualification may produce a draft. Bind a win only to confirmed scope, reconcile subsequent releases once and preserve all 145 outcome decisions.
+
 **Specification 1.13 · User edition 1.11 · Mandatory for M3.** All Atlas results remain pending. The [Team baseline](../../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence) and its issues own status and evidence.
 
 ## What to build and prove

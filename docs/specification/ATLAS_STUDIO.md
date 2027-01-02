@@ -1,5 +1,7 @@
 # Atlas Studio · Native application designer
 
+**Specification 1.21 · Mandatory Team CRM.** [CR15 and CR52](crm/CRM_ACCEPTANCE.csv) require a native stage and validation preview with a protected data probe. Verify install, upgrade, disable, uninstall and rollback with live histories. No extension can release an unissued offer or bypass an objection.
+
 **Specification 1.20 · [Protected payroll](CORE_HR_AND_PAYROLL.md#71-authorised-views-and-eu-country-packages).** Use synthetic examples only. HP52 rejects private fields, attachments, search counts or payroll actions reached through metadata, preview, export, extension handlers or a broader report. A designer cannot grant pay, submission or settlement authority.
 
 **Specification 1.19 · [REST API and MCP server](REST_AND_MCP.md#gates) are mandatory for Team M3.** In A02 preview permitted schema changes, child links and exposure differences. Require explicit publication and separate grants in A01 and A05. Exercise suspension, rollback, access removal and unrelated companies in RM03 and RM19.

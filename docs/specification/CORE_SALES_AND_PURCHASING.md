@@ -1,5 +1,7 @@
 # Atlas Team · Sales and purchasing
 
+**Specification 1.21 · CRM completeness is mandatory for M3.** [F04 and J02](CORE_CRM.md#gates) extend SP02 and SP04–08. Use all [24 CRM outcomes and 35 selling interfaces](crm/CRM_COVERAGE.csv), [the effect table](crm/CRM_EFFECTS.csv) and [the same offer controls](crm/CRM_COMMANDS.md) for Flutter, portal, REST, projects and retail.
+
 **Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** Use F21, BP09 and SP55 for published quotes, assisted checkout, offers, payment and return rights, order collection, retail import and terminal reconciliation. Preserve independent goods, billing, refund and settlement decisions.
 
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11)** — Bind accepted quote shares to project change orders. Relieve procurement commitments once and preserve accepted accruals. Reserve partial work until official billing. Reopen only authorised credited units.
@@ -162,7 +164,10 @@ Retain [shared masters](MULTI_COMPANY.md) with effective local customer and supp
 | Change defaults | Resolve local site, local party then group defaults under an explicit precedence table. Show the source of each value. Distinguish inherit, deliberately clear and override. Changing an address must not rewrite a signed quote or issued invoice. |
 | Qualify a lead | Assign owner, source, opportunity, stage, probability, expected close, value and next activity. Keep stage changes and reasons effective-dated. A reminder must survive staff reassignment. Forecast open opportunities once, in the chosen currency, using the dated probability. |
 | Convert or lose | Check linked party and previous conversion under lock. Create or connect the approved customer and one requested quotation, preserving activities. A lost opportunity needs a reason, date and competitor where known. Reopening retains the original loss. |
+| Record a win | A qualified handover may prepare a quotation. A quotation can be accepted without being ordered. Only a confirmed order or an authorised binding award records a win for its share. Deduct releases against a prior award once. Track remaining needs, invoices and cash separately. |
 | Manage campaigns | Track audience, suppression, consent status, contact outcome, cost and attribution rule. Track appointments and conflicts. Keep SMS or email transport behind the selected connector and access policy. |
+
+Use the [CRM workflow](CORE_CRM.md#identity) for contact rights, queue ownership, first response, campaign history and relationship changes. A prospect can have its own draft without automatically granting a local customer role or opening a credit account. In SP04 use the approved local customer route. Test the prospect-only path separately.
 
 > Fixture. After a lost reply, retry a conversion on another device. Expect one party link, one quotation and the same timeline. A €1,000 opportunity at 40% contributes €400 to forecast and zero to revenue, stock and receivables.
 
@@ -585,6 +590,8 @@ Cash €170 + receivables €24.05 + inventory €60 + net tax asset €3.45 = �
 ## 22. When to accept sales and purchasing
 
 **Release decision** · Two milestones  •  Same build, same evidence, no extra CI
+
+Require [the full CRM decision](CORE_CRM.md#gates) alongside all trading evidence. Link each CR procedure to the existing SP cases. Keep CRM functionality and controlled dispatch complete in M3. M4 qualifies real service operation.
 
 **Sales and purchasing completeness blocks M3 until SP01–SP57 are accepted for the required scope. Keep each result pending until the relevant users can reproduce it.**
 

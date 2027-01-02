@@ -1,5 +1,7 @@
 # Atlas Team · Worked acceptance cases
 
+**Specification 1.21 · [CRM and customer follow-up](#crm-run).** Qualify F04, J02 and REP33–35 with Q11, CR01–57 and CE01–20 on the mandatory M3 candidate. Live operation follows in CR58–60.
+
 **Specification 1.20 · [March payroll](#hr-run).** Qualify J18 with Q07–10, Q15–17 and [HP01–57](hr/HR_ACCEPTANCE.csv). Include all 32 posting decisions before M3 approval.
 
 **Specification 1.19 · M3.** Use [REST and MCP together](#rest-mcp-run) with Q08–10 and Q16–17 on the same candidate. RM22–24 continue the evidence in M4.
@@ -181,6 +183,28 @@ Qualify every enabled posting role and the full source-to-voucher journey. Inclu
 
 Repeat with different identities, account maps and dimensions in two synthetic companies and a fresh book. Store source evidence privately. Publish only opaque case references and synthetic expectations. Keep review, approval, execution and reconciliation separate.
 
+<a id="crm-run"></a>
+
+## CRM · From enquiry to a customer outcome
+
+**F04 · J02 · [S01–S08](USER_FUNCTIONAL_SPECIFICATION.md#crm-workflows) · [Q11](#q11) · [CR01–60](crm/CRM_ACCEPTANCE.csv)**
+
+Treat the examples as independent. Use a calendar with working hours Monday to Friday 09:00–17:00 Europe/Malta. Use the reporting rates and allocations below only for these synthetic checks.
+
+| Case | Action | Independent result |
+| --- | --- | --- |
+| Identity and follow-up | Two buyers share an email. Change a site after issue. Transfer the owner during an open callback. Process a scoped privacy request. | No automatic match or shared permission. Issued terms remain fixed. One callback, original deadline and corrected links. Other account, held records and posted history survive. |
+| First response | Receive Friday 8 January 2027 at 16:45. Acknowledge automatically at 16:46. Reply Monday at 09:15 and qualify at 10:00. Leave another enquiry unanswered. | First human response 30 working minutes. Qualification in 75 working minutes or 65 hours 15 minutes elapsed. One of two qualified. Reopening or transfer does not restart the clock. |
+| Pipeline | One EUR 1,000 need at 40% with a EUR 1,200 alternative. A separate USD 600 need at 50% uses EUR 0.90 per USD. A lost EUR 300 deal remains in history. | Gross EUR 1,540. Weighted EUR 400 + EUR 270 = EUR 670. Do not count the losing alternative or the closed deal. Later FX or probability changes leave the original publication reproducible. |
+| Handover | Fail between customer link and draft. Lose the successful response. Retry through a second client with a new request key for the same business intention. | Roll back incomplete work. Recover the same permitted customer and quote IDs with one activity chain and no stock or journal entries. |
+| Customer decision | Block internal drafts from every portal view. Issue ten, accept six and confirm four. Try a further three and race two customers or channels against one granted share. | Four booked, two free accepted and four undecided. Excess, stale grant, expired issue and opposite decisions fail without extra effects. Only the binding commitment records a win. |
+| Marketing and reminders | Copy a visit reminder. Freeze four unique campaign endpoints. One lacks authority, another objects before dispatch. Lose the provider response and replay its callback. | Copy remains due. At most two authorised submissions. Unknown outcome stays held for review. A receipt never creates another send. No inherited permission through merge or import. |
+| Attribution | Credit EUR 200 against EUR 1,000 posted net sales, allocating 70/30 to campaigns at costs EUR 140 and zero. Independently calculate 5% employee commission split 60/40. | Net EUR 560 and 240. Sales/cost is 4.00 and unavailable. Original commission EUR 30/20 reverses EUR 6/4 to leave EUR 24/16, even after transfer. Do not treat this as approval to pay. |
+| Credit and complaint | Add a proposed EUR 200 to EUR 850 exposure against EUR 1,000. Follow an approved split to a delivery dispute and request return twice with field service disabled. | Hold EUR 1,050. An opportunity alone adds nothing. One case, owner, escalation and authorised remedy. Only the owning process moves goods or money. |
+| Recovery | Restore before decision and message acknowledgement. Replay history, live residuals and corrections into fresh and populated installations. | Reapply restrictions before releasing data. Reconcile one decision, booked demand, suppressed recipients, balances and pending actions. No historical outreach or duplicate postings. |
+
+Run `python3 docs/specification/crm/verify.py` from the repository root for the [reference inputs](crm/CRM_EXAMPLE.json) and links. That local model cannot prove PostgreSQL races, native UX, authority or live delivery. Keep actual candidate and reviewer evidence in the [M3/M4 register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#crm-evidence).
+
 <a id="hr-run"></a>
 
 ## March 2027 · One payroll from entitlement to settlement
@@ -298,7 +322,7 @@ Exercise session removal and company switch. Clear sensitive selections and inac
 
 **M3-T09–T11 · S01–S06, P03 · A04, A05, A32–A35 · Review pages 2, 7 and 8**
 
-- Retry conversion of a won opportunity after losing the reply. Require one customer, one quotation and the original activity trail. An accepted quote creates a linked order once. No quotation moves stock.
+- After qualification and approval for handover, retry the same intent after losing the reply. Recover one approved local customer link, one requested draft and the same activity trail. An independent prospect draft grants no credit. Decide the issued version and consume only accepted shares. Record the first binding award as the win. No quotation moves stock. See [the full CRM case](#crm-run).
 - Set one dated negotiated price and one general price. For this fixture use specific before general, prohibit stacking unless explicitly enabled and freeze at confirmation. Show rejected competitors, unit/currency conversion, discount basis, rounding, expiry and reason. A deliberate reprice creates a new revision and invalidates affected approvals. Old invoices keep their values.
 - Release 60 of an agreement for 100. Reject another 41, release the last 40 within validity, then cancel 10 unfulfilled units. Restore exactly 10 available. Reject expired, excessive and duplicate releases. Test the same controls for each enabled supplier call-off.
 - With a €1,000 limit, €750 outstanding, €200 delivered and unbilled and €100 new exposure, hold the €50 excess for authorised release. Recheck at commitment. Billing that delivery shifts €200 into receivables and never counts it twice.
@@ -473,7 +497,7 @@ Compare ordinary explanations and restricted simulation traces. Deny self-approv
 
 **M3-T13, T15, T23, T24 · M02, F01, F06–F08 · A15, A27–A31 · Review page 9**
 
-For each enabled REP01–REP32 definition record formula, granularity, scope, recognised dates, effective and recorded cutoffs, timezone, currency and rate, exclusions, authority, drill path, independent expectation and control total. Export and screen must apply the same filters and permissions. Store issued versions so late postings never silently rewrite them.
+For each enabled REP01–REP35 definition record formula, granularity, scope, recognised dates, effective and recorded cutoffs, timezone, currency and rate, exclusions, authority, drill path, independent expectation and control total. Export and screen must apply the same filters and permissions. Store issued versions so late postings never silently rewrite them.
 
 | Check | Expected outcome |
 | --- | --- |

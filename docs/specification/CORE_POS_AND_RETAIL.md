@@ -1,5 +1,7 @@
 # Atlas Team · POS and retail management
 
+**Specification 1.21 · Mandatory Team CRM.** Apply [CRM identity and contact controls](CORE_CRM.md#identity) at assisted checkout and channel import. A shared email, buyer name or loyalty card cannot activate credit or permission. Preserve offline POS authority. Reconcile actual sales and returns once under CR03, CR35, CR40 and CR42.
+
 **Specification 1.18 · Screen edition 1.16 · 2 January 2027 · Team first · Application acceptance pending**
 
 [60 checks](retail/RETAIL_ACCEPTANCE.csv) · [Findings](retail/RETAIL_FINDINGS.csv) · [Accounting decisions](retail/RETAIL_POSTING.csv) · [Technical design](retail/RETAIL_COMMANDS.md) · [Worked examples](retail/RETAIL_SCENARIOS.json) · [Task mapping](retail/RETAIL_WORKSTREAMS.csv) · [How to verify](retail/README.md)

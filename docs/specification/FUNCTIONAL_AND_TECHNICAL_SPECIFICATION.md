@@ -1,12 +1,14 @@
 # Neuradix Atlas — Functional and Technical Specification
 
-**Version 1.20 · 2 January 2027 · Product specification baseline**
+**Version 1.21 · 2 January 2027 · Product specification baseline**
 **Owner:** Busuttil Technologies Limited / Kevin Busuttil  
 **Delivery priority:** Atlas Team, then dedicated Atlas Solo work  
 **Commercial workflows.** Retain Transport Process and Routes for BP06. Use independent financial policies, stock controls and reconciliation. The Malta payroll profile is mandatory. Other country implementations remain deferred.<br>
 **Status:** Requirements and design, supported by source inspection. This is not a declaration that these capabilities are implemented, tested or commercially accepted.
 
-The companion [user functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) defines 90 proposed screen families, role navigation, field/action/state contracts, reports and screen acceptance. Its [visual direction](VISUAL_DESIGN_SYSTEM.md) requires a modern, independently designed interface with original Atlas components and accessible light/dark themes. It is aligned with this v1.18 baseline and does not change the financial or stock rules below. Proposed layouts are not implementation or release evidence.
+The companion [user functional specification and screens](USER_FUNCTIONAL_SPECIFICATION.md) defines 90 proposed screen families, role navigation, field/action/state contracts, reports and screen acceptance. Its [visual direction](VISUAL_DESIGN_SYSTEM.md) requires a modern, independently designed interface with original Atlas components and accessible light/dark themes. It is aligned with this v1.21 baseline and does not change the financial or stock rules below. Proposed layouts are not implementation or release evidence.
+
+**Revision 1.21 · CRM completeness is mandatory for M3 Team RC.** F04 extends BP01 and J02 from first enquiry through fulfilment and follow-up. Use the [scope](#crm-scope), [native Flutter workflows](USER_FUNCTIONAL_SPECIFICATION.md#crm-workflows), [technical authority](#crm-authority) and [approval rules](#crm-acceptance). Implementation and acceptance remain open.
 
 **Revision 1.20 · Complete HR and payroll are mandatory for M3.** [F27 and J18](#hr-scope) require the [Malta profile and EU controls](CORE_HR_AND_PAYROLL.md), [eight Flutter workflows](USER_FUNCTIONAL_SPECIFICATION.md#hr-workflows), [G19 authority](#hr-authority) and [release decisions](#hr-acceptance). Employer activation is configurable. A provider import cannot substitute for native pay. Keep every earlier gate, including REST and read-only MCP, on the same pair.
 
@@ -122,7 +124,7 @@ Use the following priorities to organise original user journeys. Earlier source-
 
 | Priority / reference | Functional focus | Evidence and scope decision |
 | --- | --- | --- |
-| **Core — BP01** | Orders, approved pricing and end discounts, credit control, picking, collection, delivery, item and free-text billing | Qualify original pricing, one-use releases, stock-neutral charges, allocations and exact issued output alongside line-level fulfilment. |
+| **Core — BP01** | [Full CRM](CORE_CRM.md#gates), orders, approved pricing and end discounts, credit control, picking, collection, delivery, item and free-text billing | Qualify original pricing, one-use releases, stock-neutral charges, allocations and exact issued output alongside line-level fulfilment. |
 | **Core — BP02** | Purchase orders/receipts, supplier invoices, charges, accruals and settlement | Purchase posting and charge paths. Generic freight, duty and insurance cost allocation belong in the common model; a marine-cargo declaration application does not automatically follow. |
 | **Core — BP03** | Stock dimensions, warehouse/status, quantity/UOM, valuation, close/recalculation and contribution | Inventory transaction, settlement, posting and cost classes. Preserve source GL and costs for the selected method with the agreed Atlas ledger presentation. |
 | **Core — BP04** | AR/AP, cash/bank, customer receipts, supplier payments, credit allocation and period reports | Party/settlement/voucher paths and reference collection journal integration. Distinguish money collected, clearing and invoice settlement. |
@@ -185,7 +187,7 @@ There are two complete Flutter applications: `neuradix.atlas.team.flutter` and `
 | F01 | **Business setup:** legal entities, fiscal years, charts, base/reporting currencies, branches, warehouses, numbering, addresses, contacts, bank accounts, opening balances and generic tax defaults. Support a fresh business and a business with history. Support one or many companies in a tenant, dated groups, independent books and chart templates. | Setup produces usable defaults; legal-entity data cannot mix; imported balances reconcile before normal use. Keep company identity, calendar, tax registration, numbering, bank, close and control balances independent. |
 | F02 | **Metadata and customisation:** fields, custom entities, lists, forms, workflows, print formats, reports, imports, notifications and role workspaces. Preserve existing customer extensions and custom values. Deliver [Atlas Studio](ATLAS_STUDIO.md) and [Rust and Flutter applications](EXTENSION_FRAMEWORK.md) with custom DocTypes and scoped standard document extensions in M3. | Prove versioned migration, server enforcement and native Flutter behaviour. No customisation may bypass posting controls or change posted facts. |
 | F03 | **Users and governance:** role/company/record/field permissions, approval limits, segregation of duties, device membership, session revocation and audit. Discover authorised assignments after one sign-in. Bind roles, devices and credentials to each company. | Server or local authority validates permissions at commit; reports and exports enforce the same scope as screens. Preserve concurrent company workspaces. Revoke one assignment without granting access through another. |
-| F04 | **CRM:** leads, prospects, opportunities, quotations, campaigns, activities, appointments, contacts, pipeline, lost reasons and conversion history. | Conversion preserves party, quotation and source links; forecasting or a lead does not create financial entries. Preserve party roles, dated stages, campaign attribution, contact permissions, appointment conflicts, issued offer revision and a replay-safe handover. |
+| F04 | **[CRM completeness](CORE_CRM.md) · mandatory M3.** Cover leads and prospects, customer roles and contacts, ownership, opportunities and alternatives, activities, appointments, campaigns and permissions, quotation handover, sales outcomes, retention, complaints and dated reporting. | Qualify J02 from first enquiry through fulfilment and follow-up. Preserve source, owner, loss and reopening history. Respect channel, identity, access and availability controls. Only current issued offers may receive decisions. Confirm accepted shares once. Prove [CR01–57 and CE01–20](crm/README.md) with no speculative posting, then operate CR58–60 in M4. |
 | F05 | **Sales:** quotations, orders, blanket arrangements, repeated items, alternatives, variants, price lists, promotions, discounts, charges, payment terms, credit limits and delivery schedules; optional drop shipment and mandatory intercompany trading in Team. Use a Trade Agreement Journal and matrix, line then eligible end discounts, delivery defaults and credit comparison. Resolve shared party, pricing versions, overrides and group exposure. | Partial delivery/billing works by stable line identity; commitments and actual movements remain distinct; mixed positive/negative order lines are supported. Publish a complete approved version. Preserve overrides, original discounts and one-use credit decisions through dispatch and billing. A sale can create the paired purchase order once. Check aggregate and local limits independently. Preserve approved zero versus blank, promotion and bundle use, original promise, schedules, exposure by stage and exact remaining quantity by source. Recheck changes against limits. An accepted, current offer is consumed once across every channel. |
 | F06 | **Customer billing:** invoices, cash sales, free-text/service invoices, subscriptions, recurring invoices, credit notes, advances, instalments, dunning and statements. Offer distinct item-free invoices and credits with income account, tax and dimensions on each line. | Stock and non-stock lines post once; credit, refund and goods return remain independent; original taxes/discounts and correction reasons are traceable. One owned voucher and settleable open item per free-text document. No stock, COGS or automatic ordinary rebate. A source link alone cannot settle it. Preserve each instalment, original service interval and billed share. Separate a credit, its allocation, a refund and any goods return. Permit grouping only for compatible issuer, payer, tax, terms and output requirements. Keep original share evidence, independent credits, approved service intervals and durable Team billing jobs. |
 | F07 | **Procurement:** material requests, RFQs, supplier quotations/comparison, purchase orders, supplier scorecards, approvals, receipts, rejected goods, price/quantity tolerances and matching. Link intercompany purchase and sale lines automatically in either initiation direction. | Order → multiple receipts → partial/multiple supplier invoices reconciles without receiving stock twice. Record expected and actual receipts separately and block mismatched or duplicated shares. Preserve supplier eligibility, invitation revisions, comparable cost, capacity, cumulative approval limits, scored evidence, acknowledgment and short-close. Separate owned, held, accepted and payable quantities. |
@@ -328,6 +330,16 @@ For BP09, F21 and J17 require the [22-section retail contract](CORE_POS_AND_RETA
 
 Use two unrelated configurations, an empty book, multiple outlets and a linked three-company case. Prove ordinary sales, credits, finance and stock remain independent in a company with retail inactive. Retain history and control pending obligations during suspension. Keep company data and source mappings outside the common implementation. Earlier selection wording applies to deployment or specialist variants only.
 
+<a id="crm-scope"></a>
+
+### CRM and customer follow-up · F04
+
+The [complete CRM contract](CORE_CRM.md) applies to native Team without a private extension or paid connector. Qualification, local customer activation, quotation acceptance, a binding win, invoicing and settlement are different facts. A qualified enquiry can yield several opportunities. A prospect can receive a controlled proposal without credit approval. Preserve one need across alternative bids, partial acceptance, project award and later releases.
+
+- Track the original receipt, identity evidence, local relationships, assigned queue, deadlines, commitments, appointments, contact authority, stage and loss episodes. Keep rights scoped to the current company, actor and purpose.
+- Require communication history, campaigns, preferences, customer overview, simple cases, dated contracts and renewals, sales targets, forecasts and conversion reporting. Advanced service execution remains selected under O10. Basic complaint resolution must work without it.
+- Reconcile the [24 CRM outcomes and 35 adjoining selling observations](crm/CRM_COVERAGE.csv) to SP01–60. Exercise controlled messaging in M3. The live provider checks in M4 cannot substitute for implemented dispatch, suppression and recovery controls.
+
 <a id="hr-scope"></a>
 
 ### HR and payroll · F27
@@ -349,7 +361,7 @@ Administration uses SCR-A01, A02, A05 and A07 to enrol, preview, scope, rotate, 
 | Journey | User steps and expected result | Controls and exceptions |
 | --- | --- | --- |
 | J01 Direct sale | Select customer/items → invoice or cash sale → optional receive payment → print/send. | Stock issue, revenue/tax, receivable and payment are separate linked effects inside the permitted combined action. Non-stock items create no fictitious stock. |
-| J02 Order to cash | Quote/order → reserve/pick → one or more deliveries → partial/consolidated invoices → collect/match. | Repeated items retain line IDs; invoices allocate to deliveries; delivered-not-billed and remaining commitments reconcile at each date. |
+| J02 Order to cash | Enquiry → qualify → prepare and issue offer → accept eligible shares → confirm order or binding award → reserve and pick → one or more deliveries → partial or consolidated invoices → collect, reconcile and follow up. Permit a direct authorised order. | Keep lead, deal, option and source links. Bind only committed scope once. Repeated items retain line IDs. Allocate invoices to deliveries and reconcile unbilled delivery, returns, commitments, cases and cash at cutoff. [Q11 and CRM](WORKED_ACCEPTANCE_CASES.md#crm-run). |
 | J03 Buy to pay | Request/RFQ/order → receive accepted/rejected quantities → match supplier invoice → pay. | Partial receipts/invoices, price differences, goods before/after bill, non-stock accruals and returns are explicit. Receipt accrual clears only for billed portions. |
 | J04 Customer exchange | One order includes new positive lines and negative return lines → deliver/receive in any permitted sequence → invoice/credit → settle/refund. | Never net quantities to decide warehouse work or cost; a zero-net order still has gross operations. Expected returns are not available goods. |
 | J05 Supplier return | Select eligible goods/source → dispatch return → receive supplier credit → allocate/refund. | Goods, credit and cash have independent limits. Restocking fees and carrying-value/credit differences post to declared accounts. |
@@ -597,6 +609,7 @@ Every financial report accepts legal entity, date/period, book/layer, currency a
 | GL/day book/trial balance | Opening, debits, credits and closing; source type/posting type, voucher, dimensions, currencies and direct source/allocation links. |
 | Financial statements | P&L, balance sheet, cash flow, formulas/categories, comparative/budget periods, dimensions, finance books and consolidation; reusable templates. |
 | AR/AP and statements | Original amount, dated credits/payments/settlements, due dates, ageing, available credits/advances and outstanding **as of** cutoff using only allocations and reversals effective by then. Later settlements remain separate linked history. |
+| CRM · REP33–35 | [Nine report definitions](CORE_CRM.md#reports) cover the opportunity pipeline, conversion, response, loss, targets, campaign costs and net attribution. Reconcile authorised drill-downs by effective and recorded cutoffs. |
 | Bank and cash | Book/statement balances, matched/unmatched lines, in-transit receipts/payments, fees, tender/shift differences and settlement explanations. |
 | Tax | Tax base, code/rate, recoverability, tax point, original/correction documents, tax/GL reconciliation, settlement and regional exports. |
 | Stock ledger and valuation | Movement and zero-quantity value entries; on-hand, provisional/financial values, allowances, original/as-of/latest cost and batch/serial traceability. |
@@ -621,6 +634,10 @@ Each enabled report needs a formula, population, dates, source mappings, filters
 - **REP30 workforce and equality** reconciles people, FTE, comparable work, time, leave and protected pay-gap evidence by approved population.
 - **REP31 payroll and labour** bridges gross to net, employee and employer obligations, weekly contributions and cost shares to clearing, projects, WIP and GL.
 - **REP32 payment and statutory close** links reservations, confirmations, returns, paid balances, declarations and amendments. Apply F27 restrictions before any detail, total or export.
+
+- **REP33 pipeline and forecast** values each selected open need once at dated net price, reporting currency per transaction currency and effective probability. Present accepted awaiting order, booked, lost and deferred separately. Exclude alternatives and missing rates from a complete total. Preserve the published view alongside restatements.
+- **REP34 response and conversion** measures the first human response and first valid qualification from original receipt. Freeze cohort and calendar, separate elapsed and working time, count unanswered, historical owners, loss episodes and unique deals separately.
+- **REP35 commercial outcomes** reconciles first and repeat sales, inactivity, seller and partner targets, campaign attribution and approved costs. Returns reverse original shares. A zero denominator is unavailable. Reconcile revenue, contribution, commission, rebate and cash on their own bases.
 
 ## 9. Technical architecture and ownership
 
@@ -789,6 +806,22 @@ The [retail command contract](retail/RETAIL_COMMANDS.md#records) specifies the r
 2. Follow [calculation and allocation rules](retail/RETAIL_COMMANDS.md#calculations). Two items at €11.80 inclusive must quote and settle €23.60. Present €10 cash and €15 card, give €1.40 change and debit €8.60 drawer plus €15 clearing. Credit €20 sales and €3.60 illustrative tax. Issue €12 cost once. A balanced entry misclassifying the card as cash fails.
 3. Preserve original terms and cost links for partial refunds, exchanges, fees and chargebacks. Resolve mismatches through explicit decisions. Rust closes the shift against series, device watermarks, custody, approvals and method totals. Keep Z immutable, link corrections and carry outstanding settlement separately. Printing, X, Z, reconciliation and recovery cannot recreate the sale.
 4. Require [continuation and recovery](retail/RETAIL_COMMANDS.md#continuity) across schema upgrades, opening and historical adoption. Retain pending operations, settlement references, last issued numbers, balances, rights and evidence. Prove [the two-day case](WORKED_ACCEPTANCE_CASES.md#retail-run) from each path.
+
+<a id="crm-authority"></a>
+
+### CRM decisions and protected history · F04
+
+Use the [logical records and request envelope](CORE_CRM.md#records) and [commands, invariants and failure tests](crm/CRM_COMMANDS.md) for native Flutter, authorised REST clients, portal, import and extension paths. The Rust service owns current role, visibility, eligibility and all commitments. PostgreSQL transactions protect the same business action across devices and request keys.
+
+| Boundary | Required rule |
+| --- | --- |
+| Identity and access | Review shared names and endpoints. Resolve approved source mappings by scope. Record dated aliases, local customer activation and contact purpose. Filter restricted content before search, counts, sync, cache, export or attachments. CRM mutations cannot fall back to a privileged role. |
+| Handover | Resolve original source and operation intent separately from the transport key. Under lock validate current role and expected revisions, create or reuse one approved link and one requested draft, preserve activity references, audit, outbox and result atomically. |
+| Offers and awards | Customer reads project only approved released content. Decide the granted revision within validity. Race opposing decisions. Lock each line and option across orders, retail and projects. Prevent excess and repeated use. Apply [existing commercial rules](trading/TRADING_COMMANDS.md) to price, credit and promises. |
+| Communications | Check the current controller, person, purpose, channel and objection before dispatch. Copying produces a draft. Correlate provider receipts. Hold unknown outcomes until reconciled. Preserve one event across linked records. |
+| Finance and recovery | Apply [CE01–20](crm/CRM_EFFECTS.csv). No speculative GL, AR, tax, inventory or planning demand. Restore consent and restriction history before reopening. Replay both adoption modes with no regenerated outreach. Keep MCP read-only. |
+
+Include all seven [source conflicts](crm/CRM_FINDINGS.csv) in regression evidence. A conditional UI action or a saved form cannot replace a server restriction.
 
 <a id="hr-authority"></a>
 
@@ -1062,6 +1095,14 @@ Use the [60 procedures, 28 findings, 32 posting decisions and assignments](retai
 
 **M4-T08–T11 · RT60.** Correct findings, rerun affected checks and prove upgrade, restore, support and both timed isolated migration rehearsals including the signed pair. Require HI08 and IE04. Review readiness on 14 May. Keep 17 May 2027 conditional on evidence. Qualify deployment, providers, hardware and local fiscal approval separately.
 
+<a id="crm-acceptance"></a>
+
+### CRM acceptance · F04 and J02
+
+Require [CR01–56, CE01–20, CF01–28 and the full CRM outcome map](crm/README.md) under #37, followed by CR57 on the identical pair with two actual users and two physical devices under #38. No incomplete core workflow, unexplained difference, unauthorised disclosure or repeated effect permits M3 approval. Run CR58–60 for service operation, pilot and release. Keep all existing gates.
+
+Exercise A04–07, A09, A32–38, A40 and A43 with the [worked CRM scenarios](WORKED_ACCEPTANCE_CASES.md#crm-run), independent business review and [exact candidate evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#crm-evidence).
+
 <a id="hr-acceptance"></a>
 
 ### HR and payroll acceptance
@@ -1078,8 +1119,8 @@ Apply [RM01–24](integrations/REST_MCP_ACCEPTANCE.csv) alongside Q08–10, Q16�
 
 | Milestone | Work inside the milestone | Exit evidence |
 | --- | --- | --- |
-| **M3 — Team Release Candidate** | Require [REST and MCP](#rest-mcp-acceptance) through RM21. Require RT01–57 and RV01–32 including independent acceptance. Refresh current app/backend baseline; map this specification to existing capabilities; approve independent profiles and expected results; implement missing approved Team workflows and accounting/stock contracts; qualify enabled modules and source paths; integrate UI/reports/migration. | Candidate-specific traceability from requirement to code/fixture/result, no unresolved blocking financial differences, backend integration and selected native/device evidence. [Project management and costing](#project-acceptance), [fixed assets](#asset-acceptance), [manufacturing and planning](#production-acceptance), [sales and purchasing](#trading-acceptance), [financial completeness](#finance-acceptance), [stock and warehouse completeness](#stock-acceptance), [Rust and Flutter extension acceptance](EXTENSION_FRAMEWORK.md#decision) and [Atlas Studio](ATLAS_STUDIO.md#decision) must all pass before RC sign-off. |
-| **M4 — Team 1.0** | Require accepted M3 interfaces and RM22–24. Require RT58–60 including the live outlet. Pilot-driven corrections, multi-user real business/accountant reconciliation, upgrade/restore/deployment/support readiness and final release pairing. | Accepted pilot/period-end evidence, operational readiness and signed release checklist for the declared product scope. Require accepted M3 projects and fixed assets, PJ58–60, FA58–60, MP58–60, SP58–60 and accepted M3 factory, trading, finance, stock, extension and Studio evidence, STU13–STU15, the signed application inventory, SW47–48, independent warehouse and accountant sign-off and requalification of every affected change. |
+| **M3 — Team Release Candidate** | Require [complete CRM](#crm-acceptance) through CR57, including CE01–20. Require [REST and MCP](#rest-mcp-acceptance) through RM21. Require RT01–57 and RV01–32 including independent acceptance. Refresh current app/backend baseline; map this specification to existing capabilities; approve independent profiles and expected results; implement missing approved Team workflows and accounting/stock contracts; qualify enabled modules and source paths; integrate UI/reports/migration. | Candidate-specific traceability from requirement to code/fixture/result, no unresolved blocking financial differences, backend integration and selected native/device evidence. [Project management and costing](#project-acceptance), [fixed assets](#asset-acceptance), [manufacturing and planning](#production-acceptance), [sales and purchasing](#trading-acceptance), [financial completeness](#finance-acceptance), [stock and warehouse completeness](#stock-acceptance), [Rust and Flutter extension acceptance](EXTENSION_FRAMEWORK.md#decision) and [Atlas Studio](ATLAS_STUDIO.md#decision) must all pass before RC sign-off. |
+| **M4 — Team 1.0** | Require accepted CRM and CR58–60. Require accepted M3 interfaces and RM22–24. Require RT58–60 including the live outlet. Pilot-driven corrections, multi-user real business/accountant reconciliation, upgrade/restore/deployment/support readiness and final release pairing. | Accepted pilot/period-end evidence, operational readiness and signed release checklist for the declared product scope. Require accepted M3 projects and fixed assets, PJ58–60, FA58–60, MP58–60, SP58–60 and accepted M3 factory, trading, finance, stock, extension and Studio evidence, STU13–STU15, the signed application inventory, SW47–48, independent warehouse and accountant sign-off and requalification of every affected change. |
 
 The broad common-business functional target is retained, with country/specialist exclusions now explicit. Grouping work into two milestones does not imply it is small, already present or deliverable by an invented date. Baseline, modules, posting families and P0–P7 are internal work packages, not new milestones. Declare the optional modules selected for each candidate and qualify their common posting paths. Publish only the capabilities proved for the selected profile.
 

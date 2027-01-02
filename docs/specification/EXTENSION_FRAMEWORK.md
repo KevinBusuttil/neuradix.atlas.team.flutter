@@ -1,5 +1,7 @@
 # Atlas Team · Rust and Flutter application extensions
 
+**Specification 1.21 · Mandatory Team CRM.** Exercise [CR52](crm/CRM_ACCEPTANCE.csv) with a new deal field, validation and native panel. Reapply the [CRM command invariants](crm/CRM_COMMANDS.md) in the host even when custom behaviour rejects or alters data. Keep protected history and permissions through removal.
+
 **Specification 1.19 · [REST API and MCP server](REST_AND_MCP.md#gates) are mandatory for Team M3.** Require scope-filtered discovery and real reads of both custom fixtures. Prove permitted custom draft edits and identical Rust command checks for REST and native calls. Keep MCP read-only. Registry installation alone grants no disclosure.
 
 **Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** For RT48 enforce the same host decisions on extensions, terminal and print connectors. Require scoped grants, idempotent delivery, upgrade and rollback. Refuse direct ledger writes or overrides of settlement, series, authority and frozen receipt content.

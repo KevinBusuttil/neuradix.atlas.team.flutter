@@ -1,5 +1,7 @@
 # Claude Code prompt — Atlas evolution Phase 0
 
+**Team M3 · Specification 1.21 · 2 January 2027.** [CRM completeness](../specification/CORE_CRM.md#gates) is mandatory. Require [native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#crm-workflows), [Rust authority](../specification/crm/CRM_COMMANDS.md), CR01–57 and CE01–20 on one paired candidate. M4 verifies live operation under CR58–60. [Task evidence](phase-0/TEAM_ACCEPTANCE_BASELINE.md#crm-evidence) · [Five workstreams](../team/TEAM_FIRST_DELIVERY_PLAN.md#crm-delivery). Implementation and acceptance remain pending.
+
 Updated 31 December 2026 for architecture revision 0.10 and plan revision 1.8.
 
 **Use this prompt only for a baseline-only task.** For an authorised M3 implementation task, follow the Team delivery plan and continue with eligible implementation after the baseline; this audit prompt is not a mandatory stopping point.

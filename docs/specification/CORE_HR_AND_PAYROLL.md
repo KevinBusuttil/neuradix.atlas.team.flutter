@@ -1,5 +1,7 @@
 # Atlas Team · Human resources and payroll
 
+**Specification 1.21 · Mandatory Team CRM.** Apply [CR43–44](crm/CRM_ACCEPTANCE.csv) with HP30–31 and SP30. A sales target or campaign share cannot create pay. Reverse an eligible commission at the original rate and split after a return. Keep restricted payroll records out of [CRM](CORE_CRM.md#reports).
+
 **Product 1.20 · 2 January 2027 · Required in M3 · Implementation and acceptance pending**
 
 [Flutter workflows](USER_FUNCTIONAL_SPECIFICATION.md#hr-workflows) · [Technical authority](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#hr-authority) · [Worked March payroll](WORKED_ACCEPTANCE_CASES.md#hr-run) · [Acceptance pack](hr/README.md) · [Evidence and owners](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#hr-evidence)

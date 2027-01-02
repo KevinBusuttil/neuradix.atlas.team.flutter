@@ -1,5 +1,7 @@
 # Trading commands and data contract
 
+**Mandatory M3 · F04.** Use the [CRM operation rules](../crm/CRM_COMMANDS.md) alongside SP02 and SP04–08. Apply one authority to recipient-specific output, acceptance and share conversion. Enforce [the required absence of side effects](../crm/CRM_EFFECTS.csv) on all paths.
+
 **M3 · SP30 and [HP30–31](../hr/HR_ACCEPTANCE.csv).** Use an authorised employee entitlement with the original commission share and version. Reverse the original share on return, even after a transfer. Exclude customer rebates and agency commission. Prevent an employee claim from being reimbursed again through AP or payroll.
 
 **Mandatory Atlas Team contract 1.13 • 1 January 2027 • SP01–SP60**
@@ -104,7 +106,7 @@ For SP08 the offer covered ten, six accepted. Return one linked order for four, 
 
 | Command family | Re-read under lock | Result and reversal |
 | --- | --- | --- |
-| Qualify or convert lead | External identity, active party role, opportunity and handover ID | Preserve activities and links. Review identity collisions. Never post accounting from pipeline changes. |
+| Qualify and prepare handover | Original enquiry and identity, current owner and purpose, approved scoped party decision, opportunity and stable handover ID | Keep one timeline. Retain a prospect without credit or atomically link an approved account and one requested draft. Qualification and acceptance do not imply a binding win. No financial or stock effect. |
 | Publish terms | Effective scope, intersecting versions, date ranges, approval, eligibility and exchange basis | Atomically activate the complete validated set. Supersede by version. Restore history by reference, never by editing a used price. |
 | Issue or decide quote | Current approval and issued digest, party, validity, requested shares, mutually exclusive alternatives, remaining response capacity | Store one outcome per accepted or refused portion. Reissue open scope only. Reject incompatible previous decisions and stale portal links. |
 | Confirm or amend order | Demand source, customer or supplier role, grant, terms, approval threshold, contract cap, credit position, supply promise, released work, schedule | Consume a permitted agreement and reserve only the approved amount. Changes create a successor. Release affected, unfulfilled capacity once. Keep committed history and dependent alerts. |

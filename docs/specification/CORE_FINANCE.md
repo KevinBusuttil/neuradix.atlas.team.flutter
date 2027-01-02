@@ -1,5 +1,7 @@
 # Atlas Team · Core finance
 
+**Specification 1.21 · Mandatory Team CRM.** [CRM boundaries](crm/CRM_EFFECTS.csv) keep open opportunities, customer replies and forecasts outside GL, AR, tax and supply. Reconcile credited sales, exposures and allocations once through their approved sources. Apply CR28 and CR35–46.
+
 **Specification 1.20 · [HR and payroll](CORE_HR_AND_PAYROLL.md#gates) · M3.** G19 requires typed employee, statutory and third-party obligations, dual approval, controlled reimbursement, protected journals, labour clearing, bank release and reconciliation. Apply [HV01–32](hr/HR_POSTING.csv) and [the March and collision cases](WORKED_ACCEPTANCE_CASES.md#hr-run). Keep employee payments out of AP and personal payroll out of replicated GL. Reconcile REP31–32 to the book and REP29 through permitted aggregates only.
 
 **Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** FC32 requires [RV01–32](retail/RETAIL_POSTING.csv) and [the two-day reconciliation](WORKED_ACCEPTANCE_CASES.md#retail-run). Tie REP26 to drawer, card clearing, fees, deposits, cash custody, refund, tax, inventory, customer balances, liabilities, GL and bank. Test no-effect events and local and group results.

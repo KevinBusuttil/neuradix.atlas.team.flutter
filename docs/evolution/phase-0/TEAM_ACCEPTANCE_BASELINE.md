@@ -14,6 +14,8 @@ dashboard and acceptance of the full commercial application are distinct results
 
 - [Migration handoffs and evidence](#migration-evidence) · Start #34 across all five streams. Submit 25 February for the 26 February assessment.
 
+- [Mandatory CRM](#crm-evidence) · [60 checks](../../specification/crm/CRM_ACCEPTANCE.csv) · [20 effects](../../specification/crm/CRM_EFFECTS.csv) · [Five streams](../../specification/crm/CRM_WORKSTREAMS.csv)
+
 - [Mandatory HR and payroll](#hr-evidence) · [60 checks](../../specification/hr/HR_ACCEPTANCE.csv) · [32 posting decisions](../../specification/hr/HR_POSTING.csv) · [Five streams](../../specification/hr/HR_WORKSTREAMS.csv)
 
 - [Required REST API and MCP server](#rest-mcp-evidence) · [24 checks](../../specification/integrations/REST_MCP_ACCEPTANCE.csv) · [Existing tasks](../../specification/integrations/REST_MCP_WORKSTREAMS.csv)
@@ -51,6 +53,25 @@ the existing M3/M4 delivery milestones; GitHub's native Milestone field is separ
 administrative metadata. At publication, native milestone records are not created:
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
+
+<a id="crm-evidence"></a>
+
+## Specification 1.21 · Complete CRM is mandatory in M3
+
+**Status · Partial implementation, pending application qualification.** F04 extends BP01 and J02 to include the full operating day and REP33–35. Existing trading evidence remains mandatory. This decision adds work within the existing tasks, retains migration priority, native Flutter and the Rust/PostgreSQL authority, and keeps five streams and manual CI.
+
+[Core CRM](../../specification/CORE_CRM.md#gates) · [Flutter](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#crm-workflows) · [Technical authority](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#crm-authority) · [Worked examples](../../specification/WORKED_ACCEPTANCE_CASES.md#crm-run) · [28 findings](../../specification/crm/CRM_FINDINGS.csv) · [59 outcomes](../../specification/crm/CRM_COVERAGE.csv) · [Delivery](../../team/TEAM_FIRST_DELIVERY_PLAN.md#crm-delivery) · [Operating pilot](../../team/TEAM_1_0_SCOPE_AND_PILOT.md#crm-pilot)
+
+| Gate | Required observations | Result |
+| --- | --- | --- |
+| #6–9, #11, #19, #26, #31, #33–35 | Agree the synthetic profiles, exact decision and evidence policies, reviewer and performance budgets. Deliver one safe qualified handover, scoped visibility, accepted-only order and history replay. Submit results or named gaps 25 February for assessment 26 February. | Pending |
+| M3 #37 · 24 March | CR01–56, CE01–20, CF01–28 and each of the 24 CRM and 35 connected selling observations. Require all core workflows, the selected integrations, controls with connectors disabled, two independent profiles, a three-company group, clean and imported books and independent expected results. | Pending |
+| M3 #38 · 26 March | CR57. Two users on two physical devices race operations on the identical paired build. Require native screenshots, transaction and delivery evidence and independent approvals. No gaps in core scope. | Pending |
+| M4 #39 and #41–44 | CR58 before pilot. Prove live handoff, safe suppression and restored authority with approved recipients and monitoring. | Pending |
+| M4 #45 | CR59 in the four-week three-company pilot through actual month-end. Reconcile sales, outcomes, contacts, recovery and customer follow-up. | Pending |
+| M4 #46–49 | CR60 after corrections. Signed upgrade, rollback, private consent and support review, both timed isolated rehearsals, IE04 and HI08. Requalify affected M3 evidence. | Pending |
+
+All 36 mapped tasks carry their specific delivery checks. #10, #16, #20–24 and #40 retain their existing scope. #3–5 stay closed. Use the existing two coordination issues and 47 execution tasks. Record actual client revision, backend pin and service revision, schema, profile, grant, business and knowledge cutoffs, reviewer, expected and actual effects, differences, run IDs and sanitised evidence in the owning task. A missing capability, unexplained difference, disclosure, duplicate or unverified control blocks the applicable decision.
 
 <a id="hr-evidence"></a>
 
@@ -360,7 +381,7 @@ Record run and revision, profile, source line IDs, expected and actual stock, cu
 
 ## Specification 1.5 · Team desktop acceptance
 
-[Product contract 1.20](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.18](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
+[Product contract 1.21](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.19](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
 
 Keep native Flutter, the Rust authority and Team first. Keep **36 M3 tasks and 11 M4 tasks**. The three closed tasks retain their original scope. The 44 open tasks carry specific additional desktop checks below. E08 records design review only. All previous acceptance checks, dependency gates and historical test limits continue to apply.
 
@@ -496,6 +517,8 @@ inspection does not replace execution against the actual pin.
 
 For that earlier revision, local checks cover matching Team/Solo copies, CSV and screen relationships, 82 screen definitions and wireframes, 43 acceptance descriptions, 47 task/issue pairs and the two checklists, case links, numerical examples, manual workflow triggers and documentation diffs. The same checks apply to both editions. **No ERP execution, hosted CI, device trial or pilot was performed.** Keep E01–E06 as dated prior evidence.
 
+**CRM · 2 January 2027 · specification evidence only.** Reviewed Team `2053549d`, mirrored Solo `d4b41bf2`, Rust `931d9c24` and unchanged client pin `3cf978c7`. See the [pinned sources](../../specification/crm/SOURCES.csv). Fourteen partial foundations, seven conflicts and seven unproven areas were identified. The conflicts concern identity, shared contact removal, grants and sync, clipboard reminders, handover recovery, portal visibility and accepted quantities. `python3 docs/specification/crm/verify.py` checks the specification links and independent numbers, including €1,540 gross, €670 weighted, four booked, two free accepted and four undecided, and thirteen invalid examples. No application, device or live-provider acceptance follows from this check. All CR/CE results remain pending.
+
 **HR and payroll · 2 January 2027 · specification evidence only.** Reviewed Team `d0ddec6`, mirrored Solo `5dc1b96` and Rust `979cf64`. The recorded client pin remains `3cf978c`. The static review identified an employee-versus-supplier settlement conflict and a private projection gap. No live misposting or disclosure was established. Local `python3 -B docs/specification/hr/verify.py` checked 28 findings, 60 procedures, 32 posting decisions, the five-stream map and the 90-family catalogue. The synthetic calculation reproduced €2,095.85 net, €999.90 statutory control and €3,095.75 cost and rejected 51 single-value changes. The serial model does not exercise Atlas, PostgreSQL, actual devices or external channels. All application decisions remain pending.
 
 **E08 · Desktop specification and design review only.** Reviewed Team c76d6b7, Solo 3436ffc and backend c8703fc with the existing client pin 3cf978c. At that Team revision the metadata list searches an already limited result, the generic ERP table and some reports build rows eagerly, and the child table can choose cards below 720 logical pixels. These observations motivate DT01, DT02 and DT05. They are source observations, with no measured device result.
@@ -557,7 +580,7 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T01 #3](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/3) | [Integrate Core/Hub into complete Team and Solo apps](#task-m3-t01) | **D** | A, B, C, E | Baseline | **Completed** | E01, E02 |
 | [M3-T02 #4](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/4) | [Implement the first Team dashboard and responsive navigation slice](#task-m3-t02) | **D** | A, E | Baseline | **Completed** | E02 |
 | [M3-T03 #5](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/5) | [Keep two milestones and manual candidate CI](#task-m3-t03) | **E** | A, B, C, D | Baseline | **Completed** | E06 |
-| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze HR and Malta/EU payroll, POS and retail, projects and costing, fixed assets, factory, finance, stock, warehouse, trading, Studio and extension scope](#task-m3-t04) | **A** | B, C, D, E | 15 Jan | **Partial** | E05 |
+| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze CRM, HR and Malta/EU payroll, POS and retail, projects and costing, fixed assets, factory, finance, stock, warehouse, trading, Studio and extension scope](#task-m3-t04) | **A** | B, C, D, E | 15 Jan | **Partial** | E05 |
 | [M3-T05 #7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/7) | [Complete multi-company setup, membership, switching and device onboarding](#task-m3-t05) | **A** | D, E | 22 Jan | **Partial** | E01, E03, E04 |
 | [M3-T06 #8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8) | [Qualify sync, concurrency, numbering and replay-safe posting](#task-m3-t06) | **A** | C, D, E | 27 Jan | **Partial** | E02, E03, E04 |
 | [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9) | [Enforce permissions throughout UI, reports, exports and server commands](#task-m3-t07) | **A** | C, D, E | 22 Jan | **Partial** | E02, E03, E04, E05 |
@@ -582,14 +605,14 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T26 #28](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/28) | [Implement returnable containers and separate commercial deposits](#task-m3-t26) | **B** | A, C, D | 15 Mar | **Outstanding** | E05 |
 | [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) | [Implement Customer Rebates from agreement through Finance review and settlement](#task-m3-t27) | **C** | A, B, E | 15 Mar | **Outstanding** | E05 |
 | [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30) | [Deliver Atlas Studio, Rust and Flutter extensions, metadata, approvals, attachments, printing and work inbox](#task-m3-t28) | **D** | A, B, C, E | 15 Mar | **Partial** | E01, E05 |
-| [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31) | [Finish native HR, payroll, Atlas Studio and multi-company Flutter workspaces for operators and accountants](#task-m3-t29) | **D** | A, B, C, E | 17 Mar | **Partial** | E01, E02, E05 |
-| [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) | [Deliver HR and native Malta payroll, POS and retail, project management and costing, fixed assets, manufacturing and planning and qualify selected modules](#task-m3-t30) | **C** | A, B, D, E | 15 Mar | **Partial** | E01, E05 |
-| [M3-T31 #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33) | [Route payroll, employee settlement, POS, shift close, project costing, billing, fixed assets, production and generated postings through Team authority](#task-m3-t31) | **E** | A, C, D | 15 Feb | **Partial** | E01, E02, E04, E05 |
+| [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31) | [Finish native CRM, HR, payroll, Atlas Studio and multi-company Flutter workspaces for operators and accountants](#task-m3-t29) | **D** | A, B, C, E | 17 Mar | **Partial** | E01, E02, E05 |
+| [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) | [Deliver CRM, HR and native Malta payroll, POS and retail, project management and costing, fixed assets, manufacturing and planning and qualify selected modules](#task-m3-t30) | **C** | A, B, D, E | 15 Mar | **Partial** | E01, E05 |
+| [M3-T31 #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33) | [Route CRM decisions, payroll, employee settlement, POS, shift close, project costing, billing, fixed assets, production and generated postings through Team authority](#task-m3-t31) | **E** | A, C, D | 15 Feb | **Partial** | E01, E02, E04, E05 |
 | [M3-T32 #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34) | [Complete supported opening/history migration and continuity of pending work](#task-m3-t32) | **E** | A, B, C, D | 28 Feb | **Partial** | E01, E04 |
 | [M3-T33 #35](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/35) | [Qualify data preservation, upgrade, backup and recovery on the current candidate](#task-m3-t33) | **E** | A, B, D | 15 Mar | **Partial** | E01, E03, E04 |
 | [M3-T34 #36](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/36) | [Measure performance and produce installable native RC packages](#task-m3-t34) | **D** | A, B, E | 19 Mar | **Partial** | E01, E05 |
-| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Qualify HR and Malta/EU payroll, POS and retail, projects and costing, fixed assets, factory, finance, warehouse, sales, purchasing, Studio and extensions on the full RC](#task-m3-t35) | **A** | B, C, D, E | 24 Mar | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
-| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Require HR, Payroll, Retail, Project, Billing, Asset Custody, Planning, Production, Quality, Warehouse, Finance, Sales, Purchasing, Studio and extension decisions on two physical devices](#task-m3-t36) | **D** | A, B, C, E | 26 Mar | **Outstanding** | No real-device RC acceptance recorded |
+| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Qualify CRM, HR and Malta/EU payroll, POS and retail, projects and costing, fixed assets, factory, finance, warehouse, sales, purchasing, Studio and extensions on the full RC](#task-m3-t35) | **A** | B, C, D, E | 24 Mar | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
+| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Require CRM, HR, Payroll, Retail, Project, Billing, Asset Custody, Planning, Production, Quality, Warehouse, Finance, Sales, Purchasing, Studio and extension decisions on two physical devices](#task-m3-t36) | **D** | A, B, C, E | 26 Mar | **Outstanding** | No real-device RC acceptance recorded |
 
 ## M4 task register
 
@@ -597,15 +620,15 @@ No percentage of the functional specification is inferred from test counts.
 | --- | --- | --- | --- | --- | --- | --- |
 | [M4-T01 #39](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/39) | [Deliver backend transactional email and observable send status](#task-m4-t01) | **C** | D, E | 29 Mar | **Outstanding** | E05 |
 | [M4-T02 #40](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/40) | [Complete payment-provider clearing, fees, payouts and reconciliation](#task-m4-t02) | **A** | C, E | 29 Mar | **Partial** | E04, E05; provider end-to-end NOT VERIFIED |
-| [M4-T03 #41](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/41) | [Qualify payroll services, selected always-on integrations, portals and scheduled jobs](#task-m4-t03) | **C** | A, D, E | 29 Mar | **Partial** | E01, E04, E05 |
+| [M4-T03 #41](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/41) | [Qualify CRM and payroll services, selected always-on integrations, portals and scheduled jobs](#task-m4-t03) | **C** | A, D, E | 29 Mar | **Partial** | E01, E04, E05 |
 | [M4-T04 #42](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/42) | [Prove production deployment, monitoring, alerting and rollback](#task-m4-t04) | **E** | A, D | 29 Mar | **Partial** | E03, E04, E05 |
 | [M4-T05 #43](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/43) | [Complete production-backup restore drills and recovery objectives](#task-m4-t05) | **E** | A, B, D | 30 Mar | **Partial** | E03, E04; production drill NOT RECORDED |
 | [M4-T06 #44](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/44) | [Complete security and privacy acceptance for the commercial profile](#task-m4-t06) | **A** | C, D, E | 31 Mar | **Partial** | E01, E03, E04 |
-| [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45) | [Run the three-company pilot with two payroll cycles, live retail, active projects, factory, fixed asset and WIP reconciliation and signed month-end evidence](#task-m4-t07) | **A** | B, C, D, E | 30 Apr | **Outstanding** | Pilot NOT STARTED in available records |
+| [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45) | [Run the three-company pilot with live CRM, two payroll cycles, live retail, active projects, factory, fixed asset and WIP reconciliation and signed month-end evidence](#task-m4-t07) | **A** | B, C, D, E | 30 Apr | **Outstanding** | Pilot NOT STARTED in available records |
 | [M4-T08 #46](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/46) | [Resolve pilot findings and requalify changed candidates](#task-m4-t08) | **B** | A, C, D, E | 7 May | **Outstanding** | No pilot defect/retest evidence yet |
 | [M4-T09 #47](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/47) | [Prepare signed native releases, distribution and upgrade support](#task-m4-t09) | **D** | A, E | 11 May | **Partial** | E01, E02, E05 |
 | [M4-T10 #48](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/48) | [Complete commercial scope, user guidance and support readiness](#task-m4-t10) | **D** | A, C, E | 13 May | **Partial** | E05; commercial approval NOT RECORDED |
-| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Verify HR, payroll, retail, project, factory, asset, trading, financial, warehouse, Studio and extension evidence for final Team 1.0 approval](#task-m4-t11) | **A** | B, C, D, E | 14 May | **Outstanding** | Final GA acceptance NOT RECORDED |
+| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Verify CRM, HR, payroll, retail, project, factory, asset, trading, financial, warehouse, Studio and extension evidence for final Team 1.0 approval](#task-m4-t11) | **A** | B, C, D, E | 14 May | **Outstanding** | Final GA acceptance NOT RECORDED |
 
 ## Updating and closing tasks
 
@@ -740,15 +763,23 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t04"></a>
 
 <details>
-<summary><strong>M3-T04 — Partial: Freeze HR and Malta/EU payroll, POS and retail, projects and costing, fixed assets, factory, finance, stock, warehouse, trading, Studio and extension scope</strong></summary>
+<summary><strong>M3-T04 — Partial: Freeze CRM, HR and Malta/EU payroll, POS and retail, projects and costing, fixed assets, factory, finance, stock, warehouse, trading, Studio and extension scope</strong></summary>
 
 **Issue:** [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6). **Owner area:** Product scope + Flutter + backend. **Dependencies:** None.
 
-**Requirements:** F01, F02, F03, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F27, F28. **Acceptance:** A01, A02, A03, A17, A20, A21, A22, A23, A24, A25, A28, A30, A31, A41, A43. **Screens:** SCR-A08, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-C01, SCR-O09, SCR-A04, SCR-O11, SCR-O12, SCR-H01.
+**Requirements:** F01, F02, F03, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F27, F28. **Acceptance:** A01, A02, A03, A17, A20, A21, A22, A23, A24, A25, A28, A30, A31, A41, A43. **Screens:** SCR-A08, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-C01, SCR-O09, SCR-A04, SCR-O11, SCR-O12, SCR-H01, SCR-S01, SCR-S02, SCR-S03.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Freeze the synthetic package and independent expected results with #34. Agree who posts each opening, voucher, cost, tax and settlement, which profile owns it and which missing facts stop a batch. Chair the 26 February assessment.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Freeze the complete CRM scope, contact and win policies, working calendars, authority and jurisdiction rules, attribution, reviewer roles, measured workloads and recovery budgets. Use two unrelated profiles, the linked group, a blank company and a restricted sales-only login. Confirm sales and case handling with external services disabled. Keep migration first.
+
+**Lead** · [CR01](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR56](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Outcomes](../../specification/crm/CRM_COVERAGE.csv)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -889,11 +920,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T05 #7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/7). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F01, F02, F03, F04, F05, F07, F08, F13, F14, F16, F19, F20, F21, F27. **Acceptance:** A01, A19, A21, A24, A25, A28, A31, A35, A38, A43. **Screens:** SCR-C01, SCR-A01, SCR-A04, SCR-F02, SCR-P01, SCR-S01, SCR-O05, SCR-O06, SCR-C05, SCR-F08, SCR-O02, SCR-P05, SCR-S07, SCR-A08, SCR-F04, SCR-O09, SCR-O10, SCR-S03, SCR-A07, SCR-D03, SCR-O11, SCR-O12, SCR-S08, SCR-H01, SCR-H02, SCR-H04, SCR-H07, SCR-H08.
+**Requirements:** F01, F02, F03, F04, F05, F07, F08, F13, F14, F16, F19, F20, F21, F27. **Acceptance:** A01, A19, A21, A24, A25, A28, A31, A35, A38, A43. **Screens:** SCR-C01, SCR-A01, SCR-A04, SCR-F02, SCR-P01, SCR-S01, SCR-O05, SCR-O06, SCR-C05, SCR-F08, SCR-O02, SCR-P05, SCR-S07, SCR-A08, SCR-F04, SCR-O09, SCR-O10, SCR-S03, SCR-A07, SCR-D03, SCR-O11, SCR-O12, SCR-S08, SCR-H01, SCR-H02, SCR-H04, SCR-H07, SCR-H08, SCR-A05, SCR-C02, SCR-C06, SCR-S02, SCR-S04.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Give #34 distinct company and book identities in two profiles, a linked three-company example and a fresh book. Demonstrate rejection of a foreign account or warehouse before any write.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Keep a single authorised identity with separate prospect, customer and supplier roles per company. Review two equal names and a shared mailbox. Resolve payer, site, receiving contact and local terms separately. Recheck changes, transfer, holds and permission in simultaneous windows. No cross-company rights through aliases.
+
+**Lead** · [CR03, CR05](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR04, CR06–07, CR09, CR11, CR13, CR29, CR53](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -1032,11 +1069,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T06 #8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F19, F20, F21, F24, F26, F27. **Acceptance:** A05, A09, A20, A21, A22, A24, A25, A28, A31, A33, A34, A35, A37, A38. **Screens:** SCR-C06, SCR-A05, SCR-A07, SCR-P02, SCR-P05, SCR-S03, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A04, SCR-A06, SCR-F04, SCR-F08, SCR-O02, SCR-C05, SCR-O01, SCR-O09, SCR-P03, SCR-S07, SCR-A01, SCR-C01, SCR-F07, SCR-O11, SCR-O12, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F19, F20, F21, F24, F26, F27. **Acceptance:** A05, A09, A20, A21, A22, A24, A25, A28, A31, A33, A34, A35, A37, A38. **Screens:** SCR-C06, SCR-A05, SCR-A07, SCR-P02, SCR-P05, SCR-S03, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A04, SCR-A06, SCR-F04, SCR-F08, SCR-O02, SCR-C05, SCR-O01, SCR-O09, SCR-P03, SCR-S07, SCR-A01, SCR-C01, SCR-F07, SCR-O11, SCR-O12, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08, SCR-C02, SCR-S01, SCR-S02.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Agree the durable result key and conflict response with #33–35. Simulate a lost acknowledgement and a changed retry. Count one economic effect and a single checkpoint on restart.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Race two devices and distinct transport keys against one handover, appointment, issued decision and remaining quantity. Test an unknown reply, changed intent, timed-out claim, stale revision, grant withdrawal, restore and resumption. Return one permitted result or an actionable conflict. No last-writer override of committed facts.
+
+**Lead** · [CR23, CR30](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR09–10, CR12, CR20, CR29, CR32, CR34, CR50–51, CR54–55, CR57](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -1176,11 +1219,19 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F02, F03, F05, F06, F07, F08, F14, F15, F16, F17, F18, F19, F20, F21, F23, F24, F27. **Acceptance:** A10, A17, A21, A22, A23, A24, A25, A28, A31, A33, A34, A35, A38, A43. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-A01, SCR-A07, SCR-P01, SCR-P05, SCR-S06, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O08, SCR-A05, SCR-F04, SCR-F08, SCR-O02, SCR-W08, SCR-A02, SCR-C01, SCR-F07, SCR-O09, SCR-S07, SCR-A03, SCR-A04, SCR-C06, SCR-O11, SCR-O12, SCR-W06, SCR-W10, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F14, F15, F16, F17, F18, F19, F20, F21, F23, F24, F27. **Acceptance:** A10, A17, A21, A22, A23, A24, A25, A28, A31, A33, A34, A35, A38, A43. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-A01, SCR-A07, SCR-P01, SCR-P05, SCR-S06, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O08, SCR-A05, SCR-F04, SCR-F08, SCR-O02, SCR-W08, SCR-A02, SCR-C01, SCR-F07, SCR-O09, SCR-S07, SCR-A03, SCR-A04, SCR-C06, SCR-O11, SCR-O12, SCR-W06, SCR-W10, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08, SCR-C02, SCR-S01, SCR-S02, SCR-S03, SCR-S08.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Publish the preview, load, retry, approval and cost-view permissions to D and E. Include denial and mid-run revocation cases for links, exception lists and exported totals.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Require the current principal at each command, read and replay. Eliminate privileged fallbacks. Test distinct markers in private notes, competitors, contacts and service attachments across sync, cache, portal, counts, Studio, exports, search, restore and logs. Verify scoped unlink, objection before send, retained holds and access after transfer. Obtain an independent privacy decision.
+
+**Lead** · [CR07–09, CR25](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR04, CR10–11, CR14, CR16, CR19, CR22, CR26, CR31, CR40, CR43, CR48–52](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -1466,11 +1517,24 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T09 #11](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/11). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F04, F05, F06, F07, F12, F13, F14, F16, F20, F21, F27. **Acceptance:** A04, A05, A07, A09, A21, A25, A28, A31, A32, A33, A34, A35, A42. **Screens:** SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-P02, SCR-O04, SCR-C05, SCR-C06, SCR-F03, SCR-O01, SCR-O09, SCR-S07, SCR-A07, SCR-F04, SCR-F05, SCR-F08, SCR-O11, SCR-R01, SCR-W01, SCR-W02, SCR-H04.
+**Requirements:** F04, F05, F06, F07, F12, F13, F14, F16, F20, F21, F27. **Acceptance:** A04, A05, A07, A09, A21, A25, A28, A31, A32, A33, A34, A35, A42. **Screens:** SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-P02, SCR-O04, SCR-C05, SCR-C06, SCR-F03, SCR-O01, SCR-O09, SCR-S07, SCR-A07, SCR-F04, SCR-F05, SCR-F08, SCR-O11, SCR-R01, SCR-W01, SCR-W02, SCR-H04, SCR-A01, SCR-A04, SCR-A05, SCR-C02, SCR-O10.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Give #34 an opening order with two identical products on different lines and one partially committed share. Carry forward only outstanding demand. A new price or credit rule must leave history intact.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Capture, review identity collisions, qualify, nurture, transfer and reopen with dated owners, first-response clocks and preserved activities. Require a next action, recover ambiguous replies, protect notes and book capacity once.
+- [ ] Keep one forecast basis per need, including alternative bids, dates, currency, probability, competitors and partial losses. An approved handover produces one party link and one draft after failure or retry. Support prospect-only preparation without activating credit.
+- [ ] Release only approved current quotations. Race expiry, opposite decisions and partial awards. Of ten offered and six accepted, order four once. Two remain accepted, four undecided. Confirm the binding win once. Recheck exact price, agreements, availability and credit. Prevent a second project or retail commitment.
+- [ ] Demonstrate campaign authority and attribution after returns, case ownership, objection handling, renewal reviews, targets and customer history through collection. Show that copying a reminder keeps it due. Reconcile all 24 CRM outcomes and the related selling interfaces to the linked checks with Sales and Finance.
+
+**Lead** · [CR02, CR04, CR06, CR11–18, CR20, CR27, CR29, CR32–33, CR35–38, CR42–43](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR01, CR03, CR05, CR07, CR19, CR21, CR23–26, CR28, CR30–31, CR34, CR41, CR44–49, CR51, CR53–54, CR56–57](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv) · [Outcomes](../../specification/crm/CRM_COVERAGE.csv)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
+
+**Evidence so far.** Source inspection found seven conflicts (CF02, CF04, CF05, CF12 and CF15–17). The independent [examples](../../specification/WORKED_ACCEPTANCE_CASES.md#crm-run) and register checks exercise reference results only. Native, database, integration and physical-device approval remain open.
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -1607,11 +1671,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T10 #12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12). **Owner area:** Flutter + backend. **Dependencies:** M3-T08 M3-T09 M3-T17.
 
-**Requirements:** F02, F05, F06, F08, F10, F14, F15, F16, F17, F19, F20, F21, F27, F28. **Acceptance:** A04, A05, A06, A07, A11, A21, A23, A24, A25, A26, A27, A28, A31, A34, A41. **Screens:** SCR-S07, SCR-S08, SCR-W05, SCR-S04, SCR-S06, SCR-O07, SCR-F04, SCR-F08, SCR-O02, SCR-P05, SCR-A05, SCR-C01, SCR-C04, SCR-C05, SCR-C06, SCR-F05, SCR-M01, SCR-M02, SCR-O05, SCR-O06, SCR-O09, SCR-O10, SCR-W11, SCR-A03, SCR-A04, SCR-D03, SCR-D04, SCR-F03, SCR-M03, SCR-O11, SCR-O12, SCR-W03, SCR-W06, SCR-H04.
+**Requirements:** F02, F04, F05, F06, F08, F10, F14, F15, F16, F17, F19, F20, F21, F27, F28. **Acceptance:** A04, A05, A06, A07, A11, A21, A23, A24, A25, A26, A27, A28, A31, A34, A41. **Screens:** SCR-S07, SCR-S08, SCR-W05, SCR-S04, SCR-S06, SCR-O07, SCR-F04, SCR-F08, SCR-O02, SCR-P05, SCR-A05, SCR-C01, SCR-C04, SCR-C05, SCR-C06, SCR-F05, SCR-M01, SCR-M02, SCR-O05, SCR-O06, SCR-O09, SCR-O10, SCR-W11, SCR-A03, SCR-A04, SCR-D03, SCR-D04, SCR-F03, SCR-M03, SCR-O11, SCR-O12, SCR-W03, SCR-W06, SCR-H04, SCR-S01, SCR-S02.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Supply the first linked sale, delivery, invoice and partial payment to A, B and E. Trace each posted source portion once and block duplicate stock, tax, communications and rebate earning on replay.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Carry issued share and recipient evidence to billing and retail. Reconcile posted net value, linked credits, original attribution, first and repeat purchase dates and commission sources. Keep receipts, reprints and pro formas separate from a new sale.
+
+**Support** · [CR28, CR39, CR42, CR44](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -1752,11 +1822,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T11 #13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/13). **Owner area:** Flutter + backend. **Dependencies:** M3-T08 M3-T17.
 
-**Requirements:** F05, F07, F08, F12, F13, F14, F15, F16, F17, F19, F20, F21, F27. **Acceptance:** A04, A05, A06, A11, A12, A19, A21, A23, A24, A25, A28, A30, A31, A34. **Screens:** SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-O03, SCR-O04, SCR-O05, SCR-O07, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-S07, SCR-W11, SCR-C01, SCR-F05, SCR-F06, SCR-M02, SCR-O01, SCR-O09, SCR-W03, SCR-W04, SCR-W07, SCR-H04, SCR-H08.
+**Requirements:** F04, F05, F07, F08, F12, F13, F14, F15, F16, F17, F19, F20, F21, F27. **Acceptance:** A04, A05, A06, A11, A12, A19, A21, A23, A24, A25, A28, A30, A31, A34. **Screens:** SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-O03, SCR-O04, SCR-O05, SCR-O07, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-S07, SCR-W11, SCR-C01, SCR-F05, SCR-F06, SCR-M02, SCR-O01, SCR-O09, SCR-W03, SCR-W04, SCR-W07, SCR-H04, SCR-H08, SCR-S01, SCR-S02.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Supply a prior receipt, a partial supplier bill and a late charge. Reconcile unbilled units with B and the interim account with A. Include an asset purchase without a second receipt.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Demonstrate that one organisation may be a prospect in one company, customer in another and supplier in a third. Reuse an approved identity without copying buyer permissions, supplier banking details, terms or balances into CRM.
+
+**Support** · [CR05](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -1889,11 +1965,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T12 #14](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/14). **Owner area:** Flutter + backend. **Dependencies:** M3-T10 M3-T11 M3-T13 M3-T20.
 
-**Requirements:** F05, F06, F07, F08, F09, F13, F14, F15, F16, F18, F19, F20, F21, F27, F28. **Acceptance:** A07, A08, A09, A10, A12, A22, A23, A24, A25, A26, A27, A28, A31, A34. **Screens:** SCR-W06, SCR-P06, SCR-S07, SCR-O08, SCR-F04, SCR-O02, SCR-F05, SCR-M02, SCR-O09, SCR-C05, SCR-M01, SCR-O11, SCR-S08, SCR-W10, SCR-W12, SCR-W13, SCR-H04.
+**Requirements:** F04, F05, F06, F07, F08, F09, F13, F14, F15, F16, F18, F19, F20, F21, F27, F28. **Acceptance:** A07, A08, A09, A10, A12, A22, A23, A24, A25, A26, A27, A28, A31, A34. **Screens:** SCR-W06, SCR-P06, SCR-S07, SCR-O08, SCR-F04, SCR-O02, SCR-F05, SCR-M02, SCR-O09, SCR-C05, SCR-M01, SCR-O11, SCR-S08, SCR-W10, SCR-W12, SCR-W13, SCR-H04, SCR-O10, SCR-S01, SCR-S02, SCR-S06.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] On a restored copy return the second of two repeated lines. Match the original lot and cost, retain any held units and show the remaining credit entitlement after a retry.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Follow a short delivery from complaint to authorised return, credit and refund decisions. Repeat a partial remedy and credit. Preserve original attribution and sales split. No extra stock, payment, promise, commission or reopened opportunity.
+
+**Support** · [CR28, CR40–41, CR44](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -2030,11 +2112,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T13 #15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15). **Owner area:** Flutter + backend. **Dependencies:** M3-T08.
 
-**Requirements:** F05, F06, F07, F08, F09, F14, F17, F19, F20, F21, F27, F28. **Acceptance:** A06, A08, A09, A23, A24, A25, A26, A27, A28, A31, A35, A41. **Screens:** SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-S08, SCR-P05, SCR-O07, SCR-F04, SCR-O02, SCR-O10, SCR-S07, SCR-F05, SCR-F06, SCR-O09, SCR-A04, SCR-A05, SCR-F03, SCR-F07, SCR-F08, SCR-O11, SCR-O12, SCR-W11, SCR-H01, SCR-H03, SCR-H04, SCR-H05, SCR-H07, SCR-H08.
+**Requirements:** F04, F05, F06, F07, F08, F09, F14, F17, F19, F20, F21, F27, F28. **Acceptance:** A06, A08, A09, A23, A24, A25, A26, A27, A28, A31, A35, A41. **Screens:** SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-S08, SCR-P05, SCR-O07, SCR-F04, SCR-O02, SCR-O10, SCR-S07, SCR-F05, SCR-F06, SCR-O09, SCR-A04, SCR-A05, SCR-F03, SCR-F07, SCR-F08, SCR-O11, SCR-O12, SCR-W11, SCR-H01, SCR-H03, SCR-H04, SCR-H05, SCR-H07, SCR-H08, SCR-S01, SCR-S04, SCR-S06.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
 - [ ] Supply a partially paid opening invoice, advance and unapplied amount. Apply and undo a later match between older records. Reconcile original due dates and residuals by currency at both cutoffs.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Reconcile exposure, delivery, invoice and allocations on the dated customer overview. Hold €850 plus €200 against €1,000. Replace each prior contribution once. Separate unapplied credits, refunds and disputed balances. Keep supplier and unrelated group balances outside the card.
+
+**Lead** · [CR40](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR36, CR39](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -2313,11 +2401,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T15 #17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/17). **Owner area:** Backend + Flutter finance. **Dependencies:** M3-T08 M3-T13.
 
-**Requirements:** F05, F06, F07, F08, F09, F11, F12, F14, F15, F16, F19, F20, F21, F23, F27. **Acceptance:** A13, A16, A19, A20, A21, A24, A25, A27, A28, A30, A31, A32, A33, A35. **Screens:** SCR-F01, SCR-F02, SCR-F04, SCR-F06, SCR-F07, SCR-P03, SCR-P05, SCR-O03, SCR-O05, SCR-O06, SCR-A04, SCR-C05, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A07, SCR-C01, SCR-F03, SCR-M02, SCR-O01, SCR-O07, SCR-O09, SCR-P02, SCR-P04, SCR-P06, SCR-W12, SCR-W13, SCR-A01, SCR-A05, SCR-D03, SCR-F05, SCR-M03, SCR-O11, SCR-O12, SCR-S08, SCR-H01, SCR-H02, SCR-H04, SCR-H05, SCR-H07.
+**Requirements:** F04, F05, F06, F07, F08, F09, F11, F12, F14, F15, F16, F19, F20, F21, F23, F27. **Acceptance:** A13, A16, A19, A20, A21, A24, A25, A27, A28, A30, A31, A32, A33, A35. **Screens:** SCR-F01, SCR-F02, SCR-F04, SCR-F06, SCR-F07, SCR-P03, SCR-P05, SCR-O03, SCR-O05, SCR-O06, SCR-A04, SCR-C05, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A07, SCR-C01, SCR-F03, SCR-M02, SCR-O01, SCR-O07, SCR-O09, SCR-P02, SCR-P04, SCR-P06, SCR-W12, SCR-W13, SCR-A01, SCR-A05, SCR-D03, SCR-F05, SCR-M03, SCR-O11, SCR-O12, SCR-S08, SCR-H01, SCR-H02, SCR-H04, SCR-H05, SCR-H07, SCR-S02.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] Provide expected period, year-transfer and consolidation results. Pair intercompany vouchers and show a mismatched account hidden by a balanced total. Include these controls in the 24 February close.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Freeze rate direction, reporting currency and knowledge date on a pipeline snapshot. Reproduce €1,540 gross and €670 weighted. Later changes must leave the published figures reproducible. Missing rates block complete totals. Forecast FX creates no journal.
+
+**Support** · [CR45–46](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -2453,11 +2547,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T16 #18](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/18). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F02, F05, F07, F13, F14, F15, F16, F18, F19, F20, F21. **Acceptance:** A05, A09, A10, A17, A19, A20, A21, A22, A24, A25, A28, A31, A34, A35, A41. **Screens:** SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W10, SCR-P04, SCR-W07, SCR-W09, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O02, SCR-W11, SCR-O09, SCR-D03, SCR-F05, SCR-O11, SCR-P03, SCR-S05, SCR-W05.
+**Requirements:** F02, F04, F05, F07, F13, F14, F15, F16, F18, F19, F20, F21. **Acceptance:** A05, A09, A10, A17, A19, A20, A21, A22, A24, A25, A28, A31, A34, A35, A41. **Screens:** SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W10, SCR-P04, SCR-W07, SCR-W09, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O02, SCR-W11, SCR-O09, SCR-D03, SCR-F05, SCR-O11, SCR-P03, SCR-S05, SCR-W05, SCR-S02, SCR-S03.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Freeze the position, lot, serial, custody and status mapping with E. Include held stock, an incomplete status, and two bins sharing a pool. Verify eligible quantity separately from carrying value.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Keep stable need, option, product, unit and schedule identities for alternatives and repeated items. Resolve a bundle, quantity break and explicit zero price through the applicable terms. No demand or reservation from speculative offers.
+
+**Support** · [CR17, CR35](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence)
 
 **Mandatory M3 REST API and MCP server · 1.19 · pending**
 
@@ -2591,11 +2691,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T17 #19](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/19). **Owner area:** Backend + Flutter stock. **Dependencies:** M3-T08 M3-T16.
 
-**Requirements:** F02, F05, F06, F07, F08, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F27. **Acceptance:** A04, A05, A06, A07, A09, A10, A11, A12, A21, A22, A23, A24, A25, A28, A31, A34. **Screens:** SCR-W11, SCR-W12, SCR-W03, SCR-W05, SCR-W06, SCR-P03, SCR-P04, SCR-P05, SCR-S04, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-O09, SCR-W07, SCR-M03, SCR-O11, SCR-O12, SCR-W02, SCR-W13, SCR-H03, SCR-H04.
+**Requirements:** F02, F04, F05, F06, F07, F08, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F27. **Acceptance:** A04, A05, A06, A07, A09, A10, A11, A12, A21, A22, A23, A24, A25, A28, A31, A34. **Screens:** SCR-W11, SCR-W12, SCR-W03, SCR-W05, SCR-W06, SCR-P03, SCR-P04, SCR-P05, SCR-S04, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-O09, SCR-W07, SCR-M03, SCR-O11, SCR-O12, SCR-W02, SCR-W13, SCR-H03, SCR-H04, SCR-A04, SCR-A05, SCR-S01, SCR-S02, SCR-S03, SCR-S06.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Give C and E stable source, portion and event identities for the first sale. By 31 January rebuild stock from split receipts, the issue and a value-only change without duplicating quantity.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Race order and project allocation for the same final two accepted units. Lock original line capacity, expiry and base units. Prove a single commitment and controlled release, including a partially consumed opening and identical item codes on distinct lines. Support supply and credit checks.
+
+**Lead** · [CR34](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR17–18, CR33, CR36, CR53](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -3359,11 +3465,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T23 #25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/25). **Owner area:** Flutter + backend projections. **Dependencies:** M3-T07 M3-T17; adjustment tab depends on M3-T22.
 
-**Requirements:** F03, F05, F06, F07, F08, F11, F13, F14, F15, F16, F18, F19, F20, F21, F23, F27. **Acceptance:** A05, A13, A14, A15, A16, A21, A22, A24, A25, A27, A28, A31, A35. **Screens:** SCR-C04, SCR-F04, SCR-W11, SCR-W12, SCR-W13, SCR-P05, SCR-S07, SCR-O04, SCR-O05, SCR-O08, SCR-A04, SCR-F08, SCR-O02, SCR-A07, SCR-C03, SCR-F07, SCR-O01, SCR-O09, SCR-C05, SCR-O11, SCR-O12, SCR-H07.
+**Requirements:** F03, F04, F05, F06, F07, F08, F11, F13, F14, F15, F16, F18, F19, F20, F21, F23, F27. **Acceptance:** A05, A13, A14, A15, A16, A21, A22, A24, A25, A27, A28, A31, A35. **Screens:** SCR-C04, SCR-F04, SCR-W11, SCR-W12, SCR-W13, SCR-P05, SCR-S07, SCR-O04, SCR-O05, SCR-O08, SCR-A04, SCR-F08, SCR-O02, SCR-A07, SCR-C03, SCR-F07, SCR-O01, SCR-O09, SCR-C05, SCR-O11, SCR-O12, SCR-H07, SCR-S01, SCR-S04, SCR-S08.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Start the secure ledger enquiry with A. Follow the first imported sale into stock, tax, payment and voucher allocations. Add adjustment drill-down after #24 and disclose missing paths on 25 February.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Add permission-filtered drill-down in both directions from the customer timeline to issued offer, fulfilment, bill, credit, settlement and the underlying authorised transactions. Preserve filters, cutoff and selected row. Explain why an enquiry or case has no ledger movement.
+
+**Support** · [CR39](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -3498,11 +3610,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26). **Owner area:** Flutter + backend reporting. **Dependencies:** M3-T07 M3-T13 M3-T15 M3-T22 M3-T23.
 
-**Requirements:** F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F27. **Acceptance:** A13, A14, A15, A16, A19, A20, A21, A24, A25, A27, A28, A30, A31, A35, A40, A42. **Screens:** SCR-F08, SCR-S08, SCR-F01, SCR-P01, SCR-P05, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A07, SCR-F04, SCR-O02, SCR-S07, SCR-W11, SCR-A04, SCR-C01, SCR-C04, SCR-F03, SCR-F07, SCR-O01, SCR-O09, SCR-M02, SCR-M03, SCR-O11, SCR-O12, SCR-W01, SCR-W13, SCR-H01, SCR-H04, SCR-H05, SCR-H07.
+**Requirements:** F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F27. **Acceptance:** A13, A14, A15, A16, A19, A20, A21, A24, A25, A27, A28, A30, A31, A35, A40, A42. **Screens:** SCR-F08, SCR-S08, SCR-F01, SCR-P01, SCR-P05, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A07, SCR-F04, SCR-O02, SCR-S07, SCR-W11, SCR-A04, SCR-C01, SCR-C04, SCR-F03, SCR-F07, SCR-O01, SCR-O09, SCR-M02, SCR-M03, SCR-O11, SCR-O12, SCR-W01, SCR-W13, SCR-H01, SCR-H04, SCR-H05, SCR-H07, SCR-C02, SCR-S01, SCR-S02, SCR-S03, SCR-S04.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] Define the independent monthly comparison with E. Include trial balance, subledgers, tax, cost, contribution, assets, work in progress and eliminations. Separate exported control results from incomplete native reports.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Reconcile REP33–35 and all nine report outcomes through dated owner, division, rates and permitted detail. Prove €670 weighted, 30 working minutes to reply, 75 to qualify, 50% conversion, €560/€240 net attribution, 4.00 times and unavailable ratios. Preserve loss episodes, reopened opportunities, replies and published versus restated figures.
+
+**Lead** · [CR28, CR45–48](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR16, CR18, CR43, CR56](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv) · [Outcomes](../../specification/crm/CRM_COVERAGE.csv)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -3644,11 +3762,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27). **Owner area:** Flutter + backend distribution. **Dependencies:** M3-T06 M3-T07 M3-T09 M3-T10 M3-T12 M3-T13 M3-T16 M3-T17.
 
-**Requirements:** F05, F06, F09, F13, F14, F15, F16, F18, F21, F27, F28. **Acceptance:** A05, A08, A09, A10, A22, A26, A28, A31, A34, A35, A41. **Screens:** SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-S04, SCR-S06, SCR-O08, SCR-C01, SCR-F08, SCR-O11, SCR-S08, SCR-H03.
+**Requirements:** F04, F05, F06, F09, F13, F14, F15, F16, F18, F21, F27, F28. **Acceptance:** A05, A08, A09, A10, A22, A26, A28, A31, A34, A35, A41. **Screens:** SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-S04, SCR-S06, SCR-O08, SCR-C01, SCR-F08, SCR-O11, SCR-S08, SCR-H03, SCR-O10, SCR-S01, SCR-S02, SCR-S03, SCR-S07.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] Give #34 a partially delivered route with staged goods, outstanding driver cash and a return. Resume only unresolved work on restore. Check no duplicate dispatch, receipt or collection.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Link site and receiving contact to the frozen delivery promise. After a route delay or failed delivery expose the correct customer commitment, next action, owner and dispute. Block a superseded site at release. Route one authorised remedy without leaking driver or other customer details.
+
+**Support** · [CR06, CR36, CR39, CR41](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -3778,11 +3902,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T26 #28](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/28). **Owner area:** Backend + Flutter distribution. **Dependencies:** M3-T12 M3-T20 M3-T25.
 
-**Requirements:** F05, F06, F13, F14, F15, F16, F18, F21, F28. **Acceptance:** A09, A10, A12, A20, A22, A26, A28, A31, A41. **Screens:** SCR-D04, SCR-W06, SCR-W12, SCR-S04, SCR-O08, SCR-F04, SCR-O11.
+**Requirements:** F04, F05, F06, F13, F14, F15, F16, F18, F21, F28. **Acceptance:** A09, A10, A12, A20, A22, A26, A28, A31, A41. **Screens:** SCR-D04, SCR-W06, SCR-W12, SCR-S04, SCR-O08, SCR-F04, SCR-O11, SCR-O10, SCR-S01, SCR-S02.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] Supply a custody balance and its separate financial deposit to C and E. Reconcile an earlier issue and partial return, then demonstrate the outstanding amount is cleared once.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Link an affected returnable unit to one customer complaint and authorised return path. On retry preserve item, custody, deposit and refund decisions independently. Basic intake works with field service disabled and moves no goods or money.
+
+**Support** · [CR41](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **Mandatory M3 REST API and MCP server · 1.19 · pending**
 
@@ -3896,11 +4026,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29). **Owner area:** Backend + Flutter commercial agreements. **Dependencies:** M3-T08 M3-T10 M3-T13 M3-T14.
 
-**Requirements:** F05, F06, F09, F14, F15, F16, F21, F23, F27, F28. **Acceptance:** A08, A20, A21, A26, A28, A31, A34, A42. **Screens:** SCR-R01, SCR-R02, SCR-R03, SCR-S07, SCR-S08, SCR-O05, SCR-C01, SCR-D03, SCR-F04, SCR-F08, SCR-O11, SCR-S01, SCR-S05, SCR-H04.
+**Requirements:** F04, F05, F06, F09, F14, F15, F16, F21, F23, F27, F28. **Acceptance:** A08, A20, A21, A26, A28, A31, A34, A42. **Screens:** SCR-R01, SCR-R02, SCR-R03, SCR-S07, SCR-S08, SCR-O05, SCR-C01, SCR-D03, SCR-F04, SCR-F08, SCR-O11, SCR-S01, SCR-S05, SCR-H04, SCR-S02, SCR-S03, SCR-S06.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
 - [ ] Provide a historical accrual with one unpaid agreement. Prove import never earns it again. Continue a deduction and a payable settlement separately on restored copies.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Keep customer rebates, partner fees, campaign attribution and employee remuneration separate. At €1,000 and 5% split 60/40, reverse €6/€4 after €200 credit against the original people despite transfer. Demonstrate €24/€16 remaining with HR and Finance. No duplicate reimbursement.
+
+**Lead** · [CR44](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR35, CR40](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -4021,11 +4157,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30). **Owner area:** Flutter + backend. **Dependencies:** M3-T04 M3-T07 M3-T31.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F14, F15, F16, F18, F19, F20, F21, F24, F25, F26, F27. **Acceptance:** A10, A17, A21, A22, A24, A25, A28, A31, A32, A33, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03, SCR-W10, SCR-P02, SCR-P05, SCR-S03, SCR-S07, SCR-O03, SCR-O05, SCR-O06, SCR-O08, SCR-O02, SCR-A05, SCR-O09, SCR-A07, SCR-O11, SCR-H01, SCR-H02, SCR-H08.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F14, F15, F16, F18, F19, F20, F21, F24, F25, F26, F27. **Acceptance:** A10, A17, A21, A22, A24, A25, A28, A31, A32, A33, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03, SCR-W10, SCR-P02, SCR-P05, SCR-S03, SCR-S07, SCR-O03, SCR-O05, SCR-O06, SCR-O08, SCR-O02, SCR-A05, SCR-O09, SCR-A07, SCR-O11, SCR-H01, SCR-H02, SCR-H08, SCR-A01, SCR-S02, SCR-S05.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
 - [ ] Give #34 a scoped extension fixture and an inactive profile. Compare imported values with extensions enabled and disabled. No hook may issue a new notification, charge or claim from history.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Deliver a native Studio preview for stage, required facts, permissions, terms and layout. Install a synthetic Rust rule and Flutter panel. Reject bypass of hidden fields, marketing objections, issued-only decisions and protected history. Prove upgrade, disable, uninstall and rollback with the original terms intact.
+
+**Lead** · [CR52](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR15, CR37](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -4161,15 +4303,24 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 <a id="task-m3-t29"></a>
 
 <details>
-<summary><strong>M3-T29 — Partial: Finish native HR, payroll, Atlas Studio and multi-company Flutter workspaces for operators and accountants</strong></summary>
+<summary><strong>M3-T29 — Partial: Finish native CRM, HR, payroll, Atlas Studio and multi-company Flutter workspaces for operators and accountants</strong></summary>
 
 **Issue:** [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31). **Owner area:** Flutter / Team UI. **Dependencies:** M3-T02; each owning business task below.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F26, F27. **Acceptance:** A10, A17, A21, A22, A23, A24, A25, A28, A31, A34, A35, A38, A40, A41. **Screens:** SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-W12, SCR-W13, SCR-A02, SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-S07, SCR-S08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-A01, SCR-A05, SCR-A07, SCR-O01, SCR-O09, SCR-A03, SCR-F05, SCR-O11, SCR-O12, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F26, F27. **Acceptance:** A10, A17, A21, A22, A23, A24, A25, A28, A31, A34, A35, A38, A40, A41. **Screens:** SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-W12, SCR-W13, SCR-A02, SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-S07, SCR-S08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-A01, SCR-A05, SCR-A07, SCR-O01, SCR-O09, SCR-A03, SCR-F05, SCR-O11, SCR-O12, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08, SCR-O10.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
 - [ ] Demonstrate the operator path from package preview to progress, exception, retry and reconciliation on A04–A06. Label simulated responses and repeat against the pinned server before acceptance.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Deliver the native S01–S08 journey including a sales-only queue, keyboard-accessible pipeline and list, calendar, conversation history, customer overview, cases, campaigns and reports. Keep original selection after drill-down. Show who owes the next reply and why an action is held.
+- [ ] Capture actual Flutter layouts at compact and desktop widths. Prove copy remains due, partial decision quantities, correct filters, no access through cached data and safe revalidation on reconnect. Include denied, pending, restored and conflicting states. Do not count the S02 design as application evidence.
+
+**Lead** · [CR19, CR22, CR24, CR39, CR49–50](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR01, CR06, CR10, CR12–15, CR17, CR20–21, CR23, CR27, CR31–33, CR37–38, CR42, CR47–48, CR52, CR57](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md) · [Outcomes](../../specification/crm/CRM_COVERAGE.csv)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -4305,15 +4456,21 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 <a id="task-m3-t30"></a>
 
 <details>
-<summary><strong>M3-T30 — Partial: Deliver HR and native Malta payroll, POS and retail, project management and costing, fixed assets, manufacturing and planning and qualify selected modules</strong></summary>
+<summary><strong>M3-T30 — Partial: Deliver CRM, HR and native Malta payroll, POS and retail, project management and costing, fixed assets, manufacturing and planning and qualify selected modules</strong></summary>
 
 **Issue:** [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32). **Owner area:** Product scope + Flutter + backend. **Dependencies:** M3-T04 M3-T08 M3-T17 M3-T31.
 
-**Requirements:** F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F27. **Acceptance:** A01, A11, A20, A21, A22, A23, A24, A25, A28, A30, A31, A38, A43. **Screens:** SCR-O01, SCR-O02, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O09, SCR-O10, SCR-O11, SCR-O12, SCR-P03, SCR-S04, SCR-A05, SCR-C05, SCR-F04, SCR-F08, SCR-P05, SCR-S07, SCR-W08, SCR-W11, SCR-A01, SCR-A04, SCR-A07, SCR-A08, SCR-C01, SCR-C03, SCR-C04, SCR-C06, SCR-F01, SCR-F03, SCR-F05, SCR-F07, SCR-M02, SCR-S03, SCR-S05, SCR-A06, SCR-D03, SCR-M01, SCR-M03, SCR-P04, SCR-R01, SCR-S01, SCR-S08, SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W09, SCR-W10, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08.
+**Requirements:** F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F27. **Acceptance:** A01, A11, A20, A21, A22, A23, A24, A25, A28, A30, A31, A38, A43. **Screens:** SCR-O01, SCR-O02, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O09, SCR-O10, SCR-O11, SCR-O12, SCR-P03, SCR-S04, SCR-A05, SCR-C05, SCR-F04, SCR-F08, SCR-P05, SCR-S07, SCR-W08, SCR-W11, SCR-A01, SCR-A04, SCR-A07, SCR-A08, SCR-C01, SCR-C03, SCR-C04, SCR-C06, SCR-F01, SCR-F03, SCR-F05, SCR-F07, SCR-M02, SCR-S03, SCR-S05, SCR-A06, SCR-D03, SCR-M01, SCR-M03, SCR-P04, SCR-R01, SCR-S01, SCR-S08, SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W09, SCR-W10, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08, SCR-S02, SCR-S06.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Name both asset and production reviewers. Supply an asset with accumulated charges and a partial work order with protected components, custody and WIP. On 25 February disclose any pending two-period close or continuation checks.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Link retail, project and employee effects to the same commercial source. Prove one binding award and one reversal. Keep case intake, response, escalation, remedy and renewal in core. If O10 is enabled issue a single authorised job. With O10 disabled preserve case follow-up and closure.
+
+**Lead** · [CR41](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR03, CR18, CR34–35, CR38, CR40, CR42, CR44](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -4451,15 +4608,24 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 <a id="task-m3-t31"></a>
 
 <details>
-<summary><strong>M3-T31 — Partial: Route payroll, employee settlement, POS, shift close, project costing, billing, fixed assets, production and generated postings through Team authority</strong></summary>
+<summary><strong>M3-T31 — Partial: Route CRM decisions, payroll, employee settlement, POS, shift close, project costing, billing, fixed assets, production and generated postings through Team authority</strong></summary>
 
 **Issue:** [M3-T31 #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33). **Owner area:** Flutter + backend integrations. **Dependencies:** M3-T06 M3-T08.
 
-**Requirements:** F02, F04, F06, F08, F11, F14, F15, F16, F17, F19, F20, F21, F24, F25, F27. **Acceptance:** A10, A21, A23, A24, A25, A26, A28, A30, A31, A33, A34, A35, A36, A37, A41. **Screens:** SCR-A05, SCR-P05, SCR-S03, SCR-S08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A06, SCR-A07, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A02, SCR-A04, SCR-C04, SCR-C06, SCR-O09, SCR-A01, SCR-A03, SCR-F03, SCR-F07, SCR-M01, SCR-M02, SCR-M03, SCR-O11, SCR-O12, SCR-W12, SCR-W13, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08.
+**Requirements:** F02, F04, F06, F08, F11, F14, F15, F16, F17, F19, F20, F21, F24, F25, F27. **Acceptance:** A10, A21, A23, A24, A25, A26, A28, A30, A31, A33, A34, A35, A36, A37, A41. **Screens:** SCR-A05, SCR-P05, SCR-S03, SCR-S08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A06, SCR-A07, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A02, SCR-A04, SCR-C04, SCR-C06, SCR-O09, SCR-A01, SCR-A03, SCR-F03, SCR-F07, SCR-M01, SCR-M02, SCR-M03, SCR-O11, SCR-O12, SCR-W12, SCR-W13, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08, SCR-S01, SCR-S02, SCR-S04.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Publish one versioned synthetic package with source identities, control counts, dependencies and allowed actions. Document the import-to-live boundary. All consumers must suppress historical outbound effects and report changes safely.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Implement Rust/PostgreSQL authority for actual users, contact projections, issued-only portal access, immutable decisions, atomic audit and recoverable handover. Apply the same locks and payload rules to typed REST, native, portal and extension actions. Keep MCP read-only. Reject generic status writes and unapproved replication.
+- [ ] Thread inbound evidence by company, deduplicate provider events and recheck suppression at dispatch. Prove no repeated send after timeout and no message from imported history. Race two real clients and exercise rollback on the paired service.
+
+**Lead** · [CR10, CR21, CR26, CR31, CR51](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR02, CR09, CR22, CR24–25, CR27, CR29–30, CR32–33, CR52–53, CR55, CR57](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -4603,11 +4769,19 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T32 #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34). **Owner area:** Backend + Flutter migration. **Dependencies:** M3-T04 M3-T17 M3-T22.
 
-**Requirements:** F01, F02, F05, F06, F07, F08, F13, F14, F15, F16, F17, F19, F20, F21, F25, F27. **Acceptance:** A10, A19, A21, A23, A24, A25, A28, A30, A31, A36, A37, A43. **Screens:** SCR-A04, SCR-W10, SCR-M02, SCR-P03, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A05, SCR-A06, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A07, SCR-F07, SCR-O01, SCR-O09, SCR-M03, SCR-O11, SCR-O12, SCR-W01, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H06, SCR-H07, SCR-H08.
+**Requirements:** F01, F02, F04, F05, F06, F07, F08, F13, F14, F15, F16, F17, F19, F20, F21, F25, F27. **Acceptance:** A10, A19, A21, A23, A24, A25, A28, A30, A31, A36, A37, A43. **Screens:** SCR-A04, SCR-W10, SCR-M02, SCR-P03, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A05, SCR-A06, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A07, SCR-F07, SCR-O01, SCR-O09, SCR-M03, SCR-O11, SCR-O12, SCR-W01, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H06, SCR-H07, SCR-H08, SCR-A01, SCR-C06, SCR-S01, SCR-S02, SCR-S03.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Coordinate the first staged package and shared run record. Prove openings, history, restart, the linked week and populated month with A–D. Freeze results on 25 February for the 26 February review. Keep #6, #19 and #24 as completion dependencies.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Start with original identities, contact evidence, unresolved owners, old replies and one partially committed quote. Load opening-only and full history with zero outreach. Replay overlapping chunks, late corrections, orphan links and conflicting keys. Reconcile totals, deadlines and residuals per company. Submit evidence or named gaps on 25 February for assessment on 26 February.
+
+**Lead** · [CR53–54](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR01–04, CR08, CR26, CR55](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -4749,11 +4923,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T33 #35](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/35). **Owner area:** Flutter + backend operations. **Dependencies:** M3-T06 M3-T17.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F25, F26, F27. **Acceptance:** A16, A21, A24, A25, A28, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-A07, SCR-P05, SCR-S07, SCR-O06, SCR-A04, SCR-A05, SCR-F04, SCR-F08, SCR-O02, SCR-C06, SCR-O09, SCR-A01, SCR-M03, SCR-O11, SCR-O12, SCR-H06, SCR-H08.
+**Requirements:** F02, F04, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F25, F26, F27. **Acceptance:** A16, A21, A24, A25, A28, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-A07, SCR-P05, SCR-S07, SCR-O06, SCR-A04, SCR-A05, SCR-F04, SCR-F08, SCR-O02, SCR-C06, SCR-O09, SCR-A01, SCR-M03, SCR-O11, SCR-O12, SCR-H06, SCR-H08, SCR-S01, SCR-S02, SCR-S04.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
 - [ ] Supply a recoverable opening checkpoint and evidence of an interrupted group, replay and restore. Measure recovery separately. Recheck a later-period correction and protect post-activation writes.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Restore before a handover reply and message receipt. Reapply restrictions before startup. Rebuild historical projections and resume once on a replacement device. Compare source keys, snapshots, confirmed awards, queues, deadlines and clocks. Report measured recovery and hold unknown external outcomes.
+
+**Lead** · [CR55](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR07–08, CR54](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -4892,11 +5072,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M3-T34 #36](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/36). **Owner area:** Flutter + backend performance/release. **Dependencies:** M3-T29 M3-T33.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F23, F24, F25, F26, F27. **Acceptance:** A21, A24, A25, A28, A31, A34, A37, A38, A40. **Screens:** SCR-C03, SCR-A04, SCR-A05, SCR-A06, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-W01, SCR-H04, SCR-H07.
+**Requirements:** F02, F04, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F23, F24, F25, F26, F27. **Acceptance:** A21, A24, A25, A28, A31, A34, A37, A38, A40. **Screens:** SCR-C03, SCR-A04, SCR-A05, SCR-A06, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-W01, SCR-H04, SCR-H07, SCR-C06, SCR-S01, SCR-S02, SCR-S03.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
 - [ ] Agree workload, hardware and timing definitions with E. By 25 February submit sustained rates, peak volume, operator time, exceptions and recovery reserve, or identify missing evidence. Repeat on the actual candidate by 19 March.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Measure the same paired build on populated customer histories and the approved peak workload. Record p50, p95 and p99 for cold and warm queue, search, board, forecast, export, contention and sync recovery. Retain throughput, memory, backlog and explicit comparison with agreed budgets. Verify offline draft and reconnect behaviour.
+
+**Lead** · [CR56](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR50](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence)
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -5027,15 +5213,26 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 <a id="task-m3-t35"></a>
 
 <details>
-<summary><strong>M3-T35 — Outstanding: Qualify HR and Malta/EU payroll, POS and retail, projects and costing, fixed assets, factory, finance, warehouse, sales, purchasing, Studio and extensions on the full RC</strong></summary>
+<summary><strong>M3-T35 — Outstanding: Qualify CRM, HR and Malta/EU payroll, POS and retail, projects and costing, fixed assets, factory, finance, warehouse, sales, purchasing, Studio and extensions on the full RC</strong></summary>
 
 **Issue:** [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37). **Owner area:** Flutter + backend / validation. **Dependencies:** All enabled M3 implementation tasks.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F26, F27. **Acceptance:** A01, A02, A03, A04, A05, A06, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-W11, SCR-A04, SCR-O09, SCR-M03, SCR-O11, SCR-O12, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F26, F27. **Acceptance:** A01, A02, A03, A04, A05, A06, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-W11, SCR-A04, SCR-O09, SCR-M03, SCR-O11, SCR-O12, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08, SCR-A01, SCR-A02, SCR-A05, SCR-C02, SCR-C06, SCR-O10, SCR-S01, SCR-S02, SCR-S03, SCR-S05, SCR-S06, SCR-S08.
 
 **[Migration priority · initial handoff by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Collect the five evidence sets and list each unproved dependency for 26 February. Reuse verified results only on matching revisions. Require complete HI01–HI07 and all existing suites at the formal RC review.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Require CR01–56, CE01–20 and closure evidence for CF01–28 on the exact native Flutter and pinned Rust/PostgreSQL candidate by 24 March. Reconcile the 24 CRM outcomes and 35 selling interfaces alongside SP01–56, real REST and read-only MCP. Include two independent profiles, a linked three-company group, clean and imported books, disabled connectors and an unrelated tenant.
+- [ ] Trace a complete sale, loss, contact objection, case, return, credit, forecast and cash. Confirm zero speculative effects and independent Sales, Finance, privacy and operations review. No missing core CRM capability, unresolved discrepancy, duplicate, hidden disclosure or unverified control can pass M3.
+
+**Support** · [CR01–57](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv) · [Outcomes](../../specification/crm/CRM_COVERAGE.csv)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
+
+**Evidence so far.** Source inspection found seven conflicts (CF02, CF04, CF05, CF12 and CF15–17). The independent [examples](../../specification/WORKED_ACCEPTANCE_CASES.md#crm-run) and register checks exercise reference results only. Native, database, integration and physical-device approval remain open.
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -5178,15 +5375,23 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 <a id="task-m3-t36"></a>
 
 <details>
-<summary><strong>M3-T36 — Outstanding: Require HR, Payroll, Retail, Project, Billing, Asset Custody, Planning, Production, Quality, Warehouse, Finance, Sales, Purchasing, Studio and extension decisions on two physical devices</strong></summary>
+<summary><strong>M3-T36 — Outstanding: Require CRM, HR, Payroll, Retail, Project, Billing, Asset Custody, Planning, Production, Quality, Warehouse, Finance, Sales, Purchasing, Studio and extension decisions on two physical devices</strong></summary>
 
 **Issue:** [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38). **Owner area:** Product acceptance + Flutter + backend. **Dependencies:** M3-T35 M3-T34.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F26, F27. **Acceptance:** A09, A17, A21, A22, A23, A24, A25, A28, A31, A34, A35, A38, A40, A41, A43. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S07, SCR-O04, SCR-O05, SCR-O06, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F26, F27. **Acceptance:** A09, A17, A21, A22, A23, A24, A25, A28, A31, A34, A35, A38, A40, A41, A43. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S07, SCR-O04, SCR-O05, SCR-O06, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-H01, SCR-H02, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-H08, SCR-A01, SCR-A02, SCR-A04, SCR-A05, SCR-C02, SCR-C06, SCR-O10, SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-S08.
 
 **[Migration priority · initial handoff by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Record which workflows users can actually continue after import, device coverage and missing approvals. Require two real users on two physical devices and independent domain review on the pinned pair before signing.
+
+**Mandatory M3 CRM · 1.21 · pending**
+
+- [ ] Require the approved CR01–56 and CE01–20 result. Witness CR57 on 26 March with two actual users on two physical devices and the identical build. Race a handover, conflicting decisions and expiry, lose a reply, disconnect, revoke, reconnect and reconcile. Capture actual native evidence, audit, timing and independent sign-off. Keep 31 March conditional.
+
+**Lead** · [CR57](../../specification/crm/CRM_ACCEPTANCE.csv) · **Support** · [CR01–56](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv) · [Outcomes](../../specification/crm/CRM_COVERAGE.csv)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **Mandatory M3 HR and payroll · 1.20 · pending**
 
@@ -5323,11 +5528,19 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M4-T01 #39](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/39). **Owner area:** Backend + Flutter communication. **Dependencies:** M3-T28 M3-T31; M3 RC before production use.
 
-**Requirements:** F02, F04, F05, F06, F07, F14, F16, F19, F20, F21, F24, F27, F28. **Acceptance:** A21, A24, A25, A28, A31, A34, A35, A41. **Screens:** SCR-C06, SCR-A05, SCR-P02, SCR-S03, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09, SCR-A03, SCR-O11, SCR-O12, SCR-H05, SCR-H07, SCR-H08.
+**Requirements:** F02, F04, F05, F06, F07, F14, F16, F19, F20, F21, F24, F27, F28. **Acceptance:** A21, A24, A25, A28, A31, A34, A35, A41. **Screens:** SCR-C06, SCR-A05, SCR-P02, SCR-S03, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09, SCR-A03, SCR-O11, SCR-O12, SCR-H05, SCR-H07, SCR-H08, SCR-S02.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Prepare a local replay with historical invoices and an unsent message. Show zero past sends and exactly one authorised new message. Recheck queue ownership after restart on the accepted pair.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] After full M3 dispatch and recovery qualification, operate production transactional mail with approved recipients and the configured templates. Reconcile copy, queue, provider acceptance, delivery, failure and unknown statuses. Demonstrate a late objection, duplicate callback and restoration with no prohibited or repeated messages before pilot entry.
+
+**Lead** · [CR58](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -5587,15 +5800,21 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 <a id="task-m4-t03"></a>
 
 <details>
-<summary><strong>M4-T03 — Partial: Qualify payroll services, selected always-on integrations, portals and scheduled jobs</strong></summary>
+<summary><strong>M4-T03 — Partial: Qualify CRM and payroll services, selected always-on integrations, portals and scheduled jobs</strong></summary>
 
 **Issue:** [M4-T03 #41](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/41). **Owner area:** Backend + Flutter integrations. **Dependencies:** M3-T07 M3-T31.
 
-**Requirements:** F04, F05, F06, F14, F15, F16, F17, F19, F20, F21, F24, F27. **Acceptance:** A21, A23, A24, A25, A26, A28, A31, A34, A35, A40, A41. **Screens:** SCR-A05, SCR-S08, SCR-S03, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09, SCR-M01, SCR-O11, SCR-O12, SCR-H05, SCR-H06, SCR-H07, SCR-H08.
+**Requirements:** F04, F05, F06, F14, F15, F16, F17, F19, F20, F21, F24, F27. **Acceptance:** A21, A23, A24, A25, A26, A28, A31, A34, A35, A40, A41. **Screens:** SCR-A05, SCR-S08, SCR-S03, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09, SCR-M01, SCR-O11, SCR-O12, SCR-H05, SCR-H06, SCR-H07, SCR-H08, SCR-C06, SCR-S01, SCR-S02.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Map the owner of every pending integration message, job and offline event. Rehearse queue pause, checkpoint and restart without reissuing earlier documents, asset charges or factory declarations.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] Qualify selected CRM providers, portal and scheduled work on the signed release. Check only permitted issued content, bounced and delayed messages, revocation, actual provider recovery, no repeated reminders or duplicate renewals. Keep unselected routes disabled. Support the operational pilot with traceable controls.
+
+**Support** · [CR58–59](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md)
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -5733,11 +5952,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M4-T04 #42](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/42). **Owner area:** Backend operations + release. **Dependencies:** M3-T33 M3-T36.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F26, F27. **Acceptance:** A21, A24, A25, A28, A31, A34, A37, A38, A40. **Screens:** SCR-A05, SCR-A07, SCR-O06, SCR-A06, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-H05, SCR-H07, SCR-H08.
+**Requirements:** F02, F04, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F26, F27. **Acceptance:** A21, A24, A25, A28, A31, A34, A37, A38, A40. **Screens:** SCR-A05, SCR-A07, SCR-O06, SCR-A06, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-H05, SCR-H07, SCR-H08, SCR-C06, SCR-S02.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Draft the timed freeze and recovery runbook with #43. Identify the last safe fallback point, sole writer, numbering, queue controls, operator and alarms. Rehearse on isolated infrastructure before pilot entry.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] Prove rollout, monitoring, queue backlog alerts, incident owner, connector stop, controlled resume and deployment rollback. Exercise an uncertain receipt and a revoked contact. Redact recipient information, sensitive content and credentials from all operational evidence.
+
+**Support** · [CR58](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence)
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -5870,11 +6095,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M4-T05 #43](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/43). **Owner area:** Backend operations + product owner. **Dependencies:** M3-T33 M4-T04.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F17, F19, F20, F21, F25, F26, F27. **Acceptance:** A16, A21, A23, A24, A25, A28, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-O06, SCR-A05, SCR-A07, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-H05, SCR-H07, SCR-H08.
+**Requirements:** F02, F04, F05, F06, F07, F08, F14, F15, F16, F17, F19, F20, F21, F25, F26, F27. **Acceptance:** A16, A21, A23, A24, A25, A28, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-O06, SCR-A05, SCR-A07, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-H05, SCR-H07, SCR-H08, SCR-A04, SCR-C06, SCR-S01, SCR-S02.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Record the preliminary recovery budget and restore gaps. Rebuild a populated book and verify layers, allocations, register, WIP and checkpoints. Support both isolated rehearsals and protect writes after activation.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] Restore the production-shaped backup in isolation with contact restrictions, operation history, accepted shares and pending dispatch preserved. Reconcile receipts before resuming. Measure recovery and rehearse both timed cutovers including the signed pair without sending historical messages.
+
+**Support** · [CR58, CR60](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [Commands](../../specification/crm/CRM_COMMANDS.md)
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -6007,11 +6238,19 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M4-T06 #44](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/44). **Owner area:** Backend + Flutter / security review. **Dependencies:** M3-T07 M3-T36 M4-T02 M4-T03.
 
-**Requirements:** F02, F03, F05, F06, F07, F08, F13, F14, F15, F16, F18, F19, F20, F21, F23, F24, F26, F27. **Acceptance:** A21, A22, A24, A25, A28, A31, A33, A34, A35, A37, A38, A43. **Screens:** SCR-A01, SCR-A07, SCR-P01, SCR-O06, SCR-A05, SCR-A06, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-H01, SCR-H05, SCR-H07, SCR-H08.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F13, F14, F15, F16, F18, F19, F20, F21, F23, F24, F26, F27. **Acceptance:** A21, A22, A24, A25, A28, A31, A33, A34, A35, A37, A38, A43. **Screens:** SCR-A01, SCR-A07, SCR-P01, SCR-O06, SCR-A05, SCR-A06, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-H01, SCR-H05, SCR-H07, SCR-H08, SCR-A04, SCR-C06, SCR-S01, SCR-S02, SCR-S03, SCR-S08.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] List access, review and distribution blockers for migration. Verify restrictions on private inputs, diagnostics and exports. Require revocation, redaction and recovery evidence on the approved infrastructure before entry.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] Obtain documented local channel and privacy review before live operation. Validate sender, lawful purpose, marketing authority, opt-out, access, unlink, holds, retention, signed filters and backup restrictions through pilot and release. Keep private customer evidence out of GitHub. Refuse release with unresolved disclosure.
+
+**Support** · [CR58–60](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -6141,15 +6380,23 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 <a id="task-m4-t07"></a>
 
 <details>
-<summary><strong>M4-T07 — Outstanding: Run the three-company pilot with two payroll cycles, live retail, active projects, factory, fixed asset and WIP reconciliation and signed month-end evidence</strong></summary>
+<summary><strong>M4-T07 — Outstanding: Run the three-company pilot with live CRM, two payroll cycles, live retail, active projects, factory, fixed asset and WIP reconciliation and signed month-end evidence</strong></summary>
 
 **Issue:** [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45). **Owner area:** Product owner + pilot users + implementation team. **Dependencies:** M3-T36 M4-T04 M4-T05 M4-T06; enabled integrations qualified.
 
-**Requirements:** F02, F04, F05, F06, F07, F08, F09, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F27, F28. **Acceptance:** A09, A10, A11, A13, A16, A17, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-A08, SCR-F07, SCR-O09, SCR-A06, SCR-M03, SCR-O11, SCR-O12, SCR-H01, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07.
+**Requirements:** F02, F04, F05, F06, F07, F08, F09, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F27, F28. **Acceptance:** A09, A10, A11, A13, A16, A17, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-A08, SCR-F07, SCR-O09, SCR-A06, SCR-M03, SCR-O11, SCR-O12, SCR-H01, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-S01, SCR-S02, SCR-S03, SCR-S08.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Reserve pilot participants, authorised profiles and a separate environment. Carry forward opening controls and continue prior work through four real weeks and month-end with three companies, an operating factory and an active asset register.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] Operate CR59 in the existing three-company pilot over four weeks through actual April close. Reconcile weekly and month-end first response, owner, loss, acceptance, partial sale, service, returns, credited turnover, campaign attribution and forecast. Include Sales, Finance, privacy and two active devices. Record independent exceptions privately.
+
+**Lead** · [CR59](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv) · [Outcomes](../../specification/crm/CRM_COVERAGE.csv)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -6293,11 +6540,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M4-T08 #46](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/46). **Owner area:** Flutter + backend + pilot acceptance. **Dependencies:** M4-T07.
 
-**Requirements:** F02, F03, F05, F06, F07, F08, F11, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F26, F27. **Acceptance:** A16, A17, A21, A22, A23, A24, A25, A28, A31, A34, A35, A37, A38, A41. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-A08, SCR-F07, SCR-O09, SCR-A06, SCR-M03, SCR-O11, SCR-O12, SCR-H01, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F26, F27. **Acceptance:** A16, A17, A21, A22, A23, A24, A25, A28, A31, A34, A35, A37, A38, A41. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-A08, SCR-F07, SCR-O09, SCR-A06, SCR-M03, SCR-O11, SCR-O12, SCR-H01, SCR-H03, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-A04, SCR-A05, SCR-S01, SCR-S02.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Prepare triage for source coverage, mappings, product defects and operator errors. After the pilot repair only authorised scopes, rerun affected periods and downstream balances and renew invalidated approvals.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] Repair pilot findings at their source. Reopen invalidated M3 decisions and repeat affected CRM, stock, attribution, access, recovery and no-effect checks on the corrected pair. Record impact and before/after evidence for every change.
+
+**Support** · [CR60](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv)
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -6429,11 +6682,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M4-T09 #47](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/47). **Owner area:** Flutter release + backend compatibility. **Dependencies:** M3-T34 M4-T08.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F25, F26, F27. **Acceptance:** A21, A24, A25, A28, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-A07, SCR-F08, SCR-A08, SCR-O09, SCR-O11, SCR-O12, SCR-H04, SCR-H05, SCR-H06, SCR-H07.
+**Requirements:** F02, F04, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F25, F26, F27. **Acceptance:** A21, A24, A25, A28, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-A07, SCR-F08, SCR-A08, SCR-O09, SCR-O11, SCR-O12, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-A04, SCR-A05, SCR-S01, SCR-S02.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Define upgrade tests with pending imports, open orders, work in progress and unposted charges. Retest the exact signed release and verify the second rehearsal identifies that same build.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] Prove signed native upgrade and rollback on populated histories. Preserve aliases, suppression, current grants, customer commitments, offline drafts and provider evidence. Verify pairing and repeat the final timed isolated migration with zero new outreach.
+
+**Support** · [CR60](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence)
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -6566,11 +6825,17 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 
 **Issue:** [M4-T10 #48](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/48). **Owner area:** Product owner + release/support. **Dependencies:** M4-T04 M4-T07 M4-T09.
 
-**Requirements:** F02, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F24, F26, F27. **Acceptance:** A01, A21, A22, A23, A24, A25, A28, A31, A35, A38, A41. **Screens:** SCR-A07, SCR-P05, SCR-S06, SCR-F08, SCR-A08, SCR-O09, SCR-A06, SCR-O11, SCR-O12, SCR-H04, SCR-H05, SCR-H06, SCR-H07.
+**Requirements:** F02, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F24, F26, F27. **Acceptance:** A01, A21, A22, A23, A24, A25, A28, A31, A35, A38, A41. **Screens:** SCR-A07, SCR-P05, SCR-S06, SCR-F08, SCR-A08, SCR-O09, SCR-A06, SCR-O11, SCR-O12, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-A04, SCR-A05, SCR-S01, SCR-S02.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Draft operator guidance for paused batches, held records, safe retries, protected history and escalation. Verify support can diagnose a failed run using sanitised evidence and report only measured capability.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] Deliver sales and support guidance for account review, duplicate and ambiguous identities, complaint escalation, carrier issues, grant changes, held messages and uncertain handover recovery. Rehearse escalation with sanitised examples and document the support owner.
+
+**Support** · [CR60](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence)
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -6699,15 +6964,23 @@ Origin · 2 January 2027 product decision and [review findings](../../specificat
 <a id="task-m4-t11"></a>
 
 <details>
-<summary><strong>M4-T11 — Outstanding: Verify HR, payroll, retail, project, factory, asset, trading, financial, warehouse, Studio and extension evidence for final Team 1.0 approval</strong></summary>
+<summary><strong>M4-T11 — Outstanding: Verify CRM, HR, payroll, retail, project, factory, asset, trading, financial, warehouse, Studio and extension evidence for final Team 1.0 approval</strong></summary>
 
 **Issue:** [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49). **Owner area:** Product owner + Flutter + backend release. **Dependencies:** All enabled M4 tasks; accepted M3.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F26, F27. **Acceptance:** A11, A13, A16, A17, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A34, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S07, SCR-A07, SCR-F08, SCR-A08, SCR-O09, SCR-A06, SCR-O11, SCR-O12, SCR-H04, SCR-H05, SCR-H06, SCR-H07.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F26, F27. **Acceptance:** A11, A13, A16, A17, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A34, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S07, SCR-A07, SCR-F08, SCR-A08, SCR-O09, SCR-A06, SCR-O11, SCR-O12, SCR-H04, SCR-H05, SCR-H06, SCR-H07, SCR-A04, SCR-A05, SCR-S01, SCR-S02.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
 - [ ] Publish the release decision checklist and record unproved conditions. Require live pilot approval, two timed isolated rehearsals, signed build, verified fallback margin, support and distribution review on 14 May. Keep 17 May conditional.
+
+**M4 verification of CRM · 1.21 · pending**
+
+- [ ] Require accepted CR01–57 and CE01–20, CR58–60, resolved findings, reconciled pilot, signed upgrade and rollback, support, IE04 and HI08. Require two timed isolated rehearsals including the final pair and a current privacy decision. Hold 14 May approval and 17 May availability for any unresolved scope, discrepancy or control.
+
+**Lead** · [CR60](../../specification/crm/CRM_ACCEPTANCE.csv) · [F04 · CRM](../../specification/CORE_CRM.md#gates) · [Evidence](#crm-evidence) · [CE01–20](../../specification/crm/CRM_EFFECTS.csv) · [Outcomes](../../specification/crm/CRM_COVERAGE.csv)
+
+Origin · 2 January 2027 product decision and [CRM review](../../specification/crm/CRM_FINDINGS.csv). Record independent expectations, actual candidate revisions and policy, reviewer and sanitised result. No identifiable contact data in GitHub.
 
 **M4 verification of HR and payroll · 1.20 · pending**
 
@@ -6844,19 +7117,19 @@ All 80 Team screen families have owning tasks. These links do not mark a whole s
 | Screen | User outcome | Owning tasks | Scope |
 | --- | --- | --- | --- |
 | SCR-C01 | Sign in and choose business | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
-| SCR-C02 | Team home and work queues | [M3-T02](#task-m3-t02), [M3-T29](#task-m3-t29) | Core |
+| SCR-C02 | Team home and work queues | [M3-T02](#task-m3-t02), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36) | Core |
 | SCR-C03 | Search, lists and saved views | [M3-T07](#task-m3-t07), [M3-T23](#task-m3-t23), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T34](#task-m3-t34) | Core |
 | SCR-C04 | Document detail and linked history | [M3-T07](#task-m3-t07), [M3-T10](#task-m3-t10), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31) | Core |
 | SCR-C05 | Approvals, alerts and work inbox | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T15](#task-m3-t15), [M3-T18](#task-m3-t18), [M3-T23](#task-m3-t23), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36) | Core |
-| SCR-C06 | Attachments, output and operation status | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T33](#task-m3-t33), [M4-T01](#task-m4-t01) | Core |
-| SCR-S01 | Customers and contacts | [M3-T05](#task-m3-t05), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
-| SCR-S02 | CRM pipeline and activities | [M3-T09](#task-m3-t09), [M3-T29](#task-m3-t29) | Core |
-| SCR-S03 | Quotation and pricing review | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03) | Core |
-| SCR-S04 | Sales order and mixed exchange | [M3-T04](#task-m3-t04), [M3-T06](#task-m3-t06), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08) | Core |
-| SCR-S05 | Prices, discounts and sales agreements | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T14](#task-m3-t14), [M3-T16](#task-m3-t16), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
-| SCR-S06 | Credit control and fulfilment/billing queue | [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T25](#task-m3-t25), [M3-T29](#task-m3-t29), [M4-T10](#task-m4-t10) | Core |
-| SCR-S07 | Customer invoice, cash sale and credit | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T02](#task-m4-t02), [M4-T11](#task-m4-t11) | Core |
-| SCR-S08 | Customer account, recurring billing and collections | [M3-T05](#task-m3-t05), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M4-T03](#task-m4-t03) | Core |
+| SCR-C06 | Attachments, output and operation status | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06) | Core |
+| SCR-S01 | Customers and contacts | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T17](#task-m3-t17), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T03](#task-m4-t03), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
+| SCR-S02 | CRM pipeline and activities | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
+| SCR-S03 | Quotation and pricing review | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07) | Core |
+| SCR-S04 | Sales order and mixed exchange | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08) | Core |
+| SCR-S05 | Prices, discounts and sales agreements | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T14](#task-m3-t14), [M3-T16](#task-m3-t16), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36) | Core |
+| SCR-S06 | Credit control and fulfilment/billing queue | [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T17](#task-m3-t17), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T10](#task-m4-t10) | Core |
+| SCR-S07 | Customer invoice, cash sale and credit | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T02](#task-m4-t02), [M4-T11](#task-m4-t11) | Core |
+| SCR-S08 | Customer account, recurring billing and collections | [M3-T05](#task-m3-t05), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T03](#task-m4-t03), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07) | Core |
 | SCR-P01 | Suppliers and purchasing defaults | [M3-T05](#task-m3-t05), [M3-T07](#task-m3-t07), [M3-T11](#task-m3-t11), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M4-T06](#task-m4-t06) | Core |
 | SCR-P02 | Requests, RFQs and supplier comparison | [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M4-T01](#task-m4-t01) | Core |
 | SCR-P03 | Purchase order | [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T21](#task-m3-t21), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35), [M4-T07](#task-m4-t07) | Core |
@@ -6904,14 +7177,14 @@ All 80 Team screen families have owning tasks. These links do not mark a whole s
 | SCR-O07 | Subcontract processing and custody | [M3-T04](#task-m3-t04), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35) | Factory |
 | SCR-O08 | Quality inspections and nonconformance | [M3-T04](#task-m3-t04), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T12](#task-m3-t12), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35) | Factory |
 | SCR-O09 | Projects, tasks, time and service billing | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
-| SCR-O10 | Support, warranty and maintenance | [M3-T05](#task-m3-t05), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T13](#task-m3-t13), [M3-T17](#task-m3-t17), [M3-T19](#task-m3-t19), [M3-T30](#task-m3-t30) | Selected |
+| SCR-O10 | Support, warranty and maintenance | [M3-T05](#task-m3-t05), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T17](#task-m3-t17), [M3-T19](#task-m3-t19), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36) | Selected |
 | SCR-O11 | POS sale, return and tenders | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
 | SCR-O12 | POS shift and cash-up | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
-| SCR-A01 | Users, roles, devices and approvals | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T15](#task-m3-t15), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T33](#task-m3-t33), [M4-T06](#task-m4-t06) | Core |
-| SCR-A02 | Atlas Studio — Forms, fields and workflow designer | [M3-T07](#task-m3-t07), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31) | Core |
+| SCR-A01 | Users, roles, devices and approvals | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T06](#task-m4-t06) | Core |
+| SCR-A02 | Atlas Studio — Forms, fields and workflow designer | [M3-T07](#task-m3-t07), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36) | Core |
 | SCR-A03 | Print formats, reports and workspace configuration | [M3-T07](#task-m3-t07), [M3-T10](#task-m3-t10), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M4-T01](#task-m4-t01) | Core |
-| SCR-A04 | Business setup, opening and history import | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35) | Core |
-| SCR-A05 | Integrations and durable job queues | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06) | Core |
+| SCR-A04 | Business setup, opening and history import | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
+| SCR-A05 | Integrations and durable job queues | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
 | SCR-A06 | Backup, restore and upgrade | [M3-T06](#task-m3-t06), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
 | SCR-A07 | Audit, diagnostics and data health | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
 | SCR-A08 | Module and commercial profile selection | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T30](#task-m3-t30), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
@@ -6931,7 +7204,7 @@ All 80 Team screen families have owning tasks. These links do not mark a whole s
 | F01 | [M3-T01](#task-m3-t01), [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T08](#task-m3-t08), [M3-T32](#task-m3-t32) |
 | F02 | [M3-T01](#task-m3-t01), [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | F03 | [M3-T02](#task-m3-t02), [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T23](#task-m3-t23), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T06](#task-m4-t06), [M4-T08](#task-m4-t08), [M4-T11](#task-m4-t11) |
-| F04 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T09](#task-m3-t09), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03), [M4-T07](#task-m4-t07), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
+| F04 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | F05 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | F06 | [M3-T04](#task-m3-t04), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | F07 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T21](#task-m3-t21), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |

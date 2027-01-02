@@ -1,5 +1,7 @@
 # Atlas Team · Project management and costing
 
+**Specification 1.21 · Mandatory Team CRM.** A [binding project award](CORE_CRM.md#trading) shares the accepted quantity ledger with trading. CR18 and CR34 must prove one commitment, one win and no double use by a subsequent order.
+
 **M3 · [HR and native payroll](CORE_HR_AND_PAYROLL.md#gates).** PJ16–17 require HP13, HP31, HP36–37 and HP51. Keep billing separate from payable time. Share the approved allocation and clear the estimate once. Check a [€10 true-up and €60 reimbursement](WORKED_ACCEPTANCE_CASES.md#hr-run) without exposing a worker’s salary or giving AP a second entitlement.
 
 **Product specification 1.17 · User edition 1.15 · 2 January 2027**

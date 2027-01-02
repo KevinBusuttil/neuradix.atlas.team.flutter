@@ -1,5 +1,17 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+<a id="crm-pilot"></a>
+
+## Specification 1.21 · Operate the accepted CRM scope
+
+**Entry.** Require [F04 completeness](../specification/CORE_CRM.md#gates), CR01–57 and CE01–20 on the approved pair. Record [CR58–60](../specification/crm/CRM_ACCEPTANCE.csv) in the [same evidence register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#crm-evidence). Keep the other pilot requirements, including payroll, intact.
+
+- **CR58 · #39 and #41–44.** Verify production transactional mail with approved recipients and monitored delivery, selected channels, portal decisions, suppression, restore, rights review and blocked sends. Exercise an uncertain handoff safely. Confirm the off switch, escalation owner and recovery procedure. No real data before permission, privacy and restoration checks.
+- **CR59 · #45.** Follow one customer journey across the existing three-company, four-week pilot through actual April close. Include two active devices, regular sales staff, a sales manager and independent Finance review. Each week reconcile original receipt, owner transfer, quoted shares, confirmed award, delivery, complaints, credits, cash, a loss and renewal queue. Compare forecast as published and restated. Keep synthetic edge cases isolated. Record private evidence for each participating company and account for every exception.
+- **CR60 · #46–49.** Fix defects, repeat affected checks, demonstrate two timed isolated cutovers including the signed pair, preserve objections and remaining commitments on upgrade and rollback, review support and training, and obtain signed decisions including IE04 and HI08. Reopen M3 if a required control has failed. No missing capability may enter the pilot as deferred scope.
+
+The existing 14 May decision and 17 May availability remain conditional on full evidence and any longer pilot needed by other modules. Client deployment and cutover decisions remain separate.
+
 <a id="hr-pilot"></a>
 
 ## Specification 1.20 · Operate the accepted HR and payroll service

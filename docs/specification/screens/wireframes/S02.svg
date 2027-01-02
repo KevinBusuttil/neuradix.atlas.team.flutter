@@ -1,1 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc"><title id="title">CRM pipeline and activities</title><desc id="desc">Original Atlas proposed visual design. Synthetic data, not a live application. Light theme.</desc><defs><linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7EDFF"/><stop offset="1" stop-color="#F1F4FF"/></linearGradient></defs><g font-family="DM Sans, Arial, sans-serif"><rect x="0" y="0" width="1200" height="760" rx="0" fill="#F6F7F9"/><rect x="0" y="0" width="180" height="760" rx="0" fill="#FFFFFF"/><path d="M25 51 35 25 45 51 M29 42h12 M47 51l7-18 7 18" fill="none" stroke="#141519" stroke-width="3.5" stroke-linejoin="round"/><text x="70" y="46" fill="#141519" font-size="26" font-weight="700">atlas</text><text x="28" y="85" fill="#626B78" font-size="10" font-weight="700">EXAMPLE TRADING</text><rect x="20" y="101" width="140" height="41" rx="13" fill="#F0F2F5"/><circle cx="42" cy="121" r="12" fill="#E9EEFF"/><text x="37" y="126" fill="#2453D4" font-size="13" font-weight="700">E</text><text x="62" y="127" fill="#141519" font-size="12" font-weight="700">Workspace</text><g transform="translate(139 114) scale(0.5833333333333334)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g><g data-screen="C02" role="link" tabindex="0" aria-label="Home design"><g transform="translate(29 170) scale(0.8333333333333334)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3 21 11 M5 10v11h14V10 M9 21v-7h6v7"/></g><text x="62" y="186" fill="#626B78" font-size="14">Home</text></g><g data-screen="S04" role="link" tabindex="0" aria-label="Sales design"><rect x="13" y="209" width="154" height="43" rx="13" fill="#E9EEFF"/><g transform="translate(29 219) scale(0.8333333333333334)" fill="none" stroke="#2453D4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h4"/></g><text x="62" y="235" fill="#2453D4" font-size="14" font-weight="700">Sales</text></g><g data-screen="P03" role="link" tabindex="0" aria-label="Purchases design"><g transform="translate(29 268) scale(0.8333333333333334)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 12h12l2-8H6 M8 20h.1 M18 20h.1"/></g><text x="62" y="284" fill="#626B78" font-size="14">Purchases</text></g><g data-screen="M01" role="link" tabindex="0" aria-label="Money design"><g transform="translate(29 317) scale(0.8333333333333334)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v14H3z M3 9h18 M15 15h3"/></g><text x="62" y="333" fill="#626B78" font-size="14">Money</text></g><g data-screen="W11" role="link" tabindex="0" aria-label="Stock design"><g transform="translate(29 366) scale(0.8333333333333334)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 12 3 20 7v11l-8 4-8-4z M4 7l8 4 8-4 M12 11v11"/></g><text x="62" y="382" fill="#626B78" font-size="14">Stock</text></g><g data-screen="D01" role="link" tabindex="0" aria-label="Delivery design"><g transform="translate(29 415) scale(0.8333333333333334)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12v13H2z M14 10h4l4 4v4h-8 M5 18v2h3v-2 M17 18v2h3v-2"/></g><text x="62" y="431" fill="#626B78" font-size="14">Delivery</text></g><g data-screen="F01" role="link" tabindex="0" aria-label="Finance design"><g transform="translate(29 464) scale(0.8333333333333334)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11h4v10 M10 21V6h4v15 M16 21V2h4v19"/></g><text x="62" y="480" fill="#626B78" font-size="14">Finance</text></g><g data-screen="F08" role="link" tabindex="0" aria-label="Reports design"><g transform="translate(29 513) scale(0.8333333333333334)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M7 15l4-5 3 3 4-6"/></g><text x="62" y="529" fill="#626B78" font-size="14">Reports</text></g><g transform="translate(29 642) scale(0.7916666666666666)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2 2 M16.4 16.4l2 2 M5.6 18.4l2-2 M16.4 7.6l2-2"/></g><text x="61" y="658" fill="#626B78" font-size="13">Settings</text><g transform="translate(29 686) scale(0.7916666666666666)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8a3 3 0 1 1 5 2c-2 1-2 2-2 4 M12 18h.1"/></g><text x="61" y="702" fill="#626B78" font-size="13">Help &amp; support</text><text x="27" y="733" fill="#626B78" font-size="10" font-weight="700">ATLAS TEAM</text><text x="210" y="47" fill="#626B78" font-size="14">Team / Business workspace</text><rect x="804" y="20" width="252" height="44" rx="22" fill="#FFFFFF"/><g transform="translate(819 32) scale(0.75)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></g><text x="848" y="48" fill="#626B78" font-size="13">Search your business</text><g transform="translate(1080 32) scale(0.9166666666666666)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4z M10 21h4"/></g><circle cx="1149" cy="42" r="21" fill="#E9EEFF"/><text x="1138" y="48" fill="#2453D4" font-size="14" font-weight="700">AL</text><text x="210" y="113" fill="#141519" font-size="31" font-weight="700">CRM pipeline and activities</text><text x="211" y="143" fill="#626B78" font-size="14">Clear actions. Connected records. Your business in view.</text><rect x="1044" y="91" width="130" height="29" rx="15" fill="#FFFFFF"/><text x="1057" y="111" fill="#626B78" font-size="13" font-weight="700">31 Dec 2026</text><text x="210" y="744" fill="#626B78" font-size="10">PROPOSED ATLAS UI  /  SYNTHETIC EXAMPLE  /  S02</text><rect x="210" y="176" width="964" height="470" rx="20" fill="#FFFFFF"/><text x="235" y="214" fill="#141519" font-size="21" font-weight="700">Your records</text><rect x="977" y="190" width="171" height="44" rx="22" fill="#F0F2F5"/><g transform="translate(993 202) scale(0.8333333333333334)" fill="none" stroke="#141519" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18 M6 12h12 M9 19h6"/></g><text x="1022" y="218" fill="#141519" font-size="15" font-weight="700">Filter &amp; sort</text><rect x="235" y="243" width="222" height="29" rx="15" fill="#F0F2F5"/><text x="248" y="263" fill="#626B78" font-size="13" font-weight="700">Name/contact</text><rect x="474" y="243" width="222" height="29" rx="15" fill="#F0F2F5"/><text x="487" y="263" fill="#626B78" font-size="13" font-weight="700">Stage</text><rect x="713" y="243" width="222" height="29" rx="15" fill="#F0F2F5"/><text x="726" y="263" fill="#626B78" font-size="13" font-weight="700">Owner</text><text x="241" y="323" fill="#626B78" font-size="13">Record / measure</text><text x="692.9354838709678" y="323" fill="#626B78" font-size="13">Details</text><text x="994.2258064516129" y="323" fill="#626B78" font-size="13">Next step</text><path d="M235 337H1149" fill="none" stroke="#E0E4EB" stroke-width="1"/><text x="241" y="370" fill="#141519" font-size="15" font-weight="700">Expected value/currency</text><text x="692.9354838709678" y="370" fill="#141519" font-size="15">Open linked detail</text><rect x="990.2258064516129" y="350" width="150" height="29" rx="15" fill="#E9EEFF"/><text x="1003.2258064516129" y="370" fill="#2453D4" font-size="13" font-weight="700">Review</text><path d="M235 402H1149" fill="none" stroke="#E0E4EB" stroke-width="1"/><text x="241" y="435" fill="#141519" font-size="15" font-weight="700">Expected date</text><text x="692.9354838709678" y="435" fill="#141519" font-size="15">Open linked detail</text><rect x="990.2258064516129" y="415" width="150" height="29" rx="15" fill="#E9EEFF"/><text x="1003.2258064516129" y="435" fill="#2453D4" font-size="13" font-weight="700">Review</text><path d="M235 467H1149" fill="none" stroke="#E0E4EB" stroke-width="1"/><text x="241" y="500" fill="#141519" font-size="15" font-weight="700">Source/campaign</text><text x="692.9354838709678" y="500" fill="#141519" font-size="15">Open linked detail</text><rect x="990.2258064516129" y="480" width="150" height="29" rx="15" fill="#E9EEFF"/><text x="1003.2258064516129" y="500" fill="#2453D4" font-size="13" font-weight="700">Review</text><path d="M235 532H1149" fill="none" stroke="#E0E4EB" stroke-width="1"/><text x="241" y="565" fill="#141519" font-size="15" font-weight="700">Activities</text><text x="692.9354838709678" y="565" fill="#141519" font-size="15">Open linked detail</text><rect x="990.2258064516129" y="545" width="150" height="29" rx="15" fill="#E9EEFF"/><text x="1003.2258064516129" y="565" fill="#2453D4" font-size="13" font-weight="700">Review</text><text x="238" y="618" fill="#626B78" font-size="14">Open a row to see its source, history and available actions.</text><path d="M210 682H1174" fill="none" stroke="#E0E4EB" stroke-width="1"/><g transform="translate(212 704) scale(0.6666666666666666)" fill="none" stroke="#626B78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g><text x="238" y="718" fill="#626B78" font-size="12">Review the details before you finish</text><rect x="770" y="693" width="178" height="44" rx="22" fill="#F0F2F5"/><text x="788" y="721" fill="#141519" font-size="15" font-weight="700">Schedule activity</text><rect x="962" y="693" width="212" height="44" rx="22" fill="#17191E"/><text x="980" y="721" fill="#FFFFFF" font-size="15" font-weight="700">Add lead</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">S02 · Sales and customer follow-up</title>
+<desc id="desc">Proposed native Flutter screen with synthetic customers. One selected callback has two accepted units left to order. The screen is a design reference only.</desc>
+<style>
+text{font-family:"DM Sans",Arial,sans-serif;fill:#16202e}.muted{fill:#536276}.panel{fill:#fff}.bg{fill:#f4f6fa}.blue{fill:#1e50cb}.tint{fill:#e9efff}.ok{fill:#116950}.line{stroke:#dbe2eb}.inverse{fill:#fff}.action{fill:#2354cd}.hold{fill:#9d4c10}
+@media(prefers-color-scheme:dark){text{fill:#f4f6fc}.muted{fill:#b9c7d9}.panel{fill:#1b2331}.bg{fill:#101623}.blue{fill:#94baff}.tint{fill:#22385d}.ok{fill:#76dabb}.line{stroke:#344353}.hold{fill:#ffc684}}
+</style>
+<rect x="0" y="0" width="1200" height="760" rx="0" class="bg"/>
+<rect x="0" y="0" width="198" height="760" rx="0" class="panel"/>
+<rect x="23" y="26" width="34" height="34" rx="10" class="action"/>
+<text x="40" y="50" class="inverse" font-size="21" font-weight="700" text-anchor="middle">A</text>
+<text x="68" y="49" class="" font-size="18" font-weight="700" text-anchor="start">Atlas Team</text>
+<text x="26" y="113" class="muted" font-size="12" font-weight="700" text-anchor="start">SALES</text>
+<text x="26" y="156" class="muted" font-size="12" font-weight="700" text-anchor="start">S01</text>
+<text x="64" y="156" class="" font-size="15" font-weight="650" text-anchor="start">Customers</text>
+<rect x="13" y="177" width="170" height="42" rx="11" class="tint"/>
+<text x="26" y="205" class="blue" font-size="12" font-weight="700" text-anchor="start">S02</text>
+<text x="64" y="205" class="blue" font-size="15" font-weight="650" text-anchor="start">Follow-up</text>
+<text x="26" y="254" class="muted" font-size="12" font-weight="700" text-anchor="start">S03</text>
+<text x="64" y="254" class="" font-size="15" font-weight="650" text-anchor="start">Quotations</text>
+<text x="26" y="303" class="muted" font-size="12" font-weight="700" text-anchor="start">S04</text>
+<text x="64" y="303" class="" font-size="15" font-weight="650" text-anchor="start">Orders</text>
+<text x="26" y="352" class="muted" font-size="12" font-weight="700" text-anchor="start">S05</text>
+<text x="64" y="352" class="" font-size="15" font-weight="650" text-anchor="start">Agreements</text>
+<text x="26" y="401" class="muted" font-size="12" font-weight="700" text-anchor="start">S06</text>
+<text x="64" y="401" class="" font-size="15" font-weight="650" text-anchor="start">Credit</text>
+<text x="26" y="450" class="muted" font-size="12" font-weight="700" text-anchor="start">S07</text>
+<text x="64" y="450" class="" font-size="15" font-weight="650" text-anchor="start">Invoices</text>
+<text x="26" y="499" class="muted" font-size="12" font-weight="700" text-anchor="start">S08</text>
+<text x="64" y="499" class="" font-size="15" font-weight="650" text-anchor="start">Accounts</text>
+<path d="M22 642H177" class="line" fill="none"/>
+<text x="25" y="677" class="" font-size="16" font-weight="700" text-anchor="start">Company A</text>
+<text x="25" y="702" class="muted" font-size="13" font-weight="500" text-anchor="start">Sales operator</text>
+<text x="234" y="50" class="muted" font-size="12" font-weight="650" text-anchor="start">SALES    /    MONDAY 11 JANUARY 2027</text>
+<text x="234" y="102" class="" font-size="33" font-weight="700" text-anchor="start">Customer follow-up</text>
+<rect x="1004" y="61" width="155" height="48" rx="14" class="action"/>
+<text x="1082" y="91" class="inverse" font-size="15" font-weight="700" text-anchor="middle">+  New enquiry</text>
+<path d="M234 174H1160" class="line" fill="none"/>
+<text x="236" y="157" class="blue" font-size="15" font-weight="700" text-anchor="start">My queue</text>
+<text x="344" y="157" class="muted" font-size="15" font-weight="550" text-anchor="start">Team</text>
+<text x="422" y="157" class="muted" font-size="15" font-weight="550" text-anchor="start">Pipeline</text>
+<text x="522" y="157" class="muted" font-size="15" font-weight="550" text-anchor="start">Calendar</text>
+<text x="627" y="157" class="muted" font-size="15" font-weight="550" text-anchor="start">Inbox</text>
+<text x="700" y="157" class="muted" font-size="15" font-weight="550" text-anchor="start">Cases</text>
+<text x="783" y="157" class="muted" font-size="15" font-weight="550" text-anchor="start">Campaigns</text>
+<text x="916" y="157" class="muted" font-size="15" font-weight="550" text-anchor="start">Forecast</text>
+<text x="1025" y="157" class="muted" font-size="15" font-weight="550" text-anchor="start">Reports</text>
+<rect x="234" y="171" width="78" height="4" rx="2" class="action"/>
+<rect x="233" y="196" width="354" height="492" rx="19" class="panel"/>
+<text x="256" y="234" class="" font-size="20" font-weight="700" text-anchor="start">Due today</text>
+<text x="564" y="234" class="muted" font-size="14" font-weight="600" text-anchor="end">4 open</text>
+<rect x="244" y="256" width="332" height="94" rx="14" class="tint"/>
+<text x="259" y="284" class="blue" font-size="14" font-weight="600" text-anchor="start">09:30</text>
+<text x="319" y="284" class="blue" font-size="16" font-weight="700" text-anchor="start">Confirm quantity</text>
+<text x="319" y="308" class="muted" font-size="13" font-weight="500" text-anchor="start">North Pier   ·   Q-11</text>
+<text x="319" y="331" class="ok" font-size="13" font-weight="600" text-anchor="start">2 accepted units available</text>
+<text x="259" y="388" class="muted" font-size="14" font-weight="600" text-anchor="start">10:15</text>
+<text x="319" y="388" class="" font-size="16" font-weight="700" text-anchor="start">Reply to enquiry</text>
+<text x="319" y="412" class="muted" font-size="13" font-weight="500" text-anchor="start">Bay Works   ·   L-12</text>
+<text x="319" y="435" class="muted" font-size="13" font-weight="600" text-anchor="start">First response due</text>
+<path d="M258 457H560" class="line" fill="none"/>
+<text x="259" y="492" class="muted" font-size="14" font-weight="600" text-anchor="start">11:00</text>
+<text x="319" y="492" class="" font-size="16" font-weight="700" text-anchor="start">Review complaint</text>
+<text x="319" y="516" class="muted" font-size="13" font-weight="500" text-anchor="start">Field House   ·   C-8</text>
+<text x="319" y="539" class="hold" font-size="13" font-weight="600" text-anchor="start">Delivery exception</text>
+<path d="M258 561H560" class="line" fill="none"/>
+<text x="259" y="596" class="muted" font-size="14" font-weight="600" text-anchor="start">14:30</text>
+<text x="319" y="596" class="" font-size="16" font-weight="700" text-anchor="start">Confirm visit</text>
+<text x="319" y="620" class="muted" font-size="13" font-weight="500" text-anchor="start">West Point   ·   V-4</text>
+<text x="319" y="643" class="hold" font-size="13" font-weight="600" text-anchor="start">Reminder prepared, still due</text>
+<rect x="605" y="196" width="554" height="492" rx="19" class="panel"/>
+<text x="630" y="239" class="" font-size="23" font-weight="700" text-anchor="start">North Pier</text>
+<text x="1133" y="237" class="muted" font-size="14" font-weight="600" text-anchor="end">Q-11    /    Revision 2</text>
+<text x="631" y="270" class="ok" font-size="15" font-weight="650" text-anchor="start">Issued offer   ·   Partially accepted</text>
+<rect x="630" y="294" width="505" height="88" rx="13" class="bg"/>
+<text x="652" y="334" class="" font-size="26" font-weight="700" text-anchor="start">10</text>
+<text x="652" y="361" class="muted" font-size="14" font-weight="550" text-anchor="start">Offered</text>
+<text x="773" y="334" class="" font-size="26" font-weight="700" text-anchor="start">6</text>
+<text x="773" y="361" class="muted" font-size="14" font-weight="550" text-anchor="start">Accepted</text>
+<text x="894" y="334" class="" font-size="26" font-weight="700" text-anchor="start">4</text>
+<text x="894" y="361" class="muted" font-size="14" font-weight="550" text-anchor="start">Ordered</text>
+<text x="1015" y="334" class="blue" font-size="26" font-weight="700" text-anchor="start">2</text>
+<text x="1015" y="361" class="muted" font-size="14" font-weight="550" text-anchor="start">Available</text>
+<text x="631" y="413" class="muted" font-size="14" font-weight="500" text-anchor="start">4 units await a decision. Only the 2 accepted units can be ordered.</text>
+<path d="M631 439H1133" class="line" fill="none"/>
+<text x="631" y="475" class="" font-size="17" font-weight="700" text-anchor="start">Next action</text>
+<text x="1133" y="475" class="blue" font-size="14" font-weight="650" text-anchor="end">09:30 today</text>
+<text x="631" y="505" class="" font-size="16" font-weight="500" text-anchor="start">Ask whether to release the two remaining units.</text>
+<text x="631" y="549" class="muted" font-size="14" font-weight="550" text-anchor="start">Last contact</text>
+<text x="1133" y="549" class="" font-size="14" font-weight="600" text-anchor="end">Buyer confirmed 6 by email</text>
+<text x="631" y="578" class="muted" font-size="14" font-weight="550" text-anchor="start">Related order</text>
+<text x="1133" y="578" class="blue" font-size="14" font-weight="650" text-anchor="end">SO-42   ·   4 units</text>
+<rect x="630" y="614" width="153" height="47" rx="13" class="action"/>
+<text x="706" y="643" class="inverse" font-size="15" font-weight="700" text-anchor="middle">Log activity</text>
+<rect x="794" y="614" width="175" height="47" rx="13" class="tint"/>
+<text x="881" y="643" class="blue" font-size="15" font-weight="700" text-anchor="middle">Review order</text>
+<rect x="981" y="614" width="153" height="47" rx="13" class="tint"/>
+<text x="1057" y="643" class="blue" font-size="15" font-weight="700" text-anchor="middle">View history</text>
+<text x="234" y="729" class="muted" font-size="13" font-weight="600" text-anchor="start">S02    /    Proposed Flutter design    ·    Synthetic example</text>
+<text x="1160" y="729" class="muted" font-size="13" font-weight="600" text-anchor="end">Product 1.21    /    Team</text>
+</svg>
