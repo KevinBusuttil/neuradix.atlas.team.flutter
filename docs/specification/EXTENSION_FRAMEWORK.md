@@ -1,5 +1,7 @@
 # Atlas Team · Rust and Flutter application extensions
 
+**M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-18)** — Use authorised asset commands for extensions and scheduled work. Enforce scoped capabilities, expected versions and economic uniqueness. Revalidate access on retry and retain host-owned evidence even after disabling a package.
+
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** All extensions must submit production declarations through the same authority as native Flutter. Enforce ownership, replay and receipt rules, including a duplicate across channels. Keep the standard factory functional without extensions.
 
 **Specification 1.10 · 1 January 2027 · Required for M3 Team RC · Evidence pending**

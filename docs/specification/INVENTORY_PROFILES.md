@@ -1,5 +1,7 @@
 # Inventory Profiles
 
+**M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-6)** — Keep physical position, selected entitlement, ownership and per-book cost layers on each stock-to-asset issue and return. Protect same-location reservations and other owners. An asset tag alone never establishes sellable stock.
+
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Carry the position and order claim through staging, consumption, inspection, rework and output. Resolve each book’s pool and layers separately. A same-position stage cannot create extra supply.
 
 **Atlas Team · Required for M3 · Verification pending**

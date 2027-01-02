@@ -287,6 +287,21 @@ Verify 11 owned at €146, six free, four held and one in transit. Identify each
 
 On a separate synthetic book prove SW08 and [XF06](EXTENSION_FRAMEWORK.md#acceptance). A failed inspection preserves the claim and all five units at €20. After approval, issue two to leave €12 and reverse to €20. Revoke authority during a pending scan and preserve the original evidence. Repeat the native hold without the application.
 
+<a id="asset-run"></a>
+
+## A24 · Acquire, operate, replace and sell a machine
+
+Apply [J15](CORE_FIXED_ASSETS.md#fa-section-14) and [the posting decisions](assets/ASSET_POSTING.csv). Run the [synthetic example](assets/ASSET_SCENARIOS.json) on an isolated book. Open with €20,000 bank and €1,000 stock against €21,000 equity. Use 20% fully recoverable purchase tax for this fixture. Keep supplier bills unpaid.
+
+| Cutoff in 2027 | Actions and independent expected results |
+| --- | --- |
+| 31 January | Receive and invoice €10,000 equipment, add €1,000 installation and issue €1,000 owned stock into construction. CWIP €12,000, recoverable tax €2,200, AP €13,200. Prove no duplicate receipt or invoice acquisition. |
+| 1 February to 31 March | Commission €9,000 over 60 months with €600 residual and €3,000 over 30 months with zero residual. Tag and verify custody. Charge €140 and €100 monthly. March accumulated €480 and net €11,520. Independently reconcile a non-posting book at €11,500. |
+| 1 to 30 April | Retire the €3,000 component and remove €200 accumulated for a €2,800 loss. Commission its €3,600 replacement over 36 months. After April charges reconcile €12,600 gross, €520 accumulated and €12,080 net. Alternate book €11,962.50. |
+| 1 May before use | Sell for €12,500 plus €2,500 tax. Collect €15,000 once. Zero active cost, accumulated depreciation and receivable. Gain €420. Reconcile bank €35,000, AP €17,520, input tax €2,920, net expense €3,100 and pre-close trial balance €41,440 per side. |
+
+Reproduce the March cutoff after sale and from restored evidence. Retry with a lost reply and a competing operator. Inspect both directions between REP22, schedules, source, tax, settlement and ledger. Separately test a €240 factory charge with €180 absorbed and €60 unabsorbed. Reconcile before and after each linked correction. Keep the operating profile, automation and physical-device decisions independent of reference arithmetic.
+
 <a id="production-run"></a>
 
 ## MP56 · From demand to sold output

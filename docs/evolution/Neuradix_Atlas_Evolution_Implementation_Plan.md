@@ -1,5 +1,7 @@
 # Neuradix Atlas — phased evolution plan
 
+**Team M3 · Specification 1.16 · 2 January 2027.** [Fixed asset completeness](../specification/CORE_FIXED_ASSETS.md#gates) is mandatory. [Native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#asset-workflows) · [Technical requirements](../specification/assets/ASSET_COMMANDS.md) · [60 checks](../specification/assets/README.md) · [Existing tasks](../specification/assets/ASSET_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
+
 **Team M3 · Specification 1.15 · 2 January 2027.** [Manufacturing and planning completeness](../specification/CORE_MANUFACTURING_AND_PLANNING.md#gates) is mandatory. [Commands](../specification/production/PRODUCTION_COMMANDS.md) · [Acceptance](../specification/production/README.md) · [Task mapping](../specification/production/PRODUCTION_WORKSTREAMS.csv). Qualify native Flutter against the pinned Rust host. Require MP01–57 before the RC and MP58–60 in M4. Retain five workstreams and minimal manual CI.
 
 **Specification 1.14 · 2 January 2027.** [Independent engineering](../specification/INDEPENDENT_ENGINEERING.md) · [Inventory Profiles](../specification/INVENTORY_PROFILES.md) · [Historical import](../specification/HISTORICAL_IMPORT.md). P0 records provenance and independent approvals. P1–P3 cover policy versions, position and value events, recovery and import. P4 uses original native screens. P6/P7 prove populated-book throughput and operational reliability. [M3 and M4](phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence) retain all current owners, dates and checks. No extra milestone or hosted job.
@@ -125,7 +127,7 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.15](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.16](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and
@@ -145,7 +147,7 @@ Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) w
 
 Map the included trading/finance/stock core first, then distribution returns,
 returnables/deposits, delivery reconciliation/driver collections and rebates.
-Require factory planning, execution and independent repacking. Select POS, assets, projects/budgets and other
+Require factory planning, execution and independent repacking. Require the standard fixed asset lifecycle. Select POS, projects/budgets and other
 common modules explicitly. Country implementations and specialist regional paths are
 deferred. Broad ERPNext retention is a product target; the full source inventory
 does not become an automatic implementation or CI checklist.

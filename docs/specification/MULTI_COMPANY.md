@@ -1,5 +1,7 @@
 # Atlas Team · Multi-company operations and group reporting
 
+**M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-15)** — Distinguish a location move from legal sale and acquisition. Link separately authorised legs and reconcile each company, the group basis, internal gain, excess depreciation, exchange differences and reversals. Keep other books and costs private.
+
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Configure manufacturing per company and site. Cross-company fulfilment requires linked commercial legs. No direct use of another company’s stock, capacity or cost book is implied by visibility.
 
 **Product specification 1.9 · 1 January 2027 · Required Team core · Implementation and acceptance pending**

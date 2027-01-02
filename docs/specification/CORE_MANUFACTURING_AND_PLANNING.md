@@ -1,5 +1,7 @@
 # Atlas Team · Manufacturing and production planning
 
+**M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-15)** — Trace a single €240 machine charge into €180 absorbed by WIP and €60 unabsorbed. Reconcile the clearing account, capacity basis and reversal. Prevent charging both the complete expense and the absorbed amount. Keep factory resource identity distinct from asset component identity.
+
 **Specification 1.15 · 2 January 2027 · Required for M3.** Implementation and qualification remain open.
 
 [Operator workflows](USER_FUNCTIONAL_SPECIFICATION.md#production-workflows) · [Technical requirements](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#production-authority) · [Commands and calculations](production/PRODUCTION_COMMANDS.md) · [Evidence pack](production/README.md) · [Exit decisions](#gates)

@@ -1,5 +1,14 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+<a id="asset-pilot"></a>
+## Specification 1.16 · Asset ownership and financial close
+
+Entry depends on [accepted M3 fixed assets](../specification/CORE_FIXED_ASSETS.md#gates) alongside all other mandatory work. Use [the same evidence register](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#asset-evidence) and retain P1–P10.
+
+- **FA58 · M4-T01–06** — Before entry, demonstrate signed services, scoped communications, enabled payments and integrations, job retry, permission changes, operations monitoring, backup, restore and rollback. Reconcile prior and next charge ownership on recovery.
+- **FA59 · M4-T07** — Keep the same three actual companies for four full weeks through genuine month-end, targeting 30 April 2027. Include an operating factory and an owner with a live register. One business can satisfy both. Reconcile custody, additions, movements, depreciation, construction, disposal where applicable, factory absorption, local books, group effects and close. Obtain independent operational and accounting signatures. Record unusual scenarios separately on a controlled copy. Never create artificial transactions in the live books.
+- **FA60 · M4-T08–11** — Retest affected decisions on the corrected pair. Qualify signed Flutter packages, upgrade with pending work, rollback, documentation, escalation and support. Review evidence on 14 May. Keep the 17 May 2027 Team 1.0 readiness target conditional on complete results. Reforecast any delay without compressing the pilot or bypassing the actual close.
+
 <a id="production-pilot"></a>
 ## Specification 1.15 · Factory pilot and release decision
 
@@ -30,7 +39,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 1 January 2027.** The product owner's requested
-[specification v1.15](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.16](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -81,7 +90,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.15 are implementation gaps to
+The common capabilities required by specification v1.16 are implementation gaps to
 resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.

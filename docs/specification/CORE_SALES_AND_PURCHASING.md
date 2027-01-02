@@ -1,5 +1,7 @@
 # Atlas Team · Sales and purchasing
 
+**M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-6)** — Share the approved source line across matched receipts, direct purchases, credits and acquisition. For disposal use the authorised sale, output tax, proceeds and settlement once. Trace every adjusted share back to the component.
+
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Feed dated demand, eligible receipts and amendments into the plan. Prove both subcontract directions, supplier cost changes, customer-owned inputs and service billing. Keep blanket releases separate from production orders.
 
 **Specification 1.13 · User edition 1.11 · 1 January 2027 · Mandatory for M3 Team RC.** Implementation and independent application acceptance remain pending.

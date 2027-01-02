@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic EUR demonstration. Whole calendar months from readiness on the first. Retirement on day one before use. Full example tax recovery unless otherwise stated. Separate scenarios start clean.",
+  "machine": {
+    "opening_bank": 20000, "stock": 1000, "supplier": 10000, "installation": 1000, "tax": "0.20",
+    "main": [9000,600,60], "old": [3000,0,30], "replacement": [3600,0,36],
+    "first_months":2, "last_months":1, "other_life":48, "proceeds":12500,
+    "ledger_book":"Corporate", "other_book":"Analysis", "other_posts":false
+  },
+  "precision":{"tiny":["1.00",60],"regular":["900.00",7],"month_charge":310,"start_day":17,"period_days":31,"department_share":"0.60","supply_basis":1000,"bundled_units":3},
+  "policy":{"direct_net":1000,"tax":"0.20","recoverable":"0.75","residual":1800,"future_months":36,"diminishing_start":1000,"annual_rate":"0.20","meter_quantity":120,"expected_units":1000},
+  "valuation":{"revalue":[8000,10000,7000],"impair":[8000,6000],"recover":[5400,8200,7200],"held":[9000,8500],"portion":"0.30","gross":1000,"accumulated":200,"allowance":50,"portion_proceeds":270},
+  "cross":{"seller":800,"buyer":1000,"months":10,"elapsed":2,"foreign":1000,"rates":["0.90","0.93","0.95"],"absorbed":180,"charge":240},
+  "events":[["preview","q1","Feb","rev1",140],["fail","q1","Feb","rev1",140],["post","q1","Feb","rev1",140],["post","q1","Feb","rev1",140],["post","q1","Feb","rev1",145],["post","q2","Feb","rev1",140],["post","q3","Mar","rev0",140],["post","q4","Mar","rev1",140]]
+}

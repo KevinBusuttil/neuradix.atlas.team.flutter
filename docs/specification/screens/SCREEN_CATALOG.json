@@ -1,8 +1,8 @@
 {
   "title": "Neuradix Atlas functional screens",
-  "edition": "1.13",
+  "edition": "1.14",
   "date": "2027-01-02",
-  "baseline": "Product specification 1.15. Mandatory M3 manufacturing and production planning, independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
+  "baseline": "Product specification 1.16. Mandatory M3 fixed assets, manufacturing and production planning, independent engineering, Inventory Profiles, historical import, sales and purchasing completeness, Atlas Studio, stock and warehouse completeness, finance and Rust and Flutter extensions. Retain the five workstreams, native Flutter, multi-company core, Customer Rebates, free-text billing and Transport Process and Routes. Application acceptance pending.",
   "screen_count": 82,
   "visual_design": "Original Atlas native Flutter design with light and dark themes",
   "design_system": "../VISUAL_DESIGN_SYSTEM.md",
@@ -83,7 +83,13 @@
         "MP01",
         "MP48"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA01",
+        "FA02",
+        "FA48"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-5"
     },
     {
       "id": "C02",
@@ -225,7 +231,11 @@
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "desktop_split": "desktop/README.md#split",
       "desktop_example": "desktop/README.md#ledger",
-      "company_contract": "../MULTI_COMPANY.md#workspace"
+      "company_contract": "../MULTI_COMPANY.md#workspace",
+      "asset_checks": [
+        "FA49"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-19"
     },
     {
       "id": "C04",
@@ -352,7 +362,15 @@
         "MP47",
         "MP49"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA28",
+        "FA42",
+        "FA44",
+        "FA46",
+        "FA49"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16"
     },
     {
       "id": "C05",
@@ -450,7 +468,17 @@
         "MP03",
         "MP21"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA05",
+        "FA13",
+        "FA19",
+        "FA31",
+        "FA32",
+        "FA50",
+        "FA57"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-9"
     },
     {
       "id": "C06",
@@ -1279,7 +1307,15 @@
         "MP37",
         "MP39"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA36",
+        "FA37",
+        "FA38",
+        "FA39",
+        "FA56"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-13"
     },
     {
       "id": "S08",
@@ -1546,7 +1582,11 @@
         "MP17",
         "MP26"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-8"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-8",
+      "asset_checks": [
+        "FA05"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
     },
     {
       "id": "P03",
@@ -1647,7 +1687,11 @@
       "production_checks": [
         "MP18"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA05"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
     },
     {
       "id": "P04",
@@ -1749,7 +1793,12 @@
         "MP15",
         "MP38"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-16"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-16",
+      "asset_checks": [
+        "FA06",
+        "FA08"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
     },
     {
       "id": "P05",
@@ -1888,7 +1937,19 @@
         "MP38",
         "MP44"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-19"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-19",
+      "asset_checks": [
+        "FA06",
+        "FA07",
+        "FA08",
+        "FA12",
+        "FA26",
+        "FA27",
+        "FA39",
+        "FA40",
+        "FA56"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
     },
     {
       "id": "P06",
@@ -1989,7 +2050,11 @@
         "SP45",
         "SP46"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-16"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-16",
+      "asset_checks": [
+        "FA09"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
     },
     {
       "id": "M01",
@@ -2083,7 +2148,12 @@
         "SP23",
         "SP27"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-10",
+      "asset_checks": [
+        "FA33",
+        "FA36"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-13"
     },
     {
       "id": "M02",
@@ -2189,7 +2259,11 @@
         "SP47",
         "SP56"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-11",
+      "asset_checks": [
+        "FA38"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-13"
     },
     {
       "id": "M03",
@@ -2556,7 +2630,11 @@
       "production_checks": [
         "MP48"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA31"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
     },
     {
       "id": "W03",
@@ -3076,7 +3154,11 @@
       "production_checks": [
         "MP15"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA10"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
     },
     {
       "id": "W08",
@@ -3160,7 +3242,11 @@
         "SW47",
         "SW52"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-11"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-11",
+      "asset_checks": [
+        "FA32"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-11"
     },
     {
       "id": "W09",
@@ -3351,7 +3437,11 @@
         "MP36",
         "MP37"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-15"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-15",
+      "asset_checks": [
+        "FA10"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-11"
     },
     {
       "id": "W11",
@@ -3463,7 +3553,14 @@
         "MP53",
         "MP56"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-12"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-12",
+      "asset_checks": [
+        "FA10",
+        "FA11",
+        "FA42",
+        "FA56"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-6"
     },
     {
       "id": "W12",
@@ -4481,7 +4578,11 @@
       "stock_checks": [
         "SW01"
       ],
-      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-17"
+      "stock_contract": "../CORE_STOCK_AND_WAREHOUSE.md#sw-section-17",
+      "asset_checks": [
+        "FA43"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16"
     },
     {
       "id": "F02",
@@ -4568,7 +4669,14 @@
       "production_checks": [
         "MP48"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA02",
+        "FA03",
+        "FA04",
+        "FA16"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-5"
     },
     {
       "id": "F03",
@@ -4663,7 +4771,20 @@
         "MP41",
         "MP43"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-17"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-17",
+      "asset_checks": [
+        "FA03",
+        "FA07",
+        "FA15",
+        "FA18",
+        "FA19",
+        "FA25",
+        "FA29",
+        "FA30",
+        "FA34",
+        "FA35"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-9"
     },
     {
       "id": "F04",
@@ -4777,7 +4898,27 @@
         "MP40",
         "MP42"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-18"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-18",
+      "asset_checks": [
+        "FA06",
+        "FA09",
+        "FA11",
+        "FA13",
+        "FA20",
+        "FA21",
+        "FA24",
+        "FA27",
+        "FA28",
+        "FA36",
+        "FA37",
+        "FA38",
+        "FA42",
+        "FA51",
+        "FA54",
+        "FA56",
+        "FA57"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-18"
     },
     {
       "id": "F05",
@@ -4949,7 +5090,11 @@
       "trading_checks": [
         "SP34"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-19",
+      "asset_checks": [
+        "FA40"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-15"
     },
     {
       "id": "F07",
@@ -5035,7 +5180,18 @@
         "FC28",
         "FC30",
         "FC31"
-      ]
+      ],
+      "asset_checks": [
+        "FA14",
+        "FA24",
+        "FA25",
+        "FA35",
+        "FA43",
+        "FA44",
+        "FA55",
+        "FA59"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16"
     },
     {
       "id": "F08",
@@ -5212,7 +5368,32 @@
         "MP59",
         "MP60"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-22"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-22",
+      "asset_checks": [
+        "FA04",
+        "FA12",
+        "FA17",
+        "FA18",
+        "FA23",
+        "FA29",
+        "FA30",
+        "FA34",
+        "FA39",
+        "FA41",
+        "FA42",
+        "FA43",
+        "FA44",
+        "FA45",
+        "FA48",
+        "FA49",
+        "FA53",
+        "FA55",
+        "FA56",
+        "FA57",
+        "FA59",
+        "FA60"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-16"
     },
     {
       "id": "O01",
@@ -5288,7 +5469,7 @@
     {
       "id": "O02",
       "title": "Assets, depreciation and disposal",
-      "module": "Optional modules",
+      "module": "Fixed assets",
       "requirements": [
         "F19",
         "F23"
@@ -5308,7 +5489,12 @@
         "Depreciation schedule [read-only]",
         "Impairment/revaluation [permission]",
         "Disposal proceeds/date [conditional]",
-        "Book, opening value, transfer share, depreciation, disposal and gain or loss"
+        "Book, opening value, transfer share, depreciation, disposal and gain or loss",
+        "Owner, site, tag and component",
+        "Readiness and retirement dates",
+        "Source shares and remaining rights",
+        "Book purpose, version and next charge",
+        "Verification status and official receipt"
       ],
       "actions": [
         "Create from purchase",
@@ -5319,7 +5505,15 @@
         "Sell/scrap",
         "Open book history",
         "Trace scheduled posting",
-        "Reconcile closing value"
+        "Reconcile closing value",
+        "Commission components",
+        "Verify or transfer a tag",
+        "Resume a run",
+        "Replace or split",
+        "Remeasure",
+        "Retire a share",
+        "Reverse with evidence",
+        "Reconcile REP22"
       ],
       "rules": [
         "Purchasing/inventory acquisition is capitalised once",
@@ -5327,7 +5521,11 @@
         "Custody movement is not a second acquisition",
         "Disposal accounts for carrying value and gain/loss",
         "Country-specific depreciation variants are deferred",
-        "Each occurrence posts once for the enabled book"
+        "Each occurrence posts once for the enabled book",
+        "Revalidate access, owner, approved version and period",
+        "A charge needs its official decision and cannot repeat after rescheduling",
+        "Hide value from unauthorised custody roles",
+        "Preserve history on disposal, transfer and deactivation"
       ],
       "states": [
         "CWIP",
@@ -5336,11 +5534,17 @@
         "Held",
         "Fully depreciated",
         "Disposed",
-        "Book difference"
+        "Book difference",
+        "Awaiting acceptance",
+        "Pending server receipt",
+        "Needs review",
+        "Part retired",
+        "Reversed",
+        "Held for sale"
       ],
-      "acceptance": "Acquisition, depreciation and disposal tie to GL by book without capitalising the same invoice twice (A24/A31). Tie each selected book to acquisition, depreciation, disposal and closing GL controls.",
+      "acceptance": "Acquisition, depreciation and disposal tie to GL by book without capitalising the same invoice twice (A24/A31). Tie each selected book to acquisition, depreciation, disposal and closing GL controls. Prove FA01–57, including a lost reply, physical verification and trace from REP22 to the exact approved amount and back.",
       "pattern": "record",
-      "scope": "Selected",
+      "scope": "Core",
       "edition": "Team",
       "related": [
         "P05",
@@ -5348,13 +5552,74 @@
         "F08",
         "O10"
       ],
-      "effects": "Qualified asset/book acquisition, depreciation, adjustment and disposal events.",
+      "effects": "Authorised component and book events with durable links to each posting, non-financial observation and reversal.",
       "design_status": "Proposed functional design; implementation acceptance pending",
       "desktop_contract": "../DESKTOP_WORKFLOWS.md",
       "finance_contract": "../CORE_FINANCE.md#gates",
       "finance_checks": [
         "FC32"
-      ]
+      ],
+      "asset_checks": [
+        "FA01",
+        "FA02",
+        "FA03",
+        "FA04",
+        "FA05",
+        "FA06",
+        "FA07",
+        "FA08",
+        "FA09",
+        "FA10",
+        "FA11",
+        "FA12",
+        "FA13",
+        "FA14",
+        "FA15",
+        "FA16",
+        "FA17",
+        "FA18",
+        "FA19",
+        "FA20",
+        "FA21",
+        "FA22",
+        "FA23",
+        "FA24",
+        "FA25",
+        "FA26",
+        "FA27",
+        "FA28",
+        "FA29",
+        "FA30",
+        "FA31",
+        "FA32",
+        "FA33",
+        "FA34",
+        "FA35",
+        "FA36",
+        "FA37",
+        "FA38",
+        "FA39",
+        "FA40",
+        "FA41",
+        "FA42",
+        "FA43",
+        "FA45",
+        "FA46",
+        "FA47",
+        "FA48",
+        "FA49",
+        "FA50",
+        "FA51",
+        "FA52",
+        "FA53",
+        "FA54",
+        "FA55",
+        "FA56",
+        "FA57",
+        "FA58",
+        "FA59"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-19"
     },
     {
       "id": "O03",
@@ -5619,7 +5884,12 @@
         "MP57",
         "MP59"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-11"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-11",
+      "asset_checks": [
+        "FA11",
+        "FA41"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-15"
     },
     {
       "id": "O06",
@@ -5930,7 +6200,11 @@
       "trading_checks": [
         "SP39"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18",
+      "asset_checks": [
+        "FA12"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-7"
     },
     {
       "id": "O10",
@@ -5998,7 +6272,12 @@
       "worked_cases": [
         "Q12"
       ],
-      "desktop_contract": "../DESKTOP_WORKFLOWS.md"
+      "desktop_contract": "../DESKTOP_WORKFLOWS.md",
+      "asset_checks": [
+        "FA26",
+        "FA33"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-11"
     },
     {
       "id": "O11",
@@ -6215,7 +6494,11 @@
       "trading_checks": [
         "SP50"
       ],
-      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18"
+      "trading_contract": "../CORE_SALES_AND_PURCHASING.md#sp-section-18",
+      "asset_checks": [
+        "FA48"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-18"
     },
     {
       "id": "A02",
@@ -6324,7 +6607,11 @@
       "production_checks": [
         "MP50"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA50"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-19"
     },
     {
       "id": "A03",
@@ -6506,7 +6793,13 @@
       "production_checks": [
         "MP53"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-22"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-22",
+      "asset_checks": [
+        "FA45",
+        "FA46",
+        "FA47"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-17"
     },
     {
       "id": "A05",
@@ -6607,7 +6900,17 @@
         "MP54",
         "MP58"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA20",
+        "FA21",
+        "FA22",
+        "FA23",
+        "FA51",
+        "FA52",
+        "FA58"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-9"
     },
     {
       "id": "A06",
@@ -6703,7 +7006,13 @@
         "MP54",
         "MP58"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA47",
+        "FA52",
+        "FA58"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-17"
     },
     {
       "id": "A07",
@@ -6788,7 +7097,13 @@
         "MP58",
         "MP60"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA53",
+        "FA58",
+        "FA60"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-18"
     },
     {
       "id": "A08",
@@ -6876,7 +7191,12 @@
         "MP01",
         "MP60"
       ],
-      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20"
+      "production_contract": "../CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20",
+      "asset_checks": [
+        "FA01",
+        "FA60"
+      ],
+      "asset_contract": "../CORE_FIXED_ASSETS.md#fa-section-1"
     },
     {
       "id": "L01",
@@ -7618,6 +7938,19 @@
     "decision": "../CORE_MANUFACTURING_AND_PLANNING.md#gates",
     "worked": "../WORKED_ACCEPTANCE_CASES.md#production-run",
     "workstreams": "../production/PRODUCTION_WORKSTREAMS.csv",
+    "acceptance": "Pending"
+  },
+  "asset_contract": {
+    "edition": "Team",
+    "source": "../CORE_FIXED_ASSETS.md",
+    "scope": "Mandatory standard fixed assets in M3, enable per company",
+    "commands": "../assets/ASSET_COMMANDS.md",
+    "procedures": "../assets/ASSET_ACCEPTANCE.csv",
+    "findings": "../assets/ASSET_FINDINGS.csv",
+    "posting": "../assets/ASSET_POSTING.csv",
+    "decision": "../CORE_FIXED_ASSETS.md#gates",
+    "worked": "../WORKED_ACCEPTANCE_CASES.md#asset-run",
+    "workstreams": "../assets/ASSET_WORKSTREAMS.csv",
     "acceptance": "Pending"
   }
 }

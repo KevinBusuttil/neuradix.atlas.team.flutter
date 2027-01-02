@@ -1,5 +1,22 @@
 # Atlas Team — current delivery priority
 
+<a id="asset-delivery"></a>
+## Fixed assets · Mandatory M3 product scope
+
+**Specification 1.16 · 2 January 2027.** Deliver the [standard asset profile](../specification/CORE_FIXED_ASSETS.md#gates) and [60 procedures](../specification/assets/README.md) through [the existing assignments](../specification/assets/ASSET_WORKSTREAMS.csv). Keep Team first, native Flutter, two milestones, the same five workstreams and the current minimal CI policy. Enabling the module remains a company decision. The mandatory product demonstration cannot be excluded.
+
+| Workstream | Responsibility inside the existing tasks |
+| --- | --- |
+| A · Finance and multi-company | Own book correctness, policy freeze, valuation, tax, receipts and settlement, close, REP22, GL and group reconciliation. Decide financial acceptance independently. |
+| B · Inventory and costing | Prove owned stock entitlement, serial handover, exact layers and reversals. Agree the single absorption of machine depreciation with Finance. |
+| C · Trading and rebates | Lead integration in #32 with an asset owner alongside the production owner. Deliver purchasing, construction, operations, custody, retirement and sales with A, B, D and E. |
+| D · Flutter and distribution | Deliver O02, field verification, accessible native workflows, drill-through, Studio, performance and two-device evidence. |
+| E · Migration and reconciliation | Deliver protected server commands, queue recovery, upgrade, portable opening and history, reconciliation and restore. Keep private source migration separate. |
+
+**Progress reviews in 2027** · Freeze policy, responsibilities and independent expectations by 15 January. Demonstrate a source-linked purchase and one official charge with retry by 31 January. Demonstrate replacement and sale by 15 February. Reconcile an existing register through the next close by 28 February. Integrate the complete journey by 15 March. Keep current task review dates. Report a missed dependency at once and reforecast without reducing the required evidence.
+
+**Exit** · [M3-T35 and T36](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#asset-evidence) require FA01–56 by 24 March and FA57 by 26 March for the 31 March RC target. Use [the existing pilot](TEAM_1_0_SCOPE_AND_PILOT.md#asset-pilot) for FA58–60. Preserve all earlier gates. No new workflow or per-task hosted run.
+
 <a id="production-delivery"></a>
 ## Manufacturing and production planning · Required for M3
 
@@ -182,7 +199,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.15](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.16](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying policy-driven GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -200,7 +217,7 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 | 3 — Stock and financial evidence | Stable line/movement identities; independent goods, billing and money progress; counts/movements, warehouse/transit and bounded BOM conversion/reversal; original and dated adjusted costs; zero-quantity closing entries with before/after and exact GL links; reconciled operational/accountant reports | BP03; F13–F16/F23; G09–G11/G16; J06–J09; A11–A21/A31; ACC-01–ACC-09, N1–N5, C01–C10 |
 | 4 — Distribution workflows | Insight Transport Plan and Routes, allocated sales lines, picking, checked vehicle loading, documents, dispatch, driver evidence, undelivered goods, returns, returnable custody and charges, credits, cashier handover, clearing, exceptions and supervisor closure | BP05/BP06/BP08 · F05/F09/F14/F28 · G02/G05/G06/G09/G22 · J04/J12 · A08–A10/A26/A28/A41 · Q13 |
 | 5 — Commercial agreements | Customer Rebates as primary workflow. Shared contracts, eligible sales and exclusions, calculation, full-period review, approval, accrual, prior credit matching, customer deduction and payable settlement, recoverable runs and history | BP07 · F09/F23/F25/F28 · G18 · J13 · A26/A31/A42 · Q14–Q16 |
-| 6 — Mandatory standard factory and other modules | Deliver approved bills, resource planning, work orders, inspection, subcontract processing, WIP and settlement. Qualify W09 independently. Select assets, POS/loyalty/payment import, projects, budgets and other additional modes separately. | BP09/BP10, F12/F16–F22/F24, G11–G13/G15/G17, J08, A21–23, MP01–57 and applicable A24–25/A28/A30 |
+| 6 — Mandatory standard factory and fixed assets plus selected modules | Deliver approved bills, resource planning, work orders, inspection, subcontract processing, WIP and settlement. Qualify W09 independently. Require acquisition, charges, physical control, retirement and reconciliation across books. Select POS/loyalty/payment import, projects, budgets and other additional modes separately. | BP09/BP10, F12/F16–F22/F24, G11–G13/G15/G17, J08, J15, A21–24, MP01–57, FA01–57 and applicable A25/A28/A30 |
 | Throughout — Atlas Studio | Native designer, object explorer, trusted source navigation, previews, local tests and release management | SCR-A02 · [STU01–STU12](../specification/ATLAS_STUDIO.md#acceptance) |
 | Throughout — Application extensions | Require independent Rust rules, metadata, native Flutter registrations, lifecycle and isolated upgrade on a shared release | F02/F03/F24–F26 · A32–A38/A40/A43 · [XF01–XF12](../specification/EXTENSION_FRAMEWORK.md#acceptance) |
 | Throughout — Multi-company core | One sign-in, simultaneous authorised books, shared and private data, automatic counterpart documents, group credit and rebates, local period controls, consolidated reporting and eliminations | J14 · REP29 · G14/G16 · Q01–Q18 · [Worked examples](../specification/MULTI_COMPANY.md#examples) |

@@ -1,5 +1,7 @@
 # Historical import and continuity
 
+**M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-17)** — Qualify both opening-only and full-history modes through the first charge, replacement and close. Preserve original cost, component links, accumulated movements, lives, next due rights and source history. Quarantine ambiguous local journals and avoid loading the same opening twice.
+
 **M3 · [Manufacturing and planning](CORE_MANUFACTURING_AND_PLANNING.md#gates).** Test portable opening work and complete production history with operations, original receipts, lot allocations, retained ownership, WIP by book and resumable partials. Reconcile at cutoff before resuming execution.
 
 **Team · Mandatory M3 contract and M4 evidence · Pending verification**
