@@ -1,5 +1,7 @@
 # Atlas Team · Multi-company operations and group reporting
 
+**Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** For each sale bind one legal issuer, book and active grant. Separate outlet from legal owner. Use linked documents for cross-company effects and deny implicit cross-owner returns or value redemption. Reconcile store, company and group at their respective cutoffs.
+
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-16)** — Match separately authorised internal service legs and reciprocal balances. In the independent staffing example eliminate €400 internal charges once and reconcile group margin €350. Preserve each local company and currency basis.
 
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-15)** — Distinguish a location move from legal sale and acquisition. Link separately authorised legs and reconcile each company, the group basis, internal gain, excess depreciation, exchange differences and reversals. Keep other books and costs private.

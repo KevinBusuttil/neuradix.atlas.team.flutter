@@ -1,5 +1,7 @@
 # Neuradix Atlas — phased evolution plan
 
+**Team M3 · Specification 1.18 · 2 January 2027.** [POS and retail management](../specification/CORE_POS_AND_RETAIL.md#gates) is mandatory for Team RC. Enable per company. Require [RT01–57 and RV01–32](../specification/retail/README.md) with the pinned Flutter and Rust pair. M4 requires RT58–60, live outlet month-end, P3 and signed release checks. Keep [existing tasks and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#retail-evidence), migration priority, five workstreams and minimal manual CI. Solo delivery stays deferred. Acceptance is pending.
+
 **Team M3 · Specification 1.17 · 2 January 2027.** [Project management and costing](../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) are mandatory for M3. [Native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#project-workflows) · [Technical requirements](../specification/projects/PROJECT_COMMANDS.md) · [60 checks](../specification/projects/README.md) · [Existing tasks](../specification/projects/PROJECT_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
 
 **Team M3 · Specification 1.16 · 2 January 2027.** [Fixed asset completeness](../specification/CORE_FIXED_ASSETS.md#gates) is mandatory. [Native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#asset-workflows) · [Technical requirements](../specification/assets/ASSET_COMMANDS.md) · [60 checks](../specification/assets/README.md) · [Existing tasks](../specification/assets/ASSET_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
@@ -129,13 +131,13 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 
 ### 2.2 Functional scope inside M3 and M4
 
-Use [specification v1.17](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+Use [specification v1.18](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 for the feature/technical contract and the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 for work order. Its business priorities are internal work groups, not new
 milestones. The only active product milestones remain **M3 Team RC** and
 **M4 Team 1.0**; dedicated Solo work is deferred.
 
-Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) with the [existing task register](phase-0/TEAM_ACCEPTANCE_BASELINE.md). Begin with M3-T23/T07 for permission-controlled document inquiry, then the paired purchase and sale chains, valuation and reporting, distribution and release gates. Bounded W09 conversion applies even without production. Separate P3 product evidence from optional POS deployment. Only actual execution can promote a task. Q19 remains a later Solo gate.
+Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) with the [existing task register](phase-0/TEAM_ACCEPTANCE_BASELINE.md). Begin with M3-T23/T07 for permission-controlled document inquiry, then the paired purchase and sale chains, valuation and reporting, distribution and release gates. Bounded W09 conversion applies even without production. Separate P3 product evidence from company POS activation. Only actual execution can promote a task. Q19 remains a later Solo gate.
 
 **Mandatory stock and warehouse completeness.** Follow [the integrated sequence](../team/TEAM_FIRST_DELIVERY_PLAN.md#stock-delivery) and [the stock decision](../specification/CORE_STOCK_AND_WAREHOUSE.md#gates). B owns T16–T22 and T26. A, C, D and E provide the same finance, trading, native operations and independent reconciliation evidence. T35 proves the integrated chain, T36 requires SW46, and M4 verifies SW47–48 through the signed pilot and final release. Retain the five workstreams and both finance and extension gates. No additional milestone or automatic CI.
 
@@ -143,13 +145,13 @@ Use the [worked acceptance cases](../specification/WORKED_ACCEPTANCE_CASES.md) w
 
 **Multi-company implementation.** Apply [J14 and REP29](../specification/MULTI_COMPANY.md) throughout M3. Start with scoped grants, keys, local stores and upgrade safety alongside the exact-source inquiry. Add shared identities, local extensions, concurrent workspaces, linked trading and company-specific stock, credit and rebate effects. Reconcile company books and issue the translated, eliminated group statements before RC acceptance. Use the existing M3-T35/T36 and M4-T07–T11 gates for the [worked examples](../specification/MULTI_COMPANY.md#examples), pilot and release. A one-company deployment retains its simple setup. Keep any company count, local names and policies in configuration. No new milestone, edition or CI jobs.
 
-**Commercial implementation.** Follow the [Insight workflow requirements](../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) within the existing sequence. M3-T09/T10 and T12–T15 implement commercial terms, credit decisions, free-text documents, tax and settlement. T27 owns Customer Rebates through period review and recoverable settlement. T23/T24 cover inspection and contribution. Verify selected capture, POS, worksheets, classifications and migration under their existing owners. Preserve legacy terms and prove unique effective ownership with T32. M4 repeats the applicable cases in the signed pilot and reconciles the Finance pack. Keep the existing two milestones and manual candidate CI.
+**Commercial implementation.** Follow the [Insight workflow requirements](../specification/INSIGHT_BUSINESS_WORKFLOWS.md#qualification) within the existing sequence. M3-T09/T10 and T12–T15 implement commercial terms, credit decisions, free-text documents, tax and settlement. T27 owns Customer Rebates through period review and recoverable settlement. T23/T24 cover inspection and contribution. Verify standard retail and selected capture, worksheets, classifications and migration under their existing owners. Preserve legacy terms and prove unique effective ownership with T32. M4 repeats the applicable cases in the signed pilot and reconciles the Finance pack. Keep the existing two milestones and manual candidate CI.
 
 **Distribution implementation.** Follow [Insight Transport Process and Routes](../specification/TRANSPORT_PROCESS_AND_ROUTES.md#qualification) under M3-T25. Bind T09/T16 source quantities to runs, stops and load lines, then pick, verify, generate, dispatch, capture and reconcile with T10/T12/T13/T17/T26. Reuse posting authority and exact allocation history. Preserve direct sale and existing route evidence on upgrade. M4 uses the same Q13 flow through a signed month-end pilot. No parallel load hierarchy, extra milestone or hosted job.
 
 Map the included trading/finance/stock core first, then distribution returns,
 returnables/deposits, delivery reconciliation/driver collections and rebates.
-Require factory planning, execution and independent repacking. Require the standard fixed asset lifecycle. Require project management, project budgets and costing. Select POS, wider budgets and other
+Require factory planning, execution and independent repacking. Require the standard fixed asset lifecycle. Require project management, project budgets and costing. Require standard retail. Select wider budgets and other
 common modules explicitly. Country implementations and specialist regional paths are
 deferred. Broad ERPNext retention is a product target; the full source inventory
 does not become an automatic implementation or CI checklist.

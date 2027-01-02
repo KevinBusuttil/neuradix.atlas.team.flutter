@@ -14,6 +14,8 @@ dashboard and acceptance of the full commercial application are distinct results
 
 - [Migration handoffs and evidence](#migration-evidence) · Start #34 across all five streams. Submit 25 February for the 26 February assessment.
 
+- [Required POS and retail management](#retail-evidence) · [60 checks](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Five workstreams](../../specification/retail/RETAIL_WORKSTREAMS.csv)
+
 - [Required project management and costing](#project-evidence) · [60 checks](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Five workstreams](../../specification/projects/PROJECT_WORKSTREAMS.csv)
 
 - [Required fixed asset management](#asset-evidence) · [60 checks](../../specification/assets/ASSET_ACCEPTANCE.csv) · [Five workstreams](../../specification/assets/ASSET_WORKSTREAMS.csv)
@@ -45,6 +47,32 @@ the existing M3/M4 delivery milestones; GitHub's native Milestone field is separ
 administrative metadata. At publication, native milestone records are not created:
 the available connector cannot manage them and browser creation needs sign-in.
 All tasks are already grouped by M3/M4 in IDs, titles and the two checklists.
+
+<a id="retail-evidence"></a>
+
+## Specification 1.18 · Mandatory M3 POS and retail management
+
+Require F21, BP09, J17, G17, A28, A31, FC32, SP55, O11, O12, REP26 and Q18 in addition to earlier gates. Company activation is configurable. The standard retail product cannot be excluded from acceptance.
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [Flutter workflows](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#retail-workflows) · [Technical authority](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#retail-authority) · [Worked shift](../../specification/WORKED_ACCEPTANCE_CASES.md#retail-run) · [60 checks](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [28 findings](../../specification/retail/RETAIL_FINDINGS.csv) · [32 posting decisions](../../specification/retail/RETAIL_POSTING.csv) · [Existing tasks](../../specification/retail/RETAIL_WORKSTREAMS.csv)
+
+A owns issuer, financial controls and settlement. B owns store stock, movements and return cost. C leads commercial operations and J17. D delivers native Flutter tills, devices and navigation. E owns assisted migration, service authority, replay and recovery. Each procedure names its lead first. Co-owners supply their part without opening duplicate tasks.
+
+Freeze the profile by 15 January. Prove opening and restart on 29 January and the corrected receipt by 31 January. Include a retail day in the 12 February week, a refund by 15 February and late cost by 24 February. Submit results or gaps on 25 February for assessment on 26 February and review on 28 February. Integrate by 15 March and measure by 19 March.
+
+**M3-T35 · 24 March 2027.** Require RT01–56, the M3 controls for every finding R01–28 and all RV01–32 posting or no-effect decisions on the exact candidate. Reconcile from receipt through stock, cost, settlement, bank, tax, liabilities and group reporting in both directions. Compare fresh, opening-only and full-history runs and ordinary trading with retail inactive. Retain independent expected results and signed actuals.
+
+**M3-T36 · 26 March.** Pass RT57 on the identical pair with two actual users and two physical tills. Work disconnected for at least 60 minutes. Recover a lost reply and failed print, race a return and a coupon, reconnect and reconcile series, sync, rights, stock, custody, payout and books. Obtain cashier, store management, inventory and independent Finance decisions. A missing result or unresolved core defect blocks the conditional 31 March RC.
+
+**M4-T01–T06 · RT58.** Start from accepted M3. Before pilot entry prove signed delivery, enabled payments and peripherals, monitoring, revocation, terminal uncertainty, backup, restore and delayed replies. No repeat capture, refund, print or sale.
+
+**M4-T07 · RT59.** Include a trading outlet alongside the factory, asset owner and active project in the same three actual companies. Roles may overlap. Require four full weeks through actual 30 April month-end, P1–P10, signed store, stock, local and group finance reconciliation. Keep P3 for at least one hour offline on the same pair. Use a separate POS-enabled setup if a target deployment lacks tills and also test its disconnected draft. That setup cannot replace live trading evidence.
+
+**M4-T08–T11 · RT60.** Correct findings, rerun affected checks and prove upgrade, restore, support and both timed isolated migration rehearsals including the signed pair. Require HI08 and IE04. Review readiness on 14 May. Keep 17 May 2027 conditional on evidence. Qualify deployment, providers, hardware and local fiscal approval separately.
+
+All retail decisions are pending. Record exact application, backend pin and database revisions, policy, company, book, store, cutoff, operator, device, operation, receipts, independent expectations, actuals, exceptions, reviewer and date. Keep restricted evidence private. Retain failed attempts and link subsequent decisions.
+
+Retain all prior gates, migration priority, native Flutter, the Rust/PostgreSQL Team service, two milestones and five workstreams. Use local checks first and one planned coordinated manual CI round per milestone. Reforecast any missed dependency.
 
 <a id="project-evidence"></a>
 
@@ -289,7 +317,7 @@ Record run and revision, profile, source line IDs, expected and actual stock, cu
 
 ## Specification 1.5 · Team desktop acceptance
 
-[Product contract 1.17](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.15](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
+[Product contract 1.18](../../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) · [User specification 1.16](../../specification/USER_FUNCTIONAL_SPECIFICATION.md#team-desktop) · [DT01–DT14](../../specification/DESKTOP_WORKFLOWS.md) · [Five proposed views](../../specification/screens/desktop/README.md)
 
 Keep native Flutter, the Rust authority and Team first. Keep **36 M3 tasks and 11 M4 tasks**. The three closed tasks retain their original scope. The 44 open tasks carry specific additional desktop checks below. E08 records design review only. All previous acceptance checks, dependency gates and historical test limits continue to apply.
 
@@ -323,6 +351,7 @@ The 1 January review changes acceptance requirements. **No new runtime pass or t
 | --- | --- | --- |
 | Trading, finance and stock | Required common scope. Bounded W09 required even with production off. | Actual command pairs and postings under the declared tax, valuation, summarisation and physical GL settings. Q03–Q12. |
 | Posting profile | 41 reviewed output classifications and seven aggregate-only. No approved Atlas comparison established by this review. | Approved inputs and exact sides, signed values, currencies and source shares for every applicable event. |
+| Standard POS and retail | Mandatory in M3 regardless of company activation. | F21, BP09, G17, J17, A28, A31, RT01–57, RV01–32 and M4 RT58–60 with P3. |
 | Standard projects and costing | Mandatory in M3 regardless of company activation. | F12, F20, F23, J16, A25, A30–31, PJ01–57, PV01–32 and M4 operating checks PJ58–60. |
 | Standard fixed assets | Mandatory in M3 regardless of company activation. | F19, J15, A24, FA01–57, AV01–28 and M4 operating checks FA58–60. |
 | Standard factory | Mandatory in M3 regardless of customer activation. | F16–18, A21–23, MP01–57 and M4 operating checks MP58–60. |
@@ -392,7 +421,7 @@ In parallel with the work below, A owns M3-T04 shared extension contracts, D coo
    adjustment drill-through, T15 group journals and T24 consolidated reporting.
 4. **M3-T25/T26/T27**: deliver the Insight route process, returnables and
    Customer Rebates alongside the remaining setup, screen, migration and quality gates.
-5. **M3-T35/T36** require [project management and costing](#project-evidence), [fixed asset completeness](#asset-evidence), [manufacturing and production planning completeness](#production-evidence), [sales and purchasing completeness](#trading-evidence), [Atlas Studio](#studio-evidence), [stock and warehouse completeness](#stock-evidence), [extension acceptance](#extension-evidence), [financial completeness](#finance-evidence) and all existing
+5. **M3-T35/T36** require [POS and retail completeness](#retail-evidence), [project management and costing](#project-evidence), [fixed asset completeness](#asset-evidence), [manufacturing and production planning completeness](#production-evidence), [sales and purchasing completeness](#trading-evidence), [Atlas Studio](#studio-evidence), [stock and warehouse completeness](#stock-evidence), [extension acceptance](#extension-evidence), [financial completeness](#finance-evidence) and all existing
    RC conditions on the exact candidate. Keep M3 open until every mandatory decision passes.
    M4 handles live operation, pilot findings and commercial readiness.
 
@@ -470,6 +499,8 @@ From either Flutter repository run python3 -B docs/specification/trading/verify.
 
 **E17 · 2 January 2027 · Project design and local reference evidence.** The [source review](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-2) identified seven conflicts, ten partial areas and eleven unproven areas. [Local examples](../../specification/projects/README.md) check the registers and selected synthetic calculations. They reject 52 deliberately altered inputs. No application, database, device, hosted CI or pilot pass follows from this work.
 
+**E18 · 2 January 2027 · Retail design and local reference evidence.** The [review](../../specification/CORE_POS_AND_RETAIL.md#rt-section-2) identified nine conflicts, ten partially covered areas and nine unproven areas. The [local checks](../../specification/retail/README.md) validate register relationships, synthetic amounts and serial examples and reject 59 deliberately changed inputs. They do not execute Atlas, PostgreSQL concurrency, payments, hardware, a pilot or a release. Every candidate decision remains pending.
+
 Historical passed/skipped counts are not added to current test counts. The 13
 companion tests overlap edition coverage and are not 13 new independent features.
 No percentage of the functional specification is inferred from test counts.
@@ -481,7 +512,7 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T01 #3](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/3) | [Integrate Core/Hub into complete Team and Solo apps](#task-m3-t01) | **D** | A, B, C, E | Baseline | **Completed** | E01, E02 |
 | [M3-T02 #4](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/4) | [Implement the first Team dashboard and responsive navigation slice](#task-m3-t02) | **D** | A, E | Baseline | **Completed** | E02 |
 | [M3-T03 #5](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/5) | [Keep two milestones and manual candidate CI](#task-m3-t03) | **E** | A, B, C, D | Baseline | **Completed** | E06 |
-| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze projects and costing, fixed assets, factory, finance, stock, warehouse, trading, Studio and extension scope](#task-m3-t04) | **A** | B, C, D, E | 15 Jan | **Partial** | E05 |
+| [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6) | [Freeze POS and retail, projects and costing, fixed assets, factory, finance, stock, warehouse, trading, Studio and extension scope](#task-m3-t04) | **A** | B, C, D, E | 15 Jan | **Partial** | E05 |
 | [M3-T05 #7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/7) | [Complete multi-company setup, membership, switching and device onboarding](#task-m3-t05) | **A** | D, E | 22 Jan | **Partial** | E01, E03, E04 |
 | [M3-T06 #8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8) | [Qualify sync, concurrency, numbering and replay-safe posting](#task-m3-t06) | **A** | C, D, E | 27 Jan | **Partial** | E02, E03, E04 |
 | [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9) | [Enforce permissions throughout UI, reports, exports and server commands](#task-m3-t07) | **A** | C, D, E | 22 Jan | **Partial** | E02, E03, E04, E05 |
@@ -507,13 +538,13 @@ No percentage of the functional specification is inferred from test counts.
 | [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) | [Implement Customer Rebates from agreement through Finance review and settlement](#task-m3-t27) | **C** | A, B, E | 15 Mar | **Outstanding** | E05 |
 | [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30) | [Deliver Atlas Studio, Rust and Flutter extensions, metadata, approvals, attachments, printing and work inbox](#task-m3-t28) | **D** | A, B, C, E | 15 Mar | **Partial** | E01, E05 |
 | [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31) | [Finish native Atlas Studio and multi-company Flutter workspaces for operators and accountants](#task-m3-t29) | **D** | A, B, C, E | 17 Mar | **Partial** | E01, E02, E05 |
-| [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) | [Deliver project management and costing, fixed assets, manufacturing and planning and qualify selected modules](#task-m3-t30) | **C** | A, B, D, E | 15 Mar | **Partial** | E01, E05 |
-| [M3-T31 #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33) | [Route project costing, billing, fixed assets, production and generated postings through Team authority](#task-m3-t31) | **E** | A, C, D | 15 Feb | **Partial** | E01, E02, E04, E05 |
+| [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32) | [Deliver POS and retail, project management and costing, fixed assets, manufacturing and planning and qualify selected modules](#task-m3-t30) | **C** | A, B, D, E | 15 Mar | **Partial** | E01, E05 |
+| [M3-T31 #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33) | [Route POS, shift close, project costing, billing, fixed assets, production and generated postings through Team authority](#task-m3-t31) | **E** | A, C, D | 15 Feb | **Partial** | E01, E02, E04, E05 |
 | [M3-T32 #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34) | [Complete supported opening/history migration and continuity of pending work](#task-m3-t32) | **E** | A, B, C, D | 28 Feb | **Partial** | E01, E04 |
 | [M3-T33 #35](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/35) | [Qualify data preservation, upgrade, backup and recovery on the current candidate](#task-m3-t33) | **E** | A, B, D | 15 Mar | **Partial** | E01, E03, E04 |
 | [M3-T34 #36](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/36) | [Measure performance and produce installable native RC packages](#task-m3-t34) | **D** | A, B, E | 19 Mar | **Partial** | E01, E05 |
-| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Qualify projects and costing, fixed assets, factory, finance, warehouse, sales, purchasing, Studio and extensions on the full RC](#task-m3-t35) | **A** | B, C, D, E | 24 Mar | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
-| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Require Project, Billing, Asset Custody, Planning, Production, Quality, Warehouse, Finance, Sales, Purchasing, Studio and extension decisions on two physical devices](#task-m3-t36) | **D** | A, B, C, E | 26 Mar | **Outstanding** | No real-device RC acceptance recorded |
+| [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37) | [Qualify POS and retail, projects and costing, fixed assets, factory, finance, warehouse, sales, purchasing, Studio and extensions on the full RC](#task-m3-t35) | **A** | B, C, D, E | 24 Mar | **Outstanding** | E01, E02, E03, E04; current full run NOT EXECUTED |
+| [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38) | [Require Retail, Project, Billing, Asset Custody, Planning, Production, Quality, Warehouse, Finance, Sales, Purchasing, Studio and extension decisions on two physical devices](#task-m3-t36) | **D** | A, B, C, E | 26 Mar | **Outstanding** | No real-device RC acceptance recorded |
 
 ## M4 task register
 
@@ -525,11 +556,11 @@ No percentage of the functional specification is inferred from test counts.
 | [M4-T04 #42](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/42) | [Prove production deployment, monitoring, alerting and rollback](#task-m4-t04) | **E** | A, D | 29 Mar | **Partial** | E03, E04, E05 |
 | [M4-T05 #43](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/43) | [Complete production-backup restore drills and recovery objectives](#task-m4-t05) | **E** | A, B, D | 30 Mar | **Partial** | E03, E04; production drill NOT RECORDED |
 | [M4-T06 #44](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/44) | [Complete security and privacy acceptance for the commercial profile](#task-m4-t06) | **A** | C, D, E | 31 Mar | **Partial** | E01, E03, E04 |
-| [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45) | [Run the three-company pilot with active projects, factory, fixed asset and WIP reconciliation and signed month-end evidence](#task-m4-t07) | **A** | B, C, D, E | 30 Apr | **Outstanding** | Pilot NOT STARTED in available records |
+| [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45) | [Run the three-company pilot with live retail, active projects, factory, fixed asset and WIP reconciliation and signed month-end evidence](#task-m4-t07) | **A** | B, C, D, E | 30 Apr | **Outstanding** | Pilot NOT STARTED in available records |
 | [M4-T08 #46](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/46) | [Resolve pilot findings and requalify changed candidates](#task-m4-t08) | **B** | A, C, D, E | 7 May | **Outstanding** | No pilot defect/retest evidence yet |
 | [M4-T09 #47](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/47) | [Prepare signed native releases, distribution and upgrade support](#task-m4-t09) | **D** | A, E | 11 May | **Partial** | E01, E02, E05 |
 | [M4-T10 #48](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/48) | [Complete commercial scope, user guidance and support readiness](#task-m4-t10) | **D** | A, C, E | 13 May | **Partial** | E05; commercial approval NOT RECORDED |
-| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Verify project, factory, asset, trading, financial, warehouse, Studio and extension evidence for final Team 1.0 approval](#task-m4-t11) | **A** | B, C, D, E | 14 May | **Outstanding** | Final GA acceptance NOT RECORDED |
+| [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49) | [Verify retail, project, factory, asset, trading, financial, warehouse, Studio and extension evidence for final Team 1.0 approval](#task-m4-t11) | **A** | B, C, D, E | 14 May | **Outstanding** | Final GA acceptance NOT RECORDED |
 
 ## Updating and closing tasks
 
@@ -664,11 +695,11 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t04"></a>
 
 <details>
-<summary><strong>M3-T04 — Partial: Freeze projects and costing, fixed assets, factory, finance, stock, warehouse, trading, Studio and extension scope</strong></summary>
+<summary><strong>M3-T04 — Partial: Freeze POS and retail, projects and costing, fixed assets, factory, finance, stock, warehouse, trading, Studio and extension scope</strong></summary>
 
 **Issue:** [M3-T04 #6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/6). **Owner area:** Product scope + Flutter + backend. **Dependencies:** None.
 
-**Requirements:** F01, F02, F03, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F23, F25, F27, F28. **Acceptance:** A01, A02, A03, A17, A20, A21, A22, A23, A24, A25, A30, A31, A41, A43. **Screens:** SCR-A08, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-C01, SCR-O09.
+**Requirements:** F01, F02, F03, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F27, F28. **Acceptance:** A01, A02, A03, A17, A20, A21, A22, A23, A24, A25, A28, A30, A31, A41, A43. **Screens:** SCR-A08, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-C01, SCR-O09, SCR-A04, SCR-O11, SCR-O12.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -710,7 +741,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **Insight 1.7 · awaiting verification**
 
 - [ ] Declare Customer Rebates as primary for distribution. Include customer deduction and payable, period review, previous credit matching and free-text billing. Record owner, rules, cutoff, disabled and comparison modes and source evidence for each profile.
-- [ ] List active TIA exceptions, grants and loans separately. Record the decision on a second editor, worksheets, capture, AI, POS, VAT approvals, conversion and history. Require compatible results or hold activation for affected obligations.
+- [ ] List active TIA exceptions, grants and loans separately. Record the decision on a second editor, worksheets, capture, AI, company POS activation, VAT approvals, conversion and history. Require compatible results or hold activation for affected obligations.
 
 [Scope](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#decision) · [History and transfer](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#migration) · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q14](../../specification/WORKED_ACCEPTANCE_CASES.md#q14) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16)
 
@@ -774,6 +805,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-21) · [PJ01](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT01](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Freeze the standard profile by 15 January, including qualified payment, equipment, price, inventory, offline, custody and close policies. Name an outlet for the live pilot. Record separate company activation and specialist exclusions.
+- [ ] **RT01 · Standard scope.** Enable the retail profile for two unrelated companies and an empty book. Run an ordinary sale and credit without retail in another company. Try to deactivate with an open shift and pending refund. All paths retain their own controls. Unsafe retirement refuses. History remains readable. Record price, funding, fiscal, stock and risk settings.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** A01-A03/A43 coverage and independent fixture review; source-output review must remain distinct from Atlas execution and acceptance.
@@ -791,7 +830,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T05 #7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/7). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F01, F02, F03, F04, F05, F07, F08, F13, F14, F16, F19, F20. **Acceptance:** A01, A19, A21, A24, A25, A35, A38, A43. **Screens:** SCR-C01, SCR-A01, SCR-A04, SCR-F02, SCR-P01, SCR-S01, SCR-O05, SCR-O06, SCR-C05, SCR-F08, SCR-O02, SCR-P05, SCR-S07, SCR-A08, SCR-F04, SCR-O09, SCR-O10, SCR-S03.
+**Requirements:** F01, F02, F03, F04, F05, F07, F08, F13, F14, F16, F19, F20, F21. **Acceptance:** A01, A19, A21, A24, A25, A28, A31, A35, A38, A43. **Screens:** SCR-C01, SCR-A01, SCR-A04, SCR-F02, SCR-P01, SCR-S01, SCR-O05, SCR-O06, SCR-C05, SCR-F08, SCR-O02, SCR-P05, SCR-S07, SCR-A08, SCR-F04, SCR-O09, SCR-O10, SCR-S03, SCR-A07, SCR-D03, SCR-O11, SCR-O12, SCR-S08.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -892,6 +931,15 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-6) · [PJ01–02, PJ24, PJ41, PJ48](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT01–04, RT45](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R02, R03, R22, R24, R26](../../specification/retail/RETAIL_FINDINGS.csv) · [RV30](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Separate legal issuer, store, drawer, till, terminal, active operator and series. Exercise denied reuse and a linked company case on a shared device.
+- [ ] **RT02 · Store assignment.** Load two companies and two stores with reversed sort orders, duplicate register labels, different warehouses, currencies, price lists and account sets. Disable one profile. Only the authorised active assignment loads. Require explicit selection if ambiguous. Preserve the chosen entity through receipt, journal and reopen.
+- [ ] **RT45 · Group and other channels.** A sells goods, B receives a permitted return as agent. Interrupt one company leg. Compare independent stores with overlapping receipt numbers, a hospitality settlement and a route collection. Local books balance separately. No forced cash transfer or shared tax document. Match reciprocal balances and elimination. Cross-channel receipts reconcile once.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current pinned-backend onboarding/revocation tests plus real-device setup; no production onboarding acceptance is recorded.
@@ -913,7 +961,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T06 #8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/8). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F19, F20, F24, F26. **Acceptance:** A05, A09, A20, A21, A22, A24, A25, A33, A34, A35, A37, A38. **Screens:** SCR-C06, SCR-A05, SCR-A07, SCR-P02, SCR-P05, SCR-S03, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A04, SCR-A06, SCR-F04, SCR-F08, SCR-O02, SCR-C05, SCR-O01, SCR-O09, SCR-P03, SCR-S07.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F19, F20, F21, F24, F26. **Acceptance:** A05, A09, A20, A21, A22, A24, A25, A28, A31, A33, A34, A35, A37, A38. **Screens:** SCR-C06, SCR-A05, SCR-A07, SCR-P02, SCR-P05, SCR-S03, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A04, SCR-A06, SCR-F04, SCR-F08, SCR-O02, SCR-C05, SCR-O01, SCR-O09, SCR-P03, SCR-S07, SCR-A01, SCR-C01, SCR-F07, SCR-O11, SCR-O12.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -1014,6 +1062,16 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18) · [PJ07, PJ10, PJ13, PJ28–29, PJ46, PJ51–53](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT04–05, RT17, RT21, RT23–25, RT38, RT53](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R03, R04, R09, R10, R13, R14, R18, R26, R27](../../specification/retail/RETAIL_FINDINGS.csv) · [RV01–02, RV05, RV11](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Prove exclusive series and durable issue across disconnected tills. Replay after lost acknowledgement, distinguish altered content, resolve revocation and preserve issued facts through recovery.
+- [ ] **RT04 · Number ownership.** Provision non-overlapping device series before the first offline sale. Try an unleased device, expired assignment, voided draft and receipt from a restored older counter. Original issued number survives. No number reused. Account for gaps, unissued blocks and replacements. Unqualified devices cannot issue receipts.
+- [ ] **RT21 · Offline acceptance.** Disconnect two devices for at least 60 minutes with authorised cash sales. Attempt out-of-budget, stale catalogue and unapproved offline card or value spending. Reconnect in reverse order. Only permitted work issues. Preserve original numbers, timestamps, stock and tender controls. Every valid issued receipt converges once. Other Team submissions remain protected.
+- [ ] **RT24 · Lock and revocation.** Issue valid offline work, close its original financial period or revoke its device before reconnect. Distinguish an expired permission before issue. Preserve evidence without new access. Route late work to authorised custody and a permitted accounting decision. Keep original occurrence date. No silent backdating or unrecorded sale.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E02, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current real backend/PostgreSQL E2E and interruption/concurrency cases; local UI guard tests alone are insufficient.
@@ -1035,7 +1093,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T07 #9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/9). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F02, F03, F05, F06, F07, F08, F14, F15, F16, F17, F18, F19, F20, F23, F24. **Acceptance:** A10, A17, A21, A22, A23, A24, A25, A33, A34, A35, A38, A43. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-A01, SCR-A07, SCR-P01, SCR-P05, SCR-S06, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O08, SCR-A05, SCR-F04, SCR-F08, SCR-O02, SCR-W08, SCR-A02, SCR-C01, SCR-F07, SCR-O09, SCR-S07.
+**Requirements:** F02, F03, F05, F06, F07, F08, F14, F15, F16, F17, F18, F19, F20, F21, F23, F24. **Acceptance:** A10, A17, A21, A22, A23, A24, A25, A28, A31, A33, A34, A35, A38, A43. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-A01, SCR-A07, SCR-P01, SCR-P05, SCR-S06, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O08, SCR-A05, SCR-F04, SCR-F08, SCR-O02, SCR-W08, SCR-A02, SCR-C01, SCR-F07, SCR-O09, SCR-S07, SCR-A03, SCR-A04, SCR-C06, SCR-O11, SCR-O12, SCR-W06, SCR-W10.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -1137,6 +1195,16 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17) · [PJ03, PJ14, PJ25, PJ48, PJ50](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT02–03, RT16, RT24, RT30, RT37, RT48, RT55](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R02, R04, R07, R09, R12, R13, R15, R16, R17, R18, R21, R25, R26](../../specification/retail/RETAIL_FINDINGS.csv) · [RV10](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Deny unauthorised price, void, refund, count and export actions in Flutter and on the host. Require a separate approver and retain only restricted evidence.
+- [ ] **RT03 · Operator and manager.** Sign a cashier into an enrolled till. Attempt a restricted override, own refund approval, drawer opening without sale and another store report. Revoke a manager between preview and commit. Record actual actors and device. Reject self-approval and stale authority. Hide restricted totals, attachments, costs and exports.
+- [ ] **RT16 · Override and void.** Attempt an invalid rate, out-of-limit markdown, free item, quantity correction, price override, line void and full pre-sale cancellation. Change the basket after approval. Reject invalid or expired approval. Record reason, original values and supervisor. Release unused holds. After issue require a linked correction.
+- [ ] **RT55 · Privacy and retention.** Inspect authorised examples of printed and digital copies, exports, diagnostics, support bundles and backup. Revoke a profile and exercise retention and anonymisation rules. No sensitive payment credentials in Atlas. Retain safe references. Customer consent and identity minimisation are distinct from accounting evidence. Mask cashier and cost details by role.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E02, E03, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Negative tests with distinct operational and finance users against the current backend, including hidden fields, exports, search and direct document links.
@@ -1158,7 +1226,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T08 #10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/10). **Owner area:** Backend + Flutter finance. **Dependencies:** M3-T04.
 
-**Requirements:** F01, F02, F05, F06, F07, F08, F10, F11, F12, F13, F14, F15, F16, F17, F19, F20, F23. **Acceptance:** A02, A03, A04, A06, A11, A12, A20, A21, A23, A24, A25, A30, A32, A33, A34. **Screens:** SCR-F03, SCR-P05, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A04, SCR-A05, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-W11, SCR-A07, SCR-F07, SCR-M01, SCR-M02, SCR-O01, SCR-O09, SCR-P02, SCR-P03, SCR-P04, SCR-S03, SCR-S05.
+**Requirements:** F01, F02, F05, F06, F07, F08, F10, F11, F12, F13, F14, F15, F16, F17, F19, F20, F21, F23. **Acceptance:** A02, A03, A04, A06, A11, A12, A20, A21, A23, A24, A25, A28, A30, A31, A32, A33, A34. **Screens:** SCR-F03, SCR-P05, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A04, SCR-A05, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-W11, SCR-A07, SCR-F07, SCR-M01, SCR-M02, SCR-O01, SCR-O09, SCR-P02, SCR-P03, SCR-P04, SCR-S03, SCR-S05, SCR-D04, SCR-F05, SCR-M03, SCR-O11, SCR-O12, SCR-R01, SCR-S01, SCR-S08, SCR-W06.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -1262,6 +1330,16 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-12) · [PJ05, PJ09–11, PJ15–16, PJ22–24, PJ29, PJ31–32, PJ34–36, PJ38, PJ55–56](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT05, RT13–14, RT18–19, RT23, RT32–36, RT39–41, RT44, RT56](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R04, R06, R08, R10, R11, R12, R13, R18, R19, R20, R21, R22, R23, R24, R26, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV01, RV03–04, RV06–09, RV12–13, RV17, RV19–26, RV29](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Reconcile all applicable posting and no-effect cases. Compare drawer, clearing, revenue, tax, inventory, fees, deposits and customer liabilities by source. A balanced but misclassified entry fails.
+- [ ] **RT19 · Split settlement.** For €23.60 accept €10 cash and €15 confirmed card. Compare tender detail, receipt, drawer, provisional view, official ledger and report. Try a missing tender code. Store €1.40 change. Debit drawer €8.60 and card clearing €15. Credit revenue €20 and tax €3.60. No trade receivable. Reject unknown mapping.
+- [ ] **RT33 · Gift value.** In the deferred-value example sell a €50 gift card, redeem €30, then attempt €25. Test reversal, expiry, replacement and another issuer. Separately test a tax-at-issue profile. €20 remains on the first basis. Liability reconciles by issuer. No second sales or tax entry at the wrong event. Expiry has a documented accounting decision.
+- [ ] **RT36 · Cash movements.** Top up €20 from the safe, remove €50 in a sealed bag and pay an approved €5 expense. Require independent bag acceptance and try a missing and repeated bag. Transfer custody through transit. Expected drawer €73.60 on the split sale. Safe €80 after acceptance from €50 opening. No extra revenue or duplicated expense.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent expected debit/credit distributions and subledger/stock/tax outcomes for each selected profile; historic fixture counts alone cannot qualify a policy.
@@ -1281,7 +1359,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T09 #11](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/11). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F04, F05, F06, F07, F12, F13, F14, F16, F20. **Acceptance:** A04, A05, A07, A09, A21, A25, A32, A33, A34, A35, A42. **Screens:** SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-P02, SCR-O04, SCR-C05, SCR-C06, SCR-F03, SCR-O01, SCR-O09, SCR-S07.
+**Requirements:** F04, F05, F06, F07, F12, F13, F14, F16, F20, F21. **Acceptance:** A04, A05, A07, A09, A21, A25, A28, A31, A32, A33, A34, A35, A42. **Screens:** SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-P02, SCR-O04, SCR-C05, SCR-C06, SCR-F03, SCR-O01, SCR-O09, SCR-S07, SCR-A07, SCR-F04, SCR-F05, SCR-F08, SCR-O11, SCR-R01, SCR-W01, SCR-W02.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -1380,6 +1458,16 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-3) · [PJ02, PJ05, PJ09, PJ15, PJ33](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT06, RT12, RT15–16, RT34–35](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R05, R07, R09, R20](../../specification/retail/RETAIL_FINDINGS.csv) · [RV22–25](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Use the same published quote from label through checkout and return. Test eligibility, stacking, overrides, coupon contention, commissions, credit and return reversals.
+- [ ] **RT12 · Published prices.** Publish future shelf and member prices in two stores. Reprice at the exact boundary with a customer change and a stale offline revision. Compare label, grid, basket, receipt and return. One approved price basis and version per line. Record shelf discrepancy, override and re-consent. Preserve original terms on return.
+- [ ] **RT15 · Promotions.** Apply 10% then 5% on €100. Separately allocate a €1 basket discount across equal €10 lines, including a return. Exercise bundle, mix-and-match, exclusive and sponsor-funded offers. €85.50 first result. Stable allocations €0.34, €0.33, €0.33. Return original shares only. Preserve funding and prevent stacking forbidden offers.
+- [ ] **RT35 · Coupons and commission.** Claim one unique coupon from two registers. Test shop-funded, supplier-funded and rejected claims. Accrue 5% commission on eligible €20 net then return half. One authorised redemption. Record sponsor claim or discount once. Commission €1 then €0.50 net. Reverse exact source and avoid a second incentive.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current order/pricing and credit-control scenarios, partials and mixed exchanges; exact source-line identity survives every conversion.
@@ -1400,7 +1488,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T10 #12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12). **Owner area:** Flutter + backend. **Dependencies:** M3-T08 M3-T09 M3-T17.
 
-**Requirements:** F02, F05, F06, F08, F10, F14, F15, F16, F17, F19, F20, F28. **Acceptance:** A04, A05, A06, A07, A11, A21, A23, A24, A25, A26, A27, A31, A34, A41. **Screens:** SCR-S07, SCR-S08, SCR-W05, SCR-S04, SCR-S06, SCR-O07, SCR-F04, SCR-F08, SCR-O02, SCR-P05, SCR-A05, SCR-C01, SCR-C04, SCR-C05, SCR-C06, SCR-F05, SCR-M01, SCR-M02, SCR-O05, SCR-O06, SCR-O09, SCR-O10, SCR-W11.
+**Requirements:** F02, F05, F06, F08, F10, F14, F15, F16, F17, F19, F20, F21, F28. **Acceptance:** A04, A05, A06, A07, A11, A21, A23, A24, A25, A26, A27, A28, A31, A34, A41. **Screens:** SCR-S07, SCR-S08, SCR-W05, SCR-S04, SCR-S06, SCR-O07, SCR-F04, SCR-F08, SCR-O02, SCR-P05, SCR-A05, SCR-C01, SCR-C04, SCR-C05, SCR-C06, SCR-F05, SCR-M01, SCR-M02, SCR-O05, SCR-O06, SCR-O09, SCR-O10, SCR-W11, SCR-A03, SCR-A04, SCR-D03, SCR-D04, SCR-F03, SCR-M03, SCR-O11, SCR-O12, SCR-W03, SCR-W06.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -1504,6 +1592,15 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11) · [PJ21, PJ25–28, PJ30–33, PJ39, PJ41, PJ56](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT13–14, RT18–19, RT26–27, RT29, RT43–44, RT49, RT56](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R06, R08, R10, R11, R12, R15, R16, R17, R22, R23, R27, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV03–04, RV14, RV18, RV28–29](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Implement one sale across fulfilment, tender, collection, output and delivery. Refuse unexplained short payment and duplicate billing of a collected order.
+- [ ] **RT18 · Change and tender coverage.** For €23.60 present €25 cash. Try a short payment, negative input, €25 card only and a zero-value approved exchange. Only cash can fund €1.40 change. Record gross received and net retained. Reject unfunded sales or excess card. Zero due closes under policy without fictitious tender.
+- [ ] **RT43 · Order collection.** Pick a prepaid order for store collection and a deposit-backed order with a balance due. Race courier dispatch against till handover. Cancel an expired pickup. Release one reserved share, collect only the balance. Honour prior billing and stock ownership. No second receipt of cash, revenue, issue or route collection.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Source -> delivery -> invoice -> collection across period boundaries, plus mixed lines, retry and service-only paths.
@@ -1524,7 +1621,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T11 #13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/13). **Owner area:** Flutter + backend. **Dependencies:** M3-T08 M3-T17.
 
-**Requirements:** F05, F07, F08, F12, F13, F14, F15, F16, F17, F19, F20. **Acceptance:** A04, A05, A06, A11, A12, A19, A21, A23, A24, A25, A30, A34. **Screens:** SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-O03, SCR-O04, SCR-O05, SCR-O07, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-S07, SCR-W11, SCR-C01, SCR-F05, SCR-F06, SCR-M02, SCR-O01, SCR-O09.
+**Requirements:** F05, F07, F08, F12, F13, F14, F15, F16, F17, F19, F20, F21. **Acceptance:** A04, A05, A06, A11, A12, A19, A21, A23, A24, A25, A28, A30, A31, A34. **Screens:** SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-O03, SCR-O04, SCR-O05, SCR-O07, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-S07, SCR-W11, SCR-C01, SCR-F05, SCR-F06, SCR-M02, SCR-O01, SCR-O09, SCR-W03, SCR-W04, SCR-W07.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -1622,6 +1719,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-8) · [PJ10–11, PJ17, PJ20, PJ39–41, PJ56](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT10](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R06](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Replenish against usable store stock and inbound supply. Follow the selected purchase through receipt and matching without duplicating a transfer or an ordered quantity.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** PO -> partial receipts -> partial/many-receipt invoices -> settlement, including goods/billing timing and duplicate invoice rejection.
@@ -1642,7 +1746,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T12 #14](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/14). **Owner area:** Flutter + backend. **Dependencies:** M3-T10 M3-T11 M3-T13 M3-T20.
 
-**Requirements:** F05, F06, F07, F08, F09, F13, F14, F15, F16, F18, F19, F20, F28. **Acceptance:** A07, A08, A09, A10, A12, A22, A23, A24, A25, A26, A27, A34. **Screens:** SCR-W06, SCR-P06, SCR-S07, SCR-O08, SCR-F04, SCR-O02, SCR-F05, SCR-M02, SCR-O09.
+**Requirements:** F05, F06, F07, F08, F09, F13, F14, F15, F16, F18, F19, F20, F21, F28. **Acceptance:** A07, A08, A09, A10, A12, A22, A23, A24, A25, A26, A27, A28, A31, A34. **Screens:** SCR-W06, SCR-P06, SCR-S07, SCR-O08, SCR-F04, SCR-O02, SCR-F05, SCR-M02, SCR-O09, SCR-C05, SCR-M01, SCR-O11, SCR-S08, SCR-W10, SCR-W12, SCR-W13.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
@@ -1742,6 +1846,16 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11) · [PJ30](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT27–32](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R06, R15, R16, R19, R21](../../specification/retail/RETAIL_FINDINGS.csv) · [RV14–16, RV18–19](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Return against original price, tax, unit, cost, quantity and remaining tender. Complete partial exchange and controlled exceptions with separate physical and financial outcomes.
+- [ ] **RT27 · Partial return.** Return one of yesterday’s two units on a new till. Use the original sale revision and its original card payment. Attempt a further two units simultaneously at another till. New receipt in the current open shift. Refund €11.80 once, restore €6 eligible cost and €1.80 tax. Only one unit remains returnable.
+- [ ] **RT29 · Exchanges.** Credit €11.80 and replace with €14.16, then equal and lower priced alternatives. Interrupt between the two legs and repeat the same intent. One linked exchange with both goods and tax legs. Collect €2.36, zero or approved refund respectively. No duplicate reservation, receipt or tender.
+- [ ] **RT30 · Exceptions and disposition.** Try a missing receipt, outside-window return, different outlet of the same company, different company, repeated serial, quarantine and damaged goods. Separate policy and approval for each exception. Independent company route where required. Inspection stock stays unavailable. Preserve the return and any later write-down.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Original-source return fixtures, partial/over-return rejection, credit without goods and goods without refund; compare each ledger independently.
@@ -1761,7 +1875,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T13 #15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/15). **Owner area:** Flutter + backend. **Dependencies:** M3-T08.
 
-**Requirements:** F05, F06, F07, F08, F09, F14, F17, F19, F20, F28. **Acceptance:** A06, A08, A09, A23, A24, A25, A26, A27, A28, A35, A41. **Screens:** SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-S08, SCR-P05, SCR-O07, SCR-F04, SCR-O02, SCR-O10, SCR-S07, SCR-F05, SCR-F06, SCR-O09.
+**Requirements:** F05, F06, F07, F08, F09, F14, F17, F19, F20, F21, F28. **Acceptance:** A06, A08, A09, A23, A24, A25, A26, A27, A28, A31, A35, A41. **Screens:** SCR-M01, SCR-M02, SCR-M03, SCR-M04, SCR-S08, SCR-P05, SCR-O07, SCR-F04, SCR-O02, SCR-O10, SCR-S07, SCR-F05, SCR-F06, SCR-O09, SCR-A04, SCR-A05, SCR-F03, SCR-F07, SCR-F08, SCR-O11, SCR-O12, SCR-W11.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
@@ -1863,6 +1977,18 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-16) · [PJ17, PJ30, PJ32, PJ40](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT19–20, RT31–33, RT36, RT39, RT41–42, RT49, RT56](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R04, R08, R10, R11, R12, R15, R18, R19, R21, R23, R24, R27, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV03–04, RV06–09, RV12–13, RV16–17, RV19–21, RV27](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Reconcile split payment and partial repayment through terminal, clearing, bank, credit and dispute. Query uncertain outcomes before retry. Match the €15 to €14.55 bank and €0.45 fee.
+- [ ] **RT20 · Card state.** Simulate a decline, timeout after capture, status query, delayed success and failure of a second tender. Retry a cancellation before capture and reversal after capture. No second charge. Unknown stays unresolved until reconciled by external identity. Reverse or refund confirmed partial funding under approval. No unfunded receipt.
+- [ ] **RT31 · Refund limits.** Reserve €11.80 against a €15 card payment. Race a second refund over the balance. Simulate unknown refund state, provider rejection and approved fallback. Remaining capacity €3.20 once committed. Unknown stays held. A rejected transfer leaves a payable until exactly one approved route pays it. Never silently replace with cash.
+- [ ] **RT32 · Store credit.** Issue €12 customer credit instead of an approved cash refund. Spend €7 then try to spend €6 twice, including another store. Lose a response. Liability €5 after spend. No simultaneous cash refund or second credit. Disallow spending outside the issuer or permitted group agreement.
+- [ ] **RT41 · Bank settlement.** Settle €15 gross card with €0.45 fee and €14.55 payout. Match a subsequent €11.80 card refund, missing batch, duplicate callback and split bank credit. Clearing returns to zero after both events. Net bank €2.75. Sales unaffected by settlement. Trace every gross payment, fee, reversal and deposit.
+- [ ] **RT42 · Disputes and rounding.** Dispute €8 of a settled capture. Test resolution both ways and reversal. Separately apply a supported cash increment and foreign-currency clearing with dated rate and fee. Dispute and fee separate from commercial return. No automatic inventory move. Explicit base difference and cash rounding. Disallow unconfigured currencies.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Payment, cancellation/unallocation, partial/overpayment, FX and import/retry fixtures against current Team authority.
@@ -1884,7 +2010,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T14 #16](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/16). **Owner area:** Backend + Flutter finance. **Dependencies:** M3-T08.
 
-**Requirements:** F05, F06, F07, F08, F10, F14, F15, F17, F19, F20. **Acceptance:** A03, A11, A12, A23, A24, A25, A26, A27, A29, A32, A33. **Screens:** SCR-F05, SCR-S07, SCR-P05, SCR-S05, SCR-O07, SCR-F04, SCR-O02, SCR-M02, SCR-O09.
+**Requirements:** F05, F06, F07, F08, F10, F14, F15, F17, F19, F20, F21. **Acceptance:** A03, A11, A12, A23, A24, A25, A26, A27, A28, A29, A31, A32, A33. **Screens:** SCR-F05, SCR-S07, SCR-P05, SCR-S05, SCR-O07, SCR-F04, SCR-O02, SCR-M02, SCR-O09, SCR-F06, SCR-F08, SCR-M01, SCR-M03, SCR-O11, SCR-O12, SCR-W01, SCR-W06.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
@@ -1979,6 +2105,15 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-16) · [PJ17, PJ30](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT08, RT13–15, RT29, RT33, RT42](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R05, R07, R08, R15, R19, R20, R21](../../specification/retail/RETAIL_FINDINGS.csv) · [RV18, RV20–21, RV27](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Prove the two-unit inclusive example totals €23.60 throughout. Compare mixed rates, weighted units, penny allocation, changes of terms and partial reversal.
+- [ ] **RT13 · Tax-inclusive checkout.** Ring two units at €11.80 inclusive of an illustrative 18%. Compare to two at €10 exclusive. Check both the amount requested before tender and the posted receipt. Both produce €20 net, €3.60 tax and €23.60 due. Never ask for €27.85 on the inclusive fixture. Any change after preview needs fresh agreement.
+- [ ] **RT14 · Mixed tax and rounding.** Use €11.80 at 18% inclusive, €10.50 at 5% inclusive and €4 zero rated. Return the second line. Run a residual-cent case and cash rounding separately. Original net €24, tax €2.30, gross €26.30. Return €10.50 with €0.50 tax. Allocate rounding once and explain tender rounding outside the tax base under the sample policy.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent source/tax/voucher fixtures at event and period cutoffs; no jurisdictional compliance claim from generic calculation tests.
@@ -1999,7 +2134,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T15 #17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/17). **Owner area:** Backend + Flutter finance. **Dependencies:** M3-T08 M3-T13.
 
-**Requirements:** F05, F06, F07, F08, F09, F11, F12, F14, F15, F16, F19, F20, F23. **Acceptance:** A13, A16, A19, A20, A21, A24, A25, A27, A30, A31, A32, A33, A35. **Screens:** SCR-F01, SCR-F02, SCR-F04, SCR-F06, SCR-F07, SCR-P03, SCR-P05, SCR-O03, SCR-O05, SCR-O06, SCR-A04, SCR-C05, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A07, SCR-C01, SCR-F03, SCR-M02, SCR-O01, SCR-O07, SCR-O09, SCR-P02, SCR-P04, SCR-P06, SCR-W12, SCR-W13.
+**Requirements:** F05, F06, F07, F08, F09, F11, F12, F14, F15, F16, F19, F20, F21, F23. **Acceptance:** A13, A16, A19, A20, A21, A24, A25, A27, A28, A30, A31, A32, A33, A35. **Screens:** SCR-F01, SCR-F02, SCR-F04, SCR-F06, SCR-F07, SCR-P03, SCR-P05, SCR-O03, SCR-O05, SCR-O06, SCR-A04, SCR-C05, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A07, SCR-C01, SCR-F03, SCR-M02, SCR-O01, SCR-O07, SCR-O09, SCR-P02, SCR-P04, SCR-P06, SCR-W12, SCR-W13, SCR-A01, SCR-A05, SCR-D03, SCR-F05, SCR-M03, SCR-O11, SCR-O12, SCR-S08.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
@@ -2098,6 +2233,15 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-20) · [PJ03, PJ11, PJ16, PJ19–20, PJ34–41, PJ43–45, PJ55–56](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT24, RT38–40, RT42, RT45–46, RT50, RT56](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R04, R08, R11, R12, R13, R18, R19, R22, R23, R24, R26, R27, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV11–12, RV26–27, RV30–31](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Authorise and correct variance once, reconcile clearing across cutoffs, trace cross-company statements and prove that Z or consolidation never reposts receipts.
+- [ ] **RT39 · Variance and correction.** Approve €0.60 short. In a separate case count above expectation. Recount after the period is locked and authorise correction. Post the exact difference in the right direction once. Keep original count, signed Z and issued books. Corrections link a new version and permitted date.
+- [ ] **RT40 · Statement posting.** Summarise already posted receipts. Separately import source-only detail and statement-only external activity. Try overlapping dates, switched ownership and repeated totals. No second revenue, tax, inventory or tender. Explicit per-effect coverage. Reject overlap or insufficient detail for declared rights. Show receipt-to-statement bridge.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current C5 authority/period-lock cases plus cross-period FX, automated journal and year-end/opening reconciliation.
@@ -2118,7 +2262,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T16 #18](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/18). **Owner area:** Flutter + backend. **Dependencies:** M3-T04.
 
-**Requirements:** F02, F05, F07, F13, F14, F15, F16, F18, F19, F20. **Acceptance:** A05, A09, A10, A17, A19, A20, A21, A22, A24, A25, A31, A34, A35, A41. **Screens:** SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W10, SCR-P04, SCR-W07, SCR-W09, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O02, SCR-W11, SCR-O09.
+**Requirements:** F02, F05, F07, F13, F14, F15, F16, F18, F19, F20, F21. **Acceptance:** A05, A09, A10, A17, A19, A20, A21, A22, A24, A25, A28, A31, A34, A35, A41. **Screens:** SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W10, SCR-P04, SCR-W07, SCR-W09, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O02, SCR-W11, SCR-O09, SCR-D03, SCR-F05, SCR-O11, SCR-P03, SCR-S05, SCR-W05.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -2219,6 +2363,17 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ18](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT06–10, RT43](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R05, R06, R22](../../specification/retail/RETAIL_FINDINGS.csv) · [RV28](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Resolve assortment, shelf label, barcode, unit, scale and trace identity. Distinguish a pack conversion from separately stocked merchandise. Reserve collections and protect stock by outlet.
+- [ ] **RT06 · Outlet assortment.** Publish a variant in store A only. Change assortment dates and test blocked stock, a recalled batch, restricted item approval and a retired code. Show permitted assortment only. Preserve historical lookups. Block prohibited sales with a reason even after basket restore.
+- [ ] **RT07 · Scan identity.** Scan a unit, outer pack of six, repeated unit and two labels on one item in a supported scanner event. Repeat on the same SKU in two lots. Try duplicate mappings. Contrast a separately converted pack. Use 1, 6 and 1 base units for three deliberate scans. One dual read adds one item. Keep different lots distinct. Reject ambiguous codes. A prebuilt pack issues once without consuming its components again.
+- [ ] **RT08 · Weighted goods.** Ring 1.250 kg at €8 per kg on a supported scale or manual quantity workflow. Test tare, stale measurement, zero weight, fractional precision and quantity reversal. €10.00 on the priced basis. No double application of pack factor or tare. Reject invalid readings and retain original quantity precision on return.
+- [ ] **RT09 · Stock entitlement.** Give two same-location units to a firm order and leave one available. Sell from floor stock, then try reserved, quarantine, customer-owned and in-transit positions. Only the unclaimed eligible unit can be selected. Preserve ownership and status. Releasing another claim requires its own authority.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Quantity/UOM/dimension/ownership fixtures, concurrent availability and blocked-stock selection, including traceability from source line to movement.
@@ -2239,7 +2394,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T17 #19](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/19). **Owner area:** Backend + Flutter stock. **Dependencies:** M3-T08 M3-T16.
 
-**Requirements:** F02, F05, F06, F07, F08, F13, F14, F15, F16, F17, F18, F19, F20, F23. **Acceptance:** A04, A05, A06, A07, A09, A10, A11, A12, A21, A22, A23, A24, A25, A31, A34. **Screens:** SCR-W11, SCR-W12, SCR-W03, SCR-W05, SCR-W06, SCR-P03, SCR-P04, SCR-P05, SCR-S04, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-O09, SCR-W07.
+**Requirements:** F02, F05, F06, F07, F08, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23. **Acceptance:** A04, A05, A06, A07, A09, A10, A11, A12, A21, A22, A23, A24, A25, A28, A31, A34. **Screens:** SCR-W11, SCR-W12, SCR-W03, SCR-W05, SCR-W06, SCR-P03, SCR-P04, SCR-P05, SCR-S04, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-O10, SCR-O09, SCR-W07, SCR-M03, SCR-O11, SCR-O12, SCR-W02, SCR-W13.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -2340,6 +2495,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ18, PJ21–22, PJ56](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT09, RT22, RT28, RT56](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R05, R06, R08, R11, R13, R16, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV15](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Trace issue, shortage, original-cost return and value adjustment to the source line and ledger. Reconcile physical counts with the two-day example.
+- [ ] **RT28 · Exact original cost.** Sell the same item on two lines at costs €6 and €8. Return just the second after a linked €0.50 landed cost adjustment. Repeat under a locked original period. Return the correct €8 layer plus explained €0.50 adjustment under policy. Retain the original report. Reject an unlinked average or first-match guess.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Repeated-item partials, many-receipt allocations and the 100-at-10/40-at-12 recognition fixture; no duplicated quantity/value or overwritten originals.
@@ -2360,7 +2523,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T18 #20](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/20). **Owner area:** Backend + Flutter stock. **Dependencies:** M3-T17.
 
-**Requirements:** F05, F07, F13, F14, F15, F16, F20. **Acceptance:** A10, A17, A18, A19, A21, A22, A25, A34, A35, A37, A43. **Screens:** SCR-W07, SCR-W08, SCR-W10, SCR-W11, SCR-P03, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-O09, SCR-W03.
+**Requirements:** F05, F07, F13, F14, F15, F16, F20, F21. **Acceptance:** A10, A17, A18, A19, A21, A22, A25, A28, A31, A34, A35, A37, A43. **Screens:** SCR-W07, SCR-W08, SCR-W10, SCR-W11, SCR-P03, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-O09, SCR-W03, SCR-C05, SCR-O11, SCR-P04, SCR-S05, SCR-W04, SCR-W06, SCR-W13.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
@@ -2448,6 +2611,15 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ18](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT10–11, RT30](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R06, R15, R16](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Prove replenishment, store transfer, partial receipt and in-transit discrepancy, count during trade and approved difference. Distinguish transfers from intercompany trading.
+- [ ] **RT10 · Replenishment.** Suggest replenishment to maximum 12 from usable 3, firm inbound 2 and no other demand. Transfer seven, receive six and dispute one. Compare a purchase receipt. Suggest seven once. Six become available on receipt. One remains in transit or dispute. No sale, duplicate purchase, duplicate replenishment or stock creation.
+- [ ] **RT11 · Count and markdown.** Count 8 against 10 at €6 with a sale during the count. Apply a shelf markdown and separately authorise a valuation change on remaining goods. Reconcile movements at the count cutoff. For a true two-unit loss record €12 once. A price markdown alone leaves inventory carrying value unchanged.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03; use the ledger above for revision and execution limits.
 
 **Verification to close:** 100-to-98 count at cost 10, concurrent movement, transfer/transit cancellation and interunit stock-to-GL tie-outs.
@@ -2467,7 +2639,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T19 #21](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/21). **Owner area:** Backend + Flutter stock. **Dependencies:** M3-T17 M3-T20.
 
-**Requirements:** F05, F07, F13, F14, F15, F16, F20. **Acceptance:** A05, A10, A11, A12, A19, A20, A21, A22, A25, A34. **Screens:** SCR-W09, SCR-W10, SCR-W12, SCR-S05, SCR-O03, SCR-O05, SCR-O06, SCR-O09, SCR-O10, SCR-W11.
+**Requirements:** F05, F07, F13, F14, F15, F16, F20, F21. **Acceptance:** A05, A10, A11, A12, A19, A20, A21, A22, A25, A28, A31, A34. **Screens:** SCR-W09, SCR-W10, SCR-W12, SCR-S05, SCR-O03, SCR-O05, SCR-O06, SCR-O09, SCR-O10, SCR-W11, SCR-O11, SCR-W01.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
@@ -2555,6 +2727,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ21](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT07](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R05](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Compare one unit plus a six-pack plus one unit with a stocked assembled pack. Reverse once without issuing components and finished merchandise twice.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Synthetic conversion/reversal with source-cost, stock/GL and replay comparisons against current backend authority.
@@ -2574,7 +2753,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T20 #22](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/22). **Owner area:** Backend + Flutter stock. **Dependencies:** M3-T08 M3-T17.
 
-**Requirements:** F06, F08, F13, F14, F15, F16, F18, F19, F20. **Acceptance:** A07, A09, A10, A11, A12, A18, A20, A21, A24, A25, A31, A34. **Screens:** SCR-W01, SCR-W12, SCR-W03, SCR-W11, SCR-P06, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-F03, SCR-O09, SCR-W07, SCR-W13.
+**Requirements:** F06, F08, F13, F14, F15, F16, F18, F19, F20, F21. **Acceptance:** A07, A09, A10, A11, A12, A18, A20, A21, A24, A25, A28, A31, A34. **Screens:** SCR-W01, SCR-W12, SCR-W03, SCR-W11, SCR-P06, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-F03, SCR-O09, SCR-W07, SCR-W13, SCR-O11, SCR-S05, SCR-W02, SCR-W06, SCR-W08, SCR-W10.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
@@ -2668,6 +2847,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-13) · [PJ18–19, PJ23](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT09, RT11, RT22, RT28](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R05, R06, R13, R16](../../specification/retail/RETAIL_FINDINGS.csv) · [RV15](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Force a disconnected shortage and protect both issued receipts. Show the actual deficit, approved resolution and original cost of the return without inventing inventory.
+- [ ] **RT22 · Concurrent shortage.** Two authorised tills each sell two of three available units offline. Confirm both, restore a unit, recalculate and compare all devices and financial books. Retain both issued sales exactly once. Explain minus one as a controlled shortfall and track correction to zero. No silent site substitution or rejection purely for shortage.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent per-method cases for backdating, returns, negative stock, source costs, rounding and concurrency; never silently convert a book to another method.
@@ -2687,7 +2874,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T21 #23](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/23). **Owner area:** Backend + Flutter stock/finance. **Dependencies:** M3-T17 M3-T20.
 
-**Requirements:** F07, F08, F14, F15, F16, F19, F20, F23. **Acceptance:** A05, A06, A11, A12, A13, A16, A20, A21, A24, A25, A31. **Screens:** SCR-P06, SCR-W12, SCR-P05, SCR-W11, SCR-P04, SCR-O05, SCR-O06, SCR-F04, SCR-O02, SCR-F08, SCR-O07, SCR-P03, SCR-W13.
+**Requirements:** F07, F08, F14, F15, F16, F19, F20, F21, F23. **Acceptance:** A05, A06, A11, A12, A13, A16, A20, A21, A24, A25, A28, A31. **Screens:** SCR-P06, SCR-W12, SCR-P05, SCR-W11, SCR-P04, SCR-O05, SCR-O06, SCR-F04, SCR-O02, SCR-F08, SCR-O07, SCR-P03, SCR-W13, SCR-O11, SCR-W06.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
@@ -2781,6 +2968,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ19–20](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT28](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R06, R16](../../specification/retail/RETAIL_FINDINGS.csv) · [RV15](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Allocate a late landed charge to a sold and partly returned line. Trace original and adjusted cost shares and reverse the allocation without changing receipt value.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Late-charge fixtures after partial sale/all goods sold, replay adds zero, stock/COGS/GL agree with independent expected allocations.
@@ -2800,7 +2994,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T22 #24](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/24). **Owner area:** Backend + Flutter stock/finance. **Dependencies:** M3-T17 M3-T20 M3-T21.
 
-**Requirements:** F08, F14, F15, F16, F20, F23. **Acceptance:** A12, A13, A14, A15, A16, A18, A20, A21, A25, A31, A34, A37. **Screens:** SCR-W13, SCR-W11, SCR-W12, SCR-F04, SCR-F08, SCR-P06, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08.
+**Requirements:** F08, F14, F15, F16, F20, F21, F23. **Acceptance:** A12, A13, A14, A15, A16, A18, A20, A21, A25, A28, A31, A34, A37. **Screens:** SCR-W13, SCR-W11, SCR-W12, SCR-F04, SCR-F08, SCR-P06, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O11, SCR-O12, SCR-S05, SCR-W06, SCR-W08, SCR-W10.
 
 **[Migration priority · initial handoff by 24 Feb 2027](#migration-evidence)**
 
@@ -2889,6 +3083,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-20) · [PJ19](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT11, RT22, RT28, RT46](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R06, R13, R16, R24](../../specification/retail/RETAIL_FINDINGS.csv) · [RV15](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Show cost before and after close, recalculation and reversal for a shortage, count, late charge and return. Reconcile margin to inventory, cost of sales and GL.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Run A13 numerical sequence (12 units/value 136/COGS 104, then value 146/COGS 114), zero replay, fully consumed stock, reversal and report-cutoff fixtures.
@@ -2907,7 +3108,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T23 #25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/25). **Owner area:** Flutter + backend projections. **Dependencies:** M3-T07 M3-T17; adjustment tab depends on M3-T22.
 
-**Requirements:** F03, F05, F06, F07, F08, F11, F13, F14, F15, F16, F18, F19, F20, F23. **Acceptance:** A05, A13, A14, A15, A16, A21, A22, A24, A25, A27, A31, A35. **Screens:** SCR-C04, SCR-F04, SCR-W11, SCR-W12, SCR-W13, SCR-P05, SCR-S07, SCR-O04, SCR-O05, SCR-O08, SCR-A04, SCR-F08, SCR-O02, SCR-A07, SCR-C03, SCR-F07, SCR-O01, SCR-O09.
+**Requirements:** F03, F05, F06, F07, F08, F11, F13, F14, F15, F16, F18, F19, F20, F21, F23. **Acceptance:** A05, A13, A14, A15, A16, A21, A22, A24, A25, A27, A28, A31, A35. **Screens:** SCR-C04, SCR-F04, SCR-W11, SCR-W12, SCR-W13, SCR-P05, SCR-S07, SCR-O04, SCR-O05, SCR-O08, SCR-A04, SCR-F08, SCR-O02, SCR-A07, SCR-C03, SCR-F07, SCR-O01, SCR-O09, SCR-C05, SCR-O11, SCR-O12.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -3007,6 +3208,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17) · [PJ42, PJ44, PJ49](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT46–47](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R09, R17, R24, R25](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Navigate from a receipt, Z, payout or exception to related operations, allocations, inventory cost and posted vouchers and back. Keep the correct book and enforce access on each drill.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Post and reverse complete sale/purchase/payment chains against the pinned backend; each view matches source-derived reports and respects restricted fields/company scope.
@@ -3027,7 +3235,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T24 #26](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/26). **Owner area:** Flutter + backend reporting. **Dependencies:** M3-T07 M3-T13 M3-T15 M3-T22 M3-T23.
 
-**Requirements:** F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23. **Acceptance:** A13, A14, A15, A16, A19, A20, A21, A24, A25, A27, A30, A31, A35, A40, A42. **Screens:** SCR-F08, SCR-S08, SCR-F01, SCR-P01, SCR-P05, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A07, SCR-F04, SCR-O02, SCR-S07, SCR-W11, SCR-A04, SCR-C01, SCR-C04, SCR-F03, SCR-F07, SCR-O01, SCR-O09.
+**Requirements:** F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23. **Acceptance:** A13, A14, A15, A16, A19, A20, A21, A24, A25, A27, A28, A30, A31, A35, A40, A42. **Screens:** SCR-F08, SCR-S08, SCR-F01, SCR-P01, SCR-P05, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A07, SCR-F04, SCR-O02, SCR-S07, SCR-W11, SCR-A04, SCR-C01, SCR-C04, SCR-F03, SCR-F07, SCR-O01, SCR-O09, SCR-M02, SCR-M03, SCR-O11, SCR-O12, SCR-W01, SCR-W13.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
@@ -3133,6 +3341,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-5) · [PJ12, PJ36–37, PJ41–44, PJ46, PJ53, PJ56](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT41, RT46, RT54, RT56](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R08, R11, R14, R19, R24, R25, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV13, RV17](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Reconcile REP26 per store, currency and cutoff to receipts, movement, tax, clearing, fees, margin, liabilities, bank and group totals. Check role-filtered exports and late adjustments.
+- [ ] **RT46 · Reports and margin.** Compare store, shift, cashier, item, tax, promotion and provider totals with posted books and original and later cost adjustments. Drill from statement to exact line and back. Gross profit €8 day one and €4 cumulative. Independent views distinguish fees, till loss, paid-out expense and profit. Issued and adjusted reports retain cutoffs.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent expected period/currency totals and source allocations, export comparisons, role-restricted reports and cost-close before/after snapshots.
@@ -3153,7 +3369,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T25 #27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27). **Owner area:** Flutter + backend distribution. **Dependencies:** M3-T06 M3-T07 M3-T09 M3-T10 M3-T12 M3-T13 M3-T16 M3-T17.
 
-**Requirements:** F05, F06, F09, F13, F14, F15, F16, F18, F28. **Acceptance:** A05, A08, A09, A10, A22, A26, A28, A34, A35, A41. **Screens:** SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-S04, SCR-S06, SCR-O08.
+**Requirements:** F05, F06, F09, F13, F14, F15, F16, F18, F21, F28. **Acceptance:** A05, A08, A09, A10, A22, A26, A28, A31, A34, A35, A41. **Screens:** SCR-D01, SCR-D02, SCR-D03, SCR-D04, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-S04, SCR-S06, SCR-O08, SCR-C01, SCR-F08, SCR-O11, SCR-S08.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
@@ -3248,6 +3464,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Manufacturing contract](../../specification/CORE_MANUFACTURING_AND_PLANNING.md#mp-section-15) · [MP37](../../specification/production/PRODUCTION_ACCEPTANCE.csv) · [Decision and evidence](#production-evidence) · [Command rules](../../specification/production/PRODUCTION_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT43, RT45](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R22, R24](../../specification/retail/RETAIL_FINDINGS.csv) · [RV28, RV30](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Retain Transport Process and Routes. Follow an order across reservation, collection or dispatch and route reconciliation. Deny a second handover, issue, invoice or receipt across channels.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** J12/A41 and Q13 from planning through closure on the exact candidate. Include partial deliveries, damaged and undelivered goods, existing credits, split collections, retries and reconciliation of gross effects. Preserve prior driver proof and event history without inferring closure.
@@ -3268,7 +3491,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T26 #28](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/28). **Owner area:** Backend + Flutter distribution. **Dependencies:** M3-T12 M3-T20 M3-T25.
 
-**Requirements:** F05, F06, F13, F14, F15, F16, F18, F28. **Acceptance:** A09, A10, A12, A20, A22, A26, A31, A41. **Screens:** SCR-D04, SCR-W06, SCR-W12, SCR-S04, SCR-O08.
+**Requirements:** F05, F06, F13, F14, F15, F16, F18, F21, F28. **Acceptance:** A09, A10, A12, A20, A22, A26, A28, A31, A41. **Screens:** SCR-D04, SCR-W06, SCR-W12, SCR-S04, SCR-O08, SCR-F04, SCR-O11.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
@@ -3355,6 +3578,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Manufacturing contract](../../specification/CORE_MANUFACTURING_AND_PLANNING.md#mp-section-15) · [MP37](../../specification/production/PRODUCTION_ACCEPTANCE.csv) · [Decision and evidence](#production-evidence)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT44](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R06, R22](../../specification/retail/RETAIL_FINDINGS.csv) · [RV29](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Track returnable units separately from deposits charged and refunded. Reconcile custody, balances, partial returns and duplicate refusal across stores.
+- [ ] **RT44 · Returnable deposits.** Sell goods with three separately refundable containers at €2. Return two at another register. Try an excess, damaged and cross-issuer return. Deposit €6 then €2 outstanding under the sample policy. Trace custody, liability and refunds once. Preserve product revenue and reject excess or foreign claims.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Independent returnable fixtures through sale/delivery/return/credit/payment and route reconciliation; no current executed result recorded.
@@ -3372,7 +3603,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T27 #29](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29). **Owner area:** Backend + Flutter commercial agreements. **Dependencies:** M3-T08 M3-T10 M3-T13 M3-T14.
 
-**Requirements:** F05, F06, F09, F14, F15, F16, F23, F28. **Acceptance:** A08, A20, A21, A26, A31, A34, A42. **Screens:** SCR-R01, SCR-R02, SCR-R03, SCR-S07, SCR-S08, SCR-O05.
+**Requirements:** F05, F06, F09, F14, F15, F16, F21, F23, F28. **Acceptance:** A08, A20, A21, A26, A28, A31, A34, A42. **Screens:** SCR-R01, SCR-R02, SCR-R03, SCR-S07, SCR-S08, SCR-O05, SCR-C01, SCR-D03, SCR-F04, SCR-F08, SCR-O11, SCR-S01, SCR-S05.
 
 **[Migration priority · initial handoff by 12 Feb 2027](#migration-evidence)**
 
@@ -3461,6 +3692,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Manufacturing contract](../../specification/CORE_MANUFACTURING_AND_PLANNING.md#mp-section-19) · [MP44](../../specification/production/PRODUCTION_ACCEPTANCE.csv) · [Decision and evidence](#production-evidence) · [Command rules](../../specification/production/PRODUCTION_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT34–35, RT45](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R20, R22, R24](../../specification/retail/RETAIL_FINDINGS.csv) · [RV22–25, RV30](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Keep Customer Rebates primary. Distinguish ordinary offers, points, coupon funding and commissions from rebate entitlement. Reconcile exceptions and returns without duplicated benefits.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** J13/A42 independent source/calculation/voucher/settlement fixtures for both selected outcomes; a reviewed payable voucher alone does not pass.
@@ -3478,7 +3716,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T28 #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30). **Owner area:** Flutter + backend. **Dependencies:** M3-T04 M3-T07 M3-T31.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F14, F15, F16, F18, F19, F20, F24, F25, F26. **Acceptance:** A10, A17, A21, A22, A24, A25, A32, A33, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03, SCR-W10, SCR-P02, SCR-P05, SCR-S03, SCR-S07, SCR-O03, SCR-O05, SCR-O06, SCR-O08, SCR-O02, SCR-A05, SCR-O09.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F14, F15, F16, F18, F19, F20, F21, F24, F25, F26. **Acceptance:** A10, A17, A21, A22, A24, A25, A28, A31, A32, A33, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-A02, SCR-A03, SCR-W10, SCR-P02, SCR-P05, SCR-S03, SCR-S07, SCR-O03, SCR-O05, SCR-O06, SCR-O08, SCR-O02, SCR-A05, SCR-O09, SCR-A07, SCR-O11.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
@@ -3582,6 +3820,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18) · [PJ50](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT48](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R25, R26](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Exercise permitted Studio and extension changes and rollback. Refuse overrides of fiscal identity, authority, settlement, protected fields, posted evidence and historic output.
+- [ ] **RT48 · Studio and extensions.** Change a receipt layout, extension offer and report. Try to write posted rate, liability, settlement, Z or role directly, then disable or upgrade the extension. Only authorised service commands can commit. Preserve original template, price version, permissions, audit and import compatibility.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Native Studio demonstrations with the required editor handoff and role separation. Metadata/customisation upgrade, role-specific approvals, attachment and bulk retry tests; print/export output agrees with source documents.
@@ -3602,7 +3848,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T29 #31](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/31). **Owner area:** Flutter / Team UI. **Dependencies:** M3-T02; each owning business task below.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F23, F26. **Acceptance:** A10, A17, A21, A22, A23, A24, A25, A31, A34, A35, A38, A40, A41. **Screens:** SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-W12, SCR-W13, SCR-A02, SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-S07, SCR-S08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-A01, SCR-A05, SCR-A07, SCR-O01, SCR-O09.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F26. **Acceptance:** A10, A17, A21, A22, A23, A24, A25, A28, A31, A34, A35, A38, A40, A41. **Screens:** SCR-C01, SCR-C02, SCR-C03, SCR-C04, SCR-C05, SCR-C06, SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W08, SCR-W09, SCR-W10, SCR-W11, SCR-W12, SCR-W13, SCR-A02, SCR-P01, SCR-P02, SCR-P03, SCR-P04, SCR-P05, SCR-P06, SCR-S01, SCR-S02, SCR-S03, SCR-S04, SCR-S05, SCR-S06, SCR-S07, SCR-S08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-F04, SCR-F08, SCR-O02, SCR-A01, SCR-A05, SCR-A07, SCR-O01, SCR-O09, SCR-A03, SCR-F05, SCR-O11, SCR-O12.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
@@ -3705,6 +3951,15 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17) · [PJ04, PJ06–08, PJ13, PJ42, PJ48–49, PJ51, PJ53, PJ57](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT03, RT05, RT07–08, RT12–13, RT16–18, RT26, RT37, RT47, RT54–55, RT57](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R02, R04, R05, R07, R08, R09, R10, R12, R14, R17, R18, R21, R25, R26, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV01–02, RV10](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Deliver accessible native O11 and O12 for scanner, keyboard, touch and desktop. Preserve cashier focus and privacy across lock, suspend and resume. Show terminal, receipt, sync, print and close outcomes separately.
+- [ ] **RT26 · Receipts and reprint.** Print an 80 mm receipt and optional digital copy. Interrupt printing after financial commit. Retry after template and store details change. Request a masked gift receipt. Receipt identity, original values, tax and change stay fixed. Only one original dispatch entitlement. Record uncertain delivery and label copies. Do not retry the sale.
+- [ ] **RT47 · Native workflow.** Run the same sale by scanner and keyboard, accessible touch, second monitor and recovery from a modal. Switch business, reopen and drill from exception back to receipt. Clear operator, outlet, business date, totals, confirmation and payment states. Safe focus and no duplicate input. Preserve or clear state deliberately. Restrict cost to authorised roles.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Production widget/integration checks plus human/device evidence per enabled screen; synthetic render snapshots alone do not accept usability.
@@ -3721,11 +3976,11 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t30"></a>
 
 <details>
-<summary><strong>M3-T30 — Partial: Deliver project management and costing, fixed assets, manufacturing and planning and qualify selected modules</strong></summary>
+<summary><strong>M3-T30 — Partial: Deliver POS and retail, project management and costing, fixed assets, manufacturing and planning and qualify selected modules</strong></summary>
 
 **Issue:** [M3-T30 #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32). **Owner area:** Product scope + Flutter + backend. **Dependencies:** M3-T04 M3-T08 M3-T17 M3-T31.
 
-**Requirements:** F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F27. **Acceptance:** A01, A11, A20, A21, A22, A23, A24, A25, A28, A30, A31, A38, A43. **Screens:** SCR-O01, SCR-O02, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O09, SCR-O10, SCR-O11, SCR-O12, SCR-P03, SCR-S04, SCR-A05, SCR-C05, SCR-F04, SCR-F08, SCR-P05, SCR-S07, SCR-W08, SCR-W11, SCR-A01, SCR-A04, SCR-A07, SCR-A08, SCR-C01, SCR-C03, SCR-C04, SCR-C06, SCR-F01, SCR-F03, SCR-F05, SCR-F07, SCR-M02, SCR-S03, SCR-S05.
+**Requirements:** F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F27. **Acceptance:** A01, A11, A20, A21, A22, A23, A24, A25, A28, A30, A31, A38, A43. **Screens:** SCR-O01, SCR-O02, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-O09, SCR-O10, SCR-O11, SCR-O12, SCR-P03, SCR-S04, SCR-A05, SCR-C05, SCR-F04, SCR-F08, SCR-P05, SCR-S07, SCR-W08, SCR-W11, SCR-A01, SCR-A04, SCR-A07, SCR-A08, SCR-C01, SCR-C03, SCR-C04, SCR-C06, SCR-F01, SCR-F03, SCR-F05, SCR-F07, SCR-M02, SCR-S03, SCR-S05, SCR-A06, SCR-D03, SCR-M01, SCR-M03, SCR-P04, SCR-R01, SCR-S01, SCR-S08, SCR-W01, SCR-W02, SCR-W03, SCR-W04, SCR-W05, SCR-W06, SCR-W07, SCR-W09, SCR-W10.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -3745,12 +4000,12 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 - [ ] Require full production planning and execution, WIP, intermediate and finished goods, scrap and same-position reservation protection. Prove commitment ownership for projects and any wider selected budgets.
 - [ ] Require both subcontract directions, custody and quality inspection, nonconformance, recall and stock eligibility controls.
 - [ ] Require fixed asset management from acquisition through physical control, measurement, retirement and close with authoritative automation. Require project management, time and costing through close. Qualify additional service, warranty and maintenance where selected.
-- [ ] If selected: POS returns/tenders/loyalty/shifts/cash-up; preserve offline till authority but do not claim server cash-up completion.
+- [ ] Require standard POS sales, returns, tenders, loyalty, shifts and cash-up in M3. Preserve bounded offline issuance and prove authoritative server close before acceptance.
 - [ ] Retain employee references and controlled external payroll/expense journal import; native payroll and country/specialist engines remain deferred.
 
 **Specification 1.4 · awaiting verification**
 
-- [ ] Record enabled and deferred modes separately. Sales call-offs and W09 remain independent of full production. Check quality hold and warranty versus paid service when selected. Keep customer POS activation separate from mandatory product P3 proof.
+- [ ] Record enabled and deferred modes separately. Sales call-offs and W09 remain independent of full production. Check quality hold and warranty versus paid service when selected. Keep customer POS activation separate from mandatory RT01–57 product qualification and P3 proof.
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q12](../../specification/WORKED_ACCEPTANCE_CASES.md#q12) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
@@ -3762,7 +4017,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Insight 1.7 · awaiting verification**
 
-- [ ] For enabled POS use the same published terms in grid, basket, checkout and returns. Preserve original price revision and permitted offline behaviour after changes. Declare selected specialist agreement options without requiring a second TIA editor by default.
+- [ ] For mandatory standard POS use the same published terms in grid, basket, checkout and returns. Preserve original price revision and permitted offline behaviour after changes. Declare selected specialist agreement options without requiring a second TIA editor by default.
 
 [Commercial terms](../../specification/INSIGHT_BUSINESS_WORKFLOWS.md#pricing) · [Q11](../../specification/WORKED_ACCEPTANCE_CASES.md#q11) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
@@ -3775,7 +4030,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 **M3 financial completeness · 1.9 · pending**
 
 - [ ] Record each enabled module and its accounting proof or approved exclusion. For mandatory project budgets and other activated budgets a 100 commitment accepted and matched for 40 becomes 60 committed and 40 actual. Reconcile all mandatory asset books to depreciation, disposal and closing value. Keep memorandum books separate.
-- [ ] Verify mandatory project and WIP effects and activated POS, cash-up, commission and other effects. Preserve P3 and mandatory basic conversion. Core finance, group reporting and required commercial paths cannot be deselected.
+- [ ] Verify mandatory project, WIP, POS, cash-up and commission effects and all other activated effects. Preserve P3 and mandatory basic conversion. Core finance, group reporting and required commercial paths cannot be deselected.
 
 [Acceptance rule](../../specification/CORE_FINANCE.md#gates) · [FC32](../../specification/finance/FINANCE_ACCEPTANCE.csv)
 
@@ -3787,7 +4042,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Mandatory M3 stock and warehouse completeness · 1.11 · pending**
 
-- [ ] Prove standard production, quality and subcontracting. Record evidence for every enabled service, POS or other variation. Keep core trace, inspection holds, bounded W09, returnable costing, direct trading and independent stock controls mandatory with options off. Confirm the dedicated P3 proof remains required.
+- [ ] Prove standard production, quality and subcontracting. Record evidence for standard POS and every enabled service or other variation. Keep core trace, inspection holds, bounded W09, returnable costing, direct trading and independent stock controls mandatory with options off. Confirm the dedicated P3 proof remains required.
 
 [Stock contract](../../specification/CORE_STOCK_AND_WAREHOUSE.md#sw-section-12) · [SW01, SW08, SW26, SW35, SW49](../../specification/stock/STOCK_ACCEPTANCE.csv) · [Decision and evidence](#stock-evidence)
 
@@ -3824,6 +4079,17 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-6) · [PJ01–09, PJ12–17, PJ21–27, PJ31, PJ33–35, PJ37–38, PJ43, PJ45, PJ49, PJ54, PJ56–57](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT01–02, RT05–07, RT10, RT12–13, RT15, RT17–21, RT27, RT29, RT33–38, RT43, RT45, RT47, RT50, RT52, RT56–57](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV01–11, RV14, RV18, RV20–25, RV28, RV30–31](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Own J17 across all five streams. Demonstrate the corrected sale by 31 January, a retail day in the linked week, a next-day refund by 15 February and late cost by 24 February. Complete every standard path from setup to bank, including safe retirement.
+- [ ] **RT05 · Open and hand over.** Count €100 by denomination. Race two opens for one drawer. Enter invalid or negative counts. Change cashier across midnight and lock the outgoing workspace. Reject bad input. One active custody record per drawer. Opening existing float creates no sale or new money. Date and handover remain explicit.
+- [ ] **RT17 · Park and resume.** Park discounted basket A with a named customer. Start B. Resume A on a non-empty screen, race two devices and interrupt after retrieval. Try cross-company recall. No customer, warehouse, tax or discount leakage. One resume entitlement. Recover intact after crash. Never append without explicit validated merge.
+- [ ] **RT34 · Loyalty.** Allocate €100 consideration under the illustrated material-right policy to €90 goods and €10 rewards. Redeem half the evaluated obligation. Reverse the originating sale in a separate case. €5 released and €5 deferred after redemption. Reverse or flag used entitlements. Avoid duplicate Customer Rebates. Keep points quantities distinct from accounting amounts.
+- [ ] **RT37 · X and blind count.** Request two authorised snapshots during the shift. Count denominations blind at €73. Reject malformed, missing and negative counts. Require a second count over tolerance. X has no posting. Only a permitted reviewer sees the €73.60 expectation and €0.60 shortage before final approval. Preserve both counts and reasons.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Require A21–23 and all assigned M3 factory checks. Apply A24–25, A28 and A30 to their required core and enabled variants. Record decisions for remaining options.
@@ -3842,11 +4108,11 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t31"></a>
 
 <details>
-<summary><strong>M3-T31 — Partial: Route project costing, billing, fixed assets, production and generated postings through Team authority</strong></summary>
+<summary><strong>M3-T31 — Partial: Route POS, shift close, project costing, billing, fixed assets, production and generated postings through Team authority</strong></summary>
 
 **Issue:** [M3-T31 #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33). **Owner area:** Flutter + backend integrations. **Dependencies:** M3-T06 M3-T08.
 
-**Requirements:** F02, F04, F06, F08, F11, F14, F15, F16, F17, F19, F20, F24, F25, F27. **Acceptance:** A10, A21, A23, A24, A25, A26, A28, A30, A33, A34, A35, A36, A37, A41. **Screens:** SCR-A05, SCR-P05, SCR-S03, SCR-S08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A06, SCR-A07, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A02, SCR-A04, SCR-C04, SCR-C06, SCR-O09.
+**Requirements:** F02, F04, F06, F08, F11, F14, F15, F16, F17, F19, F20, F21, F24, F25, F27. **Acceptance:** A10, A21, A23, A24, A25, A26, A28, A30, A31, A33, A34, A35, A36, A37, A41. **Screens:** SCR-A05, SCR-P05, SCR-S03, SCR-S08, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A06, SCR-A07, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A02, SCR-A04, SCR-C04, SCR-C06, SCR-O09, SCR-A01, SCR-A03, SCR-F03, SCR-F07, SCR-M01, SCR-M02, SCR-M03, SCR-O11, SCR-O12, SCR-W12, SCR-W13.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -3949,6 +4215,16 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18) · [PJ26–29, PJ39, PJ47, PJ50–52, PJ54, PJ56, PJ58](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT04, RT19–25, RT31, RT38, RT40, RT48–49, RT51, RT53, RT56](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R03, R04, R06, R08, R10, R11, R12, R13, R14, R15, R18, R19, R23, R25, R26, R27, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV03–05, RV11, RV16, RV26, RV32](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Enforce Rust and PostgreSQL authority for issue, value claims, settlement and Z. Inject failure between writes, contend on residual rights and retry after lost replies. A local count is provisional. Supply RT58 service evidence to M4.
+- [ ] **RT23 · Replay and disagreement.** Lose the reply after posting. Repeat identical receipt and separately submit a changed split for that same identity. Retry once with a different transport key. Return the original result for the identical event. Conflicting economic content is quarantined. No extra stock, charge, tax or journal.
+- [ ] **RT38 · Authoritative shift close.** Race the final sale and seal. Hold a missing sequence and an unresolved return. Reconnect, settle exceptions and close twice with an interrupted reply. One immutable manifest and final receipt set. Identical retry returns the same Z. No late orphan, changed submitted total or duplicate sales posting.
+- [ ] Hand off to M4 for RT58. Keep the original milestone and lead for each check.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E02, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Negative local-authority checks plus end-to-end recurring, channel, manufacturing, depreciation and other enabled automation; timeout replay produces one effect.
@@ -3970,7 +4246,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T32 #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34). **Owner area:** Backend + Flutter migration. **Dependencies:** M3-T04 M3-T17 M3-T22.
 
-**Requirements:** F01, F02, F05, F06, F07, F08, F13, F14, F15, F16, F17, F19, F20, F25, F27. **Acceptance:** A10, A19, A21, A23, A24, A25, A30, A31, A36, A37, A43. **Screens:** SCR-A04, SCR-W10, SCR-M02, SCR-P03, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A05, SCR-A06, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A07, SCR-F07, SCR-O01, SCR-O09.
+**Requirements:** F01, F02, F05, F06, F07, F08, F13, F14, F15, F16, F17, F19, F20, F21, F25, F27. **Acceptance:** A10, A19, A21, A23, A24, A25, A28, A30, A31, A36, A37, A43. **Screens:** SCR-A04, SCR-W10, SCR-M02, SCR-P03, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-A05, SCR-A06, SCR-F04, SCR-F08, SCR-O02, SCR-S07, SCR-W11, SCR-A07, SCR-F07, SCR-O01, SCR-O09, SCR-M03, SCR-O11, SCR-O12, SCR-W01.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -4072,6 +4348,16 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-19) · [PJ45–47, PJ54–56](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT49–52, RT54, RT56](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R03, R08, R11, R14, R23, R25, R27, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV31–32](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Start with migration. Demonstrate opening and restart on 29 January and full history independently. Retain series, open work, clearing, claims, original cost and liabilities. Compare resumed outcomes to fresh books and submit February evidence.
+- [ ] **RT49 · Retail import.** Stage two external files for sales and payments in both orders. Repeat a record, amend another, omit a line and include an unlinked merchant reference. Quarantine ambiguous coverage. Reconcile counts and signed amounts by store, day, tax and method. Replaying a known source cannot create a second economic effect.
+- [ ] **RT50 · Opening balances.** Open after day-one Z before payout. Preserve sold lines, two refundable units, unsettled €15 card, outstanding vouchers and prior shifts. Process payout and one return. No historic sale reposted. Opening drawer €73, safe €80, stock eight worth €48, €15 clearing. Reproduce day two delta and residual rights. Reconcile separated loyalty example.
+- [ ] **RT51 · Full history.** Replay a linked week, month, successor and later correction. Mix native, connector and statement references. Import a partial refund and rerun after interruption. No duplicate opening, send, redemption, payout or charge. Rebuild historical, current and remaining positions. Identify gaps by 25 February for assessment on 26 February.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Two synthetic imported profiles plus fresh book, interrupted import/resume, post-take-on business continuation and accountant reconciliation.
@@ -4092,7 +4378,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T33 #35](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/35). **Owner area:** Flutter + backend operations. **Dependencies:** M3-T06 M3-T17.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F25, F26. **Acceptance:** A16, A21, A24, A25, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-A07, SCR-P05, SCR-S07, SCR-O06, SCR-A04, SCR-A05, SCR-F04, SCR-F08, SCR-O02, SCR-C06, SCR-O09.
+**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F25, F26. **Acceptance:** A16, A21, A24, A25, A28, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-A07, SCR-P05, SCR-S07, SCR-O06, SCR-A04, SCR-A05, SCR-F04, SCR-F08, SCR-O02, SCR-C06, SCR-O09, SCR-A01, SCR-M03, SCR-O11, SCR-O12.
 
 **[Migration priority · initial handoff by 29 Jan 2027](#migration-evidence)**
 
@@ -4192,6 +4478,16 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-19) · [PJ47, PJ52, PJ54](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT25, RT50, RT52–53, RT55](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R02, R03, R14, R17, R21, R23, R26, R27](../../specification/retail/RETAIL_FINDINGS.csv) · [RV31](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Upgrade and restore a till with pending issue, lost reply, unsettled batch and remaining return rights. Preserve sequence and custody. Quarantine missing evidence and measure recovery.
+- [ ] **RT25 · Loss before sync.** Fail a till after issue, restore from a permitted independent journal and compare with a case where its only copy is lost. Try reusing the former series. Recover once from the first source. Quantify and escalate the second gap. No claim of guaranteed recovery without another copy. Freeze old series, document the gap and block clean close.
+- [ ] **RT52 · Existing till upgrade.** Upgrade historic cash-only, split, missing-method, unmatched change, duplicate-series, parked and local-only closed shifts. Reconcile printed and final figures. Preserve original documents. Quarantine uncertain evidence without guessing tenders or resetting series. Require a signed bridge or restrict continuation.
+- [ ] **RT53 · Backup and recovery.** Restore with unconfirmed, already-confirmed and response-lost receipts, a pending refund and a partially matched bag. Protect post-backup writes and suppress external actions during drill. Recover the same open obligations and high-water marks. One legal next transaction. No repeat provider operation, print, issuance, dispatch or posting.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current client/server recovery E2E, crash/migration tests and native restore of a representative book; production backup drill is separately M4-T05.
@@ -4213,7 +4509,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M3-T34 #36](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/36). **Owner area:** Flutter + backend performance/release. **Dependencies:** M3-T29 M3-T33.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F23, F24, F25, F26. **Acceptance:** A21, A24, A25, A34, A37, A38, A40. **Screens:** SCR-C03, SCR-A04, SCR-A05, SCR-A06, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-O09.
+**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F23, F24, F25, F26. **Acceptance:** A21, A24, A25, A28, A31, A34, A37, A38, A40. **Screens:** SCR-C03, SCR-A04, SCR-A05, SCR-A06, SCR-P05, SCR-S04, SCR-O03, SCR-O04, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-O09, SCR-O11, SCR-O12, SCR-W01.
 
 **[Migration priority · initial handoff by 15 Jan 2027](#migration-evidence)**
 
@@ -4312,6 +4608,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17) · [PJ53](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT54](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R14, R25](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Measure representative catalogue, receipt, outage queue and period volume on declared hardware. Report latency, availability and recovery against agreed budgets by 19 March.
+- [ ] **RT54 · Volume and availability.** Use the agreed product catalogue and peak shift with limited roles, concurrent tills and reconnection. Measure initial load, scan, quote, print, close, searches and replay under disk pressure. Report p50/p95, p99 where agreed, memory, waits, errors and recovery volume. Separate UI timing from unique reconciled headers per elapsed hour. No unmeasured pass.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Installable exact-SHA native artifacts and physical device measurements; use local builds first and one selected candidate build round.
@@ -4328,11 +4632,11 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t35"></a>
 
 <details>
-<summary><strong>M3-T35 — Outstanding: Qualify projects and costing, fixed assets, factory, finance, warehouse, sales, purchasing, Studio and extensions on the full RC</strong></summary>
+<summary><strong>M3-T35 — Outstanding: Qualify POS and retail, projects and costing, fixed assets, factory, finance, warehouse, sales, purchasing, Studio and extensions on the full RC</strong></summary>
 
 **Issue:** [M3-T35 #37](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/37). **Owner area:** Flutter + backend / validation. **Dependencies:** All enabled M3 implementation tasks.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F23, F25, F26. **Acceptance:** A01, A02, A03, A04, A05, A06, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A30, A31, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-W11, SCR-A04, SCR-O09.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F26. **Acceptance:** A01, A02, A03, A04, A05, A06, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A34, A35, A36, A37, A38, A40, A41, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04, SCR-S07, SCR-O03, SCR-O04, SCR-O05, SCR-O06, SCR-O07, SCR-O08, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-W11, SCR-A04, SCR-O09, SCR-M03, SCR-O11, SCR-O12.
 
 **[Migration priority · initial handoff by 25 Feb 2027](#migration-evidence)**
 
@@ -4441,6 +4745,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-21) · [PJ46, PJ56–57](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv) · [All stages](../../specification/projects/README.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT51, RT56–57](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R08, R11, R23, R27, R28](../../specification/retail/RETAIL_FINDINGS.csv) · [RV32](../../specification/retail/RETAIL_POSTING.csv)
+
+- [ ] Block the 24 March M3 decision unless RT01–56, the M3 aspects of R01–28 and RV01–32 pass alongside all earlier gates. Compare independent expectations for two profiles, linked companies, clean and inactive cases and both import modes. Use the same candidate for RT57.
+- [ ] **RT56 · Integrated candidate.** Execute the two-day fixture on a recorded Flutter, Rust and PostgreSQL candidate, including offline confirmation, till seal, payout, refund, retry, both imports and restored continuation. Trial balance €233.60 each side day one and €221.80 after return before closing profit. Check independent journals and physical count. Resolve all M3 findings and posting decisions.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** E01, E02, E03, E04; current full run NOT EXECUTED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current complete candidate evidence, not an old green job or test-file inventory; no required acceptance gate is waived for CI cost.
@@ -4457,11 +4769,11 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m3-t36"></a>
 
 <details>
-<summary><strong>M3-T36 — Outstanding: Require Project, Billing, Asset Custody, Planning, Production, Quality, Warehouse, Finance, Sales, Purchasing, Studio and extension decisions on two physical devices</strong></summary>
+<summary><strong>M3-T36 — Outstanding: Require Retail, Project, Billing, Asset Custody, Planning, Production, Quality, Warehouse, Finance, Sales, Purchasing, Studio and extension decisions on two physical devices</strong></summary>
 
 **Issue:** [M3-T36 #38](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/38). **Owner area:** Product acceptance + Flutter + backend. **Dependencies:** M3-T35 M3-T34.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F13, F14, F15, F16, F17, F18, F19, F20, F23, F26. **Acceptance:** A09, A17, A21, A22, A23, A24, A25, A31, A34, A35, A38, A40, A41, A43. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S07, SCR-O04, SCR-O05, SCR-O06, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O09.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F26. **Acceptance:** A09, A17, A21, A22, A23, A24, A25, A28, A31, A34, A35, A38, A40, A41, A43. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S07, SCR-O04, SCR-O05, SCR-O06, SCR-C05, SCR-F04, SCR-F08, SCR-O02, SCR-O09, SCR-O11, SCR-O12.
 
 **[Migration priority · initial handoff by 25 Feb 2027](#migration-evidence)**
 
@@ -4562,6 +4874,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-21) · [PJ57](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv) · [All stages](../../specification/projects/README.md)
 
+**Mandatory M3 POS and retail completeness · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT57](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Block the 26 March M3 decision until two actual operators on two physical tills complete RT57 on the identical pair with at least 60 minutes disconnected. Obtain cashier, store manager, inventory and independent accountant decisions.
+- [ ] **RT57 · Independent acceptance.** Two operators use two physical tills with independent approval and Finance review. Contend over a return and a single coupon. Disconnect for an hour, recover lost responses and printer failure. Cashier, store manager, inventory and independent accountant decisions on identical builds. Record actual money simulations, devices, exceptions and remediation. No hidden approvals.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Company activation is separate from product acceptance.
+
 **Actual evidence:** No real-device RC acceptance recorded; use the ledger above for revision and execution limits.
 
 **Verification to close:** Dated users/devices/builds/scenarios/results and sign-off after T35; developer tests or screenshots do not substitute.
@@ -4580,7 +4900,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M4-T01 #39](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/39). **Owner area:** Backend + Flutter communication. **Dependencies:** M3-T28 M3-T31; M3 RC before production use.
 
-**Requirements:** F02, F04, F05, F06, F07, F14, F16, F19, F20, F24, F28. **Acceptance:** A21, A24, A25, A34, A35, A41. **Screens:** SCR-C06, SCR-A05, SCR-P02, SCR-S03, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09.
+**Requirements:** F02, F04, F05, F06, F07, F14, F16, F19, F20, F21, F24, F28. **Acceptance:** A21, A24, A25, A28, A31, A34, A35, A41. **Screens:** SCR-C06, SCR-A05, SCR-P02, SCR-S03, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09, SCR-A03, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -4673,6 +4993,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ58](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT58](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R17, R19, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Deliver the issued version and marked copies with scoped access and observable retry. A delayed or repeated message must not trigger a new sale or unintended duplicate output. Carry RT26 evidence into RT58.
+- [ ] Retain the M3 prerequisite evidence for RT26. Keep the original milestone and lead for each check.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Provider-backed send/retry/failure evidence for the declared communication scope; no current executed delivery result.
@@ -4691,7 +5019,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M4-T02 #40](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/40). **Owner area:** Backend + Flutter payments. **Dependencies:** M3-T13 M3-T31.
 
-**Requirements:** F06, F08, F09, F14, F17, F19, F20, F24, F28. **Acceptance:** A23, A24, A25, A27, A28, A34, A41. **Screens:** SCR-M01, SCR-M03, SCR-A05, SCR-P05, SCR-S07, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09.
+**Requirements:** F06, F08, F09, F14, F17, F19, F20, F21, F24, F28. **Acceptance:** A23, A24, A25, A27, A28, A31, A34, A41. **Screens:** SCR-M01, SCR-M03, SCR-A05, SCR-P05, SCR-S07, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -4790,6 +5118,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ58](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT58](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R19, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Use the declared provider configuration to exercise delayed status, duplicate notification, reversal, partial refund, fees and payout. Trace every external result to one settlement.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** E04, E05; provider end-to-end NOT VERIFIED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Provider sandbox/live-approved test evidence for success, duplicate/reordered callbacks, refund, fees and payout-to-bank matching.
@@ -4809,7 +5144,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M4-T03 #41](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/41). **Owner area:** Backend + Flutter integrations. **Dependencies:** M3-T07 M3-T31.
 
-**Requirements:** F04, F05, F06, F14, F15, F16, F17, F19, F20, F24, F27. **Acceptance:** A21, A23, A24, A25, A26, A34, A35, A40, A41. **Screens:** SCR-A05, SCR-S08, SCR-S03, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09.
+**Requirements:** F04, F05, F06, F14, F15, F16, F17, F19, F20, F21, F24, F27. **Acceptance:** A21, A23, A24, A25, A26, A28, A31, A34, A35, A40, A41. **Screens:** SCR-A05, SCR-S08, SCR-S03, SCR-O06, SCR-A06, SCR-A07, SCR-O02, SCR-O09, SCR-M01, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -4908,6 +5243,15 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ58](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT58](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R10, R19, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Lead RT58 before pilot entry. Prove terminal uncertainty, service recovery and connector replay using original references. Retain RT20 as an M3 prerequisite.
+- [ ] **RT58 · Services before pilot.** Exercise enabled terminal, payment, signed receipt delivery, identity revocation, deployment, monitoring, restore and delayed status in the release configuration before entry. No duplicate authorisation, refund, sale, email, print or payout. Each alert has an owner, history and recovery. No provider credentials in evidence.
+- [ ] Retain the M3 prerequisite evidence for RT20. Keep the original milestone and lead for each check.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** E01, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Declared connector/provider and portal end-to-end tests, negative access/replay tests and operational failure/recovery evidence.
@@ -4928,7 +5272,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M4-T04 #42](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/42). **Owner area:** Backend operations + release. **Dependencies:** M3-T33 M3-T36.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F26. **Acceptance:** A21, A24, A25, A34, A37, A38, A40. **Screens:** SCR-A05, SCR-A07, SCR-O06, SCR-A06, SCR-O02, SCR-O09.
+**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F26. **Acceptance:** A21, A24, A25, A28, A31, A34, A37, A38, A40. **Screens:** SCR-A05, SCR-A07, SCR-O06, SCR-A06, SCR-O02, SCR-O09, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -5027,6 +5371,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ58](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT58](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R19, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Demonstrate release deployment, monitoring, alerts and rollback with pending sync, a stalled terminal and an incomplete shift. Preserve external payment references and operator decisions.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** E03, E04, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Deployment/rollback rehearsal, forced outage/stale-backup alerts, readiness/log redaction and measured operational limits.
@@ -5046,7 +5397,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M4-T05 #43](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/43). **Owner area:** Backend operations + product owner. **Dependencies:** M3-T33 M4-T04.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F17, F19, F20, F25, F26. **Acceptance:** A16, A21, A23, A24, A25, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-O06, SCR-A05, SCR-A07, SCR-O02, SCR-O09.
+**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F17, F19, F20, F21, F25, F26. **Acceptance:** A16, A21, A23, A24, A25, A28, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-O06, SCR-A05, SCR-A07, SCR-O02, SCR-O09, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -5145,6 +5496,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ58](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [Command rules](../../specification/projects/PROJECT_COMMANDS.md)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT58](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R19, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Restore the release service with an outstanding clearing batch, unconfirmed receipt, value balances and return rights. Demonstrate measured recovery and safe device reconnection.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** E03, E04; production drill NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Filed production-backup restore report and accountant comparison; a development seed restore is not this evidence.
@@ -5164,7 +5522,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M4-T06 #44](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/44). **Owner area:** Backend + Flutter / security review. **Dependencies:** M3-T07 M3-T36 M4-T02 M4-T03.
 
-**Requirements:** F02, F03, F05, F06, F07, F08, F13, F14, F15, F16, F18, F19, F20, F23, F24, F26. **Acceptance:** A21, A22, A24, A25, A33, A34, A35, A37, A38, A43. **Screens:** SCR-A01, SCR-A07, SCR-P01, SCR-O06, SCR-A05, SCR-A06, SCR-O02, SCR-O09.
+**Requirements:** F02, F03, F05, F06, F07, F08, F13, F14, F15, F16, F18, F19, F20, F21, F23, F24, F26. **Acceptance:** A21, A22, A24, A25, A28, A31, A33, A34, A35, A37, A38, A43. **Screens:** SCR-A01, SCR-A07, SCR-P01, SCR-O06, SCR-A05, SCR-A06, SCR-O02, SCR-O09, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -5263,6 +5621,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ58](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT58](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R19, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Before entry test revocation, cashier and supervisor separation, company boundaries, retention, print and export redaction and restricted support access. Keep provider secrets out of evidence.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** E01, E03, E04; use the ledger above for revision and execution limits.
 
 **Verification to close:** Current negative-test results and reviewed findings for actual release SHAs and selected endpoints; historical checks are not a full release assessment.
@@ -5279,11 +5644,11 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m4-t07"></a>
 
 <details>
-<summary><strong>M4-T07 — Outstanding: Run the three-company pilot with active projects, factory, fixed asset and WIP reconciliation and signed month-end evidence</strong></summary>
+<summary><strong>M4-T07 — Outstanding: Run the three-company pilot with live retail, active projects, factory, fixed asset and WIP reconciliation and signed month-end evidence</strong></summary>
 
 **Issue:** [M4-T07 #45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45). **Owner area:** Product owner + pilot users + implementation team. **Dependencies:** M3-T36 M4-T04 M4-T05 M4-T06; enabled integrations qualified.
 
-**Requirements:** F02, F04, F05, F06, F07, F08, F09, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F23, F25, F28. **Acceptance:** A09, A10, A11, A13, A16, A17, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-A08, SCR-F07, SCR-O09.
+**Requirements:** F02, F04, F05, F06, F07, F08, F09, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F28. **Acceptance:** A09, A10, A11, A13, A16, A17, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P03, SCR-P05, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-A08, SCR-F07, SCR-O09, SCR-A06, SCR-M03, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -5392,6 +5757,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ59–60](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv) · [All stages](../../specification/projects/README.md)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT59–60](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Run a trading outlet in the same three companies for four real weeks through 30 April month-end. Retain P1–P10 and P3. Reconcile store, inventory, local and group books independently. A separate till drill cannot replace live activity.
+- [ ] **RT59 · Live pilot.** Keep four real weeks and three companies through actual month-end. Include an operating retail outlet and tills. Prove P3 and compare real drawer custody, refunds, inventory, bank and obligations. Signed store, inventory, local and group Finance evidence. Clearly separate isolated exceptions and timed import rehearsals from genuine activity.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** Pilot NOT STARTED in available records; use the ledger above for revision and execution limits.
 
 **Verification to close:** Dated real-use log, exports/screenshots, accountant reconciliation, restore/alert evidence and customer sign-off; automated tests never count as pilot evidence.
@@ -5409,7 +5782,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M4-T08 #46](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/46). **Owner area:** Flutter + backend + pilot acceptance. **Dependencies:** M4-T07.
 
-**Requirements:** F02, F03, F05, F06, F07, F08, F11, F13, F14, F15, F16, F17, F18, F19, F20, F23, F26. **Acceptance:** A16, A17, A21, A22, A23, A24, A25, A31, A34, A35, A37, A38, A41. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-A08, SCR-F07, SCR-O09.
+**Requirements:** F02, F03, F05, F06, F07, F08, F11, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F26. **Acceptance:** A16, A17, A21, A22, A23, A24, A25, A28, A31, A34, A35, A37, A38, A41. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S04, SCR-O04, SCR-O05, SCR-O06, SCR-A07, SCR-F08, SCR-O02, SCR-A08, SCR-F07, SCR-O09, SCR-A06, SCR-M03, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -5508,6 +5881,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ59–60](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT59–60](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Triage real retail findings and rerun affected receipt, cash, stock, liability, settlement and migration paths on the corrected pair. Retain failures, decisions and approval dates.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** No pilot defect/retest evidence yet; use the ledger above for revision and execution limits.
 
 **Verification to close:** Issue-to-fix-to-regression-to-pilot retest links; final accounting and recovery reconciliation remains valid for the release.
@@ -5526,7 +5906,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M4-T09 #47](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/47). **Owner area:** Flutter release + backend compatibility. **Dependencies:** M3-T34 M4-T08.
 
-**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F25, F26. **Acceptance:** A21, A24, A25, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-A07, SCR-F08, SCR-A08, SCR-O09.
+**Requirements:** F02, F05, F06, F07, F08, F14, F15, F16, F19, F20, F21, F25, F26. **Acceptance:** A21, A24, A25, A28, A31, A34, A36, A37, A38. **Screens:** SCR-A06, SCR-A07, SCR-F08, SCR-A08, SCR-O09, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -5625,6 +6005,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ60](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT60](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Upgrade and roll back signed packages with held work, pending offline receipts, payment references and value liabilities. Prove compatibility and continued identity without a second issue.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** E01, E02, E05; use the ledger above for revision and execution limits.
 
 **Verification to close:** Exact-SHA signed artifacts, installation/upgrade/rollback and device results for supported platforms; static identity checks alone do not pass.
@@ -5644,7 +6031,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Issue:** [M4-T10 #48](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/48). **Owner area:** Product owner + release/support. **Dependencies:** M4-T04 M4-T07 M4-T09.
 
-**Requirements:** F02, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F23, F24, F26. **Acceptance:** A01, A21, A22, A23, A24, A25, A31, A35, A38, A41. **Screens:** SCR-A07, SCR-P05, SCR-S06, SCR-F08, SCR-A08, SCR-O09.
+**Requirements:** F02, F04, F05, F06, F07, F08, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F24, F26. **Acceptance:** A01, A21, A22, A23, A24, A25, A28, A31, A35, A38, A41. **Screens:** SCR-A07, SCR-P05, SCR-S06, SCR-F08, SCR-A08, SCR-O09, SCR-A06, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -5666,7 +6053,7 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 **Specification 1.4 · awaiting verification**
 
-- [ ] Publish only qualified modes and migration routes. Explain direct versus related transactions, missing history, restricted access, cutoff dates, forecast versus cash, recovery exposure and support steps. State optional POS boundaries and keep dedicated Solo work deferred.
+- [ ] Publish only qualified modes and migration routes. Explain direct versus related transactions, missing history, restricted access, cutoff dates, forecast versus cash, recovery exposure and support steps. State company activation and specialist POS boundaries and keep dedicated Solo work deferred.
 
 **Worked checks** · [Q01](../../specification/WORKED_ACCEPTANCE_CASES.md#q01) · [Q02](../../specification/WORKED_ACCEPTANCE_CASES.md#q02) · [Q15](../../specification/WORKED_ACCEPTANCE_CASES.md#q15) · [Q16](../../specification/WORKED_ACCEPTANCE_CASES.md#q16) · [Q18](../../specification/WORKED_ACCEPTANCE_CASES.md#q18)
 
@@ -5743,6 +6130,13 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ60](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT60](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Publish tested payment and hardware combinations, training and support instructions for terminal uncertainty, reprint, shortages, close, recovery and rollout. Distinguish company activation and local certification from product scope.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** E05; commercial approval NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Review guidance against the final executable and pilot experience; commercial/owner decisions require recorded approval, not automated tests.
@@ -5758,11 +6152,11 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 <a id="task-m4-t11"></a>
 
 <details>
-<summary><strong>M4-T11 — Outstanding: Verify project, factory, asset, trading, financial, warehouse, Studio and extension evidence for final Team 1.0 approval</strong></summary>
+<summary><strong>M4-T11 — Outstanding: Verify retail, project, factory, asset, trading, financial, warehouse, Studio and extension evidence for final Team 1.0 approval</strong></summary>
 
 **Issue:** [M4-T11 #49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49). **Owner area:** Product owner + Flutter + backend release. **Dependencies:** All enabled M4 tasks; accepted M3.
 
-**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F23, F25, F26. **Acceptance:** A11, A13, A16, A17, A19, A20, A21, A22, A23, A24, A25, A30, A31, A34, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S07, SCR-A07, SCR-F08, SCR-A08, SCR-O09.
+**Requirements:** F02, F03, F04, F05, F06, F07, F08, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, F25, F26. **Acceptance:** A11, A13, A16, A17, A19, A20, A21, A22, A23, A24, A25, A28, A30, A31, A34, A35, A36, A37, A38, A41, A42, A43. **Screens:** Cross-cutting / candidate gate, SCR-P05, SCR-S07, SCR-A07, SCR-F08, SCR-A08, SCR-O09, SCR-A06, SCR-O11, SCR-O12.
 
 **[Migration priority · preparation by 25 Feb 2027](#migration-evidence)**
 
@@ -5862,6 +6256,14 @@ The manual trigger configuration remains complete. M3-T35 and M4-T11 own actual 
 
 [Project contract](../../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-22) · [PJ60](../../specification/projects/PROJECT_ACCEPTANCE.csv) · [Decision and evidence](#project-evidence) · [28 findings](../../specification/projects/PROJECT_FINDINGS.csv) · [Posting decisions](../../specification/projects/PROJECT_POSTING.csv) · [All stages](../../specification/projects/README.md)
 
+**M4 POS and retail verification · 1.18 · pending**
+
+[Retail contract](../../specification/CORE_POS_AND_RETAIL.md#gates) · [RT60](../../specification/retail/RETAIL_ACCEPTANCE.csv) · [Evidence](#retail-evidence) · [Command rules](../../specification/retail/RETAIL_COMMANDS.md#commands) · [Owners](../../specification/retail/RETAIL_WORKSTREAMS.csv) · [R01, R28](../../specification/retail/RETAIL_FINDINGS.csv)
+
+- [ ] Require accepted M3 retail and RT58–60 alongside earlier gates. Verify resolved findings, signed upgrade, support, HI08 timed isolated rehearsals including the signed pair and IE04. Record the 14 May decision. Reforecast any gap before conditional 17 May release.
+- [ ] **RT60 · Release decision.** Resolve material findings. Upgrade on signed builds with open tenders, offline receipts and value liabilities. Prove support, two isolated timed rehearsals including signed pair, installation and rollback. Recheck all affected evidence. Record tested hardware, declared restrictions and jurisdiction boundaries. Reforecast outstanding gaps at 14 May review. Separate rollout approval from release.
+- [ ] Record the assigned results and exceptions on the exact pair, with scoped evidence and dated review. Retain M3 proof and repeat affected checks on the signed pair.
+
 **Actual evidence:** Final GA acceptance NOT RECORDED; use the ledger above for revision and execution limits.
 
 **Verification to close:** Complete signed release evidence and accepted real-business reconciliation; neither a green CI badge nor closed task count alone authorises GA.
@@ -5880,58 +6282,58 @@ All 72 Team screen families have owning tasks. These links do not mark a whole s
 
 | Screen | User outcome | Owning tasks | Scope |
 | --- | --- | --- | --- |
-| SCR-C01 | Sign in and choose business | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T07](#task-m3-t07), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-C01 | Sign in and choose business | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
 | SCR-C02 | Team home and work queues | [M3-T02](#task-m3-t02), [M3-T29](#task-m3-t29) | Core |
 | SCR-C03 | Search, lists and saved views | [M3-T07](#task-m3-t07), [M3-T23](#task-m3-t23), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T34](#task-m3-t34) | Core |
 | SCR-C04 | Document detail and linked history | [M3-T07](#task-m3-t07), [M3-T10](#task-m3-t10), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31) | Core |
-| SCR-C05 | Approvals, alerts and work inbox | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36) | Core |
-| SCR-C06 | Attachments, output and operation status | [M3-T06](#task-m3-t06), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T33](#task-m3-t33), [M4-T01](#task-m4-t01) | Core |
-| SCR-S01 | Customers and contacts | [M3-T05](#task-m3-t05), [M3-T09](#task-m3-t09), [M3-T29](#task-m3-t29) | Core |
+| SCR-C05 | Approvals, alerts and work inbox | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T15](#task-m3-t15), [M3-T18](#task-m3-t18), [M3-T23](#task-m3-t23), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36) | Core |
+| SCR-C06 | Attachments, output and operation status | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T33](#task-m3-t33), [M4-T01](#task-m4-t01) | Core |
+| SCR-S01 | Customers and contacts | [M3-T05](#task-m3-t05), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
 | SCR-S02 | CRM pipeline and activities | [M3-T09](#task-m3-t09), [M3-T29](#task-m3-t29) | Core |
 | SCR-S03 | Quotation and pricing review | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M4-T01](#task-m4-t01), [M4-T03](#task-m4-t03) | Core |
 | SCR-S04 | Sales order and mixed exchange | [M3-T04](#task-m3-t04), [M3-T06](#task-m3-t06), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08) | Core |
-| SCR-S05 | Prices, discounts and sales agreements | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T14](#task-m3-t14), [M3-T19](#task-m3-t19), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-S05 | Prices, discounts and sales agreements | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T14](#task-m3-t14), [M3-T16](#task-m3-t16), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
 | SCR-S06 | Credit control and fulfilment/billing queue | [M3-T07](#task-m3-t07), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T25](#task-m3-t25), [M3-T29](#task-m3-t29), [M4-T10](#task-m4-t10) | Core |
 | SCR-S07 | Customer invoice, cash sale and credit | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T02](#task-m4-t02), [M4-T11](#task-m4-t11) | Core |
-| SCR-S08 | Customer account, recurring billing and collections | [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T24](#task-m3-t24), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M4-T03](#task-m4-t03) | Core |
+| SCR-S08 | Customer account, recurring billing and collections | [M3-T05](#task-m3-t05), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M4-T03](#task-m4-t03) | Core |
 | SCR-P01 | Suppliers and purchasing defaults | [M3-T05](#task-m3-t05), [M3-T07](#task-m3-t07), [M3-T11](#task-m3-t11), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M4-T06](#task-m4-t06) | Core |
 | SCR-P02 | Requests, RFQs and supplier comparison | [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M4-T01](#task-m4-t01) | Core |
-| SCR-P03 | Purchase order | [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T21](#task-m3-t21), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35), [M4-T07](#task-m4-t07) | Core |
-| SCR-P04 | Goods receipt and service acceptance | [M3-T08](#task-m3-t08), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T21](#task-m3-t21), [M3-T29](#task-m3-t29) | Core |
+| SCR-P03 | Purchase order | [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T21](#task-m3-t21), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35), [M4-T07](#task-m4-t07) | Core |
+| SCR-P04 | Goods receipt and service acceptance | [M3-T08](#task-m3-t08), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T21](#task-m3-t21), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
 | SCR-P05 | Supplier bill and receipt matching | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T21](#task-m3-t21), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T02](#task-m4-t02), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
 | SCR-P06 | Supplier return, credit and landed costs | [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T15](#task-m3-t15), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T29](#task-m3-t29) | Core |
-| SCR-M01 | Money received and payments | [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M4-T02](#task-m4-t02) | Core |
-| SCR-M02 | Match payments, credits and advances | [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32) | Core |
-| SCR-M03 | Bank import and reconciliation | [M3-T13](#task-m3-t13), [M4-T02](#task-m4-t02) | Core |
+| SCR-M01 | Money received and payments | [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03) | Core |
+| SCR-M02 | Match payments, credits and advances | [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32) | Core |
+| SCR-M03 | Bank import and reconciliation | [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M4-T02](#task-m4-t02), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08) | Core |
 | SCR-M04 | Payment runs, deposits and cash transfers | [M3-T13](#task-m3-t13) | Core |
-| SCR-W01 | Items, variants and units | [M3-T16](#task-m3-t16), [M3-T20](#task-m3-t20), [M3-T29](#task-m3-t29) | Core |
-| SCR-W02 | Warehouses, locations and inventory dimensions | [M3-T16](#task-m3-t16), [M3-T29](#task-m3-t29) | Core |
-| SCR-W03 | Availability and reservations | [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T20](#task-m3-t20), [M3-T25](#task-m3-t25), [M3-T29](#task-m3-t29) | Core |
-| SCR-W04 | Picking, putaway and warehouse tasks | [M3-T16](#task-m3-t16), [M3-T25](#task-m3-t25), [M3-T29](#task-m3-t29) | Core |
-| SCR-W05 | Delivery and dispatch | [M3-T10](#task-m3-t10), [M3-T17](#task-m3-t17), [M3-T25](#task-m3-t25), [M3-T29](#task-m3-t29) | Core |
-| SCR-W06 | Returns, exchanges and disposition | [M3-T12](#task-m3-t12), [M3-T17](#task-m3-t17), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T29](#task-m3-t29) | Core |
-| SCR-W07 | Stock movement and transfer | [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T20](#task-m3-t20), [M3-T29](#task-m3-t29) | Core |
-| SCR-W08 | Stock count and reconciliation | [M3-T07](#task-m3-t07), [M3-T18](#task-m3-t18), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
-| SCR-W09 | Convert stock and repack | [M3-T16](#task-m3-t16), [M3-T19](#task-m3-t19), [M3-T29](#task-m3-t29) | Core |
-| SCR-W10 | Batch, serial, quality hold and traceability | [M3-T16](#task-m3-t16), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T32](#task-m3-t32) | Core |
-| SCR-W11 | Stock ledger | [M3-T04](#task-m3-t04), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35) | Core |
-| SCR-W12 | Movement cost and landed-cost history | [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T26](#task-m3-t26), [M3-T29](#task-m3-t29) | Core |
-| SCR-W13 | Cost close, adjustments and write-downs | [M3-T15](#task-m3-t15), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T29](#task-m3-t29) | Core |
+| SCR-W01 | Items, variants and units | [M3-T09](#task-m3-t09), [M3-T14](#task-m3-t14), [M3-T16](#task-m3-t16), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M3-T34](#task-m3-t34) | Core |
+| SCR-W02 | Warehouses, locations and inventory dimensions | [M3-T09](#task-m3-t09), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-W03 | Availability and reservations | [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T20](#task-m3-t20), [M3-T25](#task-m3-t25), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-W04 | Picking, putaway and warehouse tasks | [M3-T11](#task-m3-t11), [M3-T16](#task-m3-t16), [M3-T18](#task-m3-t18), [M3-T25](#task-m3-t25), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-W05 | Delivery and dispatch | [M3-T10](#task-m3-t10), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T25](#task-m3-t25), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-W06 | Returns, exchanges and disposition | [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T14](#task-m3-t14), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-W07 | Stock movement and transfer | [M3-T11](#task-m3-t11), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T20](#task-m3-t20), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-W08 | Stock count and reconciliation | [M3-T07](#task-m3-t07), [M3-T18](#task-m3-t18), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-W09 | Convert stock and repack | [M3-T16](#task-m3-t16), [M3-T19](#task-m3-t19), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-W10 | Batch, serial, quality hold and traceability | [M3-T07](#task-m3-t07), [M3-T12](#task-m3-t12), [M3-T16](#task-m3-t16), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32) | Core |
+| SCR-W11 | Stock ledger | [M3-T04](#task-m3-t04), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35) | Core |
+| SCR-W12 | Movement cost and landed-cost history | [M3-T12](#task-m3-t12), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T26](#task-m3-t26), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31) | Core |
+| SCR-W13 | Cost close, adjustments and write-downs | [M3-T12](#task-m3-t12), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31) | Core |
 | SCR-D01 | Load Planning Hub | [M3-T25](#task-m3-t25) | Priority |
 | SCR-D02 | Driver route and stop | [M3-T25](#task-m3-t25) | Priority |
-| SCR-D03 | Route Reconciliation Hub | [M3-T25](#task-m3-t25) | Priority |
-| SCR-D04 | Returnable containers and charges | [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26) | Priority |
-| SCR-R01 | Customer Rebates · Agreements | [M3-T27](#task-m3-t27) | Priority |
+| SCR-D03 | Route Reconciliation Hub | [M3-T05](#task-m3-t05), [M3-T10](#task-m3-t10), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T30](#task-m3-t30) | Priority |
+| SCR-D04 | Returnable containers and charges | [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26) | Priority |
+| SCR-R01 | Customer Rebates · Agreements | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T27](#task-m3-t27), [M3-T30](#task-m3-t30) | Priority |
 | SCR-R02 | Customer Rebates · Claims and period review | [M3-T27](#task-m3-t27) | Priority |
 | SCR-R03 | Customer Rebates · Settlement runs | [M3-T27](#task-m3-t27) | Priority |
 | SCR-F01 | Finance workspace and period checklist | [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30) | Core |
 | SCR-F02 | Accounts, dimensions and books | [M3-T05](#task-m3-t05), [M3-T15](#task-m3-t15) | Core |
-| SCR-F03 | Posting profiles and accounting preview | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T15](#task-m3-t15), [M3-T20](#task-m3-t20), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30) | Core |
-| SCR-F04 | Journals, vouchers and allocations | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36) | Core |
-| SCR-F05 | Generic tax setup and review | [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T30](#task-m3-t30) | Core |
-| SCR-F06 | Exchange rates and revaluation | [M3-T11](#task-m3-t11), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15) | Core |
-| SCR-F07 | Period lock and financial year end | [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08) | Core |
-| SCR-F08 | Reports, statements and contribution | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
+| SCR-F03 | Posting profiles and accounting preview | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T20](#task-m3-t20), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31) | Core |
+| SCR-F04 | Journals, vouchers and allocations | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36) | Core |
+| SCR-F05 | Generic tax setup and review | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30) | Core |
+| SCR-F06 | Exchange rates and revaluation | [M3-T11](#task-m3-t11), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15) | Core |
+| SCR-F07 | Period lock and financial year end | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08) | Core |
+| SCR-F08 | Reports, statements and contribution | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
 | SCR-O01 | Budgets and commitments | [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32) | Core |
 | SCR-O02 | Assets, depreciation and disposal | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08) | Core |
 | SCR-O03 | BOMs, routings and production resources | [M3-T04](#task-m3-t04), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35) | Factory |
@@ -5942,15 +6344,15 @@ All 72 Team screen families have owning tasks. These links do not mark a whole s
 | SCR-O08 | Quality inspections and nonconformance | [M3-T04](#task-m3-t04), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T12](#task-m3-t12), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35) | Factory |
 | SCR-O09 | Projects, tasks, time and service billing | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
 | SCR-O10 | Support, warranty and maintenance | [M3-T05](#task-m3-t05), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T13](#task-m3-t13), [M3-T17](#task-m3-t17), [M3-T19](#task-m3-t19), [M3-T30](#task-m3-t30) | Selected |
-| SCR-O11 | POS sale, return and tenders | [M3-T30](#task-m3-t30) | Selected |
-| SCR-O12 | POS shift and cash-up | [M3-T30](#task-m3-t30) | Selected |
-| SCR-A01 | Users, roles, devices and approvals | [M3-T05](#task-m3-t05), [M3-T07](#task-m3-t07), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M4-T06](#task-m4-t06) | Core |
+| SCR-O11 | POS sale, return and tenders | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
+| SCR-O12 | POS shift and cash-up | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
+| SCR-A01 | Users, roles, devices and approvals | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T15](#task-m3-t15), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T33](#task-m3-t33), [M4-T06](#task-m4-t06) | Core |
 | SCR-A02 | Atlas Studio — Forms, fields and workflow designer | [M3-T07](#task-m3-t07), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31) | Core |
-| SCR-A03 | Print formats, reports and workspace configuration | [M3-T28](#task-m3-t28) | Core |
-| SCR-A04 | Business setup, opening and history import | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T08](#task-m3-t08), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35) | Core |
-| SCR-A05 | Integrations and durable job queues | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06) | Core |
-| SCR-A06 | Backup, restore and upgrade | [M3-T06](#task-m3-t06), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T09](#task-m4-t09) | Core |
-| SCR-A07 | Audit, diagnostics and data health | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
+| SCR-A03 | Print formats, reports and workspace configuration | [M3-T07](#task-m3-t07), [M3-T10](#task-m3-t10), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M4-T01](#task-m4-t01) | Core |
+| SCR-A04 | Business setup, opening and history import | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35) | Core |
+| SCR-A05 | Integrations and durable job queues | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T13](#task-m3-t13), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06) | Core |
+| SCR-A06 | Backup, restore and upgrade | [M3-T06](#task-m3-t06), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
+| SCR-A07 | Audit, diagnostics and data health | [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
 | SCR-A08 | Module and commercial profile selection | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T30](#task-m3-t30), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) | Core |
 
 ## Requirement and acceptance coverage
@@ -5977,7 +6379,7 @@ All 72 Team screen families have owning tasks. These links do not mark a whole s
 | F18 | [M3-T04](#task-m3-t04), [M3-T07](#task-m3-t07), [M3-T12](#task-m3-t12), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | F19 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | F20 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
-| F21 | [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30) |
+| F21 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | F22 | [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30) |
 | F23 | [M3-T02](#task-m3-t02), [M3-T04](#task-m3-t04), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T15](#task-m3-t15), [M3-T17](#task-m3-t17), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | F24 | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T28](#task-m3-t28), [M3-T31](#task-m3-t31), [M3-T34](#task-m3-t34), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T06](#task-m4-t06), [M4-T10](#task-m4-t10) |
@@ -6017,10 +6419,10 @@ All A01-A43 acceptance cases have task references except A39, which remains expl
 | A25 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | A26 | [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T31](#task-m3-t31), [M4-T03](#task-m4-t03) |
 | A27 | [M3-T10](#task-m3-t10), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M4-T02](#task-m4-t02) |
-| A28 | [M3-T13](#task-m3-t13), [M3-T25](#task-m3-t25), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M4-T02](#task-m4-t02), [M4-T07](#task-m4-t07) |
+| A28 | [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | A29 | [M3-T14](#task-m3-t14) |
 | A30 | [M3-T04](#task-m3-t04), [M3-T08](#task-m3-t08), [M3-T11](#task-m3-t11), [M3-T15](#task-m3-t15), [M3-T24](#task-m3-t24), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T35](#task-m3-t35), [M4-T07](#task-m4-t07), [M4-T11](#task-m4-t11) |
-| A31 | [M3-T02](#task-m3-t02), [M3-T04](#task-m3-t04), [M3-T10](#task-m3-t10), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T05](#task-m4-t05), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
+| A31 | [M3-T02](#task-m3-t02), [M3-T04](#task-m3-t04), [M3-T05](#task-m3-t05), [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T13](#task-m3-t13), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T21](#task-m3-t21), [M3-T22](#task-m3-t22), [M3-T23](#task-m3-t23), [M3-T24](#task-m3-t24), [M3-T25](#task-m3-t25), [M3-T26](#task-m3-t26), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T30](#task-m3-t30), [M3-T31](#task-m3-t31), [M3-T32](#task-m3-t32), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T07](#task-m4-t07), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T10](#task-m4-t10), [M4-T11](#task-m4-t11) |
 | A32 | [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28) |
 | A33 | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T14](#task-m3-t14), [M3-T15](#task-m3-t15), [M3-T28](#task-m3-t28), [M3-T31](#task-m3-t31), [M4-T06](#task-m4-t06) |
 | A34 | [M3-T06](#task-m3-t06), [M3-T07](#task-m3-t07), [M3-T08](#task-m3-t08), [M3-T09](#task-m3-t09), [M3-T10](#task-m3-t10), [M3-T11](#task-m3-t11), [M3-T12](#task-m3-t12), [M3-T16](#task-m3-t16), [M3-T17](#task-m3-t17), [M3-T18](#task-m3-t18), [M3-T19](#task-m3-t19), [M3-T20](#task-m3-t20), [M3-T22](#task-m3-t22), [M3-T25](#task-m3-t25), [M3-T27](#task-m3-t27), [M3-T28](#task-m3-t28), [M3-T29](#task-m3-t29), [M3-T31](#task-m3-t31), [M3-T33](#task-m3-t33), [M3-T34](#task-m3-t34), [M3-T35](#task-m3-t35), [M3-T36](#task-m3-t36), [M4-T01](#task-m4-t01), [M4-T02](#task-m4-t02), [M4-T03](#task-m4-t03), [M4-T04](#task-m4-t04), [M4-T05](#task-m4-t05), [M4-T06](#task-m4-t06), [M4-T08](#task-m4-t08), [M4-T09](#task-m4-t09), [M4-T11](#task-m4-t11) |

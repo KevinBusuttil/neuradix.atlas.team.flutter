@@ -1,5 +1,7 @@
 # Atlas Team · Stock and warehouse management
 
+**Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** Apply [RT06–11, RT22, RT28 and RT43–44](retail/RETAIL_ACCEPTANCE.csv) to assortment and packs, reservations, replenishment, store transfer, count, issued shortages, returns at original cost, late charges, pickup and containers. Preserve separate inventory and financial dimensions.
+
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10)** — Distinguish site staging, consumption, returns, customer property and equipment. Allocate original shares and late adjustments to the owning activity with exact quantity, layer and cutoff history.
 
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-6)** — Claim exact owned stock shares, identity, serial, layers and cost once on conversion to own use. Preserve Inventory Profile controls, separate custody from free stock, and return only the authorised original share on reversal.
@@ -640,7 +642,7 @@ An explained open transfer or pending receipt is a valid business balance with a
 
 ### M4 operational proof
 
-Retain [the existing pilot](../team/TEAM_1_0_SCOPE_AND_PILOT.md), three companies, four weeks including real month-end and P1–P10. Observe route return, count, lot trace, transfer discrepancy, correction and stock close. Run the required one-hour offline till case in the selected POS environment. Where the deployment has no till, use a separate POS-enabled setup on the same candidate plus a disconnected draft exercise in the deployment.
+Retain [the existing pilot](../team/TEAM_1_0_SCOPE_AND_PILOT.md), three companies, four weeks including real month-end and P1–P10. Observe route return, count, lot trace, transfer discrepancy, correction and stock close. Run the required one-hour offline till case in the required POS test environment. Where the deployment has no till, use a separate POS-enabled setup on the same candidate plus a disconnected draft exercise in the deployment.
 
 Keep dangerous fault injection on isolated copies. Rehearse restore and role revocation. Record actual quantities, financial controls, build IDs, exceptions, retests and dated local and group approvals in [#45](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/45)–[#49](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/49). Unexplained balances, duplicate movements, lost history, unsafe access or missing core evidence block approval.
 

@@ -1,5 +1,7 @@
 # Atlas Studio · Native application designer
 
+**Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** Under RT48 qualify approved receipt layouts, fields, grants, promotions and reports against the underlying operations. Preserve the issued version and deny any change to restricted totals, issuer, series, rights or confirmation through metadata, actions and export.
+
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17)** — Retain permission-scoped budget, task and margin views. Prevent metadata edits from bypassing signed rates, costing, availability, holds or approval. Keep the native accessible schedule and offline conflict workflow.
 
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-19)** — Keep O02, REP22, mobile verification and related drill-through in the native permissions model. Preview field and view changes without revealing restricted values or allowing metadata to override posting, approvals, book identity or audit controls.

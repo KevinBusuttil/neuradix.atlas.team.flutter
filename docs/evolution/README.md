@@ -1,5 +1,7 @@
 # Atlas architecture and implementation
 
+**Team M3 · Specification 1.18 · 2 January 2027.** [POS and retail management](../specification/CORE_POS_AND_RETAIL.md#gates) is mandatory for Team RC. Enable per company. Require [RT01–57 and RV01–32](../specification/retail/README.md) with the pinned Flutter and Rust pair. M4 requires RT58–60, live outlet month-end, P3 and signed release checks. Keep [existing tasks and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#retail-evidence), migration priority, five workstreams and minimal manual CI. Solo delivery stays deferred. Acceptance is pending.
+
 **Team M3 · Specification 1.17 · 2 January 2027.** [Project management and costing](../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) are mandatory for M3. [Native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#project-workflows) · [Technical requirements](../specification/projects/PROJECT_COMMANDS.md) · [60 checks](../specification/projects/README.md) · [Existing tasks](../specification/projects/PROJECT_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
 
 **Team M3 · Specification 1.16 · 2 January 2027.** [Fixed asset completeness](../specification/CORE_FIXED_ASSETS.md#gates) is mandatory. [Native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#asset-workflows) · [Technical requirements](../specification/assets/ASSET_COMMANDS.md) · [60 checks](../specification/assets/README.md) · [Existing tasks](../specification/assets/ASSET_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
@@ -14,7 +16,7 @@ Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
-| [Product specification](../specification/README.md) | Version 1.17 · functional/technical requirements, business priorities and source/acceptance registers |
+| [Product specification](../specification/README.md) | Version 1.18 · functional/technical requirements, business priorities and source/acceptance registers |
 | [Sales and purchasing completeness](../specification/CORE_SALES_AND_PURCHASING.md#gates) | Mandatory M3 journeys, [60 procedures](../specification/trading/README.md) and [approval evidence](phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence) |
 
 | [Stock and warehouse completeness](../specification/CORE_STOCK_AND_WAREHOUSE.md#gates) | Mandatory M3 physical and financial stock, [52 checks](../specification/stock/README.md) and [stock evidence](phase-0/TEAM_ACCEPTANCE_BASELINE.md#stock-evidence) |

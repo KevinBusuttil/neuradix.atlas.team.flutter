@@ -19,6 +19,26 @@ Use one versioned synthetic package with independent expectations, two unrelated
 
 **Validation budget.** Use [local checks and manual CI](../CI_POLICY.md). Run focused tests during delivery and relevant full suites before qualification. Coordinate one hosted round for the M3 candidate and one for M4. Additional runs require a failed check, a changed candidate or mandatory evidence unavailable locally. No automatic runs or separate rounds per stream, issue, import or assessment.
 
+<a id="retail-delivery"></a>
+
+## Specification 1.18 · POS and retail management
+
+Require [standard retail](../specification/CORE_POS_AND_RETAIL.md#gates) for product acceptance. Keep activation per company. Under the [existing assignments](../specification/retail/RETAIL_WORKSTREAMS.csv), A owns issuer, clearing, liabilities and financial reconciliation. B owns store stock, movements and return cost. C leads pricing, sale, returns, rewards and the integrated journey. D delivers native Flutter tills, reporting navigation and devices. E owns migration, host commands, replay and recovery. Start migration first. Keep current issue leads and handoffs.
+
+Freeze the profile by 15 January. Prove opening and restart on 29 January and the corrected receipt by 31 January. Include a retail day in the 12 February week, a refund by 15 February and late cost by 24 February. Submit results or gaps on 25 February for assessment on 26 February and review on 28 February. Integrate by 15 March and measure by 19 March.
+
+**M3-T35 · 24 March 2027.** Require RT01–56, the M3 controls for every finding R01–28 and all RV01–32 posting or no-effect decisions on the exact candidate. Reconcile from receipt through stock, cost, settlement, bank, tax, liabilities and group reporting in both directions. Compare fresh, opening-only and full-history runs and ordinary trading with retail inactive. Retain independent expected results and signed actuals.
+
+**M3-T36 · 26 March.** Pass RT57 on the identical pair with two actual users and two physical tills. Work disconnected for at least 60 minutes. Recover a lost reply and failed print, race a return and a coupon, reconnect and reconcile series, sync, rights, stock, custody, payout and books. Obtain cashier, store management, inventory and independent Finance decisions. A missing result or unresolved core defect blocks the conditional 31 March RC.
+
+**M4-T01–T06 · RT58.** Start from accepted M3. Before pilot entry prove signed delivery, enabled payments and peripherals, monitoring, revocation, terminal uncertainty, backup, restore and delayed replies. No repeat capture, refund, print or sale.
+
+**M4-T07 · RT59.** Include a trading outlet alongside the factory, asset owner and active project in the same three actual companies. Roles may overlap. Require four full weeks through actual 30 April month-end, P1–P10, signed store, stock, local and group finance reconciliation. Keep P3 for at least one hour offline on the same pair. Use a separate POS-enabled setup if a target deployment lacks tills and also test its disconnected draft. That setup cannot replace live trading evidence.
+
+**M4-T08–T11 · RT60.** Correct findings, rerun affected checks and prove upgrade, restore, support and both timed isolated migration rehearsals including the signed pair. Require HI08 and IE04. Review readiness on 14 May. Keep 17 May 2027 conditional on evidence. Qualify deployment, providers, hardware and local fiscal approval separately.
+
+Retain all prior gates, migration priority, native Flutter, the Rust/PostgreSQL Team service, two milestones and five workstreams. Use local checks first and one planned coordinated manual CI round per milestone. Reforecast any missed dependency.
+
 <a id="project-delivery"></a>
 ## Project management and costing · Mandatory M3 product scope
 
@@ -236,7 +256,7 @@ accountant's workspace.
 
 ## Specification and implementation order
 
-The [functional and technical specification v1.17](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.18](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 is the feature contract. It retains the broad ERPNext 16 business target while
 qualifying policy-driven GL only for selected common source families. The
 [workflow priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) turn a
@@ -255,7 +275,7 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 | 3 — Stock and financial evidence | Stable line/movement identities; independent goods, billing and money progress; counts/movements, warehouse/transit and bounded BOM conversion/reversal; original and dated adjusted costs; zero-quantity closing entries with before/after and exact GL links; reconciled operational/accountant reports | BP03; F13–F16/F23; G09–G11/G16; J06–J09; A11–A21/A31; ACC-01–ACC-09, N1–N5, C01–C10 |
 | 4 — Distribution workflows | Insight Transport Plan and Routes, allocated sales lines, picking, checked vehicle loading, documents, dispatch, driver evidence, undelivered goods, returns, returnable custody and charges, credits, cashier handover, clearing, exceptions and supervisor closure | BP05/BP06/BP08 · F05/F09/F14/F28 · G02/G05/G06/G09/G22 · J04/J12 · A08–A10/A26/A28/A41 · Q13 |
 | 5 — Commercial agreements | Customer Rebates as primary workflow. Shared contracts, eligible sales and exclusions, calculation, full-period review, approval, accrual, prior credit matching, customer deduction and payable settlement, recoverable runs and history | BP07 · F09/F23/F25/F28 · G18 · J13 · A26/A31/A42 · Q14–Q16 |
-| 6 — Standard factory, fixed assets and projects plus selected modules | Deliver approved bills, resource planning, work orders, inspection, subcontract processing, WIP and settlement. Qualify W09 independently. Require acquisition, charges, physical control, retirement and reconciliation across books. Prove projects from award and budget to billing, cost and close. Select POS, loyalty, payment import, wider budgets and other additional modes separately. | BP09/BP10, F12/F16–F24, G11–G13/G15/G17, J08, J15–16, A21–25/A30–31, MP01–57, FA01–57, PJ01–57 and applicable A28 |
+| 6 — Standard factory, fixed assets, projects and retail plus selected modules | Deliver approved bills, resource planning, work orders, inspection, subcontract processing, WIP and settlement. Qualify W09 independently. Require acquisition, charges, physical control, retirement and reconciliation across books. Prove projects from award and budget to billing, cost and close. Require POS, loyalty and payment import. Select wider budgets and other additional modes separately. | BP09/BP10, F12/F16–F24, G11–G13/G15/G17, J08, J15–17, A21–25/A28/A30–31, MP01–57, FA01–57, PJ01–57, RT01–57 and RV01–32 |
 | Throughout — Atlas Studio | Native designer, object explorer, trusted source navigation, previews, local tests and release management | SCR-A02 · [STU01–STU12](../specification/ATLAS_STUDIO.md#acceptance) |
 | Throughout — Application extensions | Require independent Rust rules, metadata, native Flutter registrations, lifecycle and isolated upgrade on a shared release | F02/F03/F24–F26 · A32–A38/A40/A43 · [XF01–XF12](../specification/EXTENSION_FRAMEWORK.md#acceptance) |
 | Throughout — Multi-company core | One sign-in, simultaneous authorised books, shared and private data, automatic counterpart documents, group credit and rebates, local period controls, consolidated reporting and eliminations | J14 · REP29 · G14/G16 · Q01–Q18 · [Worked examples](../specification/MULTI_COMPANY.md#examples) |
@@ -343,7 +363,7 @@ M4 verifies service operation, deployment and recovery on the commercial pair. F
 
 **Scope.** The [Insight requirements](../specification/INSIGHT_BUSINESS_WORKFLOWS.md) apply to the existing Team programme. The distribution reference profile uses CRA first. Keep earlier TIA terms, one effective owner, historical references and unsettled claims. A second editor, unrestricted grants and loan principal remain conditional. Record each approved option in T04. Keep native Flutter, Team server authority and the current manual CI policy.
 
-**M3.** T09 owns pricing publication, defaults and credit. [T10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12) owns free-text billing with T12–T14 for credits, payment and VAT. [T27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) owns R01–R03 from agreement through approved difference and settlement. T23/T24 reconcile source entries, statements and contribution. T25/T28 preserve pickup documents and output originals. T16–T22 retain stock purpose and conversion evidence. T11/T14/T15/T30/T31 cover selected capture, classifications, worksheet, POS and AI. T32–T36 verify history, recovery, performance, exact pairing and user acceptance. Preserve the existing order of work.
+**M3.** T09 owns pricing publication, defaults and credit. [T10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/12) owns free-text billing with T12–T14 for credits, payment and VAT. [T27](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/29) owns R01–R03 from agreement through approved difference and settlement. T23/T24 reconcile source entries, statements and contribution. T25/T28 preserve pickup documents and output originals. T16–T22 retain stock purpose and conversion evidence. T11/T14/T15/T30/T31 cover mandatory standard POS and selected capture, classifications, worksheet and AI. T32–T36 verify history, recovery, performance, exact pairing and user acceptance. Preserve the existing order of work.
 
 **M4.** Use the [pilot acceptance plan](TEAM_1_0_SCOPE_AND_PILOT.md#insight-pilot) to repeat the selected checks on the signed pair through month-end. Reconcile booked and imported measures separately. T07 owns observed evidence. T08–T11 resolve findings and qualify the release. No automatic CI or separate commercial milestone.
 

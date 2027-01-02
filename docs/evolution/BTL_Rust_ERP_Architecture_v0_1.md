@@ -1,5 +1,7 @@
 # Neuradix Atlas — architecture and product boundaries
 
+**Team M3 · Specification 1.18 · 2 January 2027.** [POS and retail management](../specification/CORE_POS_AND_RETAIL.md#gates) is mandatory for Team RC. Enable per company. Require [RT01–57 and RV01–32](../specification/retail/README.md) with the pinned Flutter and Rust pair. M4 requires RT58–60, live outlet month-end, P3 and signed release checks. Keep [existing tasks and evidence](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#retail-evidence), migration priority, five workstreams and minimal manual CI. Solo delivery stays deferred. Acceptance is pending.
+
 **Team M3 · Specification 1.17 · 2 January 2027.** [Project management and costing](../specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) are mandatory for M3. [Native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#project-workflows) · [Technical requirements](../specification/projects/PROJECT_COMMANDS.md) · [60 checks](../specification/projects/README.md) · [Existing tasks](../specification/projects/PROJECT_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
 
 **Team M3 · Specification 1.16 · 2 January 2027.** [Fixed asset completeness](../specification/CORE_FIXED_ASSETS.md#gates) is mandatory. [Native Flutter workflows](../specification/USER_FUNCTIONAL_SPECIFICATION.md#asset-workflows) · [Technical requirements](../specification/assets/ASSET_COMMANDS.md) · [60 checks](../specification/assets/README.md) · [Existing tasks](../specification/assets/ASSET_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
@@ -8,7 +10,7 @@
 
 **2 January 2027 · Independent product design.** [Independent engineering](../specification/INDEPENDENT_ENGINEERING.md) · [Inventory Profiles](../specification/INVENTORY_PROFILES.md) · [Historical import](../specification/HISTORICAL_IMPORT.md). A position has stable identity and event-time policy. Physical scope may span several positions in one valuation pool. Enforce quantity and claim invariants separately from book-level cost attribution. Rust validates exact amounts, references and paired effects atomically. Historical imports use the same authority with a distinct command preserving posted outcomes. The reader, source schema and private mapping remain external. Both import modes are mandatory capabilities for M3. Their use by a new business is optional.
 
-**1 January 2027 · Team sales and purchasing authority.** Apply [specification 1.17](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#trading-authority) and the [commercial commands](../specification/trading/TRADING_COMMANDS.md) to native Flutter, imports, jobs and extensions. Persist exact source shares, decisions, accruals, value and correction links in the same authoritative transaction. Resolve stale or ambiguous intent before posting. Recover an unknown result by operation identity. Core completeness is mandatory for M3.
+**1 January 2027 · Team sales and purchasing authority.** Apply [specification 1.18](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#trading-authority) and the [commercial commands](../specification/trading/TRADING_COMMANDS.md) to native Flutter, imports, jobs and extensions. Persist exact source shares, decisions, accruals, value and correction links in the same authoritative transaction. Resolve stale or ambiguous intent before posting. Recover an unknown result by operation identity. Core completeness is mandatory for M3.
 
 Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.10
 
@@ -180,12 +182,12 @@ capability is not advertised in Solo until qualified on its local host.
 
 ### 2.6 Common-business scope and commercial deployment
 
-The [functional and technical specification v1.17](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The [functional and technical specification v1.18](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 defines the retained ERPNext 16 business outcomes, selected policy-driven source
 families, stock/cost history, technical contracts and acceptance. Its
 [business priorities](../specification/BUSINESS_WORKFLOW_PRIORITIES.csv) put
 trading, stock and finance first, followed by reusable returns, delivery
-reconciliation, driver collections, returnables/deposits and rebates. The standard factory is required for M3. The standard fixed asset lifecycle is required for M3. Project management, costing and project budgets are required for M3. POS and wider budgets remain selectable.
+reconciliation, driver collections, returnables/deposits and rebates. The standard factory is required for M3. The standard fixed asset lifecycle is required for M3. Project management, costing and project budgets are required for M3. Require standard retail in M3. Company POS activation and wider budgets remain selectable.
 **Finance decision · 1 January 2027.** Honour [specification 1.9](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#finance-authority) across the same native Flutter clients and authoritative Team server. Exact values, signed distributions, effective and recorded dates, allocation and reversal histories and immutable issued outputs are required from ingestion through recovery. Revalidate each entitlement after locking. Rebuild projections from the original financial facts without producing new economic effects. Protect member books from group-only entries. Require [financial completeness](../specification/CORE_FINANCE.md#gates) before M3 approval, with proof on the actual pinned pair and independent M4 pilot evidence.
 
 **Multi-company decision · 1 January 2027.** The [Team group contract](../specification/MULTI_COMPANY.md#authority) applies to every deployment. Retain the single-company experience. One authenticated person can use several independently authorised companies at once. Bind Flutter windows, tabs, document leases, local stores, credentials, sync and queued work to their original context. Store a separate local database per company. The server validates current grants even after a context has been restored.

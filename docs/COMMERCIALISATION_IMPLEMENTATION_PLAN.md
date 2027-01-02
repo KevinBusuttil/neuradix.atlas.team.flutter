@@ -1,5 +1,7 @@
 # Neuradix Atlas — Commercialisation Implementation Plan
 
+**Team M3 · Specification 1.18 · 2 January 2027.** [POS and retail management](specification/CORE_POS_AND_RETAIL.md#gates) is mandatory for Team RC. Enable per company. Require [RT01–57 and RV01–32](specification/retail/README.md) with the pinned Flutter and Rust pair. M4 requires RT58–60, live outlet month-end, P3 and signed release checks. Keep [existing tasks and evidence](evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#retail-evidence), migration priority, five workstreams and minimal manual CI. Solo delivery stays deferred. Acceptance is pending.
+
 **Team M3 · Specification 1.17 · 2 January 2027.** [Project management and costing](specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) are mandatory for M3. [Native Flutter workflows](specification/USER_FUNCTIONAL_SPECIFICATION.md#project-workflows) · [Technical requirements](specification/projects/PROJECT_COMMANDS.md) · [60 checks](specification/projects/README.md) · [Existing tasks](specification/projects/PROJECT_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
 
 **Team M3 · Specification 1.16 · 2 January 2027.** [Fixed asset completeness](specification/CORE_FIXED_ASSETS.md#gates) is mandatory. [Native Flutter workflows](specification/USER_FUNCTIONAL_SPECIFICATION.md#asset-workflows) · [Technical requirements](specification/assets/ASSET_COMMANDS.md) · [60 checks](specification/assets/README.md) · [Existing tasks](specification/assets/ASSET_WORKSTREAMS.csv). Company activation is configurable. Implementation and acceptance remain pending.
@@ -30,7 +32,7 @@
 
 ---
 
-> **Current functional scope — 2 January 2027:** [specification v1.17](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common business posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
+> **Current functional scope — 2 January 2027:** [specification v1.18](specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md) and the [ordered Team work groups](team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order) now govern feature scope inside M3/M4. Retain the common ERPNext business target and qualify selected common business posting families. Trading, finance and stock come first, followed by delivery reconciliation/collections, returns/deposits and rebates. Optional common modules are explicitly selected; country implementations and unrelated specialist paths are deferred. This is the owner's scope revision; older frozen lists below remain historical implementation evidence, not a veto on the revised target. Existing release, security, recovery and pilot gates remain. No new capability is marked implemented by this update.
 >
 > **Mandatory M3 stock and warehouse completeness.** Apply [the stock decision](specification/CORE_STOCK_AND_WAREHOUSE.md#gates) alongside finance and extensions. The [five workstreams](team/TEAM_FIRST_DELIVERY_PLAN.md#stock-delivery) retain the 31 March M3 target, full April pilot through month-end and 17 May 2027 readiness target subject to approval.
 
@@ -145,9 +147,9 @@ At the reviewed baseline, Atlas already contains or substantially contains:
 - offline/local-first document infrastructure;
 - multi-device conflict tests and sync foundations;
 - setup packs / seeding;
-- optional modules including POS, manufacturing, deliveries and vertical packs.
+- historical module options including POS, manufacturing, deliveries and vertical packs. Team M3 now requires standard POS and manufacturing.
 
-This means **commercialisation is no longer gated on adding more ERP modules**.
+This means the earlier module inventory alone cannot establish Team release readiness.
 
 ### 3.1 Solo 1.0 commercial scope
 
@@ -1068,7 +1070,7 @@ Retained authority gates:
 - [x] Tenant-isolation/security tests have no unresolved critical finding. *(all 25 company routes attacked)*
 - [ ] Two-user/two-device acceptance with forced concurrency and intermittent connectivity, run by real users on real devices. *(automated equivalent passes; the human run is still to do)*
 
-- [ ] Specification v1.17 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
+- [ ] Specification v1.18 scope mapped to current commands/reports; enabled common posting profiles match independent approved fixtures.
 - [ ] Require [PJ01–57 and PV01–32](specification/projects/README.md) on the same pair. Resolve the M3 aspects of all 28 findings. Require planning, partial billing, independent costing and financial reconciliation, both import modes and recovery under contention on two devices.
 - [ ] Require [FA01–57 and AV01–28](specification/assets/README.md) on the same pair as the other mandatory M3 decisions. Resolve the 28 findings for M3. Obtain independent operational and accounting evidence, including the two-device charge and retry.
 - [ ] M3-T35 and T36 prove [stock and warehouse completeness](specification/stock/README.md) on the same pair as finance and extensions. Require SW46, independent Warehouse and Finance approval and two real users on two devices.

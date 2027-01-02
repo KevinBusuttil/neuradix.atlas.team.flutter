@@ -1,5 +1,17 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+<a id="retail-pilot"></a>
+
+## Specification 1.18 · Active retail outlet through month-end
+
+Require accepted [standard retail](../specification/CORE_POS_AND_RETAIL.md#gates), including RT57, before commercial pilot. Obtain [RT58–60](../specification/retail/RETAIL_ACCEPTANCE.csv) in addition to earlier decisions. Observe checkout, staggered settlement, returns, corrections, custody, counting, stock, value liabilities and unresolved items carried into the next day. Reconcile Z to REP26, bank, inventory, tax, GL and group books. Run injected failures in isolation. Keep actual operating evidence separate. Lack of a live outlet requires a new forecast.
+
+**M4-T01–T06 · RT58.** Start from accepted M3. Before pilot entry prove signed delivery, enabled payments and peripherals, monitoring, revocation, terminal uncertainty, backup, restore and delayed replies. No repeat capture, refund, print or sale.
+
+**M4-T07 · RT59.** Include a trading outlet alongside the factory, asset owner and active project in the same three actual companies. Roles may overlap. Require four full weeks through actual 30 April month-end, P1–P10, signed store, stock, local and group finance reconciliation. Keep P3 for at least one hour offline on the same pair. Use a separate POS-enabled setup if a target deployment lacks tills and also test its disconnected draft. That setup cannot replace live trading evidence.
+
+**M4-T08–T11 · RT60.** Correct findings, rerun affected checks and prove upgrade, restore, support and both timed isolated migration rehearsals including the signed pair. Require HI08 and IE04. Review readiness on 14 May. Keep 17 May 2027 conditional on evidence. Qualify deployment, providers, hardware and local fiscal approval separately.
+
 <a id="project-pilot"></a>
 ## Specification 1.17 · Active projects and financial close
 
@@ -48,7 +60,7 @@ below is retained from the dated baseline and must be revalidated for the new
 Team executable. Prioritisation does not close these gates or require Solo GA.
 
 **Target revised 1 January 2027.** The product owner's requested
-[specification v1.17](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+[specification v1.18](../specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [Team implementation order](TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 supersede the old feature-scope freeze. The 23 October tables below are a dated
 implementation/evidence baseline, not the current target or new execution proof.
@@ -91,7 +103,7 @@ its own.
 | Partial refund of a Customer Deposit | Neither engine models it (a refund is a cancellation of the whole unapplied deposit) | Cancel the applications, cancel the deposit, take a new deposit for the part kept |
 | Expense or Customer Deposit in a foreign currency | Solo posts them unconverted, so Team refuses a rate other than 1 rather than post a different figure | Record it as a Purchase Invoice or a Journal Entry, which are base-stamped |
 | Recurring invoices, channel (commerce) import, construction valuations, rental/booking invoicing, work-order completion | These flows submit on the device. They are not yet routed to the server | The generated documents are refused at submit. The user submits them from the form while connected |
-| POS session close and cash-up confirmed by the server | No backend endpoint | Cash-up stays local to the till |
+| POS session close and cash-up confirmed by the server | No backend endpoint | Historical local cash-up is a blocking M3 gap. Require authoritative Z under G17. |
 | Malta fiscal receipts | MTCA approval and EXO number pending | Must not be claimed |
 | Transactional email (invoices, statements, reminders) | No backend sending or delivery tracking | Not offered in Team |
 | Stripe card payments | The webhook posts the Payment Entry, but provider clearing, fees and payouts are not modelled, and no live end-to-end run against Stripe has been done | Do not market pay links until M4.2 reconciliation exists and a live test is recorded |
@@ -99,7 +111,7 @@ its own.
 | Commerce integrations (channels) | See above | Not advertised |
 | Point-in-time recovery (RPO under 24 h) | No WAL archiving | RPO 24 h, which must be stated in the service terms |
 
-The common capabilities required by specification v1.17 are implementation gaps to
+The common capabilities required by specification v1.18 are implementation gaps to
 resolve for M3, even when listed above. M4 verifies live operation and release readiness. Deferred country/specialist scope
 stays deferred. Keep the updated candidate status in the Team baseline record,
 with exact execution evidence; do not infer availability from this dated table.
@@ -158,7 +170,7 @@ capability is neither implemented nor certified by this pilot.
   uptime check. Run `restore_drill.sh` on the first production backup and
   file the report.
 
-**POS selection and P3.** Declare the deployment scope and P3 test environment in M3-T04/T30. When the commercial pilot enables POS, run P3 there. Otherwise qualify P3 in a separate POS-enabled setup on the same candidate, with its own device, series and records. Also agree and run a one-hour offline draft and recovery exercise in the actual pilot. Preserve the draft, reject stale or locked posting and show one confirmed result after authorised retry. Record the two results separately. The draft exercise cannot replace P3. Never enable a till in a business solely to meet this test. Keep P3 open until its evidence is recorded.
+**Company activation and mandatory P3.** Declare the deployment scope and P3 test environment in M3-T04/T30. When the target deployment enables POS, run P3 there. Otherwise qualify P3 in a separate POS-enabled setup on the same candidate, with its own device, series and records. Also agree and run a one-hour offline draft and recovery exercise in the actual pilot. Preserve the draft, reject stale or locked posting and show one confirmed result after authorised retry. Record the two results separately. The draft exercise cannot replace P3. Never enable a till in a business solely to meet this test. Keep P3 open until its evidence is recorded.
 
 **Forced scenarios.** Each is done deliberately at least once, and recorded
 with date, users, devices and outcome.
@@ -180,7 +192,7 @@ with date, users, devices and outcome.
 
 <a id="stock-pilot"></a>
 
-**SW47 · Warehouse and inventory evidence inside P1–P10.** Use the signed three-company build for four full weeks through a real month-end. Preserve P3 in the selected POS environment and the independent disconnected draft test when the deployment has no till. Observe ordinary use in the pilot. Use isolated copies for dangerous failures and deliberate discrepancies. Keep real observations and simulations separate.
+**SW47 · Warehouse and inventory evidence inside P1–P10.** Use the signed three-company build for four full weeks through a real month-end. Preserve P3 in the designated POS environment and the independent disconnected draft test when the deployment has no till. Observe ordinary use in the pilot. Use isolated copies for dangerous failures and deliberate discrepancies. Keep real observations and simulations separate.
 
 | Existing scenarios | Warehouse evidence |
 | --- | --- |

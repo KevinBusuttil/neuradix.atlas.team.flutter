@@ -1,5 +1,7 @@
 # Historical import and continuity
 
+**Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** For HI01–07 include [retail continuity](retail/RETAIL_COMMANDS.md#continuity) in both opening and full history. Preserve series, open shifts, unsettled clearing, last acknowledged operations, value and refund rights and original cost. Quarantine insufficient evidence. Repeat both timed isolated rehearsals under HI08.
+
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-19)** — Include a partially billed job in the shared linked week. Test both import modes, reconcile legacy flags and preserve the remaining two hours, €40 accrual and €160 commitment. Resume without duplicating April earnings. Retain migration priorities and throughput evidence.
 
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-17)** — Qualify both opening-only and full-history modes through the first charge, replacement and close. Preserve original cost, component links, accumulated movements, lives, next due rights and source history. Quarantine ambiguous local journals and avoid loading the same opening twice.

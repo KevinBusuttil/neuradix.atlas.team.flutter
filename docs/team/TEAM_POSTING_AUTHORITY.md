@@ -1,5 +1,7 @@
 # Atlas Team — posting-authority matrix
 
+**Specification 1.18 · Mandatory M3 target.** The dated matrix below describes the earlier authority boundary. Its missing server cash-up remains a gap until proved. Under [G17 and the retail contract](../specification/retail/RETAIL_COMMANDS.md#commands), Flutter may durably issue an eligible offline receipt using explicit grants and a reserved series. Record local sale, stock, tender and replay intent atomically. Use the original identity on reconnect. Rust validates and commits canonical effects once, controls residual claims and authorises final shift close after reconciliation. Unconfirmed close, an unknown terminal result or an incomplete series must be visible and recoverable. Never finalise Z locally. A receipt copy, retry or close cannot repeat a payment or sale. Ordinary Team posting remains online.
+
 Status: November 2026 (C5). Applies to Atlas Team only. Solo stays local-first:
 no Team session means none of the rules below are active (the guard and the
 Team naming are inert).

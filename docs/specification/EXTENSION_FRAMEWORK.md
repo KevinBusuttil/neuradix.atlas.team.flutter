@@ -1,5 +1,7 @@
 # Atlas Team · Rust and Flutter application extensions
 
+**Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** For RT48 enforce the same host decisions on extensions, terminal and print connectors. Require scoped grants, idempotent delivery, upgrade and rollback. Refuse direct ledger writes or overrides of settlement, series, authority and frozen receipt content.
+
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18)** — Use authorised project commands for integrations, generated workflows and delivery. Enforce principal and project scope on every retry. Prevent extensions reading restricted pay data or inventing a second right.
 
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-18)** — Use authorised asset commands for extensions and scheduled work. Enforce scoped capabilities, expected versions and economic uniqueness. Revalidate access on retry and retain host-owned evidence even after disabling a package.

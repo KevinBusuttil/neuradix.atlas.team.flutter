@@ -1,6 +1,6 @@
 # Initial common posting profile
 
-2 January 2027 · Qualification addendum to specification 1.17.
+2 January 2027 · Qualification addendum to specification 1.18.
 
 **Financial completeness for M3.** Apply [specification 1.9](CORE_FINANCE.md#gates) alongside Q07. Reconcile the approved signed distributions and subledgers for every selected profile through the issued statements, recovery and fiscal close. The synthetic month tests common invariants. It cannot replace an approved comparison fixture for a selected source or promote a prior review status.
 
@@ -38,7 +38,7 @@ balance does not establish those behaviours.
 ## Scope boundaries
 
 Existing moving-average, currency, module and history support stays available.
-Lack of use in one reference dataset does not justify deleting it. Require [factory posting and settlement](production/PRODUCTION_POSTING.csv) including subcontracting, quality and separate actual and standard examples in M3. Require [asset recognition through disposal](CORE_FIXED_ASSETS.md#gates) in M3. Require [project controls through close](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) in M3. Wider budgeting and POS remain subject to selection. Bounded conversion remains independent.
+Lack of use in one reference dataset does not justify deleting it. Require [factory posting and settlement](production/PRODUCTION_POSTING.csv) including subcontracting, quality and separate actual and standard examples in M3. Require [asset recognition through disposal](CORE_FIXED_ASSETS.md#gates) in M3. Require [project controls through close](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates) in M3. Require [standard retail and its posting decisions](retail/RETAIL_POSTING.csv) for M3. Wider budgeting remains selectable. Bounded conversion remains independent.
 
 Country implementations and unrelated specialist handlers remain deferred.
 Installed country-named fields and configuration keys are not evidence of live

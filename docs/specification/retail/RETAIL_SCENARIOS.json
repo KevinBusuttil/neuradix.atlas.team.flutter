@@ -1,0 +1,26 @@
+{
+  "purpose": "Synthetic EUR fixtures for RT01–60. Monetary inputs use integer cents. Rates use basis points. No provider, certification or Atlas execution.",
+  "shift": {
+    "drawer": 10000, "safe": 5000, "inventory_units": 10, "unit_cost": 600,
+    "sold": 2, "unit_price_inclusive": 1180, "tax_bps": 1800, "unit_price_exclusive": 1000,
+    "cash_presented": 1000, "captured_card": 1500,
+    "top_up": 2000, "sealed_drop": 5000, "received_drop": 5000, "paid_out": 500,
+    "count": 7300, "fee": 45, "settled": 1455, "returned": 1, "refund_debit": 1180
+  },
+  "side_cases": {
+    "second_inclusive": 1050, "second_bps": 500, "zero_rated": 400, "basket_discount": 100, "lines": 3,
+    "list_price": 10000, "first_discount_bps": 1000, "second_discount_bps": 500,
+    "voucher": 5000, "redeem": 3000, "overclaim": 2500, "credit": 1200, "credit_used": 700,
+    "reward_price": 10000, "standalone_goods": 9000, "standalone_reward": 1000, "redeemed_bps": 5000,
+    "exchange_gross": 1416, "offline_units": 3, "till_a": 2, "till_b": 2, "container_count": 3,
+    "returned_containers": 2, "container_deposit": 200, "max_units": 12, "usable": 3, "inbound": 2,
+    "commission_bps": 500, "return_cost": 800, "landed_share": 50, "grams": 1250, "price_per_kg": 800
+  },
+  "receipt": {
+    "company": "CO-A", "store": "NORTH", "register": "R1", "series": "N1", "epoch": 2,
+    "sequence": 41, "shift": "SHIFT-07", "business_date": "2027-02-11",
+    "receipt_id": "N1-2-000041", "operation": "sale-41", "quote_revision": 5,
+    "lines": [{"line": "L1", "item": "SKU-01", "qty": 2, "amount": 2360}],
+    "methods": [{"id":"p1","kind":"cash","presented":1000,"change":140},{"id":"p2","kind":"card","confirmed":1500,"reference":"SIM-C1"}]
+  }
+}

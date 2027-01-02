@@ -1,5 +1,7 @@
 # Atlas Team · Sales and purchasing
 
+**Specification 1.18 · [Standard retail](CORE_POS_AND_RETAIL.md#gates) is mandatory in Team M3.** Use F21, BP09 and SP55 for published quotes, assisted checkout, offers, payment and return rights, order collection, retail import and terminal reconciliation. Preserve independent goods, billing, refund and settlement decisions.
+
 **M3 · [Project management and costing](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11)** — Bind accepted quote shares to project change orders. Relieve procurement commitments once and preserve accepted accruals. Reserve partial work until official billing. Reopen only authorised credited units.
 
 **M3 · [Fixed asset management](CORE_FIXED_ASSETS.md#fa-section-6)** — Share the approved source line across matched receipts, direct purchases, credits and acquisition. For disposal use the authorised sale, output tax, proceeds and settlement once. Trace every adjusted share back to the component.
@@ -200,7 +202,7 @@ Offer ten units. Accept six, convert four and leave two accepted for later. Four
 
 **Keep the Trade Agreement Journal and Customer Rebates separate. The first sets what the customer is billed. The second determines what the customer earns later.**
 
-Use the [Insight resolver](INSIGHT_BUSINESS_WORKFLOWS.md#pricing) as a behavioural reference. The [Flutter list resolver](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/51f3816f2ca926334f3b59d1a5153488be8f4594/lib/pricing/price_resolver.dart#L89-L139) is a useful starting point. Make the Rust result authoritative on all committing routes, including imports and selected POS.
+Use the [Insight resolver](INSIGHT_BUSINESS_WORKFLOWS.md#pricing) as a behavioural reference. The [Flutter list resolver](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/51f3816f2ca926334f3b59d1a5153488be8f4594/lib/pricing/price_resolver.dart#L89-L139) is a useful starting point. Make the Rust result authoritative on all committing routes, including imports and mandatory standard POS.
 
 | Step | Required deterministic evaluation |
 | --- | --- |
@@ -471,7 +473,7 @@ Create a cross-reference between approved party roles, companies, counterpart do
 
 Prove ordinary sales and purchases on the vanilla book. Build the [Studio overlays](ATLAS_STUDIO.md#acceptance) under STU08–09. Test 100.00 and 100.01 with valid, wrong-book and revoked credit approvals. The sales user sees the credit panel without designer access. A buyer’s preview cannot receive goods. Return to the intact draft. Neither package can waive native rules.
 
-> Keep drop shipment, external marketplaces, and POS subject to their existing selection rules. If chosen, qualify linked third-party delivery, responsibility for title, no invented warehouse move and one bill or issue per accepted share.
+> Require standard retail. Keep drop shipment and external marketplaces subject to their existing selection rules. If chosen, qualify linked third-party delivery, responsibility for title, no invented warehouse move and one bill or issue per accepted share.
 
 *[Company pairing](MULTI_COMPANY.md#trade)    /    [Studio #30](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/30)    /    [Selected workflows #32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32)    /    [Integration #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33)*
 

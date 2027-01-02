@@ -16,7 +16,8 @@ Open **Customer Rebates** for new agreements, claims, Finance review and settlem
 | --- | --- |
 | Common trading and Finance | Include commercial terms, credit decisions, free-text invoices and credits, settlement, controlled output, stock classification and the bounded conversion workflow. Use the existing Flutter application and Rust/PostgreSQL Team authority. |
 | Distribution reference profile | Include Customer Rebates, Finance period review, previously issued credit matching, customer deduction and the selected payable settlement path. Keep [Transport Process and Routes](TRANSPORT_PROCESS_AND_ROUTES.md), route documents, driver collections, returns and returnables. Qualify through month-end. |
-| Enabled options | Qualify each selected worksheet, POS, capture, AI, VAT approval, specialist agreement type and historical adapter. Preserve the existing product regression and upgrade guarantees even when a particular pilot omits a module. |
+| Required retail | Require [BP09 and J17](CORE_POS_AND_RETAIL.md#gates) through settlement, offline recovery and banking. Each company controls activation. |
+| Enabled options | Qualify each selected worksheet, capture, AI, VAT approval, specialist agreement type and historical adapter. Preserve the existing product regression and upgrade guarantees even when a particular pilot omits a module. |
 | Legacy Trade Incentive Agreements (TIA) | Preserve agreements, effective owners, historical claims and outstanding obligations. A separate TIA editor is conditional on a demonstrated active need. Support an equivalent rule through the shared engine or hold the affected activation. Never discard terms or pay twice to simplify conversion. |
 | Specialist activity | Keep grant posting, loan principal and recovery, bespoke imports and country rules outside the default release. Record explicit approval and tests for each selected extension. A transfer to a supplier payable cannot silently discharge a loan. |
 
@@ -105,7 +106,7 @@ Use [Q03](WORKED_ACCEPTANCE_CASES.md#q03) and [Q05](WORKED_ACCEPTANCE_CASES.md#q
 - Default sales pool, sales group, delivery mode, Incoterm and shipping rule from the applicable customer or address. Show origin and deliberate overrides. Preserve them on revision, fulfilment and reporting. Treat linked item suggestions, approved commercial charges, deposits and physical container custody as separate decisions.
 - Author dated revisions in a **Trade Agreement Journal** and customer/item matrix. Resolve company, currency, unit, quantity, dates, priority, stacking and conflicts. Simulate through the issuing evaluator. Show previous and proposed results and failed rows before independent approval. Publish a complete immutable version atomically or retain the previous version. Never expose a partially published matrix.
 - Resolve line discounts first. Apply the end discount only to marked eligible remainders with per-line currency rounding. Preserve the published version, order commitments, original price, discounts, VAT and allocated residuals on credits. An explicit reprice needs renewed approval. Invoice pricing and later rebate earning have separate audit trails.
-- Where POS is enabled, use the same published terms in the product grid, basket, checkout and returns. Pin offline quotes and receipts to the permitted price version. Reconnect under the existing offline till contract and resolve stale versions explicitly.
+- In the standard POS profile, use the same published terms in the product grid, basket, checkout and returns. Pin offline quotes and receipts to the permitted price version. Reconnect under the existing offline till contract and resolve stale versions explicitly.
 
 <a id="credit"></a>
 

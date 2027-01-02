@@ -3,11 +3,11 @@
 <a id="profile-workflows"></a>
 **M3 · Inventory Profiles and continuity.** Assign the effective [profile](INVENTORY_PROFILES.md#profiles) in W01. In W02 start from a preset or define storage, traceability, availability, allocation and valuation. W03 compares owned and usable stock. W10 traces the package and item. [A04](#scr-a04) previews a neutral package, quarantines discrepancies and resumes a verified checkpoint. These are native workflows. Apply [independent design and evidence controls](INDEPENDENT_ENGINEERING.md) to each screen, import, approval, report and extension. Use the same candidate in the [Team decisions](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence).
 
-**Edition 1.15 · 2 January 2027 · Team first · Native Flutter**
+**Edition 1.16 · 2 January 2027 · Team first · Native Flutter**
 
-This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.17, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
+This specification defines the behaviour users should receive, the screens through which they use it, and the evidence required to accept it. It is aligned with the published functional/technical specification v1.18, the agreed stock transaction model and the Team delivery plan. It is a target specification, not a claim that every described feature is already implemented.
 
-It contains **82 screen families: 72 Team and 10 later Solo**, with 56 core Team screens, seven priority distribution/commercial screens, six mandatory factory screens and three screens for selected optional modules. A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.15 retains a modern, original Atlas interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
+It contains **82 screen families: 72 Team and 10 later Solo**, with 58 core Team screens, seven priority distribution/commercial screens, six mandatory factory screens and one screen for a selected optional module (O10). A screen family includes its list, detail, related tabs and dialogs; it is not a promise of 82 unrelated application routes. Each has a proposed visual design and a functional contract. The designs use synthetic examples and are not screenshots of the current application. Edition 1.16 retains a modern, original Atlas interface as the required product direction, with original Atlas branding, clear typography, rounded surfaces, quick actions and light/dark themes. The detailed screen rules below govern interactions that a fixed-size wireframe cannot show.
 
 **[Manufacturing and planning completeness](#production-workflows) is mandatory in M3.** Qualify the six factory screens together with sales, procurement, warehouse, finance, quality, administration and recovery. Their proposed wireframes remain illustrations. The behaviour and acceptance rules below govern delivery.
 
@@ -34,7 +34,8 @@ Atlas is a business ERP with two complete Flutter applications. Each application
 | Standard factory | O03–O08 manufacturing, production planning, subcontracting and quality | Required product proof in M3. Enable by company and site. W09 and warehouse holds remain available independently. |
 | Standard fixed assets | Purchase and construction through component books, custody, verification, measurement, retirement and close | Required in M3. Enable by company and retain authorised historical enquiry. |
 | Standard projects and costing | Project planning, budgets, cost, commitments, time and materials, fixed fees, internal work, capital projects, billing, recognition and close | Required in M3. Enable by company and keep direct asset construction independent. |
-| Selected common modules | Wider budgeting, additional service, support and maintenance, POS | Declare activation and evidence for the selected modes. |
+| Standard POS and retail | O11 checkout and O12 shift management through REP26, settlement and month-end | Required for M3. Assign stores, users, devices and methods per active company. |
+| Selected common modules | Wider budgeting, additional service, support and maintenance | Declare activation and evidence for the selected modes. |
 | Solo | Guided business-owner workflows, local/offline use and accountant handover | Preserve requirements and shared regressions; dedicated interface delivery follows Team |
 | Deferred | Country packs, national submissions/certification, native payroll, specialist regional branches and advanced process and lean accounting, complex project concessions and specialist certification | No enabled action may imply these are supported |
 
@@ -249,7 +250,7 @@ Explain expected absence in plain language, for example “This payment did not 
 
 ## 6. End-to-end user journeys
 
-Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is a screen; REQ-F01 is business setup**. J01–J16 and A01–A43 retain the IDs in the published technical specification. Each journey inherits permissions, dates, partial progress, correction and retry rules above.
+Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is a screen; REQ-F01 is business setup**. J01–J17 and A01–A43 retain the IDs in the published technical specification. Each journey inherits permissions, dates, partial progress, correction and retry rules above.
 
 | Journey and prerequisites | Screen route and normal work | Partial/error path and acceptance |
 | --- | --- | --- |
@@ -269,8 +270,26 @@ Screen references use `SCR-` to distinguish them from requirements: **SCR-F01 is
 | J14 Multi-company operations | C01/A04/A01 → S04/P03 → W05/P04 → S07/P05 → M02 → F01/F08. Work across companies, trade and consolidate | Preserve local rights, reconcile partial legs and qualify [group controls](MULTI_COMPANY.md#examples) · A19/A30/A31/A35/A38/A43 |
 | J15 Fixed asset lifecycle | P03/P04/P05 or W07 → O02 → F03/F04 → O02/S07 → M01/M02 → F08. Commission, charge, verify, replace and dispose | Resolve ownership and every source share once. Reconcile REP22 to each book and its postings. Preserve signed history and recovery. |
 | J16 Project to close | S03 → O09/O01 → P03/P04/P05, W07 and O05 → O09/S07 → F03/F04 → M01/M02 → F08. Plan, approve, cost, invoice, settle and close | Reconcile source shares, postings and remaining claims once. Keep capital work linked to O02 and job usage to O10. Resume a partially billed job after restore. |
+| J17 Store to bank | A08 → O12 → O11 → W06 and M01 → O12 → M03/M04 → F08. Issue, reconcile, close, bank and return next day | Trace payment and inventory once. Compare the receipt, drawer, Z, payout, liabilities and return against REP26 and both ledgers. |
 
-Fixed assets, project management and project costing are mandatory for M3. POS retains its existing selection rules. Both subcontract directions are required in the standard factory. Access to history survives deactivation.
+Fixed assets, project management and project costing are mandatory for M3. Standard POS and retail are also required in M3. Enable by company. Both subcontract directions are required in the standard factory. Access to history survives deactivation.
+
+<a id="retail-workflows"></a>
+
+### POS and retail management · mandatory M3
+
+Use [J17 and the store-to-bank contract](CORE_POS_AND_RETAIL.md#gates) and [the two-day example](WORKED_ACCEPTANCE_CASES.md#retail-run). Product acceptance requires both active and inactive companies. Earlier layout illustrations show placement only. Follow these controls and [RT01–60](retail/RETAIL_ACCEPTANCE.csv) for behaviour.
+
+| Person and task | Native Flutter workflow | Decision or exception |
+| --- | --- | --- |
+| Administrator and supervisor | Choose company, store, business date, inventory, till, device, series, terminal and operator. Bind rates, permissions, risk and price revision. Verify float and open O12. | Refuse revoked, expired or conflicting grants. Show incomplete work before handover or retirement. An inactive company can continue ordinary trade and inspect history. |
+| Cashier | In O11 scan by keyboard, touch or scanner, select unit, customer and offers, compare label and accepted price. Suspend one basket, start another cleanly and resume exactly once. | Keep identity, quote revision, discount allocation and VAT visible. Confirm changes explicitly. Protect customer data on lock and switch. |
+| Cashier and customer | Compare the total, payment per method, amount presented, change, remaining due and confirmation. Issue once. Show local receipt, sync and printer status separately. | Check uncertain terminal status before retry. Recover a failed print from the issued version and label copies. Keep the next scan in focus. Never ask for a second payment to print. |
+| Service desk and stock operator | Locate source receipt and units, inspect original discounts, remaining refundable tender, returns, exchange difference and stock disposition. Trace pickup, transfers and replenishment. | Block a second claim. Escalate exceptions with reason and approval. Reconcile rejected stock, deposits, coupon, points and credit separately. |
+| Cashier and store manager | Track top-ups, paid-outs and sealed transfers. Count blind in O12. Resolve missing numbers, pending receipts and variances. Review X, submit, approve and obtain server-confirmed Z. | Show a separate waiting state while disconnected. Keep prior Z immutable. A corrected count or later payout must remain traceable. |
+| Accountant | In REP26 compare tender, expected and actual cash, gift and credit liabilities, fees, deposits and bank settlement. Drill to the original receipt, voucher and stock cost and back. | Check business date, time zone and book across stores. Preserve open clearing at close. Resolve late, disputed and partial payments without duplicating sales. |
+
+Use accessible keyboard navigation and visible focus, touch targets, responsive desktop panes and guarded switching. Keep device, training and offline state visible without relying on colour. Qualify actual input, display, print and payment devices for each supported configuration. Record the two-till exercise and the live outlet separately.
 
 <a id="project-workflows"></a>
 
@@ -408,7 +427,7 @@ Finance users can open an explanatory accounting preview from an eligible source
 | Standard factory | Material, time, external processing, WIP and settlement | Order and receipt → stock and cost → vouchers and sales contribution |
 | Fixed assets | Cost allocation, commissioning, recurring charges, valuation, custody and retirement | Recoverable Team decision → source shares, asset book and linked voucher where applicable → REP22 and reconciliation |
 | Standard projects | Award, budget, schedule, labour and materials, commitment relief, recognition, retention and billing | Approved source → exact cost and billing shares → official effects or non-posting reference → REP23 and REP24 |
-| Additional modules | Qualified POS, returnable and rebate effects | Operational source and ownership → common financial commands and reconciliation |
+| Retail and related effects | Required POS, returnable and rebate effects | Operational source and ownership → common financial commands and reconciliation |
 
 Show the winning specific, group or default rule. Block missing accounts and unresolved ties. Explain rounding and standard-cost changes separately through the source allocations. Finance must be able to follow either to its own voucher.
 
@@ -463,7 +482,7 @@ All reports state business/book, filters, effective period, recorded cutoff or r
 | REP23 Project/service profitability | Show actual and forecast cost, incurred versus recognised expense, net invoiced, approved unbilled, earned, WIP, contract balances, retention, cash and margin by company, book, currency, activity, customer, manager and cutoff. | F08 ↔ O09/O10 ↔ original approvals, signed allocations, cost, invoice, GL, settlement, credit and reversal. Suppress restricted margin. Retain the issued version. |
 | REP24 Budget and commitment | Compare original, approved and forecast by period, activity and cost category. Explain request replacement, remaining commitment, accrued receipt, actual, available amount, exception and approved transfer. | O01/O09/F08 ↔ supply, acceptance, cost, variance and funding. Show remaining forecast basis and prevent duplicated commitments. |
 | REP25 Quality/traceability | Inspection, hold, batch/serial path, rejection and corrective actions | W10/O08 → source/target movement and inspection evidence |
-| REP26 POS shift | Sales, returns, tender, expected/actual cash and differences | O11/O12 → receipts, sync operations and cash movements |
+| REP26 POS shift | Company, store, shift, drawer and operator. Gross and net trade, returns, methods, change, count, variance, exceptions, liability, clearing, fees and payout by cutoff | O11/O12 → receipt, source line, sync, movement, Z, voucher, settlement and bank. Reconcile local and group results. Restrict exports and blind counts by role. |
 | REP27 Accountant handover | Sales/credits, costs, money, outstanding, applicable stock/tax and attachments | L08 → same dated local facts with disclosed missing information |
 | REP28 Audit and recovery | User/action/revision, import exceptions, queues, restore checkpoints and access scope | A04–A07 → authorised source and operation detail |
 | REP29 Group statements and reconciliation | Local and translated trial balance, financial statements, cash flows, AR/AP, inventory and contribution, matched balances and eliminations | F08 → group adjustments, mapping, operation pair, member voucher and source shares. [Acceptance](WORKED_ACCEPTANCE_CASES.md#q15) |
@@ -517,6 +536,8 @@ The [Solo observation cards](../release/USABILITY_TEST_PROTOCOL.md) have distinc
 
 ## 12. Delivery and acceptance
 
+**POS and retail management** · [RT01–56 and RV01–32](retail/README.md) require a reconciled J17 on the full M3 candidate. Require RT57 with two operators on two real tills including at least one hour offline, failed print, lost acknowledgement and competing claims. Require RT58–60 for services, genuine retail month-end and signed release. Preserve independent P3 evidence.
+
 **Project management and costing** · [PJ01–56 and PV01–32](projects/README.md) require a reconciled J16 on the full M3 candidate. Require PJ57 with two actual users on two physical devices and independent Project Management, contributor, Purchasing, Warehouse, Billing and Finance decisions. The shared migration week includes a partially billed job. PJ58–60 cover pilot entry, genuine project work through month-end and retests on the signed pair.
 
 **Fixed assets** · [FA01–56 and AV01–28](assets/README.md) require a reconciled J15 on the full M3 candidate. Require FA57 with two users and two physical devices on that pair and signed Finance, Purchasing, Custody, Warehouse and Operations decisions. FA58–60 cover readiness, a real owner through the four-week three-company close and final retest on the signed pair. Keep every earlier gate.
@@ -527,10 +548,10 @@ For trading, M3-T35 resolves all 28 findings, classifies 145 reference outcomes 
 
 | Milestone | Work and evidence | Completion boundary |
 | --- | --- | --- |
-| M3 — Team Release Candidate | Baseline current app/backend; declare enabled profile; implement missing common and selected priority journeys; connect screens to authoritative commands/reports; qualify posting, stock, recovery, permissions, imports and selected native/device use | Exact candidate revisions, requirement/screen/fixture mapping, reconciled outputs and no blocking financial differences; no production authorisation. [Projects PJ01–57](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates), [fixed assets FA01–57](CORE_FIXED_ASSETS.md#gates), [manufacturing MP01–57](CORE_MANUFACTURING_AND_PLANNING.md#gates), [Sales and purchasing SP01–57](CORE_SALES_AND_PURCHASING.md#gates), [Finance](CORE_FINANCE.md#gates), [stock and warehouse completeness](CORE_STOCK_AND_WAREHOUSE.md#gates), [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) and [Studio STU01–STU12](ATLAS_STUDIO.md#acceptance) are mandatory under M3-T35 and T36 on one candidate. |
-| M4 — Team 1.0 | Resolve pilot findings; prove multi-user operation, period review, upgrade/restore/support and release pairing | Accepted product and pilot evidence; record customer migration and cutover acceptance separately. Verify PJ58–60, FA58–60, MP58–60, SP58–60, STU13–STU15, SW47 and SW48, signed extensions, recovery, affected retests and independent warehouse and accountant reconciliation for each company and the group, with affected checks repeated after changes. |
+| M3 — Team Release Candidate | Baseline current app/backend; declare enabled profile; implement missing common and selected priority journeys; connect screens to authoritative commands/reports; qualify posting, stock, recovery, permissions, imports and selected native/device use | Exact candidate revisions, requirement/screen/fixture mapping, reconciled outputs and no blocking financial differences; no production authorisation. [Retail RT01–57](CORE_POS_AND_RETAIL.md#gates), [projects PJ01–57](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates), [fixed assets FA01–57](CORE_FIXED_ASSETS.md#gates), [manufacturing MP01–57](CORE_MANUFACTURING_AND_PLANNING.md#gates), [Sales and purchasing SP01–57](CORE_SALES_AND_PURCHASING.md#gates), [Finance](CORE_FINANCE.md#gates), [stock and warehouse completeness](CORE_STOCK_AND_WAREHOUSE.md#gates), [XF01–XF12](EXTENSION_FRAMEWORK.md#acceptance) and [Studio STU01–STU12](ATLAS_STUDIO.md#acceptance) are mandatory under M3-T35 and T36 on one candidate. |
+| M4 — Team 1.0 | Resolve pilot findings; prove multi-user operation, period review, upgrade/restore/support and release pairing | Accepted product and pilot evidence; record customer migration and cutover acceptance separately. Verify RT58–60, PJ58–60, FA58–60, MP58–60, SP58–60, STU13–STU15, SW47 and SW48, signed extensions, recovery, affected retests and independent warehouse and accountant reconciliation for each company and the group, with affected checks repeated after changes. |
 
-M3 requires connected workflows across trading, production, planning, stock, fixed assets, projects and costing, finance, administration and distribution. M4 proves sustained use and release readiness. The Factory label requires product qualification in M3. Companies can run W09 independently. The Selected label denotes additional qualified modules. Disabling a mode preserves authorised historical enquiry.
+M3 requires connected workflows across trading, POS and retail, production, planning, stock, fixed assets, projects and costing, finance, administration and distribution. M4 proves sustained use and release readiness. The Factory label requires product qualification in M3. Companies can run W09 independently. The Selected label denotes additional qualified modules. Disabling a mode preserves authorised historical enquiry.
 
 For each enabled screen/journey, record the implementation revision, command/report endpoints, fields/states covered, selected source/profile fixture, local result, remaining blocker and reviewer. All 43 existing acceptance families remain applicable according to the selected scope; screen-specific checks add usability evidence and do not replace accounting/recovery tests. Screen status is Proposed → Implemented awaiting verification → Qualified for candidate; visual completion alone cannot advance financial acceptance.
 
@@ -550,7 +571,7 @@ M3 includes keyboard-only order and purchase entry, two-user access checks, full
 
 ## 13. Evidence, limitations and document map
 
-This edition applies [product specification 1.17](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
+This edition applies [product specification 1.18](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md), the stock agreement and the [worked cases](WORKED_ACCEPTANCE_CASES.md). Source inventory and screen mappings were checked against the pinned references. Runtime, customer configuration and approved comparison evidence are still required for enabled behaviours. Obtain missing facts per case.
 
 The reference ERPNext pin is v16.64.2, commit `0ff50b0e620615441e7af81eafc6be14661f6bbf`. The existing register retains exact primary source paths and URLs. The screen crosswalk retains every source object. Blanket Order has moved to common commercial agreements. See [Q01](WORKED_ACCEPTANCE_CASES.md#q01) for the refined primary workflows. A country-deferred row has no enabled screen. Optional and adapter rows remain subject to activation/adapter qualification. Mapping a source object to a screen does not prove every source field or report calculation is implemented.
 
@@ -639,8 +660,8 @@ Screen IDs carry the SCR- prefix in references; requirement IDs carry REQ-. Core
 | [SCR-O08](#scr-o08) | Quality inspections and nonconformance | Team / Factory | REQ-F18, REQ-F14 |
 | [SCR-O09](#scr-o09) | Projects, tasks, time and service billing | Team / Core | REQ-F12, REQ-F20, REQ-F23 |
 | [SCR-O10](#scr-o10) | Support, warranty and maintenance | Team / Selected | REQ-F22, REQ-F18, REQ-F19 |
-| [SCR-O11](#scr-o11) | POS sale, return and tenders | Team / Selected | REQ-F21, REQ-F06, REQ-F09 |
-| [SCR-O12](#scr-o12) | POS shift and cash-up | Team / Selected | REQ-F21, REQ-F09, REQ-F23 |
+| [SCR-O11](#scr-o11) | POS sale, return and tenders | Team / Core | REQ-F21, REQ-F06, REQ-F09 |
+| [SCR-O12](#scr-o12) | POS shift and cash-up | Team / Core | REQ-F21, REQ-F09, REQ-F23 |
 | [SCR-A01](#scr-a01) | Users, roles, devices and approvals | Team / Core | REQ-F03, REQ-F21, REQ-F26 |
 | [SCR-A02](#scr-a02) | Atlas Studio — Forms, fields and workflow designer | Team / Core | REQ-F02, REQ-F03 |
 | [SCR-A03](#scr-a03) | Print formats, reports and workspace configuration | Team / Core | REQ-F02, REQ-F23 |
@@ -681,6 +702,8 @@ Sign in once and choose an authorised company and book. Work in several companie
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-5) · [FA01–02, FA48](assets/ASSET_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-6) · [PJ01, PJ41, PJ48](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT02, RT17, RT45](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** All Team users.
 
@@ -748,6 +771,8 @@ Find records quickly and manage consistent filtered lists across all enabled mod
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-7) · [PJ04, PJ49](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT47](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** All authorised users.
 
 **Fields:** Search [text/barcode]; Business [read-only]; Status/date/owner [filters]; Module fields [filters]; Columns [choice]; Saved view [name]; Selection [record set]; Active company or authorised group [search scope].
@@ -792,6 +817,8 @@ Understand a document and its related goods, billing, money and cost events.
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-20) · [PJ26, PJ42](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT47](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Document users; Finance.
 
 **Fields:** Number/type [read-only]; Business [read-only]; Document/accounting/goods dates [distinct]; Revision [read-only]; Goods progress [read-only]; Billing progress [read-only]; Money progress [read-only]; Related documents [links]; Audit [read-only]; Source line and attributed share [filter/detail]; This document or Related documents [choice]; Effective date and freshness [read-only]; Company, pair, share and counterpart state [linked history]; Direct voucher, related operations, signed source shares, reversal and report checkpoint.
@@ -832,6 +859,8 @@ Resolve work requiring a decision and see why a document cannot progress.
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-9) · [PJ02–03, PJ05, PJ08, PJ10, PJ13–14, PJ25, PJ28, PJ31, PJ51, PJ57](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT03, RT16, RT17, RT30, RT37, RT47, RT57](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Approver; Manager; Document owner.
 
 **Fields:** Type [filter]; Priority [filter]; Assigned user [lookup]; Due date [date]; Document/revision [read-only]; Exception [read-only]; *Decision reason [conditional]; Delegation [permission]; Company, delegated scope and affected revision [decision]; Protected action, approval band, prior revision and delegated authority expiry.
@@ -870,6 +899,8 @@ Manage evidence and printable documents and recover safely from uncertain operat
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11) · [PJ08, PJ33, PJ52](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT26, RT55](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** All permitted users.
 
 **Fields:** Attachment [file]; Description [text]; Visibility [scope]; Print template [choice]; Recipient [conditional]; Output version [read-only]; Operation/reference [read-only]; Last confirmed state [read-only]; Issued PDF, source and digest [version]; Legal issuer, company and book or reporting scope [output]; Recipient, statement version, cutoff, issue record and delivery outcome.
@@ -903,6 +934,8 @@ Maintain customer identity, contacts, addresses, commercial terms and credit def
 **Multi-company** · [Scope and controls](MULTI_COMPANY.md#masters)
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-5) · [SP01–02, SP04, SP30](trading/TRADING_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-8) · [RT12, RT34](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Sales; Finance.
 
@@ -1010,6 +1043,8 @@ Control partial fulfilment, repeated items and positive sale/negative return lin
 
 **Manufacturing** · [Required controls](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-7) · [MP10–12, MP16, MP18](production/PRODUCTION_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-8) · [RT43](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Sales; Warehouse; Manager.
 
 **Fields:** *Customer [lookup]; *Order/date [identity]; Currency/payment terms [defaults]; *Signed quantity/UOM [line]; *Item/service [line]; Price/discount/tax [line]; Delivery/return warehouse [conditional]; Original return source [conditional]; Delivery schedule [dates]; Goods/billing/money progress [read-only]; Inherited delivery and sales fields [override history]; Published price version and line eligibility [terms]; Selling and buying company, partner rule, pair and remaining share [intercompany]; Gross ordered, assigned, picked and open shares by immutable line ID; Source share, ordered and base units, schedule, requested and confirmed date, reserved, delivered and open quantities.
@@ -1049,6 +1084,8 @@ Maintain effective price lists, item/customer relations, promotions, charges and
 **Manufacturing** · [Required controls](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20) · [MP16](production/PRODUCTION_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-9) · [PJ15](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-8) · [RT06, RT11, RT12, RT15, RT34, RT35](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Sales manager; Finance.
 
@@ -1168,6 +1205,8 @@ View dated outstanding balances, subscriptions/recurring schedules and collectio
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-11) · [SP13, SP24, SP27, SP30, SP51](trading/TRADING_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-8) · [RT32, RT45](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Sales; Finance.
 
 **Fields:** *Customer [lookup]; *As-of date [date]; Due-date basis [choice]; Invoices/credits/advances [read-only]; Recurring schedule [frequency/date]; Terms/instalments [schedule]; Reminder history [read-only]; Disputed amounts [reason]; Free-text balances and unused credit [account]; Service interval, rate revision, billing date, dispute, unused credit and reminder status; Schedule version, billed interval, due share, unapplied credit, rebate and refund reference.
@@ -1278,6 +1317,8 @@ Order stock, services or assets with staged receipts, approvals and matching tol
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ10–11, PJ20](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-12) · [RT10](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Purchasing; Approver.
 
 **Fields:** *Supplier [lookup]; *Dates/currency [basis]; *Item/service/asset lines [type]; *Quantity/UOM [decimal]; Price/discount/charges [decimal]; Receiving warehouse [conditional]; Receipt/invoice tolerances [profile]; Requested delivery [schedule]; Goods/billing/payment [read-only]; Supplier agreement and unused limit [conditional]; Partner, order pair, transfer price, unit, FX and ownership point [policy]; Supplier agreement and remaining commitment, acknowledged quantities, schedule, delivery site and revision.
@@ -1317,6 +1358,8 @@ Record actual accepted/rejected receipts and service acceptance against orders o
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-6) · [FA06, FA08](assets/ASSET_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ11, PJ20](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-12) · [RT10](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Warehouse; Purchasing; Quality.
 
@@ -1440,6 +1483,8 @@ Record receipts, supplier payments, advances, refunds and split payment methods.
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11) · [PJ32](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-16) · [RT20, RT31, RT33, RT36](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Finance; Cashier; Collections operator.
 
 **Fields:** *Direction/type [choice]; *Party or authorised account [lookup]; *Date [date]; *Amount/currency [decimal]; *Cash/bank/clearing source [lookup]; Method/reference [text]; Allocations [optional]; Fees/discounts [conditional]; Available credit [read-only]; Free-text open item and owned voucher [payment target]; Party type, cash leg, original obligation, applicable credit, method and amount available.
@@ -1482,6 +1527,8 @@ Allocate balances to invoices and undo allocations with dated history.
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-11) · [PJ17, PJ30, PJ32, PJ40](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-16) · [RT27, RT31, RT32, RT41](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Finance; Collections operator.
 
 **Fields:** *Party [lookup]; *Settlement date [date]; Open invoices/credits/advances [selection]; *Allocated amount [per target]; Currency/rate [basis]; Discount/write-off [permission]; Remaining/unapplied [read-only]; Reason [conditional]; Credit reason and allocated amount [separate]; Partner receipt, payment and unmatched amount [reconciliation]; Instalment, due date, signed match, amount still applied, unused cash, hold, effective date and recorded sequence.
@@ -1513,6 +1560,8 @@ Compare statement and book transactions and resolve unmatched money without dupl
 **Commercial workflow** · [Requirements and controls](INSIGHT_BUSINESS_WORKFLOWS.md#finance)
 
 **Finance** · [Required controls](CORE_FINANCE.md#bank) · [FC20–FC23](finance/FINANCE_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-16) · [RT41, RT42, RT49, RT50, RT56, RT59](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Finance.
 
@@ -1586,6 +1635,8 @@ Define items and services, their tracking, commercial units and valuation defaul
 
 **Manufacturing** · [Required controls](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20) · [MP05–06](production/PRODUCTION_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT06, RT07, RT08, RT54](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Stock administrator; Purchasing; Finance.
 
 **Fields:** *Item code/name [identity]; *Stock/service/asset kind [choice]; Group/brand/variant [relations]; *Stock UOM [lookup]; Alternative UOM conversions [decimal]; Barcodes [unique list]; Batch/serial/expiry policy [choice]; Valuation method/cost pool [finance]; Negative-stock policy [profile]; Prices/suppliers [relations]; Linked item defaults and charge eligibility [policy]; Shared product, barcode, unit and local overrides [identity]; Pack barcode, exact base factor, effective variant, substitute consent and owner override. Effective Inventory Profile, company, variant and revision.
@@ -1623,6 +1674,8 @@ Configure storage, transit, quarantine and ownership scopes with appropriate acc
 **Manufacturing** · [Required controls](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20) · [MP48](production/PRODUCTION_ACCEPTANCE.csv)
 
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-6) · [FA31](assets/ASSET_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT06, RT09](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Warehouse manager; Finance; Admin.
 
@@ -1668,6 +1721,8 @@ See truthful on-hand, eligible, reserved and expected quantities and reserve the
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ18](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT09, RT10, RT43](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Sales; Warehouse; Production.
 
 **Fields:** *Item/UOM [lookup]; Warehouse/dimensions [filters]; As-of/current basis [choice]; On hand/eligible/reserved [read-only]; Expected supply/returns [separate]; Source demand [lookup]; *Reserve quantity [decimal]; Reservation priority [policy]; Owning company, authorised warehouse, comparable unit and freshness [comparison]; Physical, owned, held, staged, loaded, transit, free and projected amounts by horizon. Saved grouping, selected dimensions, units, cutoff and eligibility reason.
@@ -1703,6 +1758,8 @@ Execute scan-friendly warehouse work with source and destination traceability.
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-10) · [SP20](trading/TRADING_ACCEPTANCE.csv)
 
 **Manufacturing** · [Required controls](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20) · [MP23](production/PRODUCTION_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT10](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Warehouse operator; Warehouse manager.
 
@@ -1740,6 +1797,8 @@ Confirm actual outbound goods, including partial deliveries and direct sales.
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-10) · [SP20–21](trading/TRADING_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT43](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Warehouse; Dispatch; Sales.
 
 **Fields:** *Customer/source lines [lookup]; *Goods date [date]; *Quantity/UOM [line]; Warehouse/batch/serial [dimensions]; Picked quantities [read-only]; Delivery address [snapshot]; Carrier and Transport Route [where routed]; Proof/reference [attachment]; Verified vehicle, load scan and manifest revision [route]; Title rule, selling company, partner receipt and shipped share [dispatch]; Issue owner, package seal, route revision, vehicle and exact source portion.
@@ -1773,6 +1832,8 @@ Coordinate goods, credit and cash independently for customer and supplier return
 **Stock and warehouse** · [Required controls](CORE_STOCK_AND_WAREHOUSE.md#sw-section-9) · [SW08, SW17–18, SW27–30, SW44](stock/STOCK_ACCEPTANCE.csv)
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-11) · [SP26, SP46](trading/TRADING_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT27, RT28, RT29, RT30, RT44](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Sales; Purchasing; Warehouse; Finance.
 
@@ -1812,6 +1873,8 @@ Move stock between locations/sites and record approved gains, losses and in-tran
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ18](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT10](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Warehouse; Warehouse manager.
 
 **Fields:** *Movement type [choice]; *Item/quantity/UOM [lines]; From/to warehouse/location [dimensions]; *Effective date [date]; Transit location [conditional]; Ownership/interunit basis [profile]; Reason/approval [conditional]; Shipped/received/reversed [read-only]; Source and destination owner [transfer check]; Transfer legs, transit owner, original age, receiving difference and balancing segments.
@@ -1846,6 +1909,8 @@ Record physical counts and post explained quantity differences without resetting
 
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-11) · [FA32](assets/ASSET_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT11](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Warehouse counter; Warehouse manager; Finance.
 
 **Fields:** *Count scope/cutoff [selection]; Count mode [blind/frozen/reconciled]; Item/dimensions [lines]; *Observed quantity/UOM [decimal]; Book quantity [restricted until review]; Intervening movements [read-only]; Difference/reason [line]; Approval [status]; Count, valuation or opening purpose [classification]; Roster revision, observation sequence, measured zero, late work and independent recount.
@@ -1879,6 +1944,8 @@ Consume defined components to create output items, packs or returnable conversio
 **Stock and warehouse** · [Required controls](CORE_STOCK_AND_WAREHOUSE.md#sw-section-12) · [SW09, SW25–26, SW49](stock/STOCK_ACCEPTANCE.csv)
 
 **Manufacturing** · [Required controls](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-20) · [MP02, MP25](production/PRODUCTION_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT07](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Warehouse; Production; Approver.
 
@@ -1919,6 +1986,8 @@ Trace lots/serials from origin to use and control expiry, quarantine, dispositio
 **Manufacturing** · [Required controls](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-15) · [MP02, MP23, MP30, MP32, MP34, MP36–37](production/PRODUCTION_ACCEPTANCE.csv)
 
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-11) · [FA10](assets/ASSET_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT07, RT11, RT30](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Warehouse; Quality; Service.
 
@@ -1962,6 +2031,8 @@ Explain every quantity or stock-value change, including zero-quantity closing en
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ18–19, PJ21–22, PJ56](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT09, RT22, RT46, RT56](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Warehouse with cost permission; Finance; CFO.
 
 **Fields:** *Item/business [scope]; Warehouse/dimensions/UOM [filters]; *As-of/effective date [basis]; Recorded/report version [optional cutoff]; Movement/value entries [table]; Running quantity/value [read-only]; Cost/GL source [links]; Movement-only filter [explicit exclusion]; Purpose, original voucher and reversed event [history]; Owner, purpose, sequence, signed value, recorded cutoff and report version.
@@ -1997,6 +2068,8 @@ Explain original, provisional, financial and later attributed cost of a movement
 **Manufacturing** · [Required controls](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-19) · [MP02, MP09, MP33, MP43–44](production/PRODUCTION_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ19](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT22, RT28](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Finance; Cost accountant; CFO.
 
@@ -2037,6 +2110,8 @@ Preview and post remaining cost allocations or approved valuation changes with b
 **Manufacturing** · [Required controls](CORE_MANUFACTURING_AND_PLANNING.md#mp-section-18) · [MP42, MP44, MP46](production/PRODUCTION_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-10) · [PJ19](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-7) · [RT11, RT22, RT28, RT46](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Cost accountant; Finance approver.
 
@@ -2146,6 +2221,8 @@ Review one Transport Route Feedback record and close the returned route only whe
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-10) · [SP20](trading/TRADING_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT43, RT45](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Returns receiver; Cashier; Route supervisor; Finance; Approver.
 
 **Fields:** *Transport Route and Feedback [identity]; Expected and registered documents [manifest]; Dispatched, delivered, returned and verified goods [gross]; Returnables, credits and deposits [links]; Cash, cheque instruments, card and bank [tenders]; Session, counted amounts and driver clearing [custody]; Outbox and child status [sync]; Variance, reason and exception authority [decision]; Unremitted funds, tender clearing, cashier handover and bank deposit; Inbound custody, unresolved child postings, counts and handover attribution.
@@ -2180,6 +2257,8 @@ Track containers with customers and explain related refundable charges independe
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-10) · [SP20](trading/TRADING_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT44](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Sales; Warehouse; Finance; Returns receiver.
 
 **Fields:** *Customer/item [lookup]; Container type/UOM [lookup]; Delivered/returned/lost [quantities]; Custody balance [read-only]; Charge/credit balance [money]; Valuation model [permission]; Source documents [links]; Loss/replacement reason [conditional]; Route, stop, declared quantities and verified receipt [custody]; Owned quantity, customer custody, cost layer and charge remaining.
@@ -2213,6 +2292,8 @@ Maintain a contract and validated Customer Rebate Agreements. Check who earns, w
 **Multi-company** · [Scope and controls](MULTI_COMPANY.md#commercial)
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-11) · [SP28](trading/TRADING_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT34, RT35](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Commercial manager; Finance; Approver.
 
@@ -2398,6 +2479,8 @@ Configure versioned account resolution for qualified common business events and 
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-12) · [PJ15–16, PJ23, PJ34–36, PJ38](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-20) · [RT19](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Finance administrator; Cost accountant; Approver.
 
 **Fields:** *Profile/version/effective date [identity]; *Business/book/event [scope]; Specific/group/default relations [precedence]; Account/dimension rules [mapping]; Physical/financial options [policy]; Valuation/rounding [policy]; Tax/recognition [policy]; Example input [synthetic fixture]; Approved intent, source revisions, rounding basis, exact signed allocations and residual recipient.
@@ -2444,6 +2527,8 @@ Create authorised journals and inspect lossless accounting output from every sup
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-15) · [PJ16, PJ24, PJ29, PJ34, PJ38–39, PJ42, PJ47, PJ56–57](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-20) · [RT05, RT13, RT18, RT19, RT23, RT33, RT34, RT36, RT39, RT40, RT41, RT44, RT46, RT50, RT56](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Accountant; Finance approver; Auditor.
 
 **Fields:** *Journal/type/date/book [scope]; *Account/dimensions [lines]; *Signed amounts/currency [decimal]; Debit/credit/correction [separate]; Source/attachment [reference]; Recurring/accrual schedule [conditional]; Allocation basis [conditional]; Reversal date/reason [conditional]; Bank transfer CSV, source reference, VAT and dimensions [optional worksheet]; Reporting layer, member vouchers and elimination ID [restricted]; Schedule, service period, distribution basis, source control, reversal and remaining share.
@@ -2479,6 +2564,8 @@ Configure generic tax treatments and reconcile tax bases, recovery and correctio
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-19) · [SP09, SP11, SP13, SP25, SP45](trading/TRADING_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-14) · [PJ17, PJ30](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-20) · [RT08, RT13, RT14, RT15, RT29, RT33, RT42](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Tax accountant; Finance administrator.
 
@@ -2518,6 +2605,8 @@ Maintain rates and qualify realised/unrealised currency differences with reprodu
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-16) · [PJ40](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-20) · [RT42](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Finance; Controller.
 
 **Fields:** *Currency pair/date [identity]; *Rate/source [decimal/reference]; Rate type [choice]; Business/book/cutoff [scope]; Eligible balances [read-only]; Previous valuation [read-only]; Proposed gain/loss [read-only]; Reversal policy [choice]; Reporting currency, rate type, date and direction [translation]; Pair direction, expiry, carrying value, face amount, valuation release, realised result and fee.
@@ -2553,6 +2642,8 @@ Close fiscal work, issue reports and lock or reopen periods separately from inve
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-16) · [FA14, FA24–25, FA35, FA43–44, FA55, FA59](assets/ASSET_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-20) · [PJ03, PJ43–44, PJ55, PJ59](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-20) · [RT24, RT38, RT39, RT59](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Controller; Finance approver.
 
@@ -2599,6 +2690,8 @@ Run reconciled operational and financial reports with understandable basis and e
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-16) · [FA04, FA12, FA17–18, FA23, FA29–30, FA34, FA39, FA41–45, FA48–49, FA53, FA55–57, FA59–60](assets/ASSET_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-20) · [PJ12, PJ19, PJ35–37, PJ41–46, PJ48–49, PJ53, PJ56–57, PJ59–60](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-20) · [RT14, RT35, RT37, RT40, RT45, RT46, RT51, RT54, RT56, RT57, RT59](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Finance; CFO; Permitted operators; Group reviewer.
 
@@ -2936,9 +3029,9 @@ Manage issues, service levels, installed items and planned maintenance through c
 
 ### SCR-O11 — POS sale, return and tenders
 
-**Team · Optional modules · Selected · Proposed design**
+**Team · POS and retail · Core · Proposed design**
 
-Complete quick sales and source-linked returns with safe offline operation where enabled.
+Issue a priced sale or linked return once, with a clear payment, output and synchronisation outcome.
 
 ![Proposed screen O11: POS sale, return and tenders](screens/wireframes/O11.svg)
 
@@ -2946,19 +3039,21 @@ Complete quick sales and source-linked returns with safe offline operation where
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-18) · [SP12, SP55](trading/TRADING_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-13) · [RT01, RT02, RT03, RT04, RT05, RT06, RT07, RT08, RT09, RT11, RT12, RT13, RT14, RT15, RT16, RT17, RT18, RT19, RT20, RT21, RT22, RT23, RT24, RT25, RT26, RT27, RT28, RT29, RT30, RT31, RT32, RT33, RT34, RT35, RT43, RT44, RT45, RT47, RT48, RT49, RT51, RT52, RT53, RT54, RT55, RT56, RT57, RT58, RT59, RT60](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Cashier; POS supervisor.
 
-**Fields:** *Register/shift [read-only]; Customer [optional policy]; *Scanned items/quantity [lines]; Price/discount [permission]; Original receipt [return]; *Tenders [split amounts]; Loyalty/coupon [qualified]; Receipt/confirmation status [read-only]; Published commercial terms [version].
+**Fields:** *Register/shift [read-only]; Customer [optional policy]; *Scanned items/quantity [lines]; Price/discount [permission]; Original receipt [return]; *Tenders [split amounts]; Loyalty/coupon [qualified]; Receipt/confirmation status [read-only]; Published commercial terms [version]; Issuer/store/cashier/device/series [assigned]; Unit, label and tax allocation [quote]; Presented, retained, change and clearing [by method]; Terminal status and remaining rights [read-only].
 
-**Actions:** Scan; Hold cart; Apply permitted discount; Take payment; Return item; Print receipt; View sync status; Compare grid, basket and checkout prices.
+**Actions:** Scan; Hold cart; Apply permitted discount; Take payment; Return item; Print receipt; View sync status; Compare grid, basket and checkout prices; Resume exclusively; Exchange; Check terminal result; Recover output or print marked copy; Review residual value.
 
-**Rules:** Offline POS follows its explicit device/stock/credit/numbering limits; Pending receipts are visibly distinct from server-confirmed outcomes; Loyalty and coupons cannot be consumed twice; Sync uses original receipt/operation identity; Fiscal certification remains deferred; Use original receipt terms on returns and preserve offline price evidence.
+**Rules:** Offline POS follows its explicit device/stock/credit/numbering limits; Pending receipts are visibly distinct from server-confirmed outcomes; Loyalty and coupons cannot be consumed twice; Sync uses original receipt/operation identity; Fiscal certification remains deferred; Use original receipt terms on returns and preserve offline price evidence; One accepted amount across display, payment and receipt; Unknown external results wait for inquiry; Reserve shared claims and retain original cost and tender limits.
 
-**States:** Cart; Held; Tendering; Locally recorded; Pending sync; Confirmed; Conflict needing review.
+**States:** Cart; Held; Tendering; Outcome unknown; Locally recorded; Pending sync; Confirmed; Output pending; Conflict needing review; Partly returned; Returned.
 
-**Effects:** Canonical sale/payment/return under the enabled offline POS contract; no unrestricted Team fallback.
+**Effects:** One linked sale or credit with stock, tax, liability and tender allocations. Preserve the governed offline exception.
 
-**Acceptance:** An offline sale reconnects without duplicate sale/payment and its receipt identity remains stable (A28/A34/A38).
+**Acceptance:** A €23.60 sale retains €8.60 cash and €15 card. Reconnect and reprint without duplicate effects. Race two partial returns against the original balance (A28/A31/A34/A38).
 
 **Worked checks** · [Q11](WORKED_ACCEPTANCE_CASES.md#q11) · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
 
@@ -2968,25 +3063,27 @@ Complete quick sales and source-linked returns with safe offline operation where
 
 ### SCR-O12 — POS shift and cash-up
 
-**Team · Optional modules · Selected · Proposed design**
+**Team · POS and retail · Core · Proposed design**
 
-Open and close tills, compare declared tenders and resolve shift differences.
+Control drawer custody, blind count, independent approval and final server close. Trace unresolved payment and bank items.
 
 ![Proposed screen O12: POS shift and cash-up](screens/wireframes/O12.svg)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-5) · [RT01, RT03, RT05, RT18, RT19, RT25, RT36, RT37, RT38, RT39, RT40, RT41, RT42, RT46, RT47, RT49, RT50, RT51, RT52, RT53, RT54, RT56, RT57, RT58, RT59, RT60](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Cashier; POS supervisor; Finance.
 
-**Fields:** *Register/cashier/shift [identity]; Opening float [money]; Expected tender totals [read-only]; *Counted cash/tenders [decimal]; Drops/payouts [links]; Unconfirmed receipts [read-only]; Difference/reason [conditional]; Approval [status].
+**Fields:** *Register/cashier/shift [identity]; Opening float [money]; Expected tender totals [read-only]; *Counted cash/tenders [decimal]; Drops/payouts [links]; Unconfirmed receipts [read-only]; Difference/reason [conditional]; Approval [status]; Company/store/device/series/cutoff [assigned]; Pending operations and receipt gaps [read-only]; Bag and transfer references [custody]; X, Z and correction links [read-only].
 
-**Actions:** Open shift; Record authorised cash movement; Count; Review pending sync; Submit cash-up; Approve difference; Deposit.
+**Actions:** Open shift; Record authorised cash movement; Count; Review pending sync; Submit cash-up; Approve difference; Deposit; Handover; Review X; Request server close; View Z; Link correction; Trace payout.
 
-**Rules:** Consolidation does not repost already recognised sales or payments; Pending sync is visible and affects completeness; Cash differences need explicit authorised treatment; Shift and bank settlement remain different events.
+**Rules:** Consolidation does not repost already recognised sales or payments; Pending sync is visible and affects completeness; Cash differences need explicit authorised treatment; Shift and bank settlement remain different events; Hide expectations until blind count is submitted; Require independent approval and resolved sequence gaps before final Z; Append corrections without rewriting a closed shift.
 
-**States:** Opening; Open; Closing count; Sync pending; Difference review; Closed; Reopened with authority.
+**States:** Opening; Open; Closing count; Sync pending; Difference review; Awaiting confirmation; Closed; Correction linked.
 
-**Effects:** Shift evidence and authorised cash difference/deposit entries, not duplicate sales.
+**Effects:** One immutable server close with custody and variance decisions. Carry unsettled methods into clearing without duplicating receipts.
 
-**Acceptance:** Closing a shift containing already posted receipts leaves revenue unchanged and reconciles only cash/clearing differences (A28/A31).
+**Acceptance:** Compare €73 counted against €73.60 expected. Obtain independent shortage approval and the same Z after a lost reply. Trace the €15 to €14.55 bank and €0.45 fee (A28/A31).
 
 **Worked checks** · [Q18](WORKED_ACCEPTANCE_CASES.md#q18)
 
@@ -3009,6 +3106,8 @@ Grant scoped capabilities and revoke access without making system administration
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-18) · [FA48](assets/ASSET_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18) · [PJ14, PJ48](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT02, RT03, RT04, RT21, RT24, RT55](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Security administrator; Authorised approver.
 
@@ -3048,6 +3147,8 @@ Design private applications in the native workspace, extend standard DocTypes an
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-17) · [PJ50](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT48](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users** include the system configurator, module owner, application developer, application administrator and authorised support user. Each sees only permitted tools.
 
 **Workspace** · Application and environment selector, object explorer, responsive canvas, property inspector, Rust and Flutter source references, access, local tests and release diff. Use drag-and-drop and keyboard alternatives. Support undo, redo, conflict review and sandbox comparison with vanilla.
@@ -3083,6 +3184,8 @@ Maintain reusable document outputs, report templates and role workspaces.
 **Stock and warehouse** · [Required controls](CORE_STOCK_AND_WAREHOUSE.md#sw-section-18) · [SW43](stock/STOCK_ACCEPTANCE.csv)
 
 **Sales and purchasing** · [Required controls](CORE_SALES_AND_PURCHASING.md#sp-section-11) · [SP31](trading/TRADING_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT26, RT48](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Configurator; Finance report owner.
 
@@ -3128,6 +3231,8 @@ Set up a fresh business or import opening/full history while preserving pending 
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-19) · [PJ45–46, PJ54](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-19) · [RT01, RT02, RT49, RT50, RT51, RT52](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Implementation administrator; Finance approver; Group administrator.
 
 **Fields:** *Business/profile [identity]; Fiscal years/currencies [settings]; Masters/accounts/tax [mappings]; *Opening or history scope [choice]; Source/date/key [file metadata]; Stock layers/open AR/AP [datasets]; External payroll journal [optional batch]; Exceptions/control totals [read-only]; Import destination, live mode, owner dates and cutoff [rebates]; Tenant, company code, name, colour, hierarchy, dates and reporting currency [organisation]; Historic paid amount, remaining item, source key, original due date and control comparison. Package revision, scope, coverage, checkpoints, controls and quarantined groups.
@@ -3169,6 +3274,8 @@ Configure selected adapters and reconcile external requests, callbacks and jobs.
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-9) · [FA20–23, FA51–52, FA58](assets/ASSET_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18) · [PJ27, PJ47, PJ50–52, PJ58](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT20, RT40, RT48, RT49, RT58](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Integration administrator; Support.
 
@@ -3212,6 +3319,8 @@ Protect and recover business data, cost history, attachments and pending operati
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-19) · [PJ47, PJ58](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT25, RT52, RT53, RT58, RT60](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** System administrator; Recovery operator.
 
 **Fields:** *Business/environment [scope]; Backup location/version [reference]; Last successful backup [read-only]; Restore target [isolated choice]; Compatibility checks [read-only]; Checkpoint/report controls [read-only]; Upgrade package/version [reference]; Approval/reason [conditional]; Company database, outbox, attachment manifest and group checkpoint [restore]; Original value, conversion difference, checkpoint and unreconciled external operations. Backup scope, import generation, recovery objective and post-restore checks.
@@ -3250,6 +3359,8 @@ Investigate errors and trace operations without altering history or leaking priv
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-18) · [PJ29, PJ44, PJ53–54, PJ58, PJ60](projects/PROJECT_ACCEPTANCE.csv)
 
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-6) · [RT04, RT16, RT21, RT23, RT24, RT25, RT38, RT48, RT53, RT55, RT58](retail/RETAIL_ACCEPTANCE.csv)
+
 **Users:** Auditor; Support; Administrator.
 
 **Fields:** *Scope/time range [filters]; Operation/document/user [lookup]; Audit events [read-only]; Queue/performance [measures]; Reconciliation checks [read-only]; Diagnostic selection [redacted]; Support access expiry [permission]; First affected sequence, source IDs, missing and extra values, repair checkpoint and exception owner.
@@ -3287,6 +3398,8 @@ Declare the supported business profile and activate only qualified optional capa
 **Fixed assets** · [Required controls](CORE_FIXED_ASSETS.md#fa-section-1) · [FA01, FA60](assets/ASSET_ACCEPTANCE.csv)
 
 **Project management and costing** · [Required controls](CORE_PROJECT_MANAGEMENT_AND_COSTING.md#pj-section-6) · [PJ01, PJ60](projects/PROJECT_ACCEPTANCE.csv)
+
+**POS and retail management** · [Required controls](CORE_POS_AND_RETAIL.md#rt-section-1) · [RT01, RT60](retail/RETAIL_ACCEPTANCE.csv)
 
 **Users:** Product/deployment administrator; Business owner.
 
@@ -3613,7 +3726,7 @@ All 28 published requirement families remain visible. These are normative target
 | REQ-F18 | **Quality.** Require incoming, in-process and outgoing inspection templates, sampling, holds, release, rejection, nonconformance, corrective action, review, quality cost and downstream recall. | Enforce eligibility in planning, reservation, use and shipment. Trace lots both ways. Disposition needs authority and cannot silently erase quantities or book a loss. | SCR-W10, SCR-F08, SCR-O06, SCR-O08, SCR-O10, SCR-A08 |
 | REQ-F19 | **Fixed assets** · Approve spend, acquire once, accumulate construction costs, commission components, manage books, schedules, custody, counts, service, valuation, transfers, sale and retirement. | Reconcile every movement, charge and disposal to its authorised source by company, component, book and cutoff. Preserve prior balances, replace parts once, post only to designated ledgers and prove recovery. | SCR-F08, SCR-O02, SCR-O10, SCR-A08 |
 | REQ-F20 | **Project management and costing** · Require J16, estimates, templates, work breakdown, dependencies, capacity, baselines, change control, approvals, timesheets, expenses, items, outside work, overhead, milestones, costing, billing, recognition and close. | Reconcile source shares, budget, incurred and recognised cost, WIP, earned revenue, retention, cash and forecast by project and book. Preserve operational time separately. Prove partial and corrective paths, restart, upgrade and both import modes. | SCR-F08, SCR-O01, SCR-O09, SCR-A08 |
-| REQ-F21 | **POS and retail:** opening/closing shifts, cashiers, sales/returns, tenders, cash differences, loyalty/coupons, payments, printing, stock and safe offline operation. | Shift consolidation does not repost already recognised sales or payments; failed sync retries preserve original operation identity. | SCR-F08, SCR-O11, SCR-O12, SCR-A01, SCR-A08 |
+| REQ-F21 | **POS and retail management.** Require standard multi-outlet checkout, returns and exchanges, shifts, tenders, offers, value and points, custody, stock, output, imports, offline operation, settlement and month-end in M3. | Preserve operator, issuer, original terms, quantities, funding and residual rights. Reconcile accepted amounts through drawer, bank and books. Each retry, return, shift and statement respects prior postings. Rust confirms final close. | SCR-A01, SCR-A08, SCR-F08, SCR-O11, SCR-O12 |
 | REQ-F22 | **Support and maintenance:** issues, priorities, service levels, warranty claims, maintenance schedules/visits and installation/service history. | Work is traceable to customer/item/serial and can generate a linked quote, service invoice or replacement without duplicate billing. | SCR-F08, SCR-O10, SCR-A08 |
 | REQ-F23 | **Reporting and analysis:** GL, statements, AR/AP, bank, tax, stock, operational, manufacturing, asset, project and management reports; configurable financial report templates and group views. Include rebate eligibility, statement and settlement drill-through. Require REP23 project profitability and REP24 budget control with independent cost and revenue bases. Issue REP29 with member columns, intercompany matching, group adjustments and eliminations. | Every financial total has a declared date/currency/book basis and drill-down; exports agree with the visible report. Reconcile earned benefit once and distinguish imported as-of costs in the monthly Finance pack. Reconcile every group total to dated inputs and protect partial and restricted scopes. Rebuild the ledger, statements, analysis and exports from the same authorised cutoff. Report gross open items, unused funds, net exposure, timing items and reconciliation exceptions separately. | SCR-C02, SCR-C03, SCR-S08, SCR-M03, SCR-W11, SCR-W12, SCR-W13, SCR-R01, SCR-R02, SCR-F01, SCR-F04, SCR-F05, SCR-F07, SCR-F08, SCR-O01, SCR-O02, SCR-O09, SCR-O12, SCR-A03, SCR-A07, SCR-L02, SCR-L05, SCR-L08 |
 | REQ-F24 | **Integration:** documented APIs, durable import/export, webhooks, email, payments, banking, shipping, barcode/printing and optional external services. For selected capture and AI services apply supplier rules, duplicate controls, human review and a shared company budget. | Each adapter declares document ownership, idempotency, external status and reconciliation; secrets are excluded from business exports. Generated proposals never post automatically. | SCR-C06, SCR-M03, SCR-A05 |
@@ -3657,10 +3770,10 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 | A25 | Qualify all four standard project profiles through J16. Prove planning, time and spend approval, actual cost, partial billing and recovery, earned and deferred balances, retention, source-linked corrections, cutoff and project close. Require PJ01–57 and PV01–32 for M3. | SCR-O09, SCR-O01, SCR-S07, SCR-F04, SCR-F08, SCR-P05, SCR-W07 |
 | A26 | Free-text invoices and credits preserve account, dimension, VAT, receivable, output, allocation, write-off and reversal history without inventory. Prove the priority rebate, payable, return, deposit and route collection paths for distribution. Qualify other selected rebates or commissions separately. Specialist programmes remain conditional. | SCR-D03, SCR-D04, SCR-R02, SCR-R03, SCR-S07, SCR-M01, SCR-M02, SCR-F04, SCR-F05 |
 | A27 | Settlement/undo, cash discounts, overpayment, write-off, tax and FX agree with historical AR/AP at every cutoff. Count dated allocation and undo only through the cutoff. Preserve unapplied money independently. | SCR-C04, SCR-F06, SCR-F08, SCR-L05, SCR-M01, SCR-M02, SCR-P06, SCR-R03, SCR-S08 |
-| A28 | Bank matching, payment fees, ordinary cheques and enabled POS shifts never duplicate cash or existing sales. Specialist negotiable-instrument lifecycles are deferred. Register, expire and release an informational guarantee without a new money movement. | SCR-M03, SCR-M04, SCR-O11, SCR-O12 |
+| A28 | Bank matching, payment fees, ordinary cheques and required POS shifts never duplicate cash or existing sales. Reconcile split tender, change, refunds, custody, terminal clearing, deposits, variance and server-confirmed Z under RT01–57. Specialist negotiable-instrument lifecycles are deferred. Register, expire and release an informational guarantee without a new money movement. | SCR-M03, SCR-M04, SCR-O11, SCR-O12 |
 | A29 | Generic tax and enabled configurable withholding fixtures pass for codes, recoverability, recognition, adjustments and settlement. Country-specific fixtures/certification are not required in this scope. | SCR-F03, SCR-F05 |
 | A30 | Preserve independent company close, opening, deferrals, mandatory project budget controls and other activated budgets. Require consolidated trial balance, financial statements, receivables and payables, reconciled matching, signed adjustments and eliminations in a separate group layer. Preserve all company books. | SCR-F04, SCR-F06, SCR-F07, SCR-O01, SCR-O09, SCR-F01, SCR-F02, SCR-F08 |
-| A31 | Reconcile GL, stock, party, tax, assets, REP23 project margins and REP24 commitments. Trace both combined voucher allocations and REP29 group results to source rows. Prove working capital, actual and projected cash, contribution, translation and reversal of unrealised margin. | SCR-A03, SCR-C02, SCR-C04, SCR-F01, SCR-F04, SCR-F05, SCR-F08, SCR-L08, SCR-M02, SCR-M03, SCR-O01, SCR-O02, SCR-O09, SCR-O10, SCR-O12, SCR-W11, SCR-W12 |
+| A31 | Reconcile GL, stock, party, tax, assets, REP23 project margins, REP24 commitments and REP26 retail movements through payout and return. Trace both combined voucher allocations and REP29 group results to source rows. Prove working capital, actual and projected cash, contribution, translation and reversal of unrealised margin. | SCR-A03, SCR-C02, SCR-C04, SCR-F01, SCR-F04, SCR-F05, SCR-F08, SCR-L08, SCR-M02, SCR-M03, SCR-O01, SCR-O02, SCR-O09, SCR-O10, SCR-O11, SCR-O12, SCR-W11, SCR-W12 |
 | A32 | Posting-profile changes affect new applicable postings; old snapshots/reversals retain the intended original policy. | SCR-A02, SCR-A07, SCR-C05, SCR-F01, SCR-F02, SCR-F03, SCR-O03, SCR-S01, SCR-S05, SCR-W01 |
 | A33 | Stale preview/revision, missing account, invalid decimal or unknown event fails before financial effects are committed. A changed payload under the same key fails even when the document ID matches. No invalid amount may silently become zero. | SCR-C05, SCR-C06, SCR-F02, SCR-F03 |
 | A34 | Retry, timeout, process failure and different-key concurrency preserve numbering and atomic stock/GL/subledger effects. Test recovery by operation identity, a lost reply and reused intent across keys, including opportunity conversion and supplier award. Race SW11 and SW27 under distinct keys and retry SW52 after commit with a lost response. | SCR-A05, SCR-C06, SCR-D02, SCR-F04, SCR-M02, SCR-M04, SCR-O04, SCR-O06, SCR-O11, SCR-P02, SCR-S02, SCR-S06, SCR-S08, SCR-W04, SCR-W09, SCR-W13 |
@@ -3680,7 +3793,7 @@ The full published A01–A43 catalogue is retained below. Optional module condit
 - [Design tokens](screens/DESIGN_TOKENS.json)
 - [Binding stock and warehouse rules](CORE_STOCK_AND_WAREHOUSE.md) · [Checks and scope](stock/README.md) · [Command contracts](stock/STOCK_COMMANDS.md)
 
-- [Published specification v1.17](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+- [Published specification v1.18](FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 - [Independent posting cases](WORKED_ACCEPTANCE_CASES.md#q07)
 - [Initial common posting profile](INITIAL_COMMON_POSTING_PROFILE.md)
 - [ERPNext retention register](ERPNext16_Feature_Retention_Register.csv)

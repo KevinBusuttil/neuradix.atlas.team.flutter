@@ -287,6 +287,23 @@ Verify 11 owned at €146, six free, four held and one in transit. Identify each
 
 On a separate synthetic book prove SW08 and [XF06](EXTENSION_FRAMEWORK.md#acceptance). A failed inspection preserves the claim and all five units at €20. After approval, issue two to leave €12 and reverse to €20. Revoke authority during a pending scan and preserve the original evidence. Repeat the native hold without the application.
 
+<a id="retail-run"></a>
+
+### J17 · From a split sale to the following day’s refund
+
+Use the [worked entries](CORE_POS_AND_RETAIL.md#rt-section-14), [accounting decisions](retail/RETAIL_POSTING.csv) and [independent inputs](retail/RETAIL_SCENARIOS.json) with Q18. The illustrative tax rate and amounts are synthetic. Prepare expected results independently before execution.
+
+| Step | Check before continuing |
+| --- | --- |
+| Open | €100 already in the drawer, €50 in the safe and ten units at €6 agree to €210 capital. Counting an existing float creates no income. |
+| Issue | Two units at €11.80 including 18% total €23.60. Tender €10 cash and €15 confirmed card. Give €1.40 change. Match €8.60 net cash, €15 clearing, €20 sales, €3.60 tax and €12 cost. Refuse any €27.85 preview. |
+| Count and close | Transfer €20 from safe, track €50 to safe via sealed custody and pay €5 expense. Count €73 against €73.60. Approve €0.60 shortage. Safe €80 and stock €48. Confirm one Z without recognising sales again. |
+| Settle | Match €15 clearing with €14.55 bank and €0.45 fee. Compare every account, €233.60 per side before profit transfer and €1.95 profit. |
+| Return | Next day accept one unit, credit €10 sales and €1.80 tax through refund payable, restore €6 cost once and refund €11.80 to the card. Match the debit. Preserve the first Z. Verify nine units worth €54, €2.75 bank, €221.80 per side and €2.05 loss. One unit remains returnable with only €3.20 left on the card. |
+| Continue | Repeat from the position after Z before payout, independently from opening-only and full history. Restore unsettled obligations and rights. Retry messages, race two claims and inject failure between writes. Require identical closing positions, retained exceptions and no repeated effects. |
+
+The [local checks](retail/README.md) validate reference arithmetic and serial cases only. RT56 and RT57 require the actual recorded candidate.
+
 <a id="project-run"></a>
 
 ## A25 · A partially billed project through close and continuation
@@ -492,9 +509,11 @@ Declare **per adapter** which routes are offered, supported history range, retai
 
 <a id="q18"></a>
 
-## Q18 · Pilot and optional POS
+## Q18 · Required retail, pilot and deployment activation
 
 **M3-T04, T30, T35, T36 and M4-T07, T08, T11 · A28, A31, A38, A41–A43 · Review page 10**
+
+Product acceptance requires [the complete retail run](#retail-run) and [RT01–60](retail/RETAIL_ACCEPTANCE.csv). Include an operating outlet in the same three-company pilot. An isolated P3 session does not satisfy live trading or replace the M3 physical device decision.
 
 Keep the [P1–P10 pilot](../team/TEAM_1_0_SCOPE_AND_PILOT.md) and four weeks including a real month-end. At M3 selection, record the pilot's enabled modes and P3 environment. If the deployment uses POS, run the one-hour offline till scenario there. Otherwise qualify P3 in a separate POS-enabled setup on the same candidate and run a separately agreed disconnected draft/recovery scenario in the actual deployment. Keep the two records distinct. Never enable a till for the customer just to pass the test. P3 stays open until proved.
 
@@ -504,7 +523,7 @@ Record multiple roles and devices, timed reconnection and stock convergence, rev
 
 **Transport pilot.** Include [Q13](#q13) within P1–P10 and the same four weeks through month-end. Observe a real route from sales lines to closure, warehouse scans, driver disconnection and handover. Use controlled exercises for failures and denied actions outside live postings. Sign off on the exact pair with the warehouse, route supervisor, cashier and accountant.
 
-**Insight business acceptance.** Include Q03, Q05 and Q11–Q16 under P1–P10 in the existing signed four-week pilot through month-end. Reconcile the free-text balance and Customer Rebates run with the accountant. Document the selected options and any controlled substitutes. For enabled POS compare the same published terms in grid, basket, checkout, offline receipt and return after a price change. Retain the original version on return. Run failure and recovery exercises on a controlled copy.
+**Insight business acceptance.** Include Q03, Q05 and Q11–Q16 under P1–P10 in the existing signed four-week pilot through month-end. Reconcile the free-text balance and Customer Rebates run with the accountant. Document the selected options and any controlled substitutes. For the required retail profile compare the same published terms in grid, basket, checkout, offline receipt and return after a price change. Retain the original version on return. Run failure and recovery exercises on a controlled copy.
 
 **Required three-company pilot.** Follow [the group acceptance plan](../team/TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) within P1–P10. Require real roles and concurrent devices, independently reconciled local closes, paired trade, matched balances and a signed REP29 run on the same release through month-end. Deliberate failure exercises stay on controlled copies. Keep a fresh single-company regression. A rehearsal alone cannot close the pilot.
 
