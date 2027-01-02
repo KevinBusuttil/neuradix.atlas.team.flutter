@@ -1,5 +1,24 @@
 # Atlas Team — current delivery priority
 
+<a id="migration-priority"></a>
+## Migration first across five workstreams
+
+**2 January 2027 · execution order for M3 and M4.** Start [M3-T32, issue #34](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/34) alongside scope and posting. Each stream takes its earliest unblocked migration task first. Prove a linked transaction before widening the sample. Keep enabled product work moving in parallel, including Finance, warehouse, trading, production, assets, Rust and Flutter extensions and Atlas Studio. All existing acceptance requirements still apply.
+
+Use one versioned synthetic package with independent expectations, two unrelated profiles, a linked three-company case and a fresh book. Test opening-only and full-history imports separately. Assign a single editor to each shared schema, fixture and file. Consumers implement against the agreed revision and flag incompatible changes before merging. Each week E publishes a run record, A checks the totals and each owner reports blockers and the next test. Keep source readers, mappings, customer evidence and deployment decisions outside product repositories.
+
+| Lead | First handoff to the shared run | M4 responsibility |
+| --- | --- | --- |
+| A · Finance and multi-company | #6 fixes independent expectations and company boundaries. Map opening, journal, tax, allocations, currency and consolidation. #37 holds the assessment record. | Verify clearing and access, obtain independent member and group approvals and chair the final decision. |
+| B · Inventory and costing | #19 proves split movements and original layers. #24 traces closing adjustments and reversals through valuation and cost of sales. | Review stock and close results, classify defects and rerun affected periods. |
+| C · Trading and rebates | #11–14 supply linked trade and returns. #29 preserves outstanding claims. #32 brings asset and factory reviewers to prove partial work can continue. | Control integration queues and historical messages. Verify new work from imported obligations. |
+| D · Flutter and distribution | #25 and #31 trace a voucher from preview to native enquiry. #36 times the whole run and separates operator delays from processing. | Prove release, upgrade, support and operator recovery on the signed build. |
+| E · Migration and reconciliation | #33–35 coordinate server authority, staged import, safe restart and restore. Publish identities, group dependencies, checkpoints and reconciliation results. | Own timed rehearsals, deployment and restoration. Protect every new write after activation. |
+
+**Early handoffs in 2027.** By 15 January stage one sale with stock, tax, journal and partial payment. On 29 January share opening and restart results for the 31 January review. On 12 February join one representative week for the 15 February review. Exercise cost close by 24 February. Submit [evidence or explicit gaps](../evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#migration-evidence) on 25 February for assessment on **26 February**. Keep the **28 February** technical review. #34 still requires #6, #19 and #24 before closure. Carry missing results forward with owners and retest dates.
+
+**Validation budget.** Use [local checks and manual CI](../CI_POLICY.md). Run focused tests during delivery and relevant full suites before qualification. Coordinate one hosted round for the M3 candidate and one for M4. Additional runs require a failed check, a changed candidate or mandatory evidence unavailable locally. No automatic runs or separate rounds per stream, issue, import or assessment.
+
 <a id="asset-delivery"></a>
 ## Fixed assets · Mandatory M3 product scope
 
@@ -98,12 +117,13 @@ Run A–E together from January. The lead coordinates integration and evidence f
 | 15 January | M3-T04 defines the shared profiles, financial expectations and acceptance scope. A and D start secure ledger inquiry. B and C provide one purchase and one sale with stable line identities. E stages a versioned import and agrees control totals with A and B. |
 | 31 January | Review exact-value posting, company and permission boundaries, item and stock stages, opening balances and original receipt layers. Exercise an interrupted import on disposable books. Report unresolved shared dependencies and revised dates. |
 | 15 February | Connect receipt, bill, delivery, invoice and payment to stock, GL and tax. Test linked companies and a historical open invoice. Include real server refusal and retry behaviour in local tests. Require repeated partials, constrained scheduling and outside processing. |
-| 28 February | Decide feasibility from a complete representative month on a populated book. Reconcile signed GL, tax, allocations, inventory close, individual cost changes and pending work. Test a subsequent period, backdated corrections, recovery and sustained throughput. Report gaps and time remaining. Reconcile cross-period WIP and recover interrupted work. |
+| 25–26 February | Freeze the five dated evidence sets on 25 February. Assess scope, integrity, actual throughput, operator capacity and recovery margin on 26 February. Record unproved items and remediation. This review grants no release or deployment authority. |
+| 28 February | Review #34 formally using a complete representative month on a populated book. Reconcile signed GL, tax, allocations, inventory close, individual cost changes and pending work. Test a subsequent period, backdated corrections, recovery and sustained throughput. Report gaps and time remaining. Reconcile cross-period WIP and recover interrupted work. |
 | 15–19 March | Integrate Customer Rebates, returns, conversions, deposits, route and cashier reconciliation, selected integrations, consolidated reports and native workspaces. Reconcile a multi-period history through year-end. Finish the full enabled M3 scope and prepare the pinned candidate. Integrate the standard factory under T30 by 15 March. |
-| 24–26 March | Target M3-T35 on 24 March and T36 on 26 March. Require [stock and warehouse completeness](#stock-delivery), [financial completeness](#finance-delivery), [Rust and Flutter extensions](#extension-delivery), [Atlas Studio](#studio-delivery), independent Warehouse and Finance review and two actual users on two devices. Keep M3 blocked on any missing mandatory result. Aim to finish M3 no later than 31 March. Require [MP01–57](#production-delivery), SP01–57 and the independent engineering, Inventory Profiles and continuity decisions. |
-| 29–31 March | Prepare M4-T01–T06 locally alongside M3. Accept the commercial pair only in dependency order after M3. Verify enabled services, deployment and rollback, then restore and security before pilot entry. Preparation cannot substitute for T04–T06 approval. Require MP58 before pilot entry. |
-| 1–30 April | M4-T07 runs the [three-company pilot](TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) on the signed pair. Require four weeks of real use through an actual month-end, concurrent devices, P1–P10, FC34 and SW47. A presents member and group reconciliations for independent approval, B stock and close, C trade and rebates, D operations and devices, E import and recovery. If entry slips, retain the full pilot duration and month-end. Run [MP59](TEAM_1_0_SCOPE_AND_PILOT.md#production-pilot) at an operating factory with actual month-end. |
-| 1–14 May | After pilot acceptance, resolve findings and requalify affected M3/M4 results by 7 May. Verify signed releases and upgrades by 11 May, support readiness by 13 May and final validation and approval by 14 May. Rehearse recovery and migration twice, including the final pair. Require MP60 on the signed release pair. |
+| 24–26 March | Target M3-T35 on 24 March and T36 on 26 March. Require [stock and warehouse completeness](#stock-delivery), [financial completeness](#finance-delivery), [Rust and Flutter extensions](#extension-delivery), [Atlas Studio](#studio-delivery), independent Warehouse and Finance review and two actual users on two devices. Keep M3 blocked on any missing mandatory result. Aim to finish M3 no later than 31 March. Require [FA01–57](#asset-delivery), [MP01–57](#production-delivery), SP01–57 and the independent engineering, Inventory Profiles and continuity decisions. |
+| 29–31 March | Prepare M4-T01–T06 locally alongside M3. Accept the commercial pair only in dependency order after M3. Verify enabled services, deployment and rollback, then restore and security before pilot entry. Preparation cannot substitute for T04–T06 approval. Require SP58, MP58 and FA58 before pilot entry. |
+| 1–30 April | M4-T07 runs the [three-company pilot](TEAM_1_0_SCOPE_AND_PILOT.md#company-pilot) on the signed pair. Require four weeks of real use through an actual month-end, concurrent devices, P1–P10, FC34 and SW47. A presents member and group reconciliations for independent approval, B stock and close, C trade and rebates, D operations and devices, E import and recovery. If entry slips, retain the full pilot duration and month-end. Include SP59, [MP59](TEAM_1_0_SCOPE_AND_PILOT.md#production-pilot) at an operating factory and [FA59](TEAM_1_0_SCOPE_AND_PILOT.md#asset-pilot) with a genuine asset owner. One company may cover both. |
+| 1–14 May | After pilot acceptance, resolve findings and requalify affected M3/M4 results by 7 May. Verify signed releases and upgrades by 11 May, support readiness by 13 May and final validation and approval by 14 May. Rehearse recovery and migration twice, including the final pair. Require SP60, MP60 and FA60 on the signed release pair. |
 | 17 May | Target Team 1.0 availability after M4-T11. If evidence is incomplete, publish blockers, affected streams, owners and a revised forecast. Never infer authority to switch a live business from this date. |
 
 <a id="stock-delivery"></a>
@@ -212,6 +232,7 @@ unblocked work after the baseline. These are work groups, not extra milestones:
 
 | Order | Required outcome | Requirement / acceptance mapping |
 | --- | --- | --- |
+| Across all stages — migration | Start [the five handoffs](#migration-priority) with baseline work. Reuse the same staged case as each posting and enquiry path becomes available. | M3-T04, T17, T22, T31–T36 and HI01–HI07 |
 | 1 — Baseline and authority | Map the existing UI to actual server commands; classify current capability and gaps; capture posting profiles and independent expected vouchers; confirm fresh-company setup, roles, periods and exact client/backend pairing | F01–F03, F10/F11; A01–A03, A32–A35, A38/A43; existing authority/protocol gates |
 | 2 — Trading and money | Correct orders, pricing/discounts, credit control, purchases/receipts, delivery/invoicing, stock/service bills, free-text invoices and credits, generic tax, AR/AP, cash/bank, advances, settlement and FX | BP01/BP02/BP04; F04–F11; G01–G08/G14; J01–J05/J09; A04–A10/A27–A30 |
 | 3 — Stock and financial evidence | Stable line/movement identities; independent goods, billing and money progress; counts/movements, warehouse/transit and bounded BOM conversion/reversal; original and dated adjusted costs; zero-quantity closing entries with before/after and exact GL links; reconciled operational/accountant reports | BP03; F13–F16/F23; G09–G11/G16; J06–J09; A11–A21/A31; ACC-01–ACC-09, N1–N5, C01–C10 |
@@ -323,7 +344,7 @@ Retain native Flutter and the [desktop requirements](../specification/DESKTOP_WO
 
 ### Implementation order after the specification review
 
-[Q01–Q19](../specification/WORKED_ACCEPTANCE_CASES.md) are repeatable acceptance cases under the existing tasks. Start with **M3-T23 and T07**, including correct ledger navigation, exact line allocations and restricted fields. Prove Q03–Q05 and Q07–Q10 on the current paired backend before expanding common transaction modes. Complete stock conversion, cost close and reports, then the selected route, returnable and rebate cases. Continue setup, migration, operations and tested screen work in their owning tasks.
+[Q01–Q19](../specification/WORKED_ACCEPTANCE_CASES.md) are repeatable acceptance cases under the existing tasks. Start **M3-T32** with **M3-T23 and T07**, including imported history, correct ledger navigation, exact line allocations and restricted fields. Prove Q03–Q05 and Q07–Q10 on the current paired backend before expanding common transaction modes. Complete stock conversion, cost close and reports, then the selected route, returnable and rebate cases. Continue setup, migration, operations and tested screen work in their owning tasks.
 
 Record P3 separately from customer POS activation. M3-T35/T36 require the exact candidate and people using real devices. M4-T07 retains four weeks, P1–P10 and one real month-end. Requalify relevant changes before commercial acceptance. Q19 belongs to later Solo owner trials. Preserve focused local tests and the two manual candidate rounds.
 
@@ -417,9 +438,9 @@ reviewable commits; no production deployment is implied by starting M3.
 4. Check the supported take-on route for an existing business. The existing
    Solo-to-Team transfer may be a bounded technical dependency and must retain
    its reconciliation/recovery tests. It does not require Solo commercial launch
-   or Solo UX completion. A direct Team historical/opening importer is **not
-   assumed implemented**; record it as a Team blocker if the selected pilot needs
-   it. Keep promised migration capability and its acceptance evidence in scope.
+   or Solo UX completion. Team requires both opening-only and full-history
+   imports under M3-T32. Missing implementation or evidence blocks acceptance
+   even when the pilot starts with an empty book.
 5. Produce `docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md` with revision-linked
    results and `BLOCKER-TEAM-RC`, `BLOCKER-TEAM-GA`, `PILOT` or `POST-GA` findings.
    Link existing trackers instead of creating competing completion claims. Select
